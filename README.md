@@ -153,7 +153,7 @@ flowchart TD
 
 **HOLOFLUX is an optional ZOAT skill for intent-guided investigation.** The **zoat-holoflux** skill provides an experimental, LLM-interpreted semantic contract in Ruby-shaped notation. The base ZOAT IOP skill works independently and does not activate HOLOFLUX automatically.
 
-In the spirit of microgpt's compact, inspectable approach, HOLOFLUX makes a process for **understanding** explicit: it preserves one evolving understanding, selects an investigative path according to the active intention, current understanding, evidence and unresolved gaps, then checks coherence and assesses sufficiency before qualified explication. Its canonical source is `holoflux.zoat`.
+In the spirit of [microgpt](https://karpathy.github.io/2026/02/12/microgpt/)'s compact, inspectable approach, HOLOFLUX makes a process for **understanding** explicit: it preserves one evolving understanding, selects an investigative path according to the active intention, current understanding, evidence and unresolved gaps, then checks coherence and assesses sufficiency before qualified explication. Its canonical source is `holoflux.zoat`.
 
 With the skill supplied to the conversation, its direct interface scopes HOLOFLUX to the contained inquiries:
 
@@ -161,6 +161,7 @@ With the skill supplied to the conversation, its direct interface scopes HOLOFLU
 apply_skill :zoat-holoflux
 
 intention "Understand Rails architecture"
+
 understand :architecture
 
 with :holoflux do
