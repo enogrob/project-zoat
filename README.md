@@ -181,14 +181,6 @@ These diagrams illustrate conceptual relationships rather than a prescribed impl
 
 ZOAT is an **experimental semantic language project**. This public overview presents its vision, core concepts and intended characteristics. It does not imply a production-ready implementation or independently verified capabilities.
 
-## Experiments and Contributions
-
-The project welcomes **observed results, including failures**, rather than unsupported claims of superiority. The [replication kit](experiments/README.md) contains exact copy-and-paste trial inputs for architecture and epistemic revision, links to previously documented IOP-001 records, and a matched-comparison procedure. Use the [results template](experiments/results-template.md) to document the model, date, configuration, input, actual unedited response, criteria and limitations.
-
-Two earlier IOP-001 studies recorded qualitative, user-supplied responses, with important limitations. Neither establishes independent replication, superior accuracy, state persistence, or an executable runtime. See the linked U5 and U7 records in the kit.
-
-If submitting a result through a repository issue or pull request, include both successes and failures, protect confidential data, and distinguish observations from interpretations. Do not submit secrets, proprietary code, or personal information in model transcripts.
-
 ## Research Directions
 
 The public introduction is a single self-contained article. Further investigations can develop independently:
