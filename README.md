@@ -28,10 +28,6 @@ ZOAT is an experiment you can try in a conversational LLM today. You do **not** 
 | Resource | Where to start |
 | --- | --- |
 | Public introduction and hands-on learning path | [ZOAT — Beyond Context Engineering](https://enogrob.github.io/artificial-intelligence/software-engineering/ruby/ai-native/2026/12/26/zoat-beyond-context-engineering.html) — scheduled for December 26, 2026; this link becomes available after a site build on or after that date. |
-| Interactive language guide | [ZOAT Interactive IOP-first Guide](https://github.com/ezoatworks/zoat/blob/main/docs/iop/zoat-lang-iop-guide.md) |
-| Language overview | [ZOAT Language Overview](https://github.com/ezoatworks/zoat/blob/main/docs/iop/zoat-language-overview.md) |
-| Definitions and semantic obligations | [Living Specification](https://github.com/ezoatworks/zoat/blob/main/docs/iop/zoat-lang-iop.md) · [IOP Semantic Contract v0.1](https://github.com/ezoatworks/zoat/blob/main/docs/iop/v0.1-semantic-contract.md) |
-| Why Ruby-shaped notation? | [Ruby notation rationale](https://github.com/ezoatworks/zoat/blob/main/docs/ruby-dsl-for-zoat.md) |
 | Evidence and replication | [Experiments and replication kit](experiments/README.md) · [Blank results template](experiments/results-template.md) |
 
 ### Quick Start — copy and paste
@@ -156,13 +152,15 @@ flowchart TD
 
 ## Relationship to HOLOFLUX
 
-**HOLOFLUX is an optional ZOAT skill for intent-guided investigation.** The [zoat-holoflux skill](https://github.com/enogrob/project-skills/tree/main/skills/zoat-holoflux) provides an experimental, LLM-interpreted semantic contract in Ruby-shaped notation. The base ZOAT IOP skill works independently and does not activate HOLOFLUX automatically.
+**HOLOFLUX is an optional ZOAT skill for intent-guided investigation.** The **zoat-holoflux** skill provides an experimental, LLM-interpreted semantic contract in Ruby-shaped notation. The base ZOAT IOP skill works independently and does not activate HOLOFLUX automatically.
 
-In the spirit of microgpt's compact, inspectable approach, HOLOFLUX makes a process for **understanding** explicit: it preserves one evolving understanding, selects an investigative path according to the active intention, current understanding, evidence and unresolved gaps, then checks coherence and assesses sufficiency before qualified explication. Its canonical source is [`holoflux.zoat`](https://github.com/enogrob/project-skills/blob/main/skills/zoat-holoflux/holoflux.zoat).
+In the spirit of microgpt's compact, inspectable approach, HOLOFLUX makes a process for **understanding** explicit: it preserves one evolving understanding, selects an investigative path according to the active intention, current understanding, evidence and unresolved gaps, then checks coherence and assesses sufficiency before qualified explication. Its canonical source is `holoflux.zoat`.
 
 With the skill supplied to the conversation, its direct interface scopes HOLOFLUX to the contained inquiries:
 
 ```ruby
+apply_skill :zoat-holoflux
+
 intention "Understand Rails architecture"
 understand :architecture
 
