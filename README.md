@@ -27,7 +27,7 @@ ZOAT is an experiment you can try in a conversational LLM today. You do **not** 
 
 | Resource | Where to start |
 | --- | --- |
-| Public introduction and hands-on learning path | [ZOAT — Beyond Context Engineering](https://enogrob.github.io/artificial-intelligence/software-engineering/ruby/ai-native/2026/12/26/zoat-beyond-context-engineering.html) — scheduled for December 26, 2026; this link becomes available after the scheduled site build. |
+| Public introduction and hands-on learning path | [ZOAT — Beyond Context Engineering](https://enogrob.github.io/artificial-intelligence/software-engineering/ruby/ai-native/2026/12/26/zoat-beyond-context-engineering.html) — scheduled for December 26, 2026; this link becomes available after a site build on or after that date. |
 | Interactive language guide | [ZOAT Interactive IOP-first Guide](https://github.com/ezoatworks/zoat/blob/main/docs/iop/zoat-lang-iop-guide.md) |
 | Language overview | [ZOAT Language Overview](https://github.com/ezoatworks/zoat/blob/main/docs/iop/zoat-language-overview.md) |
 | Definitions and semantic obligations | [Living Specification](https://github.com/ezoatworks/zoat/blob/main/docs/iop/zoat-lang-iop.md) · [IOP Semantic Contract v0.1](https://github.com/ezoatworks/zoat/blob/main/docs/iop/v0.1-semantic-contract.md) |
