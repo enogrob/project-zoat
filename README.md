@@ -2,7 +2,7 @@
 
 # Project ZOAT
 
-**ZOAT — LLM-Native. Ruby-Powered. Intent-Driven. Grounded in HOLOFLUX.**
+**ZOAT — LLM-Native. Ruby-Powered. Intent-Driven.**
 
 > **Intention · Evolving Understanding · Coherent Realization**
 
@@ -57,6 +57,7 @@ inquire :dependencies
 inquire :design_decisions
 
 understand :architecture
+
 assess :understanding, for: :sufficiency
 explain :understanding, as: :mermaid
 ```
@@ -131,7 +132,7 @@ These characteristics describe the project's design direction; individual capabi
 flowchart TD
     P(["🎯 IOP · Intent-Oriented Programming"]):::context
     Z(["🟢 ZOAT · AI-Native Language"]):::core
-    H(["🔴 HOLOFLUX · relational unfolding"]):::relational
+    H(["🔴 HOLOFLUX · optional inquiry skill"]):::relational
     U(["📥 IMPLICATE · contextual understanding"]):::understanding
     E(["📤 EXPLICATE · inspectable realization"]):::projection
     CY(["🌀 Cosmic Cycles · optional movement guidance"])
@@ -139,8 +140,8 @@ flowchart TD
     P -->|paradigm| Z
     Z -->|expresses| U
     U -->|coherent expression| E
-    H -.->|relational perspective| U
-    H -.->|unfolding of meaning| E
+    H -.->|intent-guided investigation| U
+    H -.->|qualified explication| E
     CY -.->|guides understanding| U
     CY -.->|guides realization and reflection| E
     E --> RF
@@ -155,7 +156,27 @@ flowchart TD
 
 ## Relationship to HOLOFLUX
 
-**ZOAT** is the proposed semantic language for IOP. **HOLOFLUX** offers a complementary conceptual perspective on how meaning relates and unfolds between implicit understanding and explicit expression. **Cosmic Cycles** provides reusable, optional guidance for movements of understanding, realization, and reflection; it is not another mandatory stage, a storage model, or a replacement for HOLOFLUX.
+**HOLOFLUX is an optional ZOAT skill for intent-guided investigation.** The [zoat-holoflux skill](https://github.com/enogrob/project-skills/tree/main/skills/zoat-holoflux) provides an experimental, LLM-interpreted semantic contract in Ruby-shaped notation. The base ZOAT IOP skill works independently and does not activate HOLOFLUX automatically.
+
+In the spirit of microgpt's compact, inspectable approach, HOLOFLUX makes a process for **understanding** explicit: it preserves one evolving understanding, selects an investigative path according to the active intention, current understanding, evidence and unresolved gaps, then checks coherence and assesses sufficiency before qualified explication. Its canonical source is [`holoflux.zoat`](https://github.com/enogrob/project-skills/blob/main/skills/zoat-holoflux/holoflux.zoat).
+
+With the skill supplied to the conversation, its direct interface scopes HOLOFLUX to the contained inquiries:
+
+```ruby
+intention "Understand Rails architecture"
+understand :architecture
+
+with :holoflux do
+  inquire :architecture
+end
+
+assess :understanding, for: :sufficiency
+explicate :understanding, as: :study_guide
+```
+
+The skill renews inquiry only when understanding is insufficient and a material gap can be investigated; otherwise it exits with qualified understanding or explicit limitations. These are interpretive semantics, not an executable Ruby runtime or a guarantee of factual verification or persistent state.
+
+**Cosmic Cycles** provides separate, optional guidance for movements of understanding, realization, and reflection.
 
 These diagrams illustrate conceptual relationships rather than a prescribed implementation or processing sequence.
 
@@ -201,7 +222,7 @@ Mathematical archetypes, natural patterns, symmetry, geometry, and proportion.
 
 <br clear="all">
 
-- [Project HOLOFLUX — public conceptual foundation](https://github.com/enogrob/project-holoflux)
+- [HOLOFLUX — optional ZOAT investigation skill](https://github.com/enogrob/project-skills/tree/main/skills/zoat-holoflux)
 - [ZOAT public repository](https://github.com/enogrob/project-zoat)
 
 ---
