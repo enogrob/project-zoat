@@ -158,9 +158,10 @@ In the spirit of [microgpt](https://karpathy.github.io/2026/02/12/microgpt/)'s c
 With the skill supplied to the conversation, its direct interface scopes HOLOFLUX to the contained inquiries:
 
 ```ruby
-apply_skill :zoat-holoflux
-
 intention "Understand Rails architecture"
+
+apply_skill :zoat-lang-iop
+apply_skill :zoat-holoflux
 
 understand :architecture
 
