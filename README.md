@@ -10,13 +10,71 @@ ZOAT is an **experimental, LLM-native language** for Intent-Oriented Programming
 
 ## Contents
 
+- [Getting Started](#getting-started)
 - [Overview](#overview)
 - [Concepts Map](#concepts-map)
 - [Key Characteristics](#key-characteristics)
 - [Conceptual Architecture](#conceptual-architecture)
 - [Relationship to HOLOFLUX](#relationship-to-holoflux)
 - [Scope and Status](#scope-and-status)
+- [Experiments and Contributions](#experiments-and-contributions)
+- [Research Directions](#research-directions)
 - [References](#references)
+
+## Getting Started
+
+ZOAT is an experiment you can try in a conversational LLM today. You do **not** need Ruby, a parser, a special skill, or a local installation. These are candidate semantic requests interpreted by a model, not executable Ruby programs. Source access, visual rendering, memory, and actions depend on the host.
+
+| Resource | Where to start |
+| --- | --- |
+| Public introduction and hands-on learning path | [ZOAT — Beyond Context Engineering](https://enogrob.github.io/artificial-intelligence/software-engineering/ruby/ai-native/2026/12/26/zoat-beyond-context-engineering.html) — scheduled for December 26, 2026; this link becomes available after the scheduled site build. |
+| Interactive language guide | [ZOAT Interactive IOP-first Guide](https://github.com/ezoatworks/zoat/blob/main/docs/iop/zoat-lang-iop-guide.md) |
+| Language overview | [ZOAT Language Overview](https://github.com/ezoatworks/zoat/blob/main/docs/iop/zoat-language-overview.md) |
+| Definitions and semantic obligations | [Living Specification](https://github.com/ezoatworks/zoat/blob/main/docs/iop/zoat-lang-iop.md) · [IOP Semantic Contract v0.1](https://github.com/ezoatworks/zoat/blob/main/docs/iop/v0.1-semantic-contract.md) |
+| Why Ruby-shaped notation? | [Ruby notation rationale](https://github.com/ezoatworks/zoat/blob/main/docs/ruby-dsl-for-zoat.md) |
+| Evidence and replication | [Experiments and replication kit](experiments/README.md) · [Blank results template](experiments/results-template.md) |
+
+### Quick Start — copy and paste
+
+Open a fresh conversation in your preferred LLM. Paste this optional portable setup once:
+
+```text
+Interpret ZOAT as an experimental Ruby-shaped notation for Intent-Oriented
+Programming, not executable Ruby. Treat intention as purpose, inquire as
+focused investigation, understand as qualified understanding, assess as a
+sufficiency check, and explain as a representation request. Distinguish
+supplied or supported information from assumptions, hypotheses and
+unknowns. Do not claim unperformed source access or actions.
+```
+
+Then send this example:
+
+```ruby
+intention "Understand Rails architecture"
+
+inquire :components
+inquire :dependencies
+inquire :design_decisions
+
+understand :architecture
+assess :understanding, for: :sufficiency
+explain :understanding, as: :mermaid
+```
+
+<details>
+<summary>Illustrative result — what to look for</summary>
+
+A conceptual map should distinguish Rails components and their relationships, identify that optional application patterns are not mandatory framework components, and qualify any evidence or version limitations. A requested Mermaid representation should contain editable code; actual rendering is host-dependent. Compare the model's output with your intention rather than requiring an exact diagram. This is a description of an expected result, not a recorded model execution.
+
+</details>
+
+In the same conversation, try another expression of the current understanding:
+
+```ruby
+explain :understanding, as: :study_guide
+```
+
+A different form should preserve the material meaning, uncertainties, and limitations of the current understanding. Read the introductory article for beginner through advanced examples with fold/unfold illustrative results, interactive learning and source-grounded inquiry, when published.
 
 ## Overview
 
@@ -104,6 +162,26 @@ These diagrams illustrate conceptual relationships rather than a prescribed impl
 ## Scope and Status
 
 ZOAT is an **experimental semantic language project**. This public overview presents its vision, core concepts and intended characteristics. It does not imply a production-ready implementation or independently verified capabilities.
+
+## Experiments and Contributions
+
+The project welcomes **observed results, including failures**, rather than unsupported claims of superiority. The [replication kit](experiments/README.md) contains exact copy-and-paste trial inputs for architecture and epistemic revision, links to previously documented IOP-001 records, and a matched-comparison procedure. Use the [results template](experiments/results-template.md) to document the model, date, configuration, input, actual unedited response, criteria and limitations.
+
+Two earlier IOP-001 studies recorded qualitative, user-supplied responses, with important limitations. Neither establishes independent replication, superior accuracy, state persistence, or an executable runtime. See the linked U5 and U7 records in the kit.
+
+If submitting a result through a repository issue or pull request, include both successes and failures, protect confidential data, and distinguish observations from interpretations. Do not submit secrets, proprietary code, or personal information in model transcripts.
+
+## Research Directions
+
+The public introduction is a single self-contained article. Further investigations can develop independently:
+
+- **Epistemics:** evidence, hypotheses, sufficiency, uncertainty and revision.
+- **AI assets:** semantic representation and fidelity of prompts, skills, workflows and agent definitions.
+- **Learning:** interactive inquiry, study materials, exercises and learner-demonstrated understanding.
+- **Ruby in AI:** expressive DSL notation, interpretation, and host boundaries.
+- **Evaluation:** controlled comparisons, correction recovery, reproducibility and failure analysis.
+
+These are research directions, not promises of delivered capabilities or announcements of already-published articles.
 
 ## References
 
