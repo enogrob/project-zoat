@@ -18,7 +18,6 @@ ZOAT is an **experimental, LLM-native language** for Intent-Oriented Programming
 - [Relationship to HOLOFLUX](#relationship-to-holoflux)
 - [Scope and Status](#scope-and-status)
 - [Experiments and Contributions](#experiments-and-contributions)
-- [Research Directions](#research-directions)
 - [References](#references)
 
 ## Getting Started
