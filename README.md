@@ -26,7 +26,7 @@ ZOAT is an experiment you can try in a conversational LLM today. You do **not** 
 
 | Resource | Where to start |
 | --- | --- |
-| Public introduction and hands-on learning path | [ZOAT — Beyond Context Engineering](https://enogrob.github.io/artificial-intelligence/software-engineering/ruby/ai-native/2026/12/22/zoat-beyond-context-engineering.html) — scheduled for December 22, 2026; this link becomes available after a site build on or after that date. |
+| Public introduction and hands-on learning path | [ZOAT — Beyond Context Engineering](https://enogrob.github.io/artificial-intelligence/software-engineering/ruby/ai-native/2026/12/21/zoat-beyond-context-engineering.html) — scheduled for December 21, 2026; this link becomes available after a site build on or after that date. |
 
 ### Quick Start — copy and paste
 
