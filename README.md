@@ -91,8 +91,7 @@ experimental and depend on the host.
 
 ## Architecture
 
-The [ZOAT Lang IOP Guide](https://github.com/ezoatworks/zoat/blob/main/docs/zoat-lang-iop-guide.md#architecture-and-learning-path)
-describes three layers of responsibility. The diagram shows ZOAT Lang concepts,
+The architecture describes the three layers of responsibility. The diagram shows ZOAT Lang concepts,
 interactive assistance and realization requests alongside the external host.
 
 ```mermaid
@@ -250,7 +249,6 @@ establish that tests ran.
 Dotted arrows indicate capability requests from Core IOP and AI Domain to the host. The host determines whether and how to perform the requested work.
 
 The layers describe responsibilities, not a mandatory execution sequence.
-See the guide for detailed examples.
 
 ## Scope and Status
 
