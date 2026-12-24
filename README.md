@@ -126,13 +126,13 @@ flowchart TD
 Core IOP describes how a purpose guides inquiry toward qualified understanding.
 The following expressions are interpreted in context.
 
-| Element | Role | Example |
+| Element&nbsp;&nbsp;&nbsp; | Role | Example |
 | --- | --- | --- |
-| 🎯 Intention | States what the user wants to understand | `intention "Understand Rails routing"` |
-| 🔎 Inquiry | Focuses questions and relevant investigation | `inquire :controllers` |
-| 🧠 Understanding | Summarizes the current supported understanding | `understand :request_lifecycle` |
-| ⚖️ Sufficiency | Checks whether understanding meets the intention | `assess :understanding, for: :sufficiency` |
-| 📖 Explanation | Expresses understanding in a requested form | `explain :understanding, as: :study_guide` |
+| 📖&nbsp;Explanation | Expresses understanding in a requested form | `explain :understanding, as: :study_guide` |
+| 🔎&nbsp;Inquiry | Focuses questions and relevant investigation | `inquire :controllers` |
+| 🎯&nbsp;Intention | States what the user wants to understand | `intention "Understand Rails routing"` |
+| ⚖️&nbsp;Sufficiency | Checks whether understanding meets the intention | `assess :understanding, for: :sufficiency` |
+| 🧠&nbsp;Understanding | Summarizes the current supported understanding | `understand :request_lifecycle` |
 
 These are semantic requests, not a fixed execution pipeline. Revise the
 understanding when new evidence warrants it.
