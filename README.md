@@ -34,7 +34,6 @@ The host supplies any actual tool access, execution, permissions and persistence
 
 - [Getting Started](#getting-started)
 - [Overview](#overview)
-- [Key Characteristics](#key-characteristics)
 - [Architecture](#architecture)
 - [Scope and Status](#scope-and-status)
 - [Experiments and Contributions](#experiments-and-contributions)
@@ -75,23 +74,15 @@ Once the skill is available, try `learn :zoat, from: :beginner` or
 
 ## Overview
 
-ZOAT places **intention at the center** of a semantic approach to AI-native work. Understanding can evolve as evidence, context, and questions change. Coherent realization seeks to preserve meaningful relationships between what is intended, what is understood, and what is expressed.
+ZOAT centers intention in AI-native work. Through dialogue, inquiry can refine
+understanding as evidence, context and perspectives change. The resulting
+expression should stay coherent with the original purpose and the qualified
+understanding.
 
-The project explores a reusable semantic foundation across different subject areas and applications.
-
-## Key Characteristics
-
-| Characteristic | Public meaning |
-| --- | --- |
-| **Intention** | Purpose guides inquiry, expression, and relevant actions. |
-| **Evolving Understanding** | Meaning can be refined as context, evidence, and perspectives change. |
-| **Interactive Refinement** | Dialogue supports contextual exploration and improvement. |
-| **Semantic Coherence** | Intended meaning and its expression should remain aligned. |
-| **Knowledge Reuse** | Qualified understanding may be reused with its context and limits. |
-| **Extensible Domain Languages** | The semantic approach can be specialized for different knowledge domains. |
-| **Coherent Realization** | Understanding can inform explanations, artifacts, and other inspectable outcomes. |
-
-These characteristics describe the project's design direction; individual capabilities remain experimental.
+That understanding can inform explanations and inspectable artifacts. It may
+also be reused with its context and limits. The same semantic approach can be
+specialized for different knowledge domains. These capabilities remain
+experimental and depend on the host.
 
 ## Architecture
 
