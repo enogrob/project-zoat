@@ -148,7 +148,7 @@ roles and resources are illustrative and do not grant host capabilities.
 
 | Element | Role | Example |
 | --- | --- | --- |
-| 🤖 Agent | Participant with a purpose and responsibilities | `agent`, `goal`, `knows`, `scope` |
+| 🤖 Agent | Participant with a purpose and responsibilities | `agent`, `goal`, `knows`, `scope`, `produces` |
 | 🧭 Skill | Reusable specialized guidance | `apply_skill` |
 | 📚 Source | Information to consult | `source` |
 | ⚙️ Tool | Capability needed for a task | `uses` |
