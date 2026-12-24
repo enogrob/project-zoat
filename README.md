@@ -63,6 +63,13 @@ apply_skill :"zoat-lang-iop",
   path: "https://github.com/enogrob/project-zoat/blob/main/skills/zoat-lang-iop/SKILL.md"
 ```
 
+For a host where the public skill is already available by name, you can also
+copy this shorter form.
+
+```ruby
+apply_skill :"zoat-lang-iop"
+```
+
 The host must also be able to read the companion files. If it cannot access
 the URL, supply the complete `skills/zoat-lang-iop` directory directly.
 This notation does not install a native command.
