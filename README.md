@@ -121,16 +121,64 @@ These characteristics describe the project's design direction; individual capabi
 
 ## Conceptual Architecture
 
+ZOAT describes intentions and understanding in Ruby-shaped notation for an LLM.
+The [ZOAT Lang IOP Guide](https://github.com/ezoatworks/zoat/blob/main/docs/zoat-lang-iop-guide.md#architecture-and-learning-path)
+introduces three teaching layers.
+
+```mermaid
+flowchart TD
+    A["1. Core IOP<br/>Intention and understanding"]
+    B["2. AI domain<br/>Agents, skills and resources"]
+    C["3. Host realization<br/>Capabilities and permissions"]
+    B -.->|uses the core concepts| A
+    C -.->|supports actual realization| B
+    C -.->|interprets requests| A
+```
+
+- **Core IOP** describes the intention, inquiry, understanding, sufficiency and explanation.
+- **AI domain** describes participants and resources such as agents, skills, sources and tools.
+- **Host realization** determines what can actually happen through available capabilities and permissions.
+
+These are responsibilities, not a mandatory execution sequence or three required services.
+### Layer 1 — Core IOP
+
+**What do we want to understand?** Intention states the purpose. Inquiry explores
+relevant questions and evidence. Understanding summarizes what is supported and
+what remains uncertain. Sufficiency checks whether that understanding serves the
+intention. Explanation expresses it in a requested form.
+
+### Layer 2 — AI domain
+
+**Who or what participates?** Agents describe roles, skills provide reusable
+guidance, sources provide information, and tools describe capabilities needed.
+Policies constrain work, memory describes retained context, workflows describe
+coordination, and artifacts describe expected outputs. These relationships do
+not grant access or run agents.
+
+### Layer 3 — Host realization
+
+**What can actually happen?** The host provides the model interface, accessible
+sources, tool integrations, permissions and any state storage. Observed results
+can support claims that an action occurred. A conversational explanation can
+also be produced without external execution.
+
+Start with Core IOP in the [Quick Start](#quick-start--copy-and-paste), then explore
+the [guide's architecture section](https://github.com/ezoatworks/zoat/blob/main/docs/zoat-lang-iop-guide.md#architecture-and-learning-path)
+for examples of each layer and a request followed across them.
+
+<details>
+<summary>Expanded conceptual view — optional inquiry and reflection</summary>
+
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"wrappingWidth":200,"minNodeWidth":0,"padding":8}}}%%
 flowchart TD
-    P(["🎯 IOP · Intent-Oriented Programming"]):::context
-    Z(["🟢 ZOAT · AI-Native Language"]):::core
-    H(["🔴 HOLOFLUX · optional inquiry skill"]):::relational
-    U(["📥 IMPLICATE · contextual understanding"]):::understanding
-    E(["📤 EXPLICATE · inspectable realization"]):::projection
-    CY(["🌀 Cosmic Cycles · optional movement guidance"])
-    RF(["⚖️ Judgment · discernment and coherence"]):::guidance
+    P([" IOP · Intent-Oriented Programming"]):::context
+    Z([" ZOAT · AI-Native Language"]):::core
+    H([" HOLOFLUX · optional inquiry skill"]):::relational
+    U([" IMPLICATE · contextual understanding"]):::understanding
+    E([" EXPLICATE · inspectable realization"]):::projection
+    CY([" Cosmic Cycles · optional movement guidance"])
+    RF([" Judgment · discernment and coherence"]):::guidance
     P -->|paradigm| Z
     Z -->|expresses| U
     U -->|coherent expression| E
@@ -147,6 +195,8 @@ flowchart TD
     classDef guidance fill:#FFE4A8,stroke:#936600,color:#3E342C
     classDef projection fill:#ECEBE8,stroke:#9C9992,color:#3E342C
 ```
+
+</details>
 
 ## Relationship to HOLOFLUX
 
