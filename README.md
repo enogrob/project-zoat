@@ -80,20 +80,34 @@ These characteristics describe the project's design direction; individual capabi
 ## Architecture
 
 The [ZOAT Lang IOP Guide](https://github.com/ezoatworks/zoat/blob/main/docs/zoat-lang-iop-guide.md#architecture-and-learning-path)
-describes three layers of responsibility.
+describes three layers of responsibility. The diagram groups language concepts and
+interactive assistance within ZOAT Lang, with the host outside its boundary.
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8}}}%%
 flowchart TD
+  subgraph Z["ZOAT Lang"]
     C(["🎯 Core IOP"])
     D(["🧩 AI domain"])
-    H(["⚙️ Host realization"])
+    subgraph I["ZOAT Interactive"]
+      Q(["📖 Interactive help"])
+      R(["🔍 ZOAT Reviewer · optional"])
+    end
     D -->|uses core concepts| C
-    H -->|interprets requests| C
-    H -->|provides capabilities| D
-    style C fill:#FFE4A8,stroke:#936600,color:#3E342C
-    style D fill:#CDEEE4,stroke:#317C6B,color:#3E342C
-    style H fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  end
+  H(["⚙️ Host realization"])
+  H -->|interprets requests| C
+  H -->|provides capabilities| D
+  Q -->|explains| C
+  Q -->|explains| D
+  R -->|reviews supplied representation| D
+  style Z fill:#FFF8DC,stroke:#D6BD72,color:#3E342C
+  style I fill:#F5F5F2,stroke:#B8BAB4,color:#3E342C
+  style C fill:#FFE4A8,stroke:#936600,color:#3E342C
+  style D fill:#CDEEE4,stroke:#317C6B,color:#3E342C
+  style Q fill:#DDEDC0,stroke:#607C2E,color:#3E342C
+  style R fill:#E3D1F2,stroke:#8050A1,color:#3E342C
+  style H fill:#D6EAF8,stroke:#496F91,color:#3E342C
 ```
 
 ### Core IOP
@@ -122,6 +136,7 @@ The domain describes the participants and resources relevant to an intention.
 
 Interactive help explains these concepts and their context without changing
 the active understanding. Try `help :architecture` or `help :intention`.
+ZOAT Interactive is a conceptual grouping for help and optional review.
 The optional ZOAT Reviewer is a review role, not an automatic step of help.
 When separately available, request `invoke :zoat_reviewer, with: :review_target`
 with an identified source. A review needs actual source content.
