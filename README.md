@@ -139,6 +139,26 @@ The following expressions are interpreted in context.
 These are semantic requests, not a fixed execution pipeline. Revise the
 understanding when new evidence warrants it.
 
+<details open>
+<summary>ZOAT example — Understand Rails architecture</summary>
+
+This example shows how an intention guides inquiry, understanding, sufficiency assessment and explanation.
+
+```ruby
+intention "Understand Rails architecture"
+
+inquire :components, :dependencies, :design_decisions
+
+understand :architecture
+
+assess :understanding, for: :sufficiency
+explain :understanding, as: :mermaid
+```
+
+If understanding is insufficient, further inquiry can refine it before explanation.
+
+</details>
+
 ### AI domain
 
 The domain describes the participants and resources relevant to an intention.
