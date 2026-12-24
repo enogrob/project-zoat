@@ -56,14 +56,14 @@ The companion files must be accessible to the host. The skill is optional.
 ### Quick Start — apply the public skill
 
 For a host that supports skills and can access GitHub, request the public
-skill with this candidate ZOAT notation.
+skill with this candidate ZOAT notation,
 
 ```ruby
 apply_skill :"zoat-lang-iop",
   path: "https://github.com/enogrob/project-zoat/blob/main/skills/zoat-lang-iop/SKILL.md"
 ```
 
-Or you can copy this shorter form.
+or you can copy this shorter form.
 
 ```text
 Interpret ZOAT as experimental Ruby-shaped notation for Intent-Oriented
