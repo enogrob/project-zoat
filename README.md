@@ -100,6 +100,8 @@ flowchart TD
   end
   H(["⚙️ Host realization · external"])
   D -->|uses core concepts| C
+  C -.->|requests capabilities from| H
+  D -.->|requests capabilities from| H
   Q -->|explains| C
   Q -->|explains| D
   R -->|reviews supplied representation| D
@@ -212,6 +214,8 @@ The host supplies the model interface, source and tool integrations,
 permissions, state storage when available, and observed results for verification.
 For example, describing a Rails reviewer does not grant repository access or
 establish that tests ran.
+
+Dotted arrows indicate capability requests from Core IOP and AI Domain to the host. The host determines whether and how to perform the requested work.
 
 The layers describe responsibilities, not a mandatory execution sequence.
 See the guide for detailed examples.
