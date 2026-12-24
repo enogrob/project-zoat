@@ -6,14 +6,18 @@ the expressions in context. They are not executable Ruby programs.
 
 ## From Ruby objects to intent
 
-Object-Oriented Programming (OOP) and Intent-Oriented Programming (IOP)
-are programming paradigms. OOP groups data and behavior around objects.
-IOP centers inquiry and qualified understanding on an intention.
+OOP and IOP are programming paradigms with different organizing concepts.
 
-Ruby DSLs make domain concepts readable through declarations. ZOAT implements
-the IOP paradigm as experimental Ruby-shaped semantic notation, using intention,
-inquiry, understanding, sufficiency and explanation. Actual actions and
-permissions depend on the host.
+| Object-Oriented Programming | Intent-Oriented Programming |
+| --- | --- |
+| **OOP** | **IOP** |
+| Data + behavior | Intention + understanding |
+| Objects organize data and behavior. | Intention guides inquiry and qualified understanding. |
+
+Ruby's DSL tradition makes domain concepts readable through declarations.
+ZOAT implements the IOP paradigm as experimental Ruby-shaped semantic notation.
+An LLM interprets the expressions in context. The host supplies actual
+capabilities and permissions.
 
 ## Three architectural layers
 
