@@ -8,14 +8,7 @@ the expressions in context. They are not executable Ruby programs.
 
 Object-Oriented Programming (OOP) and Intent-Oriented Programming (IOP) are programming paradigms.
 
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8}}}%%
-flowchart LR
-  O["OOP = Data + behavior"]
-  I["IOP = Intention + understanding"]
-  style O fill:#D6EAF8,stroke:#496F91,color:#3E342C
-  style I fill:#FFE4A8,stroke:#936600,color:#3E342C
-```
+![OOP = Data + behavior; IOP = Intention + understanding](../../../images/oop-iop-paradigms.svg)
 
 Ruby's DSL tradition makes domain concepts readable through declarations.
 ZOAT implements the IOP paradigm as experimental Ruby-shaped semantic notation.

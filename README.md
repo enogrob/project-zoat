@@ -16,14 +16,7 @@ context. ZOAT does not currently imply an executable Ruby runtime.
 
 Object-Oriented Programming (OOP) and Intent-Oriented Programming (IOP) are programming paradigms.
 
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8}}}%%
-flowchart LR
-  O["OOP = Data + behavior"]
-  I["IOP = Intention + understanding"]
-  style O fill:#D6EAF8,stroke:#496F91,color:#3E342C
-  style I fill:#FFE4A8,stroke:#936600,color:#3E342C
-```
+![OOP = Data + behavior; IOP = Intention + understanding](images/oop-iop-paradigms.svg)
 
 Ruby's DSL tradition makes domain concepts readable through declarations.
 ZOAT implements the IOP paradigm as experimental Ruby-shaped semantic notation.
@@ -45,6 +38,8 @@ The host supplies any actual tool access, execution, permissions and persistence
 ## Getting Started
 
 ZOAT is an experiment you can try in a conversational LLM today. You do **not** need Ruby, a parser, a special skill, or a local installation. These are candidate semantic requests interpreted by a model, not executable Ruby programs. Source access, visual rendering, memory, and actions depend on the host.
+
+The optional [ZOAT Lang IOP skill](#optional-zoat-lang-iop-skill) adds interactive help, examples and guided learning when the host can apply it.
 
 | Resource | Where to start |
 | --- | --- |
