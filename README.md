@@ -164,19 +164,19 @@ The domain describes the participants and resources relevant to an intention.
 For example, consider a proposed review of a Rails change. The following
 roles and resources are illustrative and do not grant host capabilities.
 
-| Element | Role | Example |
+| Element&nbsp;&nbsp;&nbsp; | Role | Example |
 | --- | --- | --- |
-| 🤖 Agent | Participant with a purpose and responsibilities | `agent`, `goal`, `knows`, `scope`, `produces` |
-| 📄 Artifact | Expected output | `produces`, `explain` |
-| 📌 Event | Trigger or occurrence relevant to the work | `on` |
-| 🗂️ Memory | Context retained within a stated scope | `remembers` |
-| 🔌 MCP | Protocol connection to external tools, resources and prompts | `mcp`, `server`, `expose` |
-| 🛡️ Policy | Constraints on work | `follows`, `policy`, `prohibit`, `require_approval` |
-| 📚 RAG | Retrieval and generation using relevant source material | `rag`, `retrieve`, `generate` |
-| 🧭 Skill | Reusable specialized guidance | `apply_skill`, `skills` |
-| 📚 Source | Information to consult | `source` |
-| ⚙️ Tool | Capability needed for a task | `uses`, `tools` |
-| 🔄 Workflow | Coordination of activities | `discover`, `select`, `execute` |
+| 🤖&nbsp;Agent | Participant with a purpose and responsibilities | `agent`, `goal`, `knows`, `scope`, `produces` |
+| 📄&nbsp;Artifact | Expected output | `produces`, `explain` |
+| 📌&nbsp;Event | Trigger or occurrence relevant to the work | `on` |
+| 🗂️&nbsp;Memory | Context retained within a stated scope | `remembers` |
+| 🔌&nbsp;MCP | Protocol connection to external tools, resources and prompts | `mcp`, `server`, `expose` |
+| 🛡️&nbsp;Policy | Constraints on work | `follows`, `policy`, `prohibit`, `require_approval` |
+| 📚&nbsp;RAG | Retrieval and generation using relevant source material | `rag`, `retrieve`, `generate` |
+| 🧭&nbsp;Skill | Reusable specialized guidance | `apply_skill`, `skills` |
+| 📚&nbsp;Source | Information to consult | `source` |
+| ⚙️&nbsp;Tool | Capability needed for a task | `uses`, `tools` |
+| 🔄&nbsp;Workflow | Coordination of activities | `discover`, `select`, `execute` |
 
 These are contextual expressions. The host supplies capabilities and enforces policies.
 
