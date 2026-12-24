@@ -15,7 +15,6 @@ ZOAT is an **experimental, LLM-native language** for Intent-Oriented Programming
 - [Concepts Map](#concepts-map)
 - [Key Characteristics](#key-characteristics)
 - [Conceptual Architecture](#conceptual-architecture)
-- [Relationship to HOLOFLUX](#relationship-to-holoflux)
 - [Scope and Status](#scope-and-status)
 - [Experiments and Contributions](#experiments-and-contributions)
 - [References](#references)
@@ -122,106 +121,27 @@ These characteristics describe the project's design direction; individual capabi
 ## Conceptual Architecture
 
 The [ZOAT Lang IOP Guide](https://github.com/ezoatworks/zoat/blob/main/docs/zoat-lang-iop-guide.md#architecture-and-learning-path)
-organizes the architecture into three teaching layers. Each answers a different
-question about a request expressed in ZOAT.
+describes three layers of responsibility.
 
 ```mermaid
 flowchart TD
-    C["1. Core IOP<br/>What do we want to understand?"]
-    D["2. AI domain<br/>Who and what participates?"]
-    H["3. Host realization<br/>What can actually happen?"]
-    D -.->|uses core concepts| C
-    H -.->|interprets requests| C
-    H -.->|provides available capabilities| D
+    C(["🎯 Core IOP"])
+    D(["🧩 AI domain"])
+    H(["⚙️ Host realization"])
+    D -->|uses core concepts| C
+    H -->|interprets requests| C
+    H -->|provides capabilities| D
+    style C fill:#FFE4A8,stroke:#936600,color:#3E342C
+    style D fill:#CDEEE4,stroke:#317C6B,color:#3E342C
+    style H fill:#D6EAF8,stroke:#496F91,color:#3E342C
 ```
 
-These layers describe responsibilities. They do not require separate services
-or a fixed execution sequence.
+- **Core IOP** frames intention, inquiry, understanding and explanation.
+- **AI domain** describes agents, skills, sources, tools and their relationships.
+- **Host realization** determines available capabilities, permissions and actual actions.
 
-### Layer 1 — Core IOP
-
-Core IOP describes how an intention guides inquiry and the development of
-qualified understanding.
-
-| Element | Role |
-| --- | --- |
-| Intention | States the purpose of the inquiry. |
-| Inquiry | Identifies questions and relevant evidence. |
-| Understanding | Expresses what is supported and what remains uncertain. |
-| Sufficiency | Checks whether understanding meets the intention. |
-| Explanation | Presents the understanding in a requested form. |
-
-```ruby
-intention "Understand Rails architecture"
-inquire :components
-assess :understanding, for: :sufficiency
-explain :understanding, as: :study_guide
-```
-
-### Layer 2 — AI domain
-
-The AI domain describes the participants and resources relevant to the intention.
-
-| Element | Role |
-| --- | --- |
-| Agent | Describes a participant and its responsibilities. |
-| Skill | Provides reusable specialized guidance. |
-| Source | Identifies information to consult. |
-| Tool | Describes a capability required for a task. |
-| Policy and memory | Describe constraints and scoped context. |
-| Workflow, artifact and event | Describe coordination, outputs and triggers. |
-
-These descriptions do not grant access or instantiate an agent. The host
-determines whether the requested resources are available.
-
-### Layer 3 — Host realization
-
-The host determines how a request can be interpreted or acted upon.
-
-| Element | Role |
-| --- | --- |
-| Model interface | Supplies conversational context and interpretation. |
-| Source and tool adapters | Provide available integrations. |
-| Authorization | Determines permissions and approvals. |
-| State | Supports storage or retention when available. |
-| Verification | Uses observed results to support claims about actions. |
-
-For example, a request to review a Rails change can describe a reviewer and
-reference the Rails guides. Reading a repository or running tests requires
-appropriate host access and evidence of the actual results.
-
-See the guide for detailed diagrams, layer-specific examples and a request
-followed across all three layers.
-
-## Relationship to HOLOFLUX
-
-**HOLOFLUX is an optional ZOAT skill for intent-guided investigation.** The **zoat-holoflux** skill provides an experimental, LLM-interpreted semantic contract in Ruby-shaped notation. The base ZOAT IOP skill works independently and does not activate HOLOFLUX automatically.
-
-In the spirit of [microgpt](https://karpathy.github.io/2026/02/12/microgpt/)'s compact, inspectable approach, HOLOFLUX makes a process for **understanding** explicit: it preserves one evolving understanding, selects an investigative path according to the active intention, current understanding, evidence and unresolved gaps, then checks coherence and assesses sufficiency before qualified explication. Its canonical source is `holoflux.zoat`.
-
-With the skill supplied to the conversation, its direct interface scopes HOLOFLUX to the contained inquiries:
-
-```ruby
-intention "Understand Rails architecture"
-
-apply_skill :zoat-lang-iop
-apply_skill :zoat-holoflux
-
-understand :architecture
-
-with :holoflux do
-  inquire :architecture
-end
-
-assess :understanding, for: :sufficiency
-explicate :understanding, as: :study_guide
-```
-
-The skill renews inquiry only when understanding is insufficient and a material gap can be investigated; otherwise it exits with qualified understanding or explicit limitations. These are interpretive semantics, not an executable Ruby runtime or a guarantee of factual verification or persistent state.
-
-**Cosmic Cycles** provides separate, optional guidance for movements of understanding, realization, and reflection.
-
-These diagrams illustrate conceptual relationships rather than a prescribed implementation or processing sequence.
+The layers are conceptual responsibilities, not a mandatory execution sequence.
+See the guide for detailed examples.
 
 ## Scope and Status
 
@@ -269,7 +189,6 @@ Mathematical archetypes, natural patterns, symmetry, geometry, and proportion.
 
 <br clear="all">
 
-- [HOLOFLUX — optional ZOAT investigation skill](https://github.com/enogrob/project-skills/tree/main/skills/zoat-holoflux)
 - [ZOAT public repository](https://github.com/enogrob/project-zoat)
 
 ---
