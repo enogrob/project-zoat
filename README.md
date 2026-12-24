@@ -170,6 +170,7 @@ roles and resources are illustrative and do not grant host capabilities.
 | 📄 Artifact | Expected output | `produces`, `explain` |
 | 📌 Event | Trigger or occurrence relevant to the work | `on` |
 | 🗂️ Memory | Context retained within a stated scope | `remembers` |
+| 🔌 MCP | Protocol connection to external tools, resources and prompts | `mcp`, `server`, `expose` |
 | 🛡️ Policy | Constraints on work | `follows`, `policy`, `prohibit`, `require_approval` |
 | 📚 RAG | Retrieval and generation using relevant source material | `rag`, `retrieve`, `generate` |
 | 🧭 Skill | Reusable specialized guidance | `apply_skill`, `skills` |
