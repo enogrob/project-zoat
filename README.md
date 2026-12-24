@@ -14,12 +14,14 @@ context. ZOAT does not currently imply an executable Ruby runtime.
 
 ### From Ruby objects to intent
 
-Object-Oriented Programming organizes data and behavior around objects. Ruby's
-DSL tradition shows how domain concepts can be expressed in readable
-declarations. IOP instead centers the inquiry on an intention and the
-understanding needed to address it. ZOAT explores this paradigm through a
-Ruby-shaped vocabulary for stating the purpose, investigating it, checking
-sufficiency and explaining the result.
+Object-Oriented Programming (OOP) and Intent-Oriented Programming (IOP)
+are programming paradigms. OOP organizes data and behavior around objects.
+IOP organizes inquiry and qualified understanding around an intention.
+
+Ruby's DSL tradition shows how domain concepts can be expressed in readable
+declarations. ZOAT implements the IOP paradigm through Ruby-shaped expressions
+for stating a purpose, investigating it, checking sufficiency and explaining
+the result. The implementation is experimental and interpreted by an LLM.
 
 **Key idea** · ZOAT implements IOP as an experimental language of intent.
 The host supplies any actual tool access, execution, permissions and persistence.
