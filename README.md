@@ -105,11 +105,19 @@ flowchart TD
 
 ### Core IOP
 
-Intention sets the purpose, inquiry focuses the questions, understanding
-summarizes what is supported, sufficiency checks adequacy, and explanation
-presents the result. For example, `intention "Understand Rails routing"`
-sets the purpose and `inquire :controllers` focuses a question.
-`assess :understanding, for: :sufficiency` checks the answer against that purpose.
+Core IOP describes how a purpose guides inquiry toward qualified understanding.
+The following expressions are interpreted in context.
+
+| Element | Role | Example |
+| --- | --- | --- |
+| 🎯 Intention | States what the user wants to understand | `intention "Understand Rails routing"` |
+| 🔎 Inquiry | Focuses questions and relevant investigation | `inquire :controllers` |
+| 🧠 Understanding | Summarizes the current supported understanding | `understand :request_lifecycle` |
+| ⚖️ Sufficiency | Checks whether understanding meets the intention | `assess :understanding, for: :sufficiency` |
+| 📖 Explanation | Expresses understanding in a requested form | `explain :understanding, as: :study_guide` |
+
+These are semantic requests, not a fixed execution pipeline. Revise the
+understanding when new evidence warrants it.
 
 ### AI domain
 
