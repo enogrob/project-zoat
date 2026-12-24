@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="150" viewBox="0 0 760 150" role="img" aria-labelledby="title desc">
+  <title id="title">Programming paradigms</title>
+  <desc id="desc">OOP brings data and behavior together in objects. IOP explores bringing intention and understanding together.</desc>
+  <rect width="760" height="150" fill="#FFFFFF"/>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif" fill="#24292F">
+    <text x="20" y="34" font-size="19"><tspan font-weight="700">OOP</tspan><tspan> = Data + Behavior</tspan></text>
+    <text x="20" y="65" font-size="15">Object-oriented programming brings</text>
+    <text x="20" y="86" font-size="15">data and behavior together in objects.</text>
+    <text x="400" y="34" font-size="19"><tspan font-weight="700">IOP</tspan><tspan> = Intention + Understanding</tspan></text>
+    <text x="400" y="65" font-size="15">Intent-oriented programming explores</text>
+    <text x="400" y="86" font-size="15">bringing intention and understanding together.</text>
+  </g>
+</svg>
