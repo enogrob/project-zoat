@@ -83,6 +83,7 @@ The [ZOAT Lang IOP Guide](https://github.com/ezoatworks/zoat/blob/main/docs/zoat
 describes three layers of responsibility.
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8}}}%%
 flowchart TD
     C(["🎯 Core IOP"])
     D(["🧩 AI domain"])
@@ -99,7 +100,9 @@ flowchart TD
 
 Intention sets the purpose, inquiry focuses the questions, understanding
 summarizes what is supported, sufficiency checks adequacy, and explanation
-presents the result.
+presents the result. For example, `intention "Understand Rails routing"`
+sets the purpose and `inquire :controllers` focuses a question.
+`assess :understanding, for: :sufficiency` checks the answer against that purpose.
 
 ### AI domain
 
@@ -116,6 +119,12 @@ The domain describes the participants and resources relevant to an intention.
 | Workflow | Coordination of activities |
 | Artifact | Expected output |
 | Event | Trigger or occurrence relevant to the work |
+
+Interactive help explains these concepts and their context without changing
+the active understanding. Try `help :architecture` or `help :intention`.
+The optional ZOAT Reviewer is a review role, not an automatic step of help.
+When separately available, request `invoke :zoat_reviewer, with: :review_target`
+with an identified source. A review needs actual source content.
 
 ### Host realization
 
