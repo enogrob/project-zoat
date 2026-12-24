@@ -149,6 +149,50 @@ roles and resources are illustrative and do not grant host capabilities.
 | 📄 Artifact | Expected output | Architecture review memo |
 | 📌 Event | Trigger or occurrence relevant to the work | Review requested |
 
+<details>
+<summary>ZOAT example — Rails architecture review</summary>
+
+The following is illustrative, Ruby-shaped ZOAT notation. The named review
+skill and repository reader must be supplied by the host. The policy describes
+a constraint; the host must enforce it.
+
+```ruby
+intention "Review ownership rules in a Rails change"
+
+source :rails_guides,
+  uri: "https://guides.rubyonrails.org/"
+
+source :proposed_change,
+  text: "Project owners may edit tasks; other users may only view them."
+
+apply_skill :"rails-architecture-review",
+  path: "skills/rails-architecture-review/SKILL.md"
+
+agent :rails_reviewer do
+  goal "Review ownership rules"
+  knows :ruby, :rails
+  uses :repository_reader
+  follows :read_only_review
+  prohibit :file_modification
+  remembers :review_decisions, scope: :session
+  produces :review_memo
+end
+
+invoke :rails_reviewer,
+  with: :proposed_change,
+  question: "What ownership tests should be considered?"
+
+assess :understanding, for: :sufficiency
+explain :understanding, as: :review_memo
+```
+
+The review request is the event that starts this example. A workflow can
+inspect the supplied change, assess risks and summarize findings. Source
+access, tool use, memory and execution depend on the host. The example does
+not establish that a review ran or that a memo was saved.
+
+</details>
+
 Interactive help explains these concepts and their context without changing
 the active understanding. Try `help :architecture` or `help :intention`.
 ZOAT Interactive is a conceptual grouping for help and optional review.
