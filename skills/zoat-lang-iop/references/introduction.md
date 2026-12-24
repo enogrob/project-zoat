@@ -10,25 +10,24 @@ these expressions in context. They are not executable Ruby programs.
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8}}}%%
 flowchart TD
-  subgraph Z["ZOAT Lang"]
-    C(["🎯 Core IOP"])
-    D(["🧩 AI domain"])
-    subgraph I["ZOAT Interactive"]
-      Q(["📖 Interactive help"])
-      R(["🔍 ZOAT Reviewer · optional"])
-    end
-    D -->|uses core concepts| C
+  C(["🎯 Core IOP"])
+  D(["🧩 AI domain"])
+  U(["▶️ Use / Execute requests"])
+  subgraph I["ZOAT Interactive"]
+    Q(["📖 Interactive help"])
+    R(["🔍 ZOAT Reviewer · optional"])
   end
-  H(["⚙️ Host realization"])
-  H -->|interprets requests| C
-  H -->|provides capabilities| D
+  H(["⚙️ Host realization · external"])
+  D -->|uses core concepts| C
   Q -->|explains| C
   Q -->|explains| D
   R -->|reviews supplied representation| D
-  style Z fill:#FFF8DC,stroke:#D6BD72,color:#3E342C
+  U -->|requests capabilities from| H
+  Q -->|uses available interface and context| H
   style I fill:#F5F5F2,stroke:#B8BAB4,color:#3E342C
   style C fill:#FFE4A8,stroke:#936600,color:#3E342C
   style D fill:#CDEEE4,stroke:#317C6B,color:#3E342C
+  style U fill:#E6E9ED,stroke:#657180,color:#3E342C
   style Q fill:#DDEDC0,stroke:#607C2E,color:#3E342C
   style R fill:#E3D1F2,stroke:#8050A1,color:#3E342C
   style H fill:#D6EAF8,stroke:#496F91,color:#3E342C
@@ -37,6 +36,7 @@ flowchart TD
 - **Core IOP** frames intention, inquiry, understanding, sufficiency and explanation.
 - **AI domain** describes agents, skills, sources, tools and their relationships.
 - **ZOAT Interactive** groups contextual help and optional, explicitly requested review. The reviewer requires separate availability and source content.
+- **Use / Execute requests** describe requested capabilities or work. The external host determines whether it can act and supplies the help interface and context.
 - **Host realization** determines available capabilities, permissions and actual actions.
 
 The layers describe responsibilities, not mandatory runtime services or a fixed

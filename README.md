@@ -80,31 +80,30 @@ These characteristics describe the project's design direction; individual capabi
 ## Architecture
 
 The [ZOAT Lang IOP Guide](https://github.com/ezoatworks/zoat/blob/main/docs/zoat-lang-iop-guide.md#architecture-and-learning-path)
-describes three layers of responsibility. The diagram groups language concepts and
-interactive assistance within ZOAT Lang, with the host outside its boundary.
+describes three layers of responsibility. The diagram shows ZOAT Lang concepts,
+interactive assistance and realization requests alongside the external host.
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8}}}%%
 flowchart TD
-  subgraph Z["ZOAT Lang"]
-    C(["🎯 Core IOP"])
-    D(["🧩 AI domain"])
-    subgraph I["ZOAT Interactive"]
-      Q(["📖 Interactive help"])
-      R(["🔍 ZOAT Reviewer · optional"])
-    end
-    D -->|uses core concepts| C
+  C(["🎯 Core IOP"])
+  D(["🧩 AI domain"])
+  U(["▶️ Use / Execute requests"])
+  subgraph I["ZOAT Interactive"]
+    Q(["📖 Interactive help"])
+    R(["🔍 ZOAT Reviewer · optional"])
   end
-  H(["⚙️ Host realization"])
-  H -->|interprets requests| C
-  H -->|provides capabilities| D
+  H(["⚙️ Host realization · external"])
+  D -->|uses core concepts| C
   Q -->|explains| C
   Q -->|explains| D
   R -->|reviews supplied representation| D
-  style Z fill:#FFF8DC,stroke:#D6BD72,color:#3E342C
+  U -->|requests capabilities from| H
+  Q -->|uses available interface and context| H
   style I fill:#F5F5F2,stroke:#B8BAB4,color:#3E342C
   style C fill:#FFE4A8,stroke:#936600,color:#3E342C
   style D fill:#CDEEE4,stroke:#317C6B,color:#3E342C
+  style U fill:#E6E9ED,stroke:#657180,color:#3E342C
   style Q fill:#DDEDC0,stroke:#607C2E,color:#3E342C
   style R fill:#E3D1F2,stroke:#8050A1,color:#3E342C
   style H fill:#D6EAF8,stroke:#496F91,color:#3E342C
@@ -124,15 +123,15 @@ The domain describes the participants and resources relevant to an intention.
 
 | Element | Role |
 | --- | --- |
-| Agent | Participant with a purpose and responsibilities |
-| Skill | Reusable specialized guidance |
-| Source | Information to consult |
-| Tool | Capability needed for a task |
-| Policy | Constraints on work |
-| Memory | Context retained within a stated scope |
-| Workflow | Coordination of activities |
-| Artifact | Expected output |
-| Event | Trigger or occurrence relevant to the work |
+| 🤖 Agent | Participant with a purpose and responsibilities |
+| 🧭 Skill | Reusable specialized guidance |
+| 📚 Source | Information to consult |
+| ⚙️ Tool | Capability needed for a task |
+| 🛡️ Policy | Constraints on work |
+| 🗂️ Memory | Context retained within a stated scope |
+| 🔄 Workflow | Coordination of activities |
+| 📄 Artifact | Expected output |
+| 📌 Event | Trigger or occurrence relevant to the work |
 
 Interactive help explains these concepts and their context without changing
 the active understanding. Try `help :architecture` or `help :intention`.
@@ -140,6 +139,12 @@ ZOAT Interactive is a conceptual grouping for help and optional review.
 The optional ZOAT Reviewer is a review role, not an automatic step of help.
 When separately available, request `invoke :zoat_reviewer, with: :review_target`
 with an identified source. A review needs actual source content.
+
+### Realization requests
+
+`use` and `execute` can express requests to use a capability or perform work.
+Their exact meaning depends on the contextual notation and host integration.
+A request alone does not run an action or grant permission.
 
 ### Host realization
 
