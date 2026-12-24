@@ -146,17 +146,17 @@ The domain describes the participants and resources relevant to an intention.
 For example, consider a proposed review of a Rails change. The following
 roles and resources are illustrative and do not grant host capabilities.
 
-| Element | Role | ZOAT expressions | Example |
-| --- | --- | --- | --- |
-| 🤖 Agent | Participant with a purpose and responsibilities | `agent`, `goal`, `knows`, `scope` | Rails reviewer |
-| 🧭 Skill | Reusable specialized guidance | `apply_skill` | Rails architecture review guidance |
-| 📚 Source | Information to consult | `source` | Rails Guides and the proposed change |
-| ⚙️ Tool | Capability needed for a task | `uses` | Authorized repository reader |
-| 🛡️ Policy | Constraints on work | `follows`, `prohibit`, `require_approval` | Review without modifying files |
-| 🗂️ Memory | Context retained within a stated scope | `remembers` | Review decisions in the current session |
-| 🔄 Workflow | Coordination of activities | `discover`, `select`, `execute` | Inspect change, assess risks, summarize |
-| 📄 Artifact | Expected output | `produces`, `explain` | Architecture review memo |
-| 📌 Event | Trigger or occurrence relevant to the work | `on` | Review requested |
+| Element | Role | Example |
+| --- | --- | --- |
+| 🤖 Agent | Participant with a purpose and responsibilities | `agent`, `goal`, `knows`, `scope` |
+| 🧭 Skill | Reusable specialized guidance | `apply_skill` |
+| 📚 Source | Information to consult | `source` |
+| ⚙️ Tool | Capability needed for a task | `uses` |
+| 🛡️ Policy | Constraints on work | `follows`, `prohibit`, `require_approval` |
+| 🗂️ Memory | Context retained within a stated scope | `remembers` |
+| 🔄 Workflow | Coordination of activities | `discover`, `select`, `execute` |
+| 📄 Artifact | Expected output | `produces`, `explain` |
+| 📌 Event | Trigger or occurrence relevant to the work | `on` |
 
 These are contextual expressions. The host supplies capabilities and enforces policies.
 
