@@ -28,8 +28,8 @@ flowchart TD
     R(["🔍 ZOAT Reviewer · optional"])
   end
   H(["⚙️ Host realization · external"])
-  D -->|includes pattern| G(["RAG"])
-  H --- M(["MCP"])
+  D -->|includes pattern| G(["📚 RAG"])
+  H --- M(["🔌 MCP"])
   D -->|uses core concepts| C
   C -.->|requests capabilities from| H
   D -.->|requests capabilities from| H
