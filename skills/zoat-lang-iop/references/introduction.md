@@ -8,11 +8,17 @@ the expressions in context. They are not executable Ruby programs.
 
 OOP and IOP are programming paradigms with different organizing concepts.
 
-| Object-Oriented Programming | Intent-Oriented Programming |
-| --- | --- |
-| **OOP** | **IOP** |
-| Data + behavior | Intention + understanding |
-| Objects organize data and behavior. | Intention guides inquiry and qualified understanding. |
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8}}}%%
+flowchart LR
+  O["OOP · Object-Oriented Programming<br/>Data + behavior"]
+  I["IOP · Intent-Oriented Programming<br/>Intention + understanding"]
+  style O fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  style I fill:#FFE4A8,stroke:#936600,color:#3E342C
+```
+
+Objects organize data and behavior in OOP. Intention guides inquiry and
+qualified understanding in IOP.
 
 Ruby's DSL tradition makes domain concepts readable through declarations.
 ZOAT implements the IOP paradigm as experimental Ruby-shaped semantic notation.
