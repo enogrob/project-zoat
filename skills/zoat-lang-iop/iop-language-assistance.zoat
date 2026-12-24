@@ -7,6 +7,9 @@
 # Explain the distinction between semantic requests and executable Ruby.
 # Use references/introduction.md for the compact three-layer architecture
 # and examples. Use references/interactive-help.md for contextual help.
+# Teach rag as a retrieval and generation pattern in the AI domain and mcp
+# as a host integration protocol. Both are candidate scopes, not installed
+# capabilities. Use help :rag and help :mcp for read-only topic explanations.
 #
 # Interactive help
 # On help requests, explain the requested topic with a short example and limits.
