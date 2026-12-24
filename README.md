@@ -6,7 +6,23 @@
 
 > **Intention · Evolving Understanding · Coherent Realization**
 
-ZOAT is an **experimental, LLM-native language** for Intent-Oriented Programming (IOP). It explores how intentions, context, evolving understanding, and domain-specific knowledge can be expressed in coherent, inspectable forms.
+ZOAT is an **experimental, LLM-native language that implements the
+Intent-Oriented Programming (IOP) paradigm at the level of semantic notation**.
+It uses Ruby-shaped expressions to describe intentions, inquiry, evolving
+understanding and coherent realization. An LLM interprets these expressions in
+context. ZOAT does not currently imply an executable Ruby runtime.
+
+### From Ruby objects to intent
+
+Object-Oriented Programming organizes data and behavior around objects. Ruby's
+DSL tradition shows how domain concepts can be expressed in readable
+declarations. IOP instead centers the inquiry on an intention and the
+understanding needed to address it. ZOAT explores this paradigm through a
+Ruby-shaped vocabulary for stating the purpose, investigating it, checking
+sufficiency and explaining the result.
+
+**Key idea** · ZOAT implements IOP as an experimental language of intent.
+The host supplies any actual tool access, execution, permissions and persistence.
 
 ## Contents
 
