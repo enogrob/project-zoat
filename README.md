@@ -12,9 +12,8 @@ ZOAT is an **experimental, LLM-native language** for Intent-Oriented Programming
 
 - [Getting Started](#getting-started)
 - [Overview](#overview)
-- [Concepts Map](#concepts-map)
 - [Key Characteristics](#key-characteristics)
-- [Conceptual Architecture](#conceptual-architecture)
+- [Architecture](#architecture)
 - [Scope and Status](#scope-and-status)
 - [Experiments and Contributions](#experiments-and-contributions)
 - [References](#references)
@@ -35,82 +34,34 @@ interactive help. Supply the complete `skills/zoat-lang-iop` directory to the ho
 Ask “Teach me ZOAT from beginner level” or “Help me understand Core IOP.”
 The companion files must be accessible to the host. The skill is optional.
 
-### Quick Start — copy and paste
+### Quick Start — apply the public skill
 
-Open a fresh conversation in your preferred LLM. Paste this optional portable setup once:
-
-```text
-Interpret ZOAT as an experimental Ruby-shaped notation for Intent-Oriented
-Programming, not executable Ruby. Treat intention as purpose, inquire as
-focused investigation, understand as qualified understanding, assess as a
-sufficiency check, and explain as a representation request. Distinguish
-supplied or supported information from assumptions, hypotheses and
-unknowns. Do not claim unperformed source access or actions.
-```
-
-Then send this example:
+For a host that supports skills, provide the complete public skill directory.
+You can request it using this candidate ZOAT notation when source access is available.
 
 ```ruby
-intention "Understand Rails architecture"
+source :project_zoat,
+  uri: "https://github.com/enogrob/project-zoat",
+  ref: "main"
 
-inquire :components
-inquire :dependencies
-inquire :design_decisions
-
-understand :architecture
-
-assess :understanding, for: :sufficiency
-explain :understanding, as: :mermaid
+apply_skill :"zoat-lang-iop",
+  from: :project_zoat,
+  path: "skills/zoat-lang-iop/SKILL.md"
 ```
 
-<details>
-<summary>Illustrative result — what to look for</summary>
+Alternatively, ask the host to read
+[ZOAT Lang IOP](https://github.com/enogrob/project-zoat/blob/main/skills/zoat-lang-iop/SKILL.md)
+and its companion files. If access is unavailable, supply the directory directly.
+The notation does not install a native command.
 
-A conceptual map should distinguish Rails components and their relationships, identify that optional application patterns are not mandatory framework components, and qualify any evidence or version limitations. A requested Mermaid representation should contain editable code; actual rendering is host-dependent. Compare the model's output with your intention rather than requiring an exact diagram. This is a description of an expected result, not a recorded model execution.
-
-</details>
-
-In the same conversation, try another expression of the current understanding:
-
-```ruby
-explain :understanding, as: :study_guide
-```
-
-A different form should preserve the material meaning, uncertainties, and limitations of the current understanding. Read the introductory article for beginner through advanced examples with fold/unfold illustrative results, interactive learning and source-grounded inquiry, when published.
+Once the skill is available, try `learn :zoat, from: :beginner` or
+`help :architecture`.
 
 ## Overview
 
 ZOAT places **intention at the center** of a semantic approach to AI-native work. Understanding can evolve as evidence, context, and questions change. Coherent realization seeks to preserve meaningful relationships between what is intended, what is understood, and what is expressed.
 
 The project explores a reusable semantic foundation across different subject areas and applications.
-
-## Concepts Map
-
-The diagram illustrates the conceptual relationships among ZOAT's core characteristics.
-
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"wrappingWidth":200,"minNodeWidth":0,"padding":8}}}%%
-flowchart TD
-    I(["🎯 Intention"]):::context
-    U(["🧠 Evolving Understanding"]):::understanding
-    Z(["🟢 ZOAT · AI-Native Language"]):::core
-    C(["⚖️ Semantic Judgment / Coherence"]):::understanding
-    K(["📚 Knowledge Reuse"]):::context
-    D(["🧩 Extensible Domain Languages"]):::projection
-    R(["⚡ Coherent Realization"]):::projection
-    I -->|orients| Z
-    U <-->|refines| Z
-    Z -->|seeks| C
-    K -.->|preserved context| U
-    Z -.->|specialization| D
-    C -->|supports| R
-    U -->|informs| R
-    R -.->|feedback, when justified| U
-    classDef context fill:#D9EAF7,stroke:#7AA6C2,color:#3E342C
-    classDef understanding fill:#DCEFD6,stroke:#86A878,color:#3E342C
-    classDef core fill:#E3D1F2,stroke:#8050A1,color:#3E342C
-    classDef projection fill:#CDEEE4,stroke:#317C6B,color:#3E342C
-```
 
 ## Key Characteristics
 
@@ -126,12 +77,13 @@ flowchart TD
 
 These characteristics describe the project's design direction; individual capabilities remain experimental.
 
-## Conceptual Architecture
+## Architecture
 
 The [ZOAT Lang IOP Guide](https://github.com/ezoatworks/zoat/blob/main/docs/zoat-lang-iop-guide.md#architecture-and-learning-path)
 describes three layers of responsibility.
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8}}}%%
 flowchart TD
     C(["🎯 Core IOP"])
     D(["🧩 AI domain"])
@@ -144,11 +96,44 @@ flowchart TD
     style H fill:#D6EAF8,stroke:#496F91,color:#3E342C
 ```
 
-- **Core IOP** frames intention, inquiry, understanding and explanation.
-- **AI domain** describes agents, skills, sources, tools and their relationships.
-- **Host realization** determines available capabilities, permissions and actual actions.
+### Core IOP
 
-The layers are conceptual responsibilities, not a mandatory execution sequence.
+Intention sets the purpose, inquiry focuses the questions, understanding
+summarizes what is supported, sufficiency checks adequacy, and explanation
+presents the result. For example, `intention "Understand Rails routing"`
+sets the purpose and `inquire :controllers` focuses a question.
+`assess :understanding, for: :sufficiency` checks the answer against that purpose.
+
+### AI domain
+
+The domain describes the participants and resources relevant to an intention.
+
+| Element | Role |
+| --- | --- |
+| Agent | Participant with a purpose and responsibilities |
+| Skill | Reusable specialized guidance |
+| Source | Information to consult |
+| Tool | Capability needed for a task |
+| Policy | Constraints on work |
+| Memory | Context retained within a stated scope |
+| Workflow | Coordination of activities |
+| Artifact | Expected output |
+| Event | Trigger or occurrence relevant to the work |
+
+Interactive help explains these concepts and their context without changing
+the active understanding. Try `help :architecture` or `help :intention`.
+The optional ZOAT Reviewer is a review role, not an automatic step of help.
+When separately available, request `invoke :zoat_reviewer, with: :review_target`
+with an identified source. A review needs actual source content.
+
+### Host realization
+
+The host supplies the model interface, source and tool integrations,
+permissions, state storage when available, and observed results for verification.
+For example, describing a Rails reviewer does not grant repository access or
+establish that tests ran.
+
+The layers describe responsibilities, not a mandatory execution sequence.
 See the guide for detailed examples.
 
 ## Scope and Status
