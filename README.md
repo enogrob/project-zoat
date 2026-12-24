@@ -16,7 +16,7 @@ context. ZOAT does not currently imply an executable Ruby runtime.
 
 Object-Oriented Programming (OOP) and Intent-Oriented Programming (IOP) are programming paradigms.
 
-![OOP = Data + behavior; IOP = Intention + understanding](images/oop-iop-paradigms.svg)
+![OOP = Data + behavior; IOP = Intention + understanding](images/oop-iop-comparison.svg)
 
 Ruby's DSL tradition makes domain concepts readable through declarations.
 ZOAT implements the IOP paradigm as experimental Ruby-shaped semantic notation.
