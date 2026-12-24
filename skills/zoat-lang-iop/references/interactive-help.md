@@ -20,6 +20,8 @@ Offer a short topic menu. Accept ordinary language too.
 | `help :sufficiency` | Whether understanding meets the intention |
 | `help :architecture` | The three teaching layers |
 | `help :ai_domain` | Agents, skills, sources and tools |
+| `help :rag` | Retrieval and generation using relevant knowledge |
+| `help :mcp` | Protocol connections to external capabilities |
 | `help :realization` | Host capabilities and permissions |
 | `help :sources` | Declared sources versus inspected evidence |
 | `help :reviewer` | Optional reviewer scope and limitations |
@@ -27,6 +29,34 @@ Offer a short topic menu. Accept ordinary language too.
 
 For each topic give a short definition, one existing example and a limit.
 Do not silently invoke tools or revise understanding while showing help.
+
+## RAG and MCP help
+
+RAG (retrieval-augmented generation) is a retrieval and generation pattern in the AI domain. MCP (Model Context Protocol) connects applications to server tools, resources and prompts at the host boundary. These scopes are proposed teaching notation. The host must supply retrieval, generation and authorized connections and enforce read-only access.
+
+```ruby
+rag :rails_knowledge do
+  knowledge :rails_guides, uri: "https://guides.rubyonrails.org/"
+  retrieve :context, from: :rails_guides, for: :intention
+  generate :answer, with: [:intention, :context]
+end
+
+mcp :rails_repository do
+  server :repository_server
+  expose :repository_reader
+  policy :read_only
+end
+
+agent :rails_reviewer do
+  goal "Review Rails architecture"
+  uses :rails_knowledge, :rails_repository
+  prohibit :file_modification
+end
+```
+
+For `help :rag`, explain the source, retrieval and generation steps. For
+`help :mcp`, explain the server, exposed capability and permission boundary.
+Help does not retrieve documents or connect to a server.
 
 ## Optional reviewer
 
