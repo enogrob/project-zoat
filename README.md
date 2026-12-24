@@ -195,9 +195,6 @@ source :rails_guides,
 source :proposed_change,
   text: "Project owners may edit tasks; other users may only view them."
 
-apply_skill :"rails-architecture-review",
-  path: "skills/rails-architecture-review/SKILL.md"
-
 agent :rails_reviewer do
   goal "Review ownership rules"
   knows :ruby, :rails
