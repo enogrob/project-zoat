@@ -28,6 +28,8 @@ flowchart TD
     R(["🔍 ZOAT Reviewer · optional"])
   end
   H(["⚙️ Host realization · external"])
+  D -->|includes pattern| G(["RAG"])
+  H --- M(["MCP"])
   D -->|uses core concepts| C
   C -.->|requests capabilities from| H
   D -.->|requests capabilities from| H
@@ -46,13 +48,39 @@ flowchart TD
 ```
 
 - **Core IOP** frames intention, inquiry, understanding, sufficiency and explanation.
-- **AI domain** describes agents, skills, sources, tools and their relationships.
+- **AI domain** describes agents, skills, sources, tools, RAG and their relationships.
 - **ZOAT Interactive** groups contextual help and optional, explicitly requested review. The reviewer requires separate availability and source content.
 - **Use / Execute requests** describe requested capabilities or work. The external host determines whether it can act and supplies the help interface and context.
-- **Host realization** determines available capabilities, permissions and actual actions.
+- **Host realization** determines available capabilities, permissions and actual actions, including MCP connections.
 
 The layers describe responsibilities, not mandatory runtime services or a fixed
 execution sequence.
+
+## RAG and MCP scopes
+
+RAG (retrieval-augmented generation) is a retrieval and generation pattern in the AI domain. MCP (Model Context Protocol) connects applications to server tools, resources and prompts at the host boundary. These scopes are proposed teaching notation. The host must supply retrieval, generation and authorized connections and enforce read-only access.
+
+```ruby
+rag :rails_knowledge do
+  knowledge :rails_guides, uri: "https://guides.rubyonrails.org/"
+  retrieve :context, from: :rails_guides, for: :intention
+  generate :answer, with: [:intention, :context]
+end
+
+mcp :rails_repository do
+  server :repository_server
+  expose :repository_reader
+  policy :read_only
+end
+
+agent :rails_reviewer do
+  goal "Review Rails architecture"
+  uses :rails_knowledge, :rails_repository
+  prohibit :file_modification
+end
+```
+
+Try `help :rag` or `help :mcp` for a focused explanation.
 
 ## First example
 
