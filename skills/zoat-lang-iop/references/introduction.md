@@ -23,7 +23,7 @@ flowchart TD
   Q -->|explains| D
   R -->|reviews supplied representation| D
   U -->|requests capabilities from| H
-  H -->|provides interface and context| Q
+  Q -->|uses available interface and context| H
   style I fill:#F5F5F2,stroke:#B8BAB4,color:#3E342C
   style C fill:#FFE4A8,stroke:#936600,color:#3E342C
   style D fill:#CDEEE4,stroke:#317C6B,color:#3E342C
