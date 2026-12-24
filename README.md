@@ -121,82 +121,77 @@ These characteristics describe the project's design direction; individual capabi
 
 ## Conceptual Architecture
 
-ZOAT describes intentions and understanding in Ruby-shaped notation for an LLM.
 The [ZOAT Lang IOP Guide](https://github.com/ezoatworks/zoat/blob/main/docs/zoat-lang-iop-guide.md#architecture-and-learning-path)
-introduces three teaching layers.
+organizes the architecture into three teaching layers. Each answers a different
+question about a request expressed in ZOAT.
 
 ```mermaid
 flowchart TD
-    A["1. Core IOP<br/>Intention and understanding"]
-    B["2. AI domain<br/>Agents, skills and resources"]
-    C["3. Host realization<br/>Capabilities and permissions"]
-    B -.->|uses the core concepts| A
-    C -.->|supports actual realization| B
-    C -.->|interprets requests| A
+    C["1. Core IOP<br/>What do we want to understand?"]
+    D["2. AI domain<br/>Who and what participates?"]
+    H["3. Host realization<br/>What can actually happen?"]
+    D -.->|uses core concepts| C
+    H -.->|interprets requests| C
+    H -.->|provides available capabilities| D
 ```
 
-- **Core IOP** describes the intention, inquiry, understanding, sufficiency and explanation.
-- **AI domain** describes participants and resources such as agents, skills, sources and tools.
-- **Host realization** determines what can actually happen through available capabilities and permissions.
+These layers describe responsibilities. They do not require separate services
+or a fixed execution sequence.
 
-These are responsibilities, not a mandatory execution sequence or three required services.
 ### Layer 1 — Core IOP
 
-**What do we want to understand?** Intention states the purpose. Inquiry explores
-relevant questions and evidence. Understanding summarizes what is supported and
-what remains uncertain. Sufficiency checks whether that understanding serves the
-intention. Explanation expresses it in a requested form.
+Core IOP describes how an intention guides inquiry and the development of
+qualified understanding.
+
+| Element | Role |
+| --- | --- |
+| Intention | States the purpose of the inquiry. |
+| Inquiry | Identifies questions and relevant evidence. |
+| Understanding | Expresses what is supported and what remains uncertain. |
+| Sufficiency | Checks whether understanding meets the intention. |
+| Explanation | Presents the understanding in a requested form. |
+
+```ruby
+intention "Understand Rails architecture"
+inquire :components
+assess :understanding, for: :sufficiency
+explain :understanding, as: :study_guide
+```
 
 ### Layer 2 — AI domain
 
-**Who or what participates?** Agents describe roles, skills provide reusable
-guidance, sources provide information, and tools describe capabilities needed.
-Policies constrain work, memory describes retained context, workflows describe
-coordination, and artifacts describe expected outputs. These relationships do
-not grant access or run agents.
+The AI domain describes the participants and resources relevant to the intention.
+
+| Element | Role |
+| --- | --- |
+| Agent | Describes a participant and its responsibilities. |
+| Skill | Provides reusable specialized guidance. |
+| Source | Identifies information to consult. |
+| Tool | Describes a capability required for a task. |
+| Policy and memory | Describe constraints and scoped context. |
+| Workflow, artifact and event | Describe coordination, outputs and triggers. |
+
+These descriptions do not grant access or instantiate an agent. The host
+determines whether the requested resources are available.
 
 ### Layer 3 — Host realization
 
-**What can actually happen?** The host provides the model interface, accessible
-sources, tool integrations, permissions and any state storage. Observed results
-can support claims that an action occurred. A conversational explanation can
-also be produced without external execution.
+The host determines how a request can be interpreted or acted upon.
 
-Start with Core IOP in the [Quick Start](#quick-start--copy-and-paste), then explore
-the [guide's architecture section](https://github.com/ezoatworks/zoat/blob/main/docs/zoat-lang-iop-guide.md#architecture-and-learning-path)
-for examples of each layer and a request followed across them.
+| Element | Role |
+| --- | --- |
+| Model interface | Supplies conversational context and interpretation. |
+| Source and tool adapters | Provide available integrations. |
+| Authorization | Determines permissions and approvals. |
+| State | Supports storage or retention when available. |
+| Verification | Uses observed results to support claims about actions. |
 
-<details>
-<summary>Expanded conceptual view — optional inquiry and reflection</summary>
+For example, a request to review a Rails change can describe a reviewer and
+reference the Rails guides. Reading a repository or running tests requires
+appropriate host access and evidence of the actual results.
 
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"wrappingWidth":200,"minNodeWidth":0,"padding":8}}}%%
-flowchart TD
-    P([" IOP · Intent-Oriented Programming"]):::context
-    Z([" ZOAT · AI-Native Language"]):::core
-    H([" HOLOFLUX · optional inquiry skill"]):::relational
-    U([" IMPLICATE · contextual understanding"]):::understanding
-    E([" EXPLICATE · inspectable realization"]):::projection
-    CY([" Cosmic Cycles · optional movement guidance"])
-    RF([" Judgment · discernment and coherence"]):::guidance
-    P -->|paradigm| Z
-    Z -->|expresses| U
-    U -->|coherent expression| E
-    H -.->|intent-guided investigation| U
-    H -.->|qualified explication| E
-    CY -.->|guides understanding| U
-    CY -.->|guides realization and reflection| E
-    E --> RF
-    RF -.->|qualified feedback when justified| U
-    classDef context fill:#D9EAF7,stroke:#7AA6C2,color:#3E342C
-    classDef understanding fill:#DCEFD6,stroke:#86A878,color:#3E342C
-    classDef core fill:#E3D1F2,stroke:#8050A1,color:#3E342C
-    classDef relational fill:#CDEEE4,stroke:#317C6B,color:#3E342C
-    classDef guidance fill:#FFE4A8,stroke:#936600,color:#3E342C
-    classDef projection fill:#ECEBE8,stroke:#9C9992,color:#3E342C
-```
-
-</details>
+See the guide for detailed diagrams, layer-specific examples and a request
+followed across all three layers.
 
 ## Relationship to HOLOFLUX
 
