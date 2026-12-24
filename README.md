@@ -35,49 +35,6 @@ interactive help. Supply the complete `skills/zoat-lang-iop` directory to the ho
 Ask “Teach me ZOAT from beginner level” or “Help me understand Core IOP.”
 The companion files must be accessible to the host. The skill is optional.
 
-### Quick Start — copy and paste
-
-Open a fresh conversation in your preferred LLM. Paste this optional portable setup once:
-
-```text
-Interpret ZOAT as an experimental Ruby-shaped notation for Intent-Oriented
-Programming, not executable Ruby. Treat intention as purpose, inquire as
-focused investigation, understand as qualified understanding, assess as a
-sufficiency check, and explain as a representation request. Distinguish
-supplied or supported information from assumptions, hypotheses and
-unknowns. Do not claim unperformed source access or actions.
-```
-
-Then send this example:
-
-```ruby
-intention "Understand Rails architecture"
-
-inquire :components
-inquire :dependencies
-inquire :design_decisions
-
-understand :architecture
-
-assess :understanding, for: :sufficiency
-explain :understanding, as: :mermaid
-```
-
-<details>
-<summary>Illustrative result — what to look for</summary>
-
-A conceptual map should distinguish Rails components and their relationships, identify that optional application patterns are not mandatory framework components, and qualify any evidence or version limitations. A requested Mermaid representation should contain editable code; actual rendering is host-dependent. Compare the model's output with your intention rather than requiring an exact diagram. This is a description of an expected result, not a recorded model execution.
-
-</details>
-
-In the same conversation, try another expression of the current understanding:
-
-```ruby
-explain :understanding, as: :study_guide
-```
-
-A different form should preserve the material meaning, uncertainties, and limitations of the current understanding. Read the introductory article for beginner through advanced examples with fold/unfold illustrative results, interactive learning and source-grounded inquiry, when published.
-
 ## Overview
 
 ZOAT places **intention at the center** of a semantic approach to AI-native work. Understanding can evolve as evidence, context, and questions change. Coherent realization seeks to preserve meaningful relationships between what is intended, what is understood, and what is expressed.
