@@ -105,11 +105,19 @@ flowchart TD
 
 ### Core IOP
 
-Intention sets the purpose, inquiry focuses the questions, understanding
-summarizes what is supported, sufficiency checks adequacy, and explanation
-presents the result. For example, `intention "Understand Rails routing"`
-sets the purpose and `inquire :controllers` focuses a question.
-`assess :understanding, for: :sufficiency` checks the answer against that purpose.
+Core IOP describes how a purpose guides inquiry toward qualified understanding.
+The following expressions are interpreted in context.
+
+| Element | Role | Example |
+| --- | --- | --- |
+| 🎯 Intention | States what the user wants to understand | `intention "Understand Rails routing"` |
+| 🔎 Inquiry | Focuses questions and relevant investigation | `inquire :controllers` |
+| 🧠 Understanding | Summarizes the current supported understanding | `understand :request_lifecycle` |
+| ⚖️ Sufficiency | Checks whether understanding meets the intention | `assess :understanding, for: :sufficiency` |
+| 📖 Explanation | Expresses understanding in a requested form | `explain :understanding, as: :study_guide` |
+
+These are semantic requests, not a fixed execution pipeline. Revise the
+understanding when new evidence warrants it.
 
 ### AI domain
 
@@ -179,22 +187,6 @@ Original project materials remain the property of their respective copyright hol
 Third-party materials remain subject to their respective licenses and rights. This notice does not override existing licenses or permissions.
 
 ## References
-
-- <a href="https://www.routledge.com/Wholeness-and-the-Implicate-Order/Bohm/p/book/9780415289795"><img src="images/wholeness-and-the-implicate-order.jpg" alt="Cover of Wholeness and the Implicate Order by David Bohm" width="128" height="206" align="left" hspace="16"></a>
-
-**David Bohm** · [*Wholeness and the Implicate Order* (1980)](https://www.routledge.com/Wholeness-and-the-Implicate-Order/Bohm/p/book/9780415289795)
-
-Wholeness, interconnectedness, and the conceptual relationship between implicate and explicate order.
-
-<br clear="all">
-
-- <a href="https://books.google.com.br/books/about/A_Beginner_s_Guide_to_Constructing_the_U.html?id=3JwMAwAAQBAJ"><img src="images/schneider-book-cover.jpg" alt="Cover of A Beginner’s Guide to Constructing the Universe by Michael S. Schneider" width="128" height="165" align="left" hspace="16"></a>
-
-**Michael S. Schneider** · [*A Beginner's Guide to Constructing the Universe* (1994)](https://books.google.com.br/books/about/A_Beginner_s_Guide_to_Constructing_the_U.html?id=3JwMAwAAQBAJ)
-
-Mathematical archetypes, natural patterns, symmetry, geometry, and proportion.
-
-<br clear="all">
 
 - [ZOAT public repository](https://github.com/enogrob/project-zoat)
 
