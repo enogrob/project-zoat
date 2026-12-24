@@ -167,15 +167,15 @@ roles and resources are illustrative and do not grant host capabilities.
 | Element | Role | Example |
 | --- | --- | --- |
 | 🤖 Agent | Participant with a purpose and responsibilities | `agent`, `goal`, `knows`, `scope`, `produces` |
-| 🧭 Skill | Reusable specialized guidance | `apply_skill`, `skills` |
-| 📚 Source | Information to consult | `source` |
-| 📚 RAG | Retrieval and generation using relevant source material | `rag`, `retrieve`, `generate` |
-| ⚙️ Tool | Capability needed for a task | `uses`, `tools` |
-| 🛡️ Policy | Constraints on work | `follows`, `policy`, `prohibit`, `require_approval` |
-| 🗂️ Memory | Context retained within a stated scope | `remembers` |
-| 🔄 Workflow | Coordination of activities | `discover`, `select`, `execute` |
 | 📄 Artifact | Expected output | `produces`, `explain` |
 | 📌 Event | Trigger or occurrence relevant to the work | `on` |
+| 🗂️ Memory | Context retained within a stated scope | `remembers` |
+| 🛡️ Policy | Constraints on work | `follows`, `policy`, `prohibit`, `require_approval` |
+| 📚 RAG | Retrieval and generation using relevant source material | `rag`, `retrieve`, `generate` |
+| 🧭 Skill | Reusable specialized guidance | `apply_skill`, `skills` |
+| 📚 Source | Information to consult | `source` |
+| ⚙️ Tool | Capability needed for a task | `uses`, `tools` |
+| 🔄 Workflow | Coordination of activities | `discover`, `select`, `execute` |
 
 These are contextual expressions. The host supplies capabilities and enforces policies.
 
@@ -269,6 +269,7 @@ A request alone does not run an action or grant permission.
 
 The host supplies the model interface, source and tool integrations,
 permissions, state storage when available, and observed results for verification. MCP is one protocol for exposing server capabilities.
+
 | Element | Role | Example |
 | --- | --- | --- |
 | 🔌 MCP | Model Context Protocol connection to server tools, resources and prompts | `mcp`, `server`, `expose` |
