@@ -63,19 +63,16 @@ apply_skill :"zoat-lang-iop",
   path: "https://github.com/enogrob/project-zoat/blob/main/skills/zoat-lang-iop/SKILL.md"
 ```
 
-For a host where the public skill is already available by name, you can also
-copy this shorter form.
+Or you can copy this shorter form.
 
 ```ruby
-apply_skill :"zoat-lang-iop"
+Interpret ZOAT as experimental Ruby-shaped notation for Intent-Oriented
+Programming. Treat `intention` as purpose, `inquire` as focused investigation,
+`understand` as qualified understanding, `assess` as a sufficiency check and
+`explain` as a request for representation. Distinguish supported information
+from assumptions, hypotheses and unknowns. Do not claim source access or
+actions that did not occur. These expressions are not executable Ruby programs.
 ```
-
-The host must also be able to read the companion files. If it cannot access
-the URL, supply the complete `skills/zoat-lang-iop` directory directly.
-This notation does not install a native command.
-
-Once the skill is available, try `learn :zoat, from: :beginner` or
-`help :architecture`.
 
 ## Overview
 
