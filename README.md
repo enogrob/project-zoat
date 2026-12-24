@@ -27,6 +27,14 @@ ZOAT is an experiment you can try in a conversational LLM today. You do **not** 
 | --- | --- |
 | Public introduction and hands-on learning path | [ZOAT — The Language of Intent in the Age of AI](https://enogrob.github.io/artificial-intelligence/software-engineering/ruby/ai-native/2026/12/21/zoat-beyond-context-engineering.html) |
 
+### Optional ZOAT Lang IOP skill
+
+For hosts that support skills, the public [ZOAT Lang IOP](skills/zoat-lang-iop/SKILL.md)
+package provides an introduction, a compact architecture view, examples and
+interactive help. Supply the complete `skills/zoat-lang-iop` directory to the host.
+Ask “Teach me ZOAT from beginner level” or “Help me understand Core IOP.”
+The companion files must be accessible to the host. The skill is optional.
+
 ### Quick Start — copy and paste
 
 Open a fresh conversation in your preferred LLM. Paste this optional portable setup once:

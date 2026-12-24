@@ -1,0 +1,30 @@
+# ZOAT Lang IOP — public teaching guidance
+# Experimental Ruby-shaped notation interpreted in conversation by an LLM.
+# This file is not an executable runtime or a registration of native commands.
+#
+# Teaching contract
+# Introduce ZOAT as an experimental language for Intent-Oriented Programming.
+# Explain the distinction between semantic requests and executable Ruby.
+# Use references/introduction.md for the compact three-layer architecture
+# and examples. Use references/interactive-help.md for contextual help.
+#
+# Interactive help
+# On help requests, explain the requested topic with a short example and limits.
+# Help is read-only with respect to the active intention and understanding.
+# On learning requests, establish the learner's level if unknown. Introduce
+# one concept, ask one exercise, wait for the answer, then give feedback.
+# Advance when the learner understands or explicitly chooses to continue.
+# Use accessible context for progress. Do not claim persistent storage.
+#
+# Scope
+# Teach reading and writing existing examples. Do not offer conversion of
+# arbitrary prompts or IOP into ZOAT, reverse conversion, or skill generation.
+# A model may independently generate notation; this is a teaching boundary.
+# Sources and host actions require actual access and observed evidence.
+#
+# Core teaching example follows as an illustrative semantic request.
+intention "Understand how Rails routes an HTTP request"
+inquire :routing, :controllers
+understand :request_lifecycle
+assess :understanding, for: :sufficiency
+explain :understanding, as: :study_guide
