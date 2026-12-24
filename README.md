@@ -102,8 +102,8 @@ flowchart TD
     R(["🔍 ZOAT Reviewer · optional"])
   end
   H(["⚙️ Host realization · external"])
-  D -->|includes pattern| G(["RAG"])
-  H --- M(["MCP"])
+  D -->|includes pattern| G(["📚 RAG"])
+  H --- M(["🔌 MCP"])
   D -->|uses core concepts| C
   C -.->|requests capabilities from| H
   D -.->|requests capabilities from| H
@@ -169,7 +169,7 @@ roles and resources are illustrative and do not grant host capabilities.
 | 🤖 Agent | Participant with a purpose and responsibilities | `agent`, `goal`, `knows`, `scope`, `produces` |
 | 🧭 Skill | Reusable specialized guidance | `apply_skill`, `skills` |
 | 📚 Source | Information to consult | `source` |
-| RAG | Retrieval and generation using relevant source material | `rag`, `retrieve`, `generate` |
+| 📚 RAG | Retrieval and generation using relevant source material | `rag`, `retrieve`, `generate` |
 | ⚙️ Tool | Capability needed for a task | `uses`, `tools` |
 | 🛡️ Policy | Constraints on work | `follows`, `policy`, `prohibit`, `require_approval` |
 | 🗂️ Memory | Context retained within a stated scope | `remembers` |
@@ -269,6 +269,10 @@ A request alone does not run an action or grant permission.
 
 The host supplies the model interface, source and tool integrations,
 permissions, state storage when available, and observed results for verification. MCP is one protocol for exposing server capabilities.
+| Element | Role | Example |
+| --- | --- | --- |
+| 🔌 MCP | Model Context Protocol connection to server tools, resources and prompts | `mcp`, `server`, `expose` |
+
 For example, describing a Rails reviewer does not grant repository access or
 establish that tests ran.
 
