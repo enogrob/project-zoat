@@ -102,6 +102,8 @@ flowchart TD
     R(["🔍 ZOAT Reviewer · optional"])
   end
   H(["⚙️ Host realization · external"])
+  D -->|includes pattern| G(["RAG"])
+  H --- M(["MCP"])
   D -->|uses core concepts| C
   C -.->|requests capabilities from| H
   D -.->|requests capabilities from| H
@@ -167,6 +169,7 @@ roles and resources are illustrative and do not grant host capabilities.
 | 🤖 Agent | Participant with a purpose and responsibilities | `agent`, `goal`, `knows`, `scope`, `produces` |
 | 🧭 Skill | Reusable specialized guidance | `apply_skill`, `skills` |
 | 📚 Source | Information to consult | `source` |
+| RAG | Retrieval and generation using relevant source material | `rag`, `retrieve`, `generate` |
 | ⚙️ Tool | Capability needed for a task | `uses`, `tools` |
 | 🛡️ Policy | Constraints on work | `follows`, `policy`, `prohibit`, `require_approval` |
 | 🗂️ Memory | Context retained within a stated scope | `remembers` |
@@ -227,6 +230,35 @@ The optional ZOAT Reviewer is a review role, not an automatic step of help.
 When separately available, request `invoke :zoat_reviewer, with: :review_target`
 with an identified source. A review needs actual source content.
 
+<details>
+<summary>ZOAT example — RAG and MCP scopes</summary>
+
+RAG (retrieval-augmented generation) is a retrieval and generation pattern in the AI domain. MCP (Model Context Protocol) connects applications to server tools, resources and prompts at the host boundary. These scopes are proposed teaching notation. The host must supply retrieval, generation and authorized connections and enforce read-only access.
+
+```ruby
+rag :rails_knowledge do
+  knowledge :rails_guides, uri: "https://guides.rubyonrails.org/"
+  retrieve :context, from: :rails_guides, for: :intention
+  generate :answer, with: [:intention, :context]
+end
+
+mcp :rails_repository do
+  server :repository_server
+  expose :repository_reader
+  policy :read_only
+end
+
+agent :rails_reviewer do
+  goal "Review Rails architecture"
+  uses :rails_knowledge, :rails_repository
+  prohibit :file_modification
+end
+```
+
+Try `help :rag` or `help :mcp` for read-only interactive help.
+
+</details>
+
 ### Realization requests
 
 `use` and `execute` can express requests to use a capability or perform work.
@@ -236,7 +268,7 @@ A request alone does not run an action or grant permission.
 ### Host realization
 
 The host supplies the model interface, source and tool integrations,
-permissions, state storage when available, and observed results for verification.
+permissions, state storage when available, and observed results for verification. MCP is one protocol for exposing server capabilities.
 For example, describing a Rails reviewer does not grant repository access or
 establish that tests ran.
 
