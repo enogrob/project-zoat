@@ -140,8 +140,31 @@ flowchart TD
 - **Host realization** determines what can actually happen through available capabilities and permissions.
 
 These are responsibilities, not a mandatory execution sequence or three required services.
+### Layer 1 — Core IOP
+
+**What do we want to understand?** Intention states the purpose. Inquiry explores
+relevant questions and evidence. Understanding summarizes what is supported and
+what remains uncertain. Sufficiency checks whether that understanding serves the
+intention. Explanation expresses it in a requested form.
+
+### Layer 2 — AI domain
+
+**Who or what participates?** Agents describe roles, skills provide reusable
+guidance, sources provide information, and tools describe capabilities needed.
+Policies constrain work, memory describes retained context, workflows describe
+coordination, and artifacts describe expected outputs. These relationships do
+not grant access or run agents.
+
+### Layer 3 — Host realization
+
+**What can actually happen?** The host provides the model interface, accessible
+sources, tool integrations, permissions and any state storage. Observed results
+can support claims that an action occurred. A conversational explanation can
+also be produced without external execution.
+
 Start with Core IOP in the [Quick Start](#quick-start--copy-and-paste), then explore
-the guide for examples across all three layers.
+the [guide's architecture section](https://github.com/ezoatworks/zoat/blob/main/docs/zoat-lang-iop-guide.md#architecture-and-learning-path)
+for examples of each layer and a request followed across them.
 
 <details>
 <summary>Expanded conceptual view — optional inquiry and reflection</summary>
