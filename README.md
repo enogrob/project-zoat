@@ -65,7 +65,7 @@ apply_skill :"zoat-lang-iop",
 
 Or you can copy this shorter form.
 
-```
+```text
 Interpret ZOAT as experimental Ruby-shaped notation for Intent-Oriented
 Programming. Treat `intention` as purpose, `inquire` as focused investigation,
 `understand` as qualified understanding, `assess` as a sufficiency check and
