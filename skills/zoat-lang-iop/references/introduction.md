@@ -1,9 +1,23 @@
 # Introduction to ZOAT Lang IOP
 
-ZOAT is an experimental, LLM-oriented notation for Intent-Oriented Programming
-(IOP). It expresses a purpose, focused inquiry, qualified understanding and
-a requested explanation using Ruby-shaped expressions. A model interprets
-these expressions in context. They are not executable Ruby programs.
+ZOAT is an experimental, LLM-oriented implementation of Intent-Oriented
+Programming (IOP) through Ruby-shaped semantic notation. A model interprets
+the expressions in context. They are not executable Ruby programs.
+
+## From Ruby objects to intent
+
+OOP and IOP are programming paradigms with different organizing concepts.
+
+| Object-Oriented Programming | Intent-Oriented Programming |
+| --- | --- |
+| **OOP** | **IOP** |
+| Data + behavior | Intention + understanding |
+| Objects organize data and behavior. | Intention guides inquiry and qualified understanding. |
+
+Ruby's DSL tradition makes domain concepts readable through declarations.
+ZOAT implements the IOP paradigm as experimental Ruby-shaped semantic notation.
+An LLM interprets the expressions in context. The host supplies actual
+capabilities and permissions.
 
 ## Three architectural layers
 

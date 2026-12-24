@@ -6,13 +6,34 @@
 
 > **Intention · Evolving Understanding · Coherent Realization**
 
-ZOAT is an **experimental, LLM-native language** for Intent-Oriented Programming (IOP). It explores how intentions, context, evolving understanding, and domain-specific knowledge can be expressed in coherent, inspectable forms.
+ZOAT is an **experimental, LLM-native language that implements the
+Intent-Oriented Programming (IOP) paradigm at the level of semantic notation**.
+It uses Ruby-shaped expressions to describe intentions, inquiry, evolving
+understanding and coherent realization. An LLM interprets these expressions in
+context. ZOAT does not currently imply an executable Ruby runtime.
+
+### From Ruby objects to intent
+
+OOP and IOP are programming paradigms with different organizing concepts.
+
+| Object-Oriented Programming | Intent-Oriented Programming |
+| --- | --- |
+| **OOP** | **IOP** |
+| Data + behavior | Intention + understanding |
+| Objects organize data and behavior. | Intention guides inquiry and qualified understanding. |
+
+Ruby's DSL tradition makes domain concepts readable through declarations.
+ZOAT implements the IOP paradigm as experimental Ruby-shaped semantic notation.
+An LLM interprets the expressions in context. The host supplies actual
+capabilities and permissions.
+
+**Key idea** · ZOAT implements IOP as an experimental language of intent.
+The host supplies any actual tool access, execution, permissions and persistence.
 
 ## Contents
 
 - [Getting Started](#getting-started)
 - [Overview](#overview)
-- [Key Characteristics](#key-characteristics)
 - [Architecture](#architecture)
 - [Scope and Status](#scope-and-status)
 - [Experiments and Contributions](#experiments-and-contributions)
@@ -53,23 +74,15 @@ Once the skill is available, try `learn :zoat, from: :beginner` or
 
 ## Overview
 
-ZOAT places **intention at the center** of a semantic approach to AI-native work. Understanding can evolve as evidence, context, and questions change. Coherent realization seeks to preserve meaningful relationships between what is intended, what is understood, and what is expressed.
+ZOAT centers intention in AI-native work. Through dialogue, inquiry can refine
+understanding as evidence, context and perspectives change. The resulting
+expression should stay coherent with the original purpose and the qualified
+understanding.
 
-The project explores a reusable semantic foundation across different subject areas and applications.
-
-## Key Characteristics
-
-| Characteristic | Public meaning |
-| --- | --- |
-| **Intention** | Purpose guides inquiry, expression, and relevant actions. |
-| **Evolving Understanding** | Meaning can be refined as context, evidence, and perspectives change. |
-| **Interactive Refinement** | Dialogue supports contextual exploration and improvement. |
-| **Semantic Coherence** | Intended meaning and its expression should remain aligned. |
-| **Knowledge Reuse** | Qualified understanding may be reused with its context and limits. |
-| **Extensible Domain Languages** | The semantic approach can be specialized for different knowledge domains. |
-| **Coherent Realization** | Understanding can inform explanations, artifacts, and other inspectable outcomes. |
-
-These characteristics describe the project's design direction; individual capabilities remain experimental.
+That understanding can inform explanations and inspectable artifacts. It may
+also be reused with its context and limits. The same semantic approach can be
+specialized for different knowledge domains. These capabilities remain
+experimental and depend on the host.
 
 ## Architecture
 
