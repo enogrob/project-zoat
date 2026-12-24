@@ -194,6 +194,18 @@ The public introduction is a single self-contained article. Further investigatio
 
 These are research directions, not promises of delivered capabilities or announcements of already-published articles.
 
+## Origin and Authorship
+
+ZOAT was created by Roberto Nogueira under Zoatworks. The project explores Intent-Oriented Programming (IOP) through Ruby-shaped semantic notation for LLMs.
+
+The public documentation and Git history record the evolution of the language, its concepts, and its experiments.
+
+## Intellectual Property
+
+Original project materials remain the property of their respective copyright holders. Unless otherwise stated in an applicable license or notice, no additional license is granted for these materials.
+
+Third-party materials remain subject to their respective licenses and rights. This notice does not override existing licenses or permissions.
+
 ## References
 
 - <a href="https://www.routledge.com/Wholeness-and-the-Implicate-Order/Bohm/p/book/9780415289795"><img src="images/wholeness-and-the-implicate-order.jpg" alt="Cover of Wholeness and the Implicate Order by David Bohm" width="128" height="206" align="left" hspace="16"></a>
