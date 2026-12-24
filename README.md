@@ -123,15 +123,15 @@ The domain describes the participants and resources relevant to an intention.
 
 | Element | Role |
 | --- | --- |
-| Agent | Participant with a purpose and responsibilities |
-| Skill | Reusable specialized guidance |
-| Source | Information to consult |
-| Tool | Capability needed for a task |
-| Policy | Constraints on work |
-| Memory | Context retained within a stated scope |
-| Workflow | Coordination of activities |
-| Artifact | Expected output |
-| Event | Trigger or occurrence relevant to the work |
+| 🤖 Agent | Participant with a purpose and responsibilities |
+| 🧭 Skill | Reusable specialized guidance |
+| 📚 Source | Information to consult |
+| ⚙️ Tool | Capability needed for a task |
+| 🛡️ Policy | Constraints on work |
+| 🗂️ Memory | Context retained within a stated scope |
+| 🔄 Workflow | Coordination of activities |
+| 📄 Artifact | Expected output |
+| 📌 Event | Trigger or occurrence relevant to the work |
 
 Interactive help explains these concepts and their context without changing
 the active understanding. Try `help :architecture` or `help :intention`.
