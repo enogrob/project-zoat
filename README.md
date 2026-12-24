@@ -149,10 +149,10 @@ roles and resources are illustrative and do not grant host capabilities.
 | Element | Role | Example |
 | --- | --- | --- |
 | 🤖 Agent | Participant with a purpose and responsibilities | `agent`, `goal`, `knows`, `scope`, `produces` |
-| 🧭 Skill | Reusable specialized guidance | `apply_skill` |
+| 🧭 Skill | Reusable specialized guidance | `apply_skill`, `skills` |
 | 📚 Source | Information to consult | `source` |
-| ⚙️ Tool | Capability needed for a task | `uses` |
-| 🛡️ Policy | Constraints on work | `follows`, `prohibit`, `require_approval` |
+| ⚙️ Tool | Capability needed for a task | `uses`, `tools` |
+| 🛡️ Policy | Constraints on work | `follows`, `policy`, `prohibit`, `require_approval` |
 | 🗂️ Memory | Context retained within a stated scope | `remembers` |
 | 🔄 Workflow | Coordination of activities | `discover`, `select`, `execute` |
 | 📄 Artifact | Expected output | `produces`, `explain` |
