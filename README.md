@@ -67,9 +67,9 @@ or you can copy this shorter form.
 
 ```text
 Interpret ZOAT as experimental Ruby-shaped notation for Intent-Oriented
-Programming. Treat `intention` as purpose, `inquire` as focused investigation,
+Programming. Treat 'intention' as purpose, 'inquire' as focused investigation,
 `understand` as qualified understanding, `assess` as a sufficiency check and
-`explain` as a request for representation. Distinguish supported information
+'explain' as a request for representation. Distinguish supported information
 from assumptions, hypotheses and unknowns. Do not claim source access or
 actions that did not occur. These expressions are not executable Ruby programs.
 ```
