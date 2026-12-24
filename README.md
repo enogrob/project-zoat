@@ -36,23 +36,17 @@ The companion files must be accessible to the host. The skill is optional.
 
 ### Quick Start — apply the public skill
 
-For a host that supports skills, provide the complete public skill directory.
-You can request it using this candidate ZOAT notation when source access is available.
+For a host that supports skills and can access GitHub, request the public
+skill with this candidate ZOAT notation.
 
 ```ruby
-source :project_zoat,
-  uri: "https://github.com/enogrob/project-zoat",
-  ref: "main"
-
 apply_skill :"zoat-lang-iop",
-  from: :project_zoat,
-  path: "skills/zoat-lang-iop/SKILL.md"
+  path: "https://github.com/enogrob/project-zoat/blob/main/skills/zoat-lang-iop/SKILL.md"
 ```
 
-Alternatively, ask the host to read
-[ZOAT Lang IOP](https://github.com/enogrob/project-zoat/blob/main/skills/zoat-lang-iop/SKILL.md)
-and its companion files. If access is unavailable, supply the directory directly.
-The notation does not install a native command.
+The host must also be able to read the companion files. If it cannot access
+the URL, supply the complete `skills/zoat-lang-iop` directory directly.
+This notation does not install a native command.
 
 Once the skill is available, try `learn :zoat, from: :beginner` or
 `help :architecture`.
