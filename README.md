@@ -189,7 +189,10 @@ end
 
 invoke :rails_reviewer,
   with: :proposed_change,
-  question: "What ownership tests should be considered?"
+  question: "What ownership tests should be considered?",
+  as: :findings
+
+understand :ownership_rules, from: :findings
 
 assess :understanding, for: :sufficiency
 explain :understanding, as: :review_memo
