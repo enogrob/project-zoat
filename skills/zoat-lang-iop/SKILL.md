@@ -9,6 +9,7 @@ Read [iop-language-assistance.zoat](iop-language-assistance.zoat) for the teachi
 contract. Read [the introduction](references/introduction.md) for the language
 overview, compact architecture and examples. Read
 [interactive help](references/interactive-help.md) for topic routing and exercises.
+Use the introduction and help reference to teach the candidate RAG and MCP scopes.
 
 ## Interpretation
 
