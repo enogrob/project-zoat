@@ -22,10 +22,18 @@ Offer a short topic menu. Accept ordinary language too.
 | `help :ai_domain` | Agents, skills, sources and tools |
 | `help :realization` | Host capabilities and permissions |
 | `help :sources` | Declared sources versus inspected evidence |
+| `help :reviewer` | Optional reviewer scope and limitations |
 | `help :practice` | One learning exercise at a time |
 
 For each topic give a short definition, one existing example and a limit.
 Do not silently invoke tools or revise understanding while showing help.
+
+## Optional reviewer
+
+`help :reviewer` describes review without starting one. If the reviewer is
+available and the user explicitly requests review, identify the source and use
+`invoke :zoat_reviewer, with: :review_target`. Report inaccessible source content.
+A review is separate from lesson feedback and does not authorize edits.
 
 ## Learning mode
 
