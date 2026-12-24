@@ -136,17 +136,20 @@ understanding when new evidence warrants it.
 
 The domain describes the participants and resources relevant to an intention.
 
-| Element | Role |
-| --- | --- |
-| 🤖 Agent | Participant with a purpose and responsibilities |
-| 🧭 Skill | Reusable specialized guidance |
-| 📚 Source | Information to consult |
-| ⚙️ Tool | Capability needed for a task |
-| 🛡️ Policy | Constraints on work |
-| 🗂️ Memory | Context retained within a stated scope |
-| 🔄 Workflow | Coordination of activities |
-| 📄 Artifact | Expected output |
-| 📌 Event | Trigger or occurrence relevant to the work |
+For example, consider a proposed review of a Rails change. The following
+roles and resources are illustrative and do not grant host capabilities.
+
+| Element | Role | Example |
+| --- | --- | --- |
+| 🤖 Agent | Participant with a purpose and responsibilities | Rails reviewer |
+| 🧭 Skill | Reusable specialized guidance | Rails architecture review guidance |
+| 📚 Source | Information to consult | Rails Guides and the proposed change |
+| ⚙️ Tool | Capability needed for a task | Authorized repository reader |
+| 🛡️ Policy | Constraints on work | Review without modifying files |
+| 🗂️ Memory | Context retained within a stated scope | Review decisions in the current session |
+| 🔄 Workflow | Coordination of activities | Inspect change, assess risks, summarize |
+| 📄 Artifact | Expected output | Architecture review memo |
+| 📌 Event | Trigger or occurrence relevant to the work | Review requested |
 
 Interactive help explains these concepts and their context without changing
 the active understanding. Try `help :architecture` or `help :intention`.
