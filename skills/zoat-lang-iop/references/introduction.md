@@ -29,6 +29,8 @@ flowchart TD
   end
   H(["⚙️ Host realization · external"])
   D -->|uses core concepts| C
+  C -.->|requests capabilities from| H
+  D -.->|requests capabilities from| H
   Q -->|explains| C
   Q -->|explains| D
   R -->|reviews supplied representation| D
