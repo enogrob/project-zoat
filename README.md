@@ -30,6 +30,7 @@ The host supplies any actual tool access, execution, permissions and persistence
 
 - [Getting Started](#getting-started)
 - [Overview](#overview)
+- [ZOAT and HOLOFLUX](#zoat-and-holoflux)
 - [Architecture](#architecture)
 - [Scope and Status](#scope-and-status)
 - [Research Directions](#research-directions)
@@ -103,6 +104,33 @@ That understanding can inform explanations and inspectable artifacts. It may
 also be reused with its context and limits. The same semantic approach can be
 specialized for different knowledge domains. These capabilities remain
 experimental and depend on the host.
+
+## ZOAT and HOLOFLUX
+
+ZOAT expresses intent and evolving understanding through Ruby-shaped semantic notation. Its optional [HOLOFLUX skill](skills/zoat-holoflux/README.md) adds a relational approach to inquiry, helping a learner revisit assumptions and express a qualified understanding as evidence changes.
+
+HOLOFLUX in ZOAT is conversational guidance. The broader [HOLOFLUX project](https://github.com/enogrob/project-holoflux#zoat-and-holoflux) explores meaning across representations and includes an experimental Ruby runtime for bounded epistemic work. The ZOAT skill does not establish integration with that runtime.
+
+### Example — understanding Rails request routing
+
+Load `zoat-holoflux` to extend the interactive help with `help :holoflux`. The skill requests `zoat-lang-iop` first if it is not already loaded.
+
+```ruby
+intention "Understand how Rails routes an HTTP request"
+
+understand :request_routing
+
+with :holoflux do
+  inquire :request_routing
+end
+
+assess :understanding, for: :sufficiency
+explicate :understanding, when: :sufficient
+```
+
+The inquiry can clarify how the HTTP method and path match a route and how Rails dispatches to a controller action. If evidence is insufficient, retain the open question and investigate a material gap when possible. The expressions are interpreted by the LLM host; they do not execute Ruby or inspect a Rails application automatically.
+
+See the [HOLOFLUX assistance](skills/zoat-holoflux/holoflux-assistance.zoat) and [canonical contract](skills/zoat-holoflux/holoflux.zoat) for the full inquiry guidance.
 
 ## Architecture
 
