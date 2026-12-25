@@ -172,10 +172,6 @@ Both Mermaid outputs below use the visual guidance requested before the workspac
 <details>
 <summary>Output 1 — Rails request lifecycle</summary>
 
-```ruby
-explain :understanding, as: :mermaid
-```
-
 ```mermaid
 flowchart TD
   A(["📩 Request"]) --> B(["⚙️ Rack"])
@@ -200,10 +196,6 @@ This simplified path illustrates routing. Middleware can also return early, and 
 
 <details>
 <summary>Output 2 — Rails routing workspace</summary>
-
-```ruby
-explain :rails_routing, as: :mermaid
-```
 
 ```mermaid
 flowchart TD
