@@ -128,7 +128,9 @@ flowchart TD
 
 ```ruby
 apply_skill :"zoat-visual-mermaid",
-  path: "skills/zoat-visual-mermaid/SKILL.md"
+  path: "skills/zoat-visual-mermaid/SKILL.md",
+  visual_profile: :conversational,
+  with: :emoticons
 
 intention "Understand Rails request routing"
 inquire :routing, :controllers
@@ -143,14 +145,23 @@ explain :understanding, as: :mermaid
 <summary>Illustrative result — Mermaid</summary>
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8,"nodeSpacing":36,"rankSpacing":44,"curve":"basis"}}}%%
 flowchart TD
   A(["📩 HTTP request"])
   B(["⚙️ Rack middleware"])
-  C(["🧭 Rails router"])
-  D(["▶️ Controller action"])
-  E(["📤 Response through middleware"])
+  subgraph RAILS["Rails application"]
+    C(["🧭 Rails router"])
+    D(["▶️ Controller action"])
+    C -->|dispatch| D
+  end
+  E(["📤 Response via middleware"])
   F(["📩 Client receives response"])
-  A --> B --> C --> D --> E --> F
+
+  A --> B
+  B -->|request| C
+  D -->|response| E
+  E --> F
+
   classDef context fill:#D6EAF8,stroke:#496F91,color:#3E342C
   classDef process fill:#CDEEE4,stroke:#317C6B,color:#3E342C
   classDef result fill:#DDEDC0,stroke:#607C2E,color:#3E342C
