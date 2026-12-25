@@ -128,7 +128,6 @@ flowchart TD
 
 ```ruby
 intention "Understand Rails request routing"
-
 inquire :routing, :controllers
 
 understand :request_lifecycle
