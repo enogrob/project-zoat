@@ -774,6 +774,9 @@ end
 
 help_isolation do
   route :help_topics, using: :help_and_overview_reference
+  extend :help_topics, using: :holoflux_interactive_help, when: :zoat_holoflux_loaded
+  expose :holoflux_topic, :holoflux_examples, :holoflux_boundaries, when: :zoat_holoflux_loaded
+  keep :help_read_only, :active_session_unchanged
   show :current_session, :commands_and_expressions, :contextual_help, when: :unqualified_help
   localize :explanations, to: :conversation_language
   preserve :active_intention, :understanding, :named_orders, :evidence_ledger
@@ -811,7 +814,8 @@ end
 
 extension_boundary do
   keep :base_iop, independently_usable: true
-  use :zoat_holoflux, only_when: :explicitly_requested_and_available
+  use :zoat_holoflux, only_when: :explicitly_loaded_and_available
+  preserve :base_help_when_extension_absent
   use :legacy_zoat_lang, only_when: :legacy_conventions_requested
   keep_separate :optional_presentation_skills, :language_semantics
 end
@@ -882,4 +886,16 @@ interactive_help_identity do
   omit_on :ordinary_followups
   preserve :help_isolation
   reject :revision_or_execution_claim_from_heading
+end
+
+holoflux_interactive_help do
+  require :zoat_lang_iop_loaded, before: :zoat_holoflux
+  require :holoflux_semantic_source_accessed, before: :extension_claim
+  route :help_holoflux, to: :holoflux_overview
+  explain :intention, :one_evolving_understanding, :path_selection, :sufficiency, :renewal
+  provide :copyable_direct_form, :named_order_form, :host_boundaries
+  distinguish :base_iop_explain, :holoflux_explicate
+  preserve :base_help, :session_context, :user_language
+  prohibit :implicit_inquiry, :implicit_state_change, :automatic_host_action
+  disclose :missing_extension_sources
 end
