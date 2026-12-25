@@ -3,6 +3,19 @@
 
 intention "Create and review semantically faithful Mermaid diagrams"
 
+skill_load_presentation do
+  on :explicit_apply_skill_zoat_visual_mermaid do
+    render :markdown_heading, text: "📊 ZOAT Visual Mermaid"
+    preserve :identity_symbol
+    state :conversational_profile
+  end
+  show_once_on :explicit_application
+  omit :decorative_emoticons, when: :user_requests_no_emoticons
+  respect :explicit_no_symbols_in_heading
+  reject :implicit_diagram_generation, :heading_as_loading_receipt
+end
+
+
 identity do
   apply :zoat_visual_mermaid
   require :conversational_profile
