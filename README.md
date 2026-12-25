@@ -127,6 +127,9 @@ flowchart TD
 ### Example
 
 ```ruby
+apply_skill :"zoat-visual-mermaid",
+  path: "skills/zoat-visual-mermaid/SKILL.md"
+
 intention "Understand Rails request routing"
 inquire :routing, :controllers
 
@@ -141,11 +144,19 @@ explain :understanding, as: :mermaid
 
 ```mermaid
 flowchart TD
-  A["HTTP request"] --> B["Rack middleware"]
-  B --> C["Rails router"]
-  C --> D["Controller action"]
-  D --> E["Response"]
-  E --> F["Middleware and client"]
+  A(["📩 HTTP request"])
+  B(["⚙️ Rack middleware"])
+  C(["🧭 Rails router"])
+  D(["▶️ Controller action"])
+  E(["📤 Response through middleware"])
+  F(["📩 Client receives response"])
+  A --> B --> C --> D --> E --> F
+  classDef context fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  classDef process fill:#CDEEE4,stroke:#317C6B,color:#3E342C
+  classDef result fill:#DDEDC0,stroke:#607C2E,color:#3E342C
+  class A context
+  class B,C,D process
+  class E,F result
 ```
 
 </details>
