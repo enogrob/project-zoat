@@ -6,5 +6,5 @@ metadata:
   status: "experimental"
 ---
 
-First load [ZOAT Lang IOP](../zoat-lang-iop/SKILL.md) if not already loaded. Then read [holoflux.zoat](holoflux.zoat) and apply its guidance. Report if inaccessible.
-See [holoflux.md](holoflux.md) for documentation and philosophy.
+Read [holoflux-assistance.zoat](holoflux-assistance.zoat) first, then apply the unchanged [holoflux.zoat](holoflux.zoat) contract.
+Report inaccessible dependencies. See [holoflux.md](holoflux.md) for documentation.
