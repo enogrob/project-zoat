@@ -34,7 +34,7 @@ The host supplies any actual tool access, execution, permissions and persistence
 - [Scope and Status](#scope-and-status)
 - [Research Directions](#research-directions)
 - [Origin and Authorship](#origin-and-authorship)
-- [Intellectual Property](#intellectual-property)
+- [License](#license)
 - [References](#references)
 
 ## Getting Started
@@ -213,11 +213,13 @@ ZOAT was created by Roberto Nogueira under Zoatworks. The project explores Inten
 
 The public documentation and Git history record the evolution of the language, its concepts, and its experiments.
 
-## Intellectual Property
+## License
 
-Original project materials remain the property of their respective copyright holders. Unless otherwise stated in an applicable license or notice, no additional license is granted for these materials.
+Original materials in this repository, including ZOAT skills, `.zoat` files, documentation and examples, are licensed under the [Apache License 2.0](LICENSE), unless otherwise indicated.
 
-Third-party materials remain subject to their respective licenses and rights. This notice does not override existing licenses or permissions.
+Third-party materials remain subject to their respective licenses. The license does not grant rights to use project names or trademarks beyond the terms stated in the license.
+
+ZOAT is experimental and its vocabulary may change. See [Scope and Status](#scope-and-status).
 
 ## References
 
