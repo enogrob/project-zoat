@@ -57,23 +57,15 @@ The companion files must be accessible to the host. The skill is optional.
 
 ### Quick Start — start ZOAT interactive mode
 
-For a host that can read GitHub sources, paste the following request. Read
-`SKILL.md` and its companion `iop-language-assistance.zoat` before entering the
-interactive conversation. Report any source-access failure.
+For a host that can read GitHub sources, use the following conversational
+notation to request the skill and enter interactive mode.
 
-```text
-Read the public ZOAT Lang IOP skill and its companion:
-
-https://github.com/enogrob/project-zoat/blob/main/skills/zoat-lang-iop/SKILL.md
-https://github.com/enogrob/project-zoat/blob/main/skills/zoat-lang-iop/iop-language-assistance.zoat
-
-Then interpret this ZOAT request:
-
+```ruby
 apply_skill :"zoat-lang-iop",
   path: "https://github.com/enogrob/project-zoat/blob/main/skills/zoat-lang-iop/SKILL.md"
+```
 
-Enter ZOAT interactive mode and start in explanatory mode.
-
+```text
 /zoat enter, silent: false
 ```
 
