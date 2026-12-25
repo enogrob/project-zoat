@@ -2,7 +2,7 @@
 name: zoat-lang-iop
 description: Interpret experimental ZOAT IOP notation and provide interactive help, architecture, examples and review.
 metadata:
-  revision: "r-443b625c962e9784e3a81431"
+  revision: "r-443b625c962ea16957fa5624"
 ---
 
 # ZOAT Lang IOP
