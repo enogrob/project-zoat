@@ -220,6 +220,11 @@ intention "Understand how Rails routes an HTTP request"
 @rails_routing.holoflux
 @rails_routing.step(:complete)
 @rails_routing.show
+
+assess :understanding, for: :sufficiency
+explicate :understanding, as: :mermaid, when: :sufficient
+
+evaluate :understanding, with: :evolution
 ```
 
 This example illustrates the proposed method-style interface. The LLM interprets the notation; the methods are not a Ruby runtime API.
