@@ -55,26 +55,38 @@ interactive help. Supply the complete `skills/zoat-lang-iop` directory to the ho
 Ask “Teach me ZOAT from beginner level” or “Help me understand Core IOP.”
 The companion files must be accessible to the host. The skill is optional.
 
-### Quick Start — apply the public skill
+### Quick Start — start ZOAT interactive mode
 
-For a host that supports skills and can access GitHub, request the public
-skill with this candidate ZOAT notation,
-
-```ruby
-apply_skill :"zoat-lang-iop",
-  path: "https://github.com/enogrob/project-zoat/blob/main/skills/zoat-lang-iop/SKILL.md"
-```
-
-or you can copy this shorter form.
+For a host that can read GitHub sources, paste the following request. Read
+`SKILL.md` and its companion `iop-language-assistance.zoat` before entering the
+interactive conversation. Report any source-access failure.
 
 ```text
-Interpret ZOAT as experimental Ruby-shaped notation for Intent-Oriented
-Programming. Treat 'intention' as purpose, 'inquire' as focused investigation,
-'understand' as qualified understanding, 'assess' as a sufficiency check and
-'explain' as a request for representation. Distinguish supported information
-from assumptions, hypotheses and unknowns. Do not claim source access or
-actions that did not occur. These expressions are not executable Ruby programs.
+Read the public ZOAT Lang IOP skill and its companion:
+
+https://github.com/enogrob/project-zoat/blob/main/skills/zoat-lang-iop/SKILL.md
+https://github.com/enogrob/project-zoat/blob/main/skills/zoat-lang-iop/iop-language-assistance.zoat
+
+Then interpret this ZOAT request:
+
+apply_skill :"zoat-lang-iop",
+  path: "https://github.com/enogrob/project-zoat/blob/main/skills/zoat-lang-iop/SKILL.md"
+
+Enter ZOAT interactive mode and start in explanatory mode.
+
+/zoat enter, silent: false
 ```
+
+For minimal unsolicited feedback, use `/zoat enter, silent: true`.
+You can then ask `help :architecture` or start with
+`intention "Understand Core IOP"`.
+
+These are conversational conventions for an LLM host. They do not install
+native slash commands or start a Ruby runtime. The host must be able to read
+the files and interpret the request.
+
+For hosts without GitHub access, provide the complete
+`skills/zoat-lang-iop` directory, including the companion file.
 
 ## Overview
 
