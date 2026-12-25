@@ -210,7 +210,9 @@ source :project_zoat,
 apply_skill :"zoat-holoflux",
   from: :project_zoat,
   path: "zoat-holoflux/SKILL.md"
+```
 
+```ruby
 intention "Understand how Rails routes an HTTP request"
 
 understand :request_routing
