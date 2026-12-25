@@ -16,6 +16,9 @@ end
 skill_entry do
   show "ZOAT Visual Mermaid", once: :explicit_application
   state :selected_profile
+  attribution "Crafted (c) 2026 by Zoatworks - **Turning Complexity into Understanding**"
+  show :attribution, once: :explicit_application
+  omit_duplicate :attribution, when: :zoat_interactive_banner_shown
   generate :diagram, only_when: :requested
 end
 
