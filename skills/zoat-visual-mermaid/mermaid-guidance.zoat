@@ -1,0 +1,1235 @@
+# ZOAT Mermaid visual guidance
+# Experimental, LLM-interpreted guidance. No renderer or execution is installed.
+
+intention "Create and review semantically faithful Mermaid diagrams"
+
+identity do
+  apply :zoat_visual_mermaid
+  require :conversational_profile
+  require :functional_emojis, for: :eligible_visible_labels
+  preserve :native_diagram_semantics, :accessibility, :exact_identifiers
+  allow_omission :explicit_user_request, :syntax, :exact_text, :accessibility
+  reject :silent_profile_fallback
+end
+
+visual_contract do
+  use :capsules, for: :ordinary_flowchart_concepts
+  use :native_notation, for: :other_diagram_families
+  use :color, for: :meaningful_semantic_roles
+  use :edges, for: :actual_relationships
+  use :subgraphs, when: :meaningful_boundaries
+  preserve :uncertainty, :evidence, :claim, :understanding
+  reject :decorative_nodes, :invented_relations
+end
+
+flowchart_geometry do
+  require :local_init_per_block
+  baseline theme: :base, font_size: "13px",
+    min_node_width: 0, wrapping_width: 200, padding: 8,
+    node_spacing: 36, rank_spacing: 44, curve: :basis
+  size :nodes, by: :content
+  reject :equalized_dimensions, :invisible_padding, :artificial_breaks
+  adapt :baseline, only_when: :verified_renderer_or_accessibility_need
+end
+
+rendering do
+  deliver :editable_mermaid_fence
+  export :static_artifact, only_when: :requested_or_required
+  inspect :source, :target_preview_when_available
+  compare :short_label, :long_label, :font_size, :wrapping, :geometry
+  report :not_evaluated, when: :preview_unavailable
+  reject :visual_pass_from_source_alone
+end
+
+reference_resolution do
+  resolve :legacy_markdown_paths, through: :embedded_snapshots
+  load_only :relevant_guidance
+  preserve :source_wording, :examples, :qualifications, :provenance
+end
+
+topic_guidance do
+  topic :conversational_profile do
+    prefer :concise_labels, :natural_geometry, :restrained_colors
+    preserve :truthful_relations, :functional_emojis
+  end
+  topic :conversational_color_profiles do
+    choose :colors, for: :readability_and_meaning
+    preserve :consistent_concept_identity
+  end
+  topic :color_profiles do
+    use :rich_pastel, for: :new_semantic_diagrams
+    retain :soft_pastel, for: :established_series
+    distinguish :context, :observation, :claim, :evidence, :hypothesis
+    distinguish :uncertainty, :contradiction, :understanding, :projection
+  end
+end
+
+# Original source wording and examples are retained below for traceability.
+# These snapshots are source material; the semantic guidance above is a candidate interpretation.
+
+# Original: SKILL.md | git blob 1a3829c66b9b7b83608264ac343c9df2a29d387f
+source_snapshot :skill_markdown, blob_sha: "1a3829c66b9b7b83608264ac343c9df2a29d387f", text: <<'ZOAT_MERMAID_SKILL_MARKDOWN'
+---
+name: zoat-visual-mermaid
+description: >
+  Canonical Mermaid visual standard for HOLOFLUX, COSMOS, IOP, FACTORIES,
+  blogs, ebooks, READMEs, architecture, epistemic runtimes, and technical
+  documentation across all Mermaid diagram types. Applies a Semantic + Epistemic
+  Visual Vocabulary wherever each diagram type supports it: shape encodes
+  structural type, color encodes semantic/epistemic status, emoji identifies the
+  concept, edges encode relation semantics, and grouping encodes context or
+  boundaries. Prefers natural Mermaid geometry and inline Mermaid blocks for Markdown
+  documentation; supports deterministic mmdc 12.0.0 rendering for explicit export
+  requirements or temporary visual validation.
+metadata:
+  color_profiles_revision: "1"
+  emoji_policy_revision: "3"
+---
+
+# Visual Zoat Mermaid
+
+## Visual profiles and output defaults
+
+**Required profile:** Every invocation of `zoat-visual-mermaid` uses `visual_profile: :conversational` with functional emojis in eligible visible concept labels. This applies when the call contains only `apply_skill`; no profile or emoji option is required. Do not silently switch profiles or omit eligible emojis. Apply the [conversational profile](references/conversational-profile.md) and its [palette options](references/conversational-color-profiles.md). Preserve semantic and epistemic fidelity. Explicit user requests for plain labels, or exact-text, syntax and accessibility constraints, override emoji insertion only for the affected labels.
+
+The required conversational profile prioritizes concise capsules, restrained readable colors, functional emojis, and natural geometry. In ordinary flowcharts its capsule convention takes precedence over semantic-profile node shape and grouping defaults; source-grounded edges and truthful domain meaning still prevail. Other diagram families keep their native notation. Use subgraphs for meaningful boundaries when they help explain the architecture. The conversational profile permits a single ungrouped context when grouping adds no information. See the architecture example in the conversational profile.
+
+**Delivery:** editable fenced `mermaid` blocks are the default Markdown source. For Jekyll publication, declare the separate `zoat-visual-blog` adapter to add `mermaid: true` and transform the opening `mermaid` fence into `mermaid!` only in publication output. This adaptation never changes the diagram body, shape, colors, labels or topology. The final target renderer must be checked independently.
+
+## Purpose
+
+Mermaid is a semantic visual language, not a box-sizing system.
+
+The primary goal is to make meaning visible while preserving natural Mermaid
+geometry.
+
+The canonical model is:
+
+```text
+SHAPE
+→ structural entity type
+
+COLOR
+→ semantic / epistemic status
+
+EMOJI
+→ concept identity
+
+EDGE
+→ relation type / epistemic force
+
+SUBGRAPH
+→ context / perspective / boundary
+```
+
+The diagram should remain understandable even when color or emoji is ignored.
+
+## Delivery format: Markdown blocks by default
+
+For Markdown documentation, READMEs, architecture notes, and conversational explanations, deliver diagrams directly in fenced `mermaid` blocks. The editable block is the maintained source and the primary reading experience; do not replace it with an image or a link to a separate diagram file.
+
+- Do not create SVG/PNG diagram files or duplicate `.mmd` files in the project merely because a renderer is available.
+- Export separate diagram artifacts only when the user requests them or an explicitly selected target requires them, such as a PDF or a publication pipeline without Mermaid support. Preserve editable Mermaid source when exporting.
+- Temporary rendering for syntax or visual validation is allowed. Keep validation artifacts in a temporary location; do not turn them into documentation deliverables or links unless requested.
+- For Jekyll, use the publishing adapter to convert the opening fence to `mermaid!` in publication output without changing the diagram body. A downstream Jekyll renderer may generate SVG internally; that does not change the authored Markdown delivery format.
+- Explicit user or project format requirements take precedence. Renderer availability alone never selects the delivery format.
+
+## Core principles
+
+1. **Semantics first.**
+2. **Natural geometry.**
+3. **Small, stable visual vocabulary.**
+4. **Consistent meanings across diagrams.**
+5. **No presentation hacks in Mermaid source.**
+6. **Renderer owns geometry; publication layer owns global presentation scale.**
+
+Do not redesign a graph merely to make all diagrams occupy the same canvas size.
+
+A diagram may naturally be wider, taller, or denser when its meaning requires it.
+
+## Scope and applicability
+
+These rules apply to **all Mermaid diagram types**, not only flowcharts. Apply the
+semantic intent through the notation and visual channels that the selected type
+actually provides. The vocabulary is shared; its syntax is not forced onto every
+diagram.
+
+Semantic fidelity is mandatory in every diagram: every native construct must
+retain the meaning of the domain being modeled. Epistemic integrity is mandatory
+whenever a diagram represents knowledge, sources, observations, claims, evidence,
+hypotheses, uncertainty, contradiction, validation, or accepted understanding.
+Do not impose epistemic categories on diagrams that model only chronology,
+structure, interaction, or quantitative data.
+
+For each diagram, use the applicable channels:
+
+- **Structure:** use native shapes, symbols, node kinds, stereotypes, or task/event
+  types to distinguish meaningful structural roles. Do not invent shape meanings
+  where the diagram type has no shape vocabulary.
+- **Color:** use the canonical semantic palette when styling is supported and
+  color helps distinguish semantic or epistemic status. Do not color every item
+  just to apply the palette; preserve data-series colors and type-specific color
+  meanings when those are the diagram's primary semantics.
+- **Identity:** add one functional emoji to each visible concept label whenever a
+  recommended symbol clearly identifies that concept and the target Mermaid
+  syntax supports it. This applies across diagram types, not only to flowchart
+  nodes or diagram roots. Keep repeated concepts on the same emoji. Do not add
+  emoji to relation syntax, exact data values, IDs, or identifiers; use a native
+  display label or alias when available to keep those exact strings unchanged.
+  Omit emoji only for the affected label when syntax does not support it, no
+  suitable symbol exists, exact text must remain untouched, or the emoji would
+  materially impair comprehension. Formal or dense diagram types are not by
+  themselves a reason to omit emoji. If an entire diagram has no eligible labels,
+  record the concrete reason in surrounding documentation or review notes.
+- **Relations:** use native arrows, links, dependencies, associations, containment,
+  ordering, or other connectors to express the relation actually modeled. Use
+  solid/dotted epistemic force only where the notation supports it and the relation
+  really is accepted vs uncertain; never reinterpret chronology, cardinality,
+  dependency, or message order as evidential strength.
+- **Boundaries:** use labeled `subgraph` boundaries for real flowchart scopes. The conversational profile permits an ungrouped flowchart when it has no useful boundary to show. For other
+  diagram types, use their native grouping mechanism wherever the modeled context,
+  actor, layer, phase, namespace, or responsibility boundary is supported. Preserve
+  the actual domain meaning; do not force flowchart syntax into another notation.
+
+If a visual channel is unavailable, ambiguous, or misleading for a diagram type,
+leave it unused and preserve meaning in labels, structure, or a legend. Do not
+convert a diagram to a flowchart solely to gain access to shapes or styling.
+
+### Guidance by diagram family
+
+These are semantic mappings, not mandatory syntax templates. Mermaid capabilities
+vary by diagram type and version; use only syntax supported by the target renderer.
+
+- **Flowcharts:** map node shapes to structural roles and edge styles to relation
+  semantics. Use labeled `subgraph` boundaries for real contexts, phases, layers,
+  actors or responsibilities. Follow the selected profile's grouping policy.
+- **Sequence diagrams:** treat participants as actors or systems, messages as
+  interactions, and `activate`/`deactivate` as execution state. Use participant
+  boxes for actual actor or context groupings. Do not use arrow style to imply
+  evidence strength unless that is genuinely what the message represents.
+- **Class diagrams:** use classes, interfaces, stereotypes, associations, and
+  multiplicities for their structural meanings. Put functional emoji in visible
+  class/interface labels or stereotypes when supported, but preserve class IDs,
+  member names, and signatures exactly. Apply semantic color to classes only when
+  status is relevant; do not confuse class kind or relationship type with
+  epistemic status.
+- **ER diagrams:** preserve entity, attribute, relationship, and cardinality
+  semantics. Keep provenance, evidence, claims, and understanding distinct in
+  names or annotations when relevant; do not substitute colors for cardinality.
+- **State diagrams:** distinguish states from transitions and use initial/final,
+  choice, fork, or join pseudostates only when the modeled control flow requires
+  them. Add functional emoji to eligible visible state labels (for example,
+  validation or accepted completion), without changing state IDs or transition
+  syntax. A choice or validation state may use uncertainty styling when it
+  represents a genuinely unresolved gate.
+- **Mind maps:** treat hierarchy as decomposition or association as intended by
+  the content, not automatically as causality or evidence. Style major branches by
+  semantic category only when the categories are meaningful and consistent.
+- **Gantt, timeline, and journey diagrams:** preserve task, milestone, date,
+  sequence, actor, stage, and score meanings. Distinguish status with color only
+  when status is present in the source information; do not imply epistemic status
+  through schedule or journey position.
+- **Git graphs:** commits, branches, merges, and tags represent repository history.
+  Keep branch/merge structure truthful; apply semantic styling only where it adds
+  a separate, clear status dimension.
+- **Requirement diagrams:** retain requirement types, IDs, verification status,
+  and trace relationships. A requirement is not evidence of its own satisfaction.
+- **Architecture, C4, block, packet, and similar structural diagrams:** use native
+  components, actors, boundaries, layers, and connectors for the entities and
+  relationships they represent. Group only real system or responsibility
+  boundaries.
+- **Data-focused diagrams** such as pie, XY chart, quadrant, Sankey, and similar
+  plots: prioritize accurate values, units, labels, axes, categories, and legends.
+  Add a functional emoji to eligible category or series display labels when
+  supported, but never alter numeric values, units, IDs, or exact source labels.
+  Use color for data categories or series as appropriate; do not force node shapes
+  or epistemic relations into a notation that does not support them.
+
+The list is illustrative, not exhaustive. Apply the same reasoning to newer or
+specialized Mermaid diagram types.
+
+## Composition guidance
+
+Prefer:
+
+- `flowchart TD` for conceptual and epistemic diagrams;
+- one obvious reading direction;
+- concise labels;
+- meaningful convergence;
+- 0–2 lateral supporting branches per level when possible;
+- rich semantic pastels by default; retain the soft profile when selected;
+- consistent functional emoji coverage for eligible concept labels;
+- labeled subgraphs for real context, layer, boundary, perspective,
+  phase or actor grouping in flowcharts, following the selected profile.
+
+`LR` is allowed when the semantics are genuinely horizontal or when it materially
+improves readability.
+
+The former diagram from **"12. From DSL to Mermaid"** remains a useful example of
+clear semantic composition, but it is **not** a mandatory size, topology, node-count,
+or footprint target.
+
+## Semantic + Epistemic Visual Vocabulary
+
+### Shape = structural type
+
+Use a small shape vocabulary.
+
+| Structural role | Preferred Mermaid form | Typical concepts |
+|---|---|---|
+| orientation / state / synthesis / result | rounded `([text])` | Intent, Observation, Understanding, Result |
+| process / assertion / transformation | rectangle `[text]` | Action, Claim, Evidence, Projection |
+| unresolved state / question / tension | rounded `([text])` | Unknown, Open question, Contradiction; use uncertainty or contradiction color |
+| branching decision / gate | diamond `{text}` | Decision or validation with explicitly labeled alternative outcomes |
+| source / store / corpus | cylinder `[(text)]` | Source, Reference, Dataset, Knowledge Store |
+| context / layer / perspective / actor boundary | `subgraph` | Context, Perspective, Runtime Layer, Responsibility |
+
+Do **not** assign one unique shape to every concept.
+
+Reuse the same shape whenever the structural category is the same.
+
+### Color = semantic or epistemic status
+
+Default **rich pastel** profile (color-profile revision 1). It uses clearer hue
+separation and stronger borders while retaining pale fills and the existing role
+meanings. The original palette remains available as **soft pastel**.
+
+```text
+classDef context fill:#D6EAF8,stroke:#496F91,color:#3E342C,stroke-width:2px;
+classDef observation fill:#CDEEE4,stroke:#317C6B,color:#3E342C,stroke-width:2px;
+classDef claim fill:#FFE6A3,stroke:#936600,color:#3E342C,stroke-width:2px;
+classDef evidence fill:#E3D1F2,stroke:#8050A1,color:#3E342C,stroke-width:2px;
+classDef hypothesis fill:#FFD9B3,stroke:#A96023,color:#3E342C,stroke-width:2px;
+classDef uncertainty fill:#F6CBD8,stroke:#9D4968,color:#3E342C,stroke-width:2px;
+classDef contradiction fill:#F5C6BD,stroke:#A84B3D,color:#3E342C,stroke-width:2px;
+classDef understanding fill:#DDEDC0,stroke:#607C2E,color:#3E342C,stroke-width:2px;
+classDef projection fill:#E6E9ED,stroke:#657180,color:#3E342C,stroke-width:2px;
+classDef orchestration fill:#D5D8F6,stroke:#6267A5,color:#3E342C,stroke-width:2px;
+```
+
+Recommended meanings:
+
+- `context` — source, framing, provenance, environment;
+- `observation` — observed or reported state;
+- `claim` — assertion requiring support;
+- `evidence` — support, measurement, corroboration;
+- `hypothesis` — provisional explanation or mechanism;
+- `uncertainty` — unresolved, incomplete, unknown;
+- `contradiction` — conflict or incompatible support;
+- `understanding` — synthesized accepted understanding;
+- `projection` — explicit representation or action derived from understanding;
+- `orchestration` — coordination, capability, system-level control.
+
+Color must communicate role, not decoration.
+
+Choose one profile consistently for related diagrams: **rich** for new work by
+default, **soft** when explicitly requested or when preserving an established
+soft-styled series. Do not recolor existing diagrams solely because the default
+changed. Profiles retain the same roles; do not alternate hues within a role for
+variety or introduce unsupported statuses to use more colors.
+
+Classify actual content before styling. Evidence, observations, hypotheses and
+coordination should not all default to context blue or projection gray when
+their distinct roles are present. A diagram with few genuine roles can still
+have few colors. Preserve categorical data colors and native diagram semantics.
+
+Use quiet neutral group backgrounds so role colors remain legible. Check text,
+outlines, connectors and labels in the actual light/dark viewer; pale node fills
+still need explicit dark node text on a dark page.
+
+Use one semantic role palette across light and dark viewers; do not recolor roles
+just to match the host theme. When the target theme is known, tune only the
+renderer-supported canvas and inherited theme variables (such as background,
+general text, default edges, edge-label backgrounds and group surfaces), while
+keeping each role's explicit node fill, outline and text together. Mermaid source
+does not reliably detect the host's active theme, so do not claim one block will
+automatically adapt to every light/dark renderer. Use host-driven theming only
+when the target renderer documents it; otherwise validate the selected
+configuration in each required target theme and state any limitation. For the
+exact rich/soft palettes, light/dark theme-variable starting points and contrast
+checks, read
+[Color profiles](references/color-profiles.md) when selecting, adapting or
+reviewing diagram color. Diagram-specific styling limitations remain explicit.
+
+### Emoji = concept identity
+
+Recommended vocabulary (functional identities, not decoration):
+
+**Project identities**
+- 🟢 ZOAT Lang / declarative language
+- 🔴 HOLOFLUX / semantic integration
+- 🌀 Cosmic Cycles / optional movement guidance (distinct from the COSMOS knowledge system; do not combine the names)
+- 🎯 IOP / Intent-Oriented Programming (use when naming the paradigm; do not replace other specific node identities)
+
+**Language and semantic concepts**
+- 📚 Source
+- 🔖 Reference
+- 🌐 Context / Scope
+- 🎯 Intention
+- 🧭 Orientation
+- 👁️ Observation
+- 🔎 Inquiry
+- 📥 Implicate / Enfolding (inward integration of understanding)
+- 🔬 Evidence
+- 🧠 Understanding
+- 💡 Insight
+- 🔗 Relation / Connection
+- 💬 Claim
+- 💭 Hypothesis
+- 🧩 Structure
+- ⚡ Realization / Transformation (turning understanding into concrete change)
+- 📤 Explicate / Unfolding (outward expression of understanding)
+- 📐 Projection / Explicit Form
+- 📄 Artifact
+- ⚖️ Judgment
+- ❓ Unknown / Question
+
+**Actions, continuity, and outcomes**
+- ▶️ Action
+- ⚙️ Capability / Tool
+- 🧪 Experiment
+- 💾 Checkpoint / Preserved State
+- 🔄 Continuity / Revision
+- 📦 Package / Delivery
+- 📌 Declared
+- ⛔ Contradiction
+- ⚠️ Warning / Limitation
+- ❌ Failed
+- ✅ Accepted Result / Verified
+
+**Reusable-order identities (experimental; keep identical in Mermaid and visual text)**
+- 🌱 Implicated Order / Minimal Coherent Whole (MCW) — reusable contextual seed; not a source file, produced solution, or proof of persistence
+- 🗺️ Minimal Sufficient Understanding (MSU) — selected relationships sufficient for the current intention; not the whole seed
+- 📝 Intention-bearing Order / bounded IOP order — asks for inquiry and realization; do not replace 🟢 ZOAT Lang identity
+- 🌿 Explanatory Potential / Explication Subject — topic rooted in an implicated relation, **not** a completed output
+- 📖 Explanation / Learning Material — a requested or observed explanation (qualify as declared vs verified separately)
+- 💻 Code / Software Solution — a requested or observed code outcome (do not mark as verified without tests)
+- ❔ Quiz / Assessment — generated or requested assessment, distinct from ❓ Unknown / Question
+- 🧬 Relational Identity — continuity of constitutive relations, not a URI or brand symbol
+- 🧷 Grounded Dependency / Traceability — a subject or output linked back to its essential relation and source
+- 🌱 → 🌿 is a *potential unfolding* relation; draw a solid result edge only after the particular output exists. In Mermaid use a dashed, labeled relation for unperformed potential.
+
+**Existing identities remain canonical:** 📥 Implicate, 📤 Explicate, 🌐 Context, 🔗 Relation, 🔖 Reference, 📚 Source, 🧠 Understanding, 📄 Artifact, 🧪 Experiment, 💾 Checkpoint, 🔄 Continuity and ✅ Verified are unchanged. An `implicated_order` may use 🌱 as its *concept label* while an ordinary `order` uses 📝. Do not put emoji inside exact DSL identifiers, Ruby fences, URLs, or source code. The emojis are editorial mapping conventions, not language keywords, statuses, or COSMOS arcana renumbering.
+
+**Semantic rule:** Implicate and Explicate identify complementary semantic movements, not merely data compression/decompression or synonyms of Inquiry and Realization. Project identity emoji identify projects or paradigms; concept emoji identify language/epistemic concepts; status emoji identify observed or verified states. Do not use ✅ for a merely declared action, an unreviewed artifact, or an unverified checkpoint. A projection is not automatically a produced artifact; a checkpoint is not an accepted result. Preserve explicit user choices and exact identifiers.
+
+Use at most one functional emoji per visible concept label unless there is a strong
+semantic reason to do otherwise. Apply one wherever a recommended symbol clearly
+fits and the diagram syntax permits it; do not limit emoji to roots or major nodes.
+Keep the same concept on the same emoji throughout a diagram and document. These identities apply to both the semantic and conversational (formerly `zoat-visual-chatgpt`) profiles unless overridden by an explicit user request.
+
+Functional emoji are required for eligible labels. Record the specific reason for any omission.
+An explicit user instruction to omit them takes precedence. Do not infer that
+preference from a technical topic, professional tone, plain Markdown, or an
+emoji-free source. Never claim that the reader requested omission unless that
+instruction is actually present in the task context. Otherwise, omit only the
+specific labels affected by the concrete syntax, exact-text, symbol-availability
+or comprehension constraints below; do not generalize a local exception to the
+whole diagram.
+
+Never change an identifier, exact label, command, requirement ID, or data value to
+insert emoji. Prefer a syntax-supported display alias or label. If none exists, or
+if no symbol clearly fits, omit emoji only from that item. Do not use diagram
+density or formality as blanket exemptions; omit an emoji only when it would
+materially reduce comprehension. Reviewers should be able to identify eligible
+labels and the concrete reason for any diagram-wide omission.
+
+### Edge = relation semantics
+
+Primary accepted structural, operational, or semantic relation:
+
+```text
+-->
+```
+
+Hypothesis, uncertainty, weak association, unresolved relation, or relation under inquiry:
+
+```text
+-.->
+```
+
+In Mermaid source, use:
+
+```text
+-. label .->
+```
+
+Use short edge labels such as:
+
+- `supports`
+- `derived from`
+- `observes`
+- `qualifies`
+- `unresolved`
+- `inquiry`
+- `projects`
+- `revises`
+
+Use feedback loops for revision, re-evaluation, inquiry, learning, or recurrence.
+
+Do not visually imply evidential strength unless the content actually establishes it.
+
+### Subgraph = context / perspective / boundary
+
+**Semantic profile:** every authored or revised flowchart must use at
+least one explicitly labeled `subgraph` representing an actual modeled scope.
+**Conversational profile:** use labeled subgraphs when they clarify real
+boundaries. An ungrouped diagram is appropriate for a single simple context.
+Group nodes by meaningful boundaries, not merely to satisfy syntax. A diagram
+with one real context may use that context as its single boundary; diagrams with
+multiple phases or responsibilities must expose those distinctions.
+
+Use subgraphs to make these boundaries explicit:
+
+- context;
+- perspective;
+- runtime layer;
+- environment;
+- responsibility;
+- actor boundary;
+- phase.
+
+Do not use subgraphs as decorative containers, create one arbitrary box per node,
+or add dummy nodes to manufacture groups. Keep shared responsibilities in one
+shared subgraph instead of duplicating them under each caller or movement. Preserve
+all cross-boundary relations, correction paths and feedback loops. Label boundaries
+with their domain meaning rather than generic names such as "Group 1".
+
+For non-flowchart diagrams, use native equivalents (such as participant boxes,
+namespaces or composite states) when they express a real supported boundary. If
+the notation has no applicable grouping construct, explain that limitation near
+the diagram; do not convert its type solely to gain subgraphs.
+
+A semantic-profile flowchart without meaningful labeled subgraphs fails the review gate. This is
+a grouping requirement, not a requirement for yellow backgrounds; node colors
+retain their semantic roles and boundary styling must not imply an unsupported
+epistemic status.
+
+## Epistemic integrity
+
+Whenever any part of a diagram models knowledge, preserve these distinctions in
+the relevant nodes, labels, and relationships:
+
+```text
+Citation ≠ Source
+Source ≠ Evidence
+Evidence ≠ Claim
+Claim ≠ Understanding
+Operational success ≠ Epistemic acceptance
+Retrieval ≠ Semantic extraction
+Generated citation span ≠ Source passage
+```
+
+Additional rules:
+
+- a source is not evidence merely because it contains a supporting statement;
+- evidence supports or challenges claims but is not itself the claim;
+- a claim does not become understanding because it is repeated;
+- an unknown is not an error;
+- a contradiction is not automatically falsification;
+- successful tool execution is not epistemic validation;
+- retrieval success does not imply semantic correctness.
+
+## Canonical example
+
+```mermaid
+flowchart TD
+    subgraph INPUT["📚 Sources and observations"]
+        S[(📚 Source)]:::context
+        O([👁️ Observation]):::observation
+    end
+    subgraph INQUIRY["🔎 Claims, evidence and inquiry"]
+        C[💬 Claim]:::claim
+        E[🔬 Evidence]:::evidence
+        U([❓ Unknown]):::uncertainty
+        V[🧪 Experiment]:::evidence
+    end
+    subgraph OUTCOME["🧠 Understanding and projection"]
+        X([🧠 Understanding]):::understanding
+        P[📐 Projection]:::projection
+    end
+    S --> O
+    O --> C
+    O --> E
+    C -. unresolved .-> U
+    E --> V
+    U -. inquiry .-> V
+    V --> X
+    X --> P
+
+    classDef context fill:#D6EAF8,stroke:#496F91,color:#3E342C,stroke-width:2px;
+    classDef observation fill:#CDEEE4,stroke:#317C6B,color:#3E342C,stroke-width:2px;
+    classDef claim fill:#FFE6A3,stroke:#936600,color:#3E342C,stroke-width:2px;
+    classDef evidence fill:#E3D1F2,stroke:#8050A1,color:#3E342C,stroke-width:2px;
+    classDef uncertainty fill:#F6CBD8,stroke:#9D4968,color:#3E342C,stroke-width:2px;
+    classDef understanding fill:#DDEDC0,stroke:#607C2E,color:#3E342C,stroke-width:2px;
+    classDef projection fill:#E6E9ED,stroke:#657180,color:#3E342C,stroke-width:2px;
+```
+
+This example is a semantic reference, not a required topology or footprint.
+
+## Refactor mode
+
+When applying this skill to an existing diagram:
+
+1. read the surrounding content;
+2. identify the Mermaid diagram type and what it is meant to communicate;
+3. identify entity types, relation types, native type-specific semantics, and
+  whether the diagram represents epistemic concepts;
+4. preserve domain semantics, not accidental topology or styling;
+5. when epistemic concepts are present, keep sources, observations, claims,
+  evidence, uncertainty, contradiction, and accepted understanding distinct;
+6. map structural roles to native shapes or symbols where supported;
+7. apply semantic colors only where useful and supported;
+8. add a functional emoji to every eligible visible concept label, preserving
+  exact identifiers and values through native display labels where supported;
+  record any diagram-wide omission with its concrete syntax or comprehension
+  reason;
+9. encode accepted vs uncertain relations only through a supported, truthful
+   relation convention;
+10. apply the selected profile's grouping policy to real flowchart boundaries; for other
+    diagram types apply supported native grouping and explain concrete limitations;
+11. preserve domain-specific meanings such as ordering, cardinality, dates, and
+  data values;
+12. render and inspect the result with the target Mermaid renderer when available.
+
+Rebuild only when semantic clarity, reading order, or visual coherence requires it.
+
+Do **not** reconstruct merely to match another diagram's size.
+
+## Sizing and rendering
+
+## Mandatory conversational geometry verification
+
+The conversational profile is enforced on every authored or revised Mermaid flowchart, including calls that only use `apply_skill`. A profile declaration alone does not satisfy this rule.
+
+1. Emit a local Mermaid init directive in each flowchart. Start with the following renderer-compatible baseline when no target-specific configuration has been verified.
+
+```text
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8,"nodeSpacing":36,"rankSpacing":44,"curve":"basis"}}}%%
+```
+
+2. Use capsule nodes (`ID(["Label"])`) for ordinary flowchart concepts. Keep labels concise and use functional emojis for eligible labels. Let nodes size to their content. Do not force equal widths or heights, add invisible padding, or insert artificial line breaks.
+3. Keep `wrappingWidth` a soft text-wrap threshold, not a fixed node width. The outer width can exceed it. Adjust typography relative to the surrounding document; 13px is the baseline for approximately 16px Markdown prose.
+4. Review every Mermaid block for the required source settings, readable labels, semantic relationships and consistent colors. Use native notation for non-flowchart diagram types and only settings supported by that type.
+5. Inspect the target rendering when available. Compare a short and a long label, font size, wrapping, and node geometry. Record settings the renderer ignores or strips. Adjust the host configuration where supported. Never claim a visual pass from source inspection alone.
+6. If the target cannot be rendered, mark visual verification `not_evaluated` and state why. The source review remains required. If a renderer cannot honor the baseline, disclose the limitation and record any supported replacement.
+
+### Source-level rule
+
+Content-sized geometry is required. A diagram must not normalize nodes to a common size. The baseline controls wrapping, padding and typography where supported; it does not guarantee pixel dimensions in GitHub or other renderers. Configure each fenced block independently. A directive in one block does not apply to another.
+
+Avoid:
+
+- `minNodeWidth`, `padding`, or `wrappingWidth` chosen only to force equal
+  node dimensions or match a canvas footprint;
+- invisible padding;
+- artificial spaces;
+- artificial `<br/>` only to equalize boxes;
+- per-diagram pixel width rules;
+- adding or removing semantic nodes merely to fill space.
+
+Example of a **conditional** Mermaid init configuration for a renderer that
+supports these options (validate before adopting; unsupported settings must not
+be relied upon):
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "13px"}, "flowchart": {"wrappingWidth": 200, "minNodeWidth": 0, "padding": 8}}}%%
+flowchart LR
+    A(["📥 Implicate"] --> B(["🧠 Understanding grows with context"])
+    B --> C(["📤 Explicate"])
+```
+
+Do not use forced line breaks or CSS fixed widths to mimic this behavior.
+If a host strips Mermaid init directives, enforce the desired typography and
+wrapping in that host's diagram configuration when available, without claiming
+that Markdown source alone can control it.
+
+### Natural geometry
+
+Let Mermaid determine the natural geometry of:
+
+- node shapes;
+- label width;
+- edge routing;
+- branch spacing;
+- graph bounds.
+
+Different shapes are expected to have different natural dimensions.
+
+That difference is semantic and intentional.
+
+### Deterministic rendering
+
+When temporary visual validation is useful, or an explicitly requested export/publication target requires static rendering, prefer:
+
+```text
+@mermaid-js/mermaid-cli@12.0.0
+```
+
+Static rendering pipeline for those cases (not the default Markdown deliverable):
+
+```text
+Mermaid source
+→ mmdc 12.0.0
+→ static SVG
+→ preserve viewBox and internal geometry
+→ optional single global display scale
+→ responsive presentation
+```
+
+The publishing layer may reduce or enlarge the whole SVG uniformly.
+
+It must not independently resize nodes or normalize individual diagrams with different
+fixed CSS widths.
+
+Responsive presentation may use:
+
+```css
+max-width: 100%;
+height: auto;
+```
+
+For environments such as GitHub or VS Code that render Mermaid directly, keep the
+same semantic source and allow the host renderer to present it naturally.
+
+## Required flowchart layout baseline
+
+Use `flowchart TD` unless a horizontal relation materially improves reading. Include the local init directive in the mandatory geometry section. The baseline uses 13px text, minimum node width 0, a 200px soft wrap threshold, padding 8, node spacing 36 and rank spacing 44. Adapt only for a verified renderer or accessibility need and record the reason. Node sizes follow their labels.
+
+Increase spacing before reducing typography.
+
+Split a diagram when the semantic load becomes excessive.
+
+Do not add nodes merely to reach a target node count.
+
+## Compact labels and decision diamonds
+
+Use a short concept label in each node, usually 2–5 words; retain a number or
+qualifier when needed to distinguish its role. Put definitions, caveats, examples
+and secondary explanations in surrounding prose or a nearby table. Keep edge
+labels short as well. Preserve exact names where shortening would change meaning.
+
+Use rounded nodes for open questions, unknowns and tensions that describe a
+state rather than branch the flow. Keep their uncertainty or contradiction color;
+shape describes structural role, not certainty. A question alone does not require
+a diamond.
+
+Reserve diamonds for genuine decisions or gates with explicit alternative paths.
+Use a short question and label the outgoing alternatives (for example, supported /
+revise). If no alternatives are modeled, prefer a rounded state or a process
+rectangle, according to its actual role.
+
+Before reducing font size or adding sizing controls, shorten labels and move
+explanation outside nodes. Split a diagram only when it combines distinct questions
+or boundaries that are clearer separately. Keep each resulting diagram meaningful
+on its own and preserve shared concepts and return relationships. Do not split a
+small coherent diagram merely to meet a node-count or canvas-size target.
+
+## Shape consistency
+
+Variation is encouraged when it carries meaning.
+
+The rule is:
+
+```text
+same structural meaning
+→ same shape
+
+different structural meaning
+→ shape may differ
+```
+
+Do not vary shapes for decoration.
+
+## Document-wide consistency
+
+Across one document or product family, ensure:
+
+- the same concepts use the same semantic colors;
+- the same structural roles use the same shapes;
+- emojis retain their meanings;
+- solid and dotted edges retain their meanings;
+- labels stay concise;
+- subgraphs represent the same kinds of boundaries;
+- terminology remains consistent.
+
+Consistency means **semantic consistency**, not identical diagram dimensions.
+
+## Avoid
+
+- arbitrary shape variation;
+- decorative colors;
+- decorative emojis;
+- hub-and-spoke layouts with many equal branches unless the domain actually is hub-and-spoke;
+- automatic `LR` for every graph;
+- missing required flowchart subgraphs, decorative containers, or unnecessary nesting;
+- long prose inside nodes;
+- forced equal pixel heights;
+- wrapper growth to compensate for graph design;
+- rebuilding a graph only to imitate a golden footprint;
+- hiding uncertainty behind solid arrows;
+- visually collapsing Source, Evidence, Claim, and Understanding.
+
+## Authoring syntax
+
+Use the Mermaid fence required by the current environment.
+
+For ordinary Markdown / GitHub / VS Code:
+
+````markdown
+```mermaid
+...
+```
+````
+
+For Jekyll repositories that explicitly require `mermaid!`, use:
+
+````markdown
+```mermaid!
+...
+```
+````
+
+Fence conversion is a publishing concern. Do not modify diagram semantics during
+that conversion.
+
+## Quality gate
+
+Reject a result that silently uses a different profile or omits eligible functional emojis. Review the actual Mermaid source for conversational capsules, concise labels, meaningful relationships and consistent visual identity. If rendering is unavailable, report that visual inspection remains unverified.
+
+Before accepting a diagram, verify:
+
+- Is the semantic purpose clear?
+- Are the rules adapted to this diagram type instead of imposed literally?
+- Does every native construct preserve the modeled domain's meaning?
+- If epistemic concepts are present, are their roles and relationships kept
+  distinct without overstating support or acceptance?
+- Is operational success kept separate from epistemic validation or acceptance?
+- Does every eligible visible concept label have a consistent functional emoji?
+- If emoji were omitted for a reader preference, is that preference explicitly
+  present in the user instructions rather than inferred or invented?
+- Are any emoji omissions limited to specific syntax, exact-text, missing-symbol,
+  or comprehension constraints, with a concrete reason for diagram-wide omission?
+- Does each shape encode a structural role?
+- Does each color encode semantic or epistemic status?
+- Is the selected rich/soft profile consistent, with quiet boundaries and readable text, edges and labels in the intended light/dark viewer?
+- Are emojis functional rather than decorative?
+- Do edge styles reflect actual relation semantics?
+- Are native meanings such as chronology, cardinality, dependencies, scores, or
+  data values preserved?
+- Are Source, Observation, Claim, Evidence, Unknown, Contradiction, and Understanding kept distinct?
+- Are labels concise, with explanatory detail outside nodes?
+- Are diamonds limited to decisions with labeled alternative paths, and open
+  questions represented as states without implying acceptance?
+- Does the flowchart follow the selected profile's grouping policy? Semantic
+  flowcharts require meaningful labeled subgraphs. Conversational flowcharts use
+  them when they clarify real boundaries.
+- Are shared responsibilities grouped once, with cross-boundary relations and
+  correction/feedback paths preserved?
+- For other diagram types, is native grouping applied where appropriate, with any
+  concrete notation limitation explained?
+- Are subgraphs meaningful rather than decorative or arbitrary?
+- Did the author avoid sizing hacks?
+- Is natural geometry preserved?
+- For Markdown delivery, is the diagram embedded as a fenced Mermaid block without unsolicited image files or duplicate sources?
+- If static rendering is required or used temporarily for validation, is the SVG viewBox preserved?
+- If scaling is needed, is it applied uniformly to the whole SVG?
+- Does the diagram remain understandable without relying solely on color?
+
+## Guiding principles
+
+> Preserve semantic meaning, not existing topology.
+
+> Shape expresses what kind of thing it is.
+
+> Color expresses what epistemic or semantic status it has.
+
+> Emoji identifies the concept.
+
+> Edge style expresses the nature of the relation.
+
+> Let the renderer preserve natural geometry.
+
+> Consistency is semantic consistency, not identical footprint.
+ZOAT_MERMAID_SKILL_MARKDOWN
+
+# Original: references/conversational-profile.md | git blob fd3761eb93b2ac20eb3365cec4a67fa28d53a610
+source_snapshot :conversational_profile, blob_sha: "fd3761eb93b2ac20eb3365cec4a67fa28d53a610", text: <<'ZOAT_MERMAID_CONVERSATIONAL_PROFILE'
+
+# Conversational Mermaid profile — default (migrated from zoat-visual-chatgpt)
+
+This is the default profile of `zoat-visual-mermaid` when no `visual_profile` is specified. Include a functional emoji in each eligible visible concept label when syntax and reader preferences allow it; preserve stable identities, semantic fidelity and accessible labels.
+
+Reproduce the conversational diagram style the user values in chat: clear,
+compact and easy to follow. This is a user-defined convention, not an official
+or invariant GPT style. User-approved chat examples are the concrete reference;
+follow their useful visual characteristics without copying accidental topology.
+
+## Explain one thing clearly
+
+Choose the relationships that answer the reader's question. Prefer short concept
+labels, usually 2–5 words, and concise relation verbs. Keep definitions, caveats
+and detail in surrounding prose. Use TD for a natural conceptual reading, or LR
+when the relationships read better horizontally.
+
+Keep a small coherent diagram together. Split only when distinct questions would
+be clearer separately; preserve essential dependencies and feedback paths. Do not
+expand a simple explanation into a full architecture or epistemic taxonomy.
+
+## Mandatory conversational geometry verification
+
+When `visual_profile: :conversational` is applied to an existing Markdown document, **inspect and revise every Mermaid block**; declaring a profile or using capsule shapes alone is not evidence that the rendered diagram changed. This is a source-plus-render verification requirement, not an optional styling suggestion.
+
+For each flowchart, check and record:
+1. Short and long labels can have **different natural node widths**. Do not normalize widths or heights.
+2. Nodes grow with text up to an approximately **200px soft label-wrapping threshold**, after which longer labels wrap. Outer node width can exceed 200px because of padding and shape geometry.
+3. Text should be **slightly smaller than surrounding Markdown prose** (reference: 13px for ~16px Markdown body).
+4. Prefer natural geometry first; where the preview is incorrect, try a **per-diagram, renderer-supported** `theme: base`, `themeVariables.fontSize: 13px`, `flowchart.minNodeWidth: 0`, `flowchart.wrappingWidth: 200`, and modest `flowchart.padding: 8`. Treat these as candidates, not universal guarantees.
+5. Check the real target renderer: compare at least one short label and one long label in the rendered output, verify line wrapping and relative font size, and report any option ignored or stripped. If the target does not honor the needed controls, disclose that limitation and adjust host-level configuration where supported. Do not claim a visual pass from source inspection alone.
+
+Preserve semantics, IDs, labels, topology and supported diagram-specific notation while adapting presentation. Avoid artificial `<br/>`, fixed node widths, invisible spacing, or changes made solely to equalize nodes. A Mermaid init directive is scoped to its own fenced block; repeat it for each affected diagram when needed.
+
+## Use a consistent conversational shape
+
+Use capsules for ordinary flowchart concepts: `ID(["Label"])`. Their ends are
+fully rounded; plain rectangles and subtly rounded boxes do not match this
+convention. Express decisions through concise labels and labeled outgoing
+alternatives rather than switching flowchart shapes.
+
+Let labels and the renderer determine dimensions: nodes should grow naturally
+with their labels until a soft wrapping threshold of about 200px, then wrap.
+Use ~13px diagram text for surrounding ~16px Markdown body text. This is a
+readability proportion, not an unconditional forced font size. Different nodes
+must not be normalized to the same width or height. Avoid excessive padding,
+forced equal sizes, dummy nodes and line breaks added only for appearance. Preserve native
+notation in sequence, state, class, ER and other diagram types rather than
+converting everything into a flowchart.
+
+Markdown renderers can impose their own minimum node width, inner padding and
+label-wrapping threshold, which may differ from chat. When an observed preview
+makes short capsules look too wide or long labels wrap into unnecessarily tall
+nodes, inspect the target renderer and tune local flowchart `minNodeWidth`,
+`padding`, or `wrappingWidth` when supported. Use these settings to reduce
+renderer-added whitespace or prevent awkward wrapping, not to force equal node
+sizes. Keep `minNodeWidth` low (including `0` when supported) so each node can
+retain a natural width based on its label; `wrappingWidth` is a line-wrap threshold,
+not a fixed width for every node. Aim for `wrappingWidth: 200` and
+`minNodeWidth: 0` when supported, and compact `padding` (e.g. 8) only when needed.
+If node text looks too large next to the Markdown prose, adjust
+`themeVariables.fontSize` to approximately `13px` under Mermaid's `base` theme only when
+the target renderer supports it. Recheck the actual Markdown preview after each
+change and keep only settings that visibly improve it.
+
+Each fenced Mermaid diagram is configured independently: repeat the verified init settings in every affected block. A block's renderer configuration does not carry over to another block.
+
+When `visual_profile: :conversational` is explicitly selected, this profile governs ordinary flowchart shapes while the parent Mermaid skill preserves semantic fidelity. Preserve truthful domain relations and any
+explicit project requirements.
+
+## Use color and emoji lightly
+
+Choose a small set of gentle colors that makes the explanation easier to follow.
+Keep repeated concepts consistent and use readable text and restrained borders.
+Do not enforce a fixed color-to-concept taxonomy, a minimum color count or a
+unique color per node. Preserve an established palette unless restyling is asked
+for. For a starting palette, read [Color options](conversational-color-profiles.md)
+only when useful.
+
+Add a consistent functional emoji to each **eligible** visible concept label, for example 📚 context,
+🧭 intention, 🧠 understanding, ⚙️ process or 📄 artifact. Omit it only where the
+user requests plain labels, Mermaid syntax does not permit an emoji, exact text
+must remain unchanged, no clear concept symbol fits, or accessibility would be
+impaired. Preserve exact identifiers, data and labels; avoid clutter. Labels
+and relations must remain intelligible without color or emoji.
+
+Use labeled subgraphs when they clarify actual contexts or responsibilities.
+A simple diagram may need none. Keep boundaries quiet; a pale yellow frame is
+available when it suits the explanation, but is not mandatory. Do not manufacture
+groups or add a different background to each group merely for variety.
+
+## Preserve meaning
+
+Use arrows for the relations actually described. Label alternatives and feedback
+when relevant. Use dotted links for provisional relationships only when that
+meaning is present; do not imply evidence strength through ordinary chronology
+or dependencies. A source is not automatically evidence, a generated artifact
+is not verification, and an open question is not an error.
+
+The parent `zoat-visual-mermaid` remains the canonical entry point. Do not impose the rigorous semantic/epistemic taxonomy on a short conversational explanation unless requested.
+
+## Deliver and check
+
+Deliver editable fenced `mermaid` blocks inline in chat or Markdown. Export
+images or separate diagram files only when requested or required by the target.
+Prefer natural Mermaid layout with little or no explicit configuration. Adjust
+spacing only to solve an observed readability problem, not to normalize diagrams.
+
+Check that labels are concise, relations are faithful, and styling helps rather
+than competes with the explanation. Render temporarily when useful and tools are
+available; report only checks actually performed. Keep validation files outside
+the project.
+
+## Example
+
+```mermaid
+flowchart TD
+    C(["📚 Context"])
+    I(["🎯 Intention"])
+    U(["🧠 Understanding"])
+
+    C -->|informs| I
+    I -->|directs inquiry| U
+    U -->|refines| I
+
+    style C fill:#D6EAF8,stroke:#496F91,color:#3E342C
+    style I fill:#FFE4A8,stroke:#936600,color:#3E342C
+    style U fill:#DDEDC0,stroke:#607C2E,color:#3E342C
+```
+
+The example illustrates the style, not a mandatory topology, palette or node count.
+
+
+## Architecture overviews
+
+Use the same default for architecture overviews, including ZOAT study guides.
+Add one functional emoji to each eligible concept label, use capsules for
+ordinary flowchart concepts, and group genuine responsibility boundaries.
+Keep permissions and tool execution distinct from interpretation and
+epistemic assessment. Label conditional or feedback relationships explicitly.
+A dotted edge should convey uncertainty only when that is its intended meaning.
+
+The example below is a conceptual view. Its arrows describe relationships and
+do not specify a mandatory runtime pipeline. The host supplies authorization
+and capabilities separately from the notation.
+
+```mermaid
+flowchart TD
+    subgraph IOP["IOP responsibilities"]
+        I(["🧭 Intention"])
+        Q(["🔎 Inquiry"])
+        U(["🧠 Understanding"])
+        I -->|guides| Q
+        Q -->|develops| U
+        U -->|refines| Q
+    end
+    subgraph ASSESS["Epistemic assessment"]
+        E(["🔬 Evidence"])
+        J(["⚖️ Sufficiency judgment"])
+        E -->|supports| J
+    end
+    subgraph HOST["Host boundary"]
+        A(["⚙️ Authorized capabilities"])
+        R(["📄 Action receipts"])
+        A -->|may produce| R
+    end
+    U -->|assessed by| J
+    U -->|may request action| A
+    classDef context fill:#D6EAF8,stroke:#496F91,color:#3E342C
+    classDef understanding fill:#DDEDC0,stroke:#607C2E,color:#3E342C
+    classDef evidence fill:#E3D1F2,stroke:#8050A1,color:#3E342C
+    classDef judgment fill:#FFE4A8,stroke:#936600,color:#3E342C
+    class I,Q,A context
+    class U understanding
+    class E evidence
+    class J judgment
+```
+
+Use plain labels when the reader explicitly requests omission or when
+syntax, exact text, or accessibility requires it. Check the target rendering
+when available and report any unverified visual properties.
+ZOAT_MERMAID_CONVERSATIONAL_PROFILE
+
+# Original: references/conversational-color-profiles.md | git blob d8bff47968f77aae1eaeee87f2973ad6709a06b6
+source_snapshot :conversational_color_profiles, blob_sha: "d8bff47968f77aae1eaeee87f2973ad6709a06b6", text: <<'ZOAT_MERMAID_CONVERSATIONAL_COLOR_PROFILES'
+# Color options
+
+Optional starting colors for conversational Mermaid diagrams. Choose only what
+helps the current explanation; these are not mandatory semantic assignments or
+official ChatGPT colors. Preserve explicit user choices and existing series.
+
+| Color family | Fill | Outline |
+| --- | --- | --- |
+| Blue | `#D6EAF8` | `#496F91` |
+| Mint | `#CDEEE4` | `#317C6B` |
+| Amber | `#FFE4A8` | `#936600` |
+| Lavender | `#E3D1F2` | `#8050A1` |
+| Peach | `#FFDDBD` | `#9D5D27` |
+| Sage | `#DDEDC0` | `#607C2E` |
+| Rose | `#F2D4E8` | `#92517D` |
+| Gray | `#E6E9ED` | `#657180` |
+
+Use explicit dark text such as `color:#3E342C` on these light fills. Reuse colors
+consistently within the explanation; labels carry the meaning. Do not introduce
+claims, uncertainty or other concepts just to populate a palette.
+
+For a meaningful group, pale yellow `fill:#FFF8DC,stroke:#D6BD72` or neutral
+`fill:#F5F5F2,stroke:#B8BAB4` can provide quiet framing. Neither is required.
+Set group-label text explicitly when needed for legibility.
+
+Inspect text, outlines, connectors and labels in the actual viewer when possible.
+These light-surface suggestions do not guarantee readability in every host theme.
+Use the requested dedicated visual standard when strict semantic color mappings
+or a particular soft profile are needed, rather than inventing such requirements
+for an ordinary chat explanation.
+ZOAT_MERMAID_CONVERSATIONAL_COLOR_PROFILES
+
+# Original: references/color-profiles.md | git blob e5ab521ee652cdba0485b3f9005b26f2163da66c
+source_snapshot :color_profiles, blob_sha: "e5ab521ee652cdba0485b3f9005b26f2163da66c", text: <<'ZOAT_MERMAID_COLOR_PROFILES'
+# Semantic Color Profiles
+
+Color-profile revision **1**, introduced 2026-10-19. **Rich pastel** is the default
+for new diagrams; **soft pastel** preserves the original appearance. These are
+skill profile names, not Mermaid theme names: do not write `theme: rich` or
+`theme: soft`.
+
+## Select and preserve a profile
+
+The rich profile's exact `classDef` values are maintained in the parent
+[SKILL.md](../SKILL.md#color--semantic-or-epistemic-status). Use its pale fills,
+stronger outlines and explicit dark node text. Rich and soft carry the same
+semantic roles:
+
+| Role | Color family | Distinction to preserve |
+| --- | --- | --- |
+| Context | Blue | Sources, framing and environment |
+| Observation | Teal / mint | Observed or reported state |
+| Claim | Amber | Assertion requiring support |
+| Evidence | Lavender | Support or measurement relevant to a claim |
+| Hypothesis | Peach | Provisional interpretation or mechanism |
+| Uncertainty | Rose | An incomplete or unresolved question |
+| Contradiction | Coral | Incompatible accounts or support |
+| Understanding | Sage | Synthesized accepted understanding |
+| Projection | Cool neutral | Explicit expression or artifact |
+| Orchestration | Periwinkle | Coordination and operational capability |
+
+Use rich consistently for a new related set unless the user or project selects
+soft. Preserve existing soft diagrams and immutable exports until a scoped
+restyling task is selected. Profile selection changes appearance, not source
+facts, topology, approval or epistemic status. A small diagram may legitimately
+use only two roles; do not add evidence, contradictions or other categories
+merely to obtain more hues.
+
+### Soft pastel: original values
+
+Use these definitions when soft is selected. They preserve the previous literal
+palette, including its lighter borders:
+
+```text
+classDef context fill:#D9EAF7,stroke:#7AA6C2,color:#3E342C,stroke-width:2px;
+classDef observation fill:#DDF3E8,stroke:#78AA91,color:#3E342C,stroke-width:2px;
+classDef claim fill:#FFF1BF,stroke:#C8A84E,color:#3E342C,stroke-width:2px;
+classDef evidence fill:#E8DDF5,stroke:#A68BC4,color:#3E342C,stroke-width:2px;
+classDef hypothesis fill:#F8DFC4,stroke:#C9986D,color:#3E342C,stroke-width:2px;
+classDef uncertainty fill:#F6D6DD,stroke:#BF7C89,color:#3E342C,stroke-width:2px;
+classDef contradiction fill:#F4CFC8,stroke:#B96B5D,color:#3E342C,stroke-width:2px;
+classDef understanding fill:#DCEFD6,stroke:#86A878,color:#3E342C,stroke-width:2px;
+classDef projection fill:#ECEBE8,stroke:#9C9992,color:#3E342C,stroke-width:2px;
+classDef orchestration fill:#DDE3F4,stroke:#8998C8,color:#3E342C,stroke-width:2px;
+```
+
+## Boundaries and viewer backgrounds
+
+Keep one semantic role palette across light and dark viewers; the light/dark
+columns below tune surrounding and inherited theme variables, not role meanings
+or node fill colors. A Mermaid block cannot reliably detect an arbitrary host
+theme, so use documented host-driven theming where available or validate the
+static configuration against each required viewer theme.
+
+Let nodes carry the role distinctions. Prefer a quiet neutral group background
+and a restrained boundary line; broad saturated group fills can obscure the
+nodes and imply a status the whole group does not share. A group color can carry
+meaning when that meaning actually belongs to the group.
+
+For a customized Mermaid theme, use `theme: base` and supported `themeVariables`.
+Set the intended viewer background and relevant text/edge variables explicitly
+rather than relying on all derived defaults. The following are starting values
+for known light and dark backgrounds, not universal overrides for an unknown
+host:
+
+| Theme variable | Light viewer | Dark viewer |
+| --- | --- | --- |
+| `background` | `#FFFFFF` | `#111827` |
+| `darkMode` | `false` | `true` |
+| `textColor` and `titleColor` | `#3E342C` | `#E2E8F0` |
+| `primaryTextColor` and `nodeTextColor` (inherited labels) | `#3E342C` | `#E2E8F0` |
+| Explicit node `classDef` text (`color`) on pale fills | `#3E342C` | `#3E342C` |
+| `lineColor` and `defaultLinkColor` | `#64748B` | `#94A3B8` |
+| `edgeLabelBackground` | `#FFFFFF` | `#111827` |
+| `clusterBkg` | `#F8FAFC` | `#172033` |
+| `clusterBorder` | `#CBD5E1` | `#64748B` |
+
+Flowchart edge labels can inherit `nodeTextColor`; keep inherited labels light
+on dark surfaces and override each pale node through its explicit `classDef`
+text color. Do not set all inherited text dark to fix pale nodes.
+
+Keep the selected node fills and their explicit dark text together on a dark
+page. Light text belongs on dark surfaces, not automatically on every node.
+Check the actual renderer: group titles, edge labels, notes and inherited text
+can use different variables. A Markdown viewer may override configuration or
+use a different Mermaid version. Keep the surrounding explanation complete and
+legible when diagram styling is unavailable.
+
+## Apply color through native diagram channels
+
+Use `classDef` and classes where the diagram type supports them. Elsewhere, use
+the native theme variables, participant/group styling, notes or other supported
+channels whose meaning fits the content. Do not change the diagram type solely
+to gain more colors or inject fragile CSS to imitate unsupported per-item roles.
+
+Sequence diagrams commonly share participant appearance through `actorBkg`,
+`actorBorder` and `actorTextColor`. A shared blue appearance can be appropriate
+for actors of the same role; these variables do not by themselves assign a
+different role color to each participant. Use actual actor/context boxes and
+supported annotations when they add meaning. Distinguish message direction,
+return, activation and timing using the sequence notation's own semantics.
+A stick-figure actor can place its text directly on the viewer background,
+whereas a rectangular participant has a filled text surface. Check both before
+sharing `actorTextColor`; use the appropriate native representation or a theme
+that keeps both readable.
+Preserve data-series colors when quantitative/categorical meaning is primary.
+
+## Readability checks
+
+Aim for at least **4.5:1** contrast for ordinary text against its actual surface.
+For important outlines or connectors carrying necessary information, check at
+least **3:1** against adjacent colors. A group boundary used only as supplementary
+framing need not be given the same prominence as a meaningful edge. Do not infer
+whole-diagram accessibility from node contrast alone.
+
+Before accepting a profile application:
+
+- Check node text, group titles, edge labels, notes, arrows and meaningful borders.
+- Compare rich and soft on the same content and geometry when evaluating the
+  profile itself; inspect both known light and dark viewer backgrounds.
+- Retain labels, shapes and relation wording so color is never the only cue.
+- Examine dense/narrow views and distinguishability without asserting universal
+  color-vision accessibility from a pastel palette.
+
+The semantic vocabulary remains shared with `zoat-visual-text`; that skill's
+original literal palette is unchanged by this Mermaid-only update. When matching
+text components and diagrams, select and document the presentation profile
+deliberately rather than claiming all installations already use identical hex
+values. Historical source fingerprints and rendered artifacts keep their meaning.
+
+## Basis
+
+Profile selection is this skill's presentation convention. Native configuration
+guidance follows the official [Mermaid theming documentation](https://mermaid.js.org/config/theming.html).
+Contrast targets use the W3C explanations of [text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+and [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html),
+inspected on 2026-10-19. These checks do not constitute an accessibility audit or
+guarantee how every Markdown host will render the diagram. Use the installed
+Mermaid version for actual validation; the skill's deterministic renderer remains
+mmdc `12.0.0`.
+
+## Revision 1 validation
+
+On 2026-10-19, matched soft/rich flowcharts were rendered on light and dark
+backgrounds with mmdc 12.0.0, alongside native sequence-theme samples. Visual
+inspection exposed inherited dark edge labels on the dark flowchart; the
+configuration above reflects the correction and the samples were rerendered.
+The ten rich node text/fill pairs measured 7.91–9.95:1 contrast; rich outline/fill
+pairs measured 3.61–4.28:1. These measurements cover those color pairs, not every
+viewer, diagram type or accessibility requirement. The original soft values are
+preserved and do not inherit the rich outline contrast results.
+ZOAT_MERMAID_COLOR_PROFILES
