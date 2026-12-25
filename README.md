@@ -163,6 +163,38 @@ explain :understanding, as: :mermaid
 ```
 
 <details>
+<summary>Script structure — ZOAT and visual guidance</summary>
+
+```mermaid
+flowchart TD
+    A(["📚 Source · project_zoat"]) -->|provides skill location| B(["🧩 Apply · zoat-visual-mermaid"])
+    B -->|guides presentation| C(["🎨 Conversational + emoticons"])
+
+    D(["🎯 Intention · Understand Rails routing"])
+    D -->|focuses| E(["🔎 Inquire · Routing and controllers"])
+    E -->|develops| F(["🧠 Understand · Request lifecycle"])
+    F --> G{"⚖️ Sufficient understanding?"}
+
+    G -->|Needs more inquiry| E
+    G -->|Sufficient or qualified| H(["📊 Explain · Mermaid"])
+
+    C -.->|visual guidance| H
+
+    classDef source fill:#D6EAF8,stroke:#496F91,color:#3E342C
+    classDef guidance fill:#E3D1F2,stroke:#8050A1,color:#3E342C
+    classDef core fill:#FFE4A8,stroke:#936600,color:#3E342C
+    classDef output fill:#DDEDC0,stroke:#607C2E,color:#3E342C
+    class A source
+    class B,C guidance
+    class D,E,F,G core
+    class H output
+```
+
+The diagram describes the script. Skill access and actual execution depend on the host. The following example illustrates the requested Rails explanation.
+
+</details>
+
+<details>
 <summary>Illustrative result — Mermaid</summary>
 
 ```mermaid
