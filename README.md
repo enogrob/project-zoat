@@ -317,3 +317,7 @@ Third-party materials remain subject to their respective licenses and rights. Th
 ---
 
 **Zoatworks — Turning Complexity into Understanding**
+
+## Study Mode and ZOAT
+
+See the [public skill introduction](skills/zoat-lang-iop/references/introduction.md#study-mode-and-learning-resources) for the three-layer mapping and a guarded learning example. Use `help :study_mode` or `help :learning_resources` for read-only guidance. Native activation depends on the host.
