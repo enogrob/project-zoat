@@ -72,6 +72,15 @@ apply_skill :"zoat-lang-iop",
 /zoat enter, silent: false
 ```
 
+Example interactive banner
+
+```text
+🟢 ZOAT Interactive
+LLM-Native · Ruby-Powered · Intent-Driven
+🎯 IOP-First · Grounded in HOLOFLUX
+Mode: explanatory
+```
+
 For minimal unsolicited feedback, use `/zoat enter, silent: true`.
 You can then ask `help :architecture` or start with
 `intention "Understand Core IOP"`.
