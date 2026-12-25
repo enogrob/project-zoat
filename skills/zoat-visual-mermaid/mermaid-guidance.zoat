@@ -353,6 +353,8 @@ reviewing diagram color. Diagram-specific styling limitations remain explicit.
 
 ### Emoji = concept identity
 
+The shared vocabulary below also governs ZOAT Lang IOP interactive help. Keep the mappings in `iop-language-assistance.zoat` aligned with this section. Guide examples may use alternate symbols for a specific illustration; use the canonical concept mapping for new output.
+
 Recommended vocabulary (functional identities, not decoration):
 
 **Project identities**
