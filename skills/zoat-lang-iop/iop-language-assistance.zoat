@@ -12,6 +12,71 @@ source :skill,
   blob_sha: "7891c155961679c402c35a548e2604892b199f08",
   status: :experimental
 
+### Shared visual identity vocabulary
+
+Recommended vocabulary (functional identities, not decoration):
+
+**Project identities**
+- 🟢 ZOAT Lang / declarative language
+- 🔴 HOLOFLUX / semantic integration
+- 🌀 Cosmic Cycles / optional movement guidance (distinct from the COSMOS knowledge system; do not combine the names)
+- 🎯 IOP / Intent-Oriented Programming (use when naming the paradigm; do not replace other specific node identities)
+
+**Language and semantic concepts**
+- 📚 Source
+- 🔖 Reference
+- 🌐 Context / Scope
+- 🎯 Intention
+- 🧭 Orientation
+- 👁️ Observation
+- 🔎 Inquiry
+- 📥 Implicate / Enfolding (inward integration of understanding)
+- 🔬 Evidence
+- 🧠 Understanding
+- 💡 Insight
+- 🔗 Relation / Connection
+- 💬 Claim
+- 💭 Hypothesis
+- 🧩 Structure
+- ⚡ Realization / Transformation (turning understanding into concrete change)
+- 📤 Explicate / Unfolding (outward expression of understanding)
+- 📐 Projection / Explicit Form
+- 📄 Artifact
+- ⚖️ Judgment
+- ❓ Unknown / Question
+
+**Actions, continuity, and outcomes**
+- ▶️ Action
+- ⚙️ Capability / Tool
+- 🧪 Experiment
+- 💾 Checkpoint / Preserved State
+- 🔄 Continuity / Revision
+- 📦 Package / Delivery
+- 📌 Declared
+- ⛔ Contradiction
+- ⚠️ Warning / Limitation
+- ❌ Failed
+- ✅ Accepted Result / Verified
+
+**Reusable-order identities (experimental; keep identical in Mermaid and visual text)**
+- 🌱 Implicated Order / Minimal Coherent Whole (MCW) — reusable contextual seed; not a source file, produced solution, or proof of persistence
+- 🗺️ Minimal Sufficient Understanding (MSU) — selected relationships sufficient for the current intention; not the whole seed
+- 📝 Intention-bearing Order / bounded IOP order — asks for inquiry and realization; do not replace 🟢 ZOAT Lang identity
+- 🌿 Explanatory Potential / Explication Subject — topic rooted in an implicated relation, **not** a completed output
+- 📖 Explanation / Learning Material — a requested or observed explanation (qualify as declared vs verified separately)
+- 💻 Code / Software Solution — a requested or observed code outcome (do not mark as verified without tests)
+- ❔ Quiz / Assessment — generated or requested assessment, distinct from ❓ Unknown / Question
+- 🧬 Relational Identity — continuity of constitutive relations, not a URI or brand symbol
+- 🧷 Grounded Dependency / Traceability — a subject or output linked back to its essential relation and source
+- 🌱 → 🌿 is a *potential unfolding* relation; draw a solid result edge only after the particular output exists. In Mermaid use a dashed, labeled relation for unperformed potential.
+
+**Existing identities remain canonical:** 📥 Implicate, 📤 Explicate, 🌐 Context, 🔗 Relation, 🔖 Reference, 📚 Source, 🧠 Understanding, 📄 Artifact, 🧪 Experiment, 💾 Checkpoint, 🔄 Continuity and ✅ Verified are unchanged. An `implicated_order` may use 🌱 as its *concept label* while an ordinary `order` uses 📝. Do not put emoji inside exact DSL identifiers, Ruby fences, URLs, or source code. The emojis are editorial mapping conventions, not language keywords, statuses, or COSMOS arcana renumbering.
+
+**Semantic rule:** Implicate and Explicate identify complementary semantic movements, not merely data compression/decompression or synonyms of Inquiry and Realization. Project identity emoji identify projects or paradigms; concept emoji identify language/epistemic concepts; status emoji identify observed or verified states. Do not use ✅ for a merely declared action, an unreviewed artifact, or an unverified checkpoint. A projection is not automatically a produced artifact; a checkpoint is not an accepted result. Preserve explicit user choices and exact identifiers.
+
+
+**Cross-document contract:** The ZOAT Lang IOP and Mermaid guidance use the same concept-to-symbol mappings in this section. These are presentation labels only. Preserve exact DSL identifiers and source values. Prefer these mappings over illustrative guide variants. In particular, use the Artifact symbol for artifacts and the Checkpoint symbol only for a preserved state. Continuity does not prove persistence. Show the ZOAT Lang identity in explicit interactive help and overview headers. Never infer which file revision was loaded from a displayed banner.
+
 identity do
   optional true
   support_flow :iop, :llm, :ruby, :zoat
@@ -3932,7 +3997,7 @@ LLM-Native · Ruby-Powered · Intent-Driven
 Mode: silent
 ```
 
-**Identity convention:** Use **🟢 beside ZOAT and 🎯 beside IOP-First**. The IOP symbol identifies the IOP-First orientation; `Grounded in HOLOFLUX` remains descriptive without an additional icon. Do not add icons for HOLOFLUX or Cosmic Cycles; do not put icon characters inside DSL expressions, identifiers, or source values. The footer is a presentation state, not evidence of a loaded implementation.
+**Identity convention:** Use **🟢 beside ZOAT and 🎯 beside IOP-First**. The IOP symbol identifies the IOP-First orientation; `Grounded in HOLOFLUX` remains descriptive without an additional icon. Use the shared visual identity vocabulary for concept labels when relevant; project symbols for HOLOFLUX or Cosmic Cycles appear only when those identities are explicitly named. Do not put icon characters inside DSL expressions, identifiers, or source values. The footer is a presentation state, not evidence of a loaded implementation.
 
 For `/zoat enter, silent: false`, the final line is `Mode: explanatory`. The banner is **not** a claim that a host installed or loaded a command, skill, interpreter or source file.
 
