@@ -169,79 +169,66 @@ explain :skill_guidance, as: :mermaid
 The named workspace is proposed notation for grouping the example. The final expression requests a diagram of the workspace itself.
 
 <details>
-<summary>Source and visual skill configuration</summary>
+<summary>Output 1 — Rails request lifecycle</summary>
 
 ```ruby
-source :project_zoat,
-  uri: "https://github.com/enogrob/project-zoat",
-  ref: "main", path: "skills"
-
-apply_skill :"zoat-visual-mermaid",
-  from: :project_zoat,
-  path: "zoat-visual-mermaid/SKILL.md",
-  visual_profile: :conversational,
-  with: :emoticons
+explain :understanding, as: :mermaid
 ```
 
 ```mermaid
 flowchart TD
-  A(["📚 project_zoat"])
-  B(["🌐 enogrob/project-zoat"])
-  C(["🔖 Ref · main"])
-  D(["📂 Path · skills"])
-  E(["🧩 zoat-visual-mermaid"])
-  F(["📄 zoat-visual-mermaid/SKILL.md"])
-  G(["🎨 Profile · conversational"])
-  H(["✨ Emoticons"])
+  A(["📩 HTTP request"]) --> B(["⚙️ Rack middleware"])
+  B --> C{"🧭 Rails router"}
+  C -->|Route matched| D(["▶️ Controller action"])
+  C -->|No match| E(["⚠️ Routing error"])
+  D -->|Response| F(["📤 Response via middleware"])
+  E -->|Error response| F
+  F --> G(["📩 Client"])
 
-  A -->|uri| B
-  A -->|ref| C
-  A -->|path| D
-  E -->|from| A
-  E -->|path| F
-  E -->|visual_profile| G
-  E -->|with| H
-
-  classDef source fill:#D6EAF8,stroke:#496F91,color:#3E342C
-  classDef skill fill:#E3D1F2,stroke:#8050A1,color:#3E342C
-  classDef option fill:#CDEEE4,stroke:#317C6B,color:#3E342C
-  class A,B,C,D source
-  class E,F skill
-  class G,H option
+  classDef context fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  classDef process fill:#CDEEE4,stroke:#317C6B,color:#3E342C
+  classDef routing fill:#FFE4A8,stroke:#936600,color:#3E342C
+  classDef result fill:#DDEDC0,stroke:#607C2E,color:#3E342C
+  class A,G context
+  class B,D process
+  class C routing
+  class E,F result
 ```
 
-This diagram represents the source declaration and visual skill configuration. The host determines whether the source can be accessed and the guidance applied.
+This simplified request path illustrates the understanding requested within the workspace. Application-specific routes and callbacks may change the path.
 
 </details>
 
 <details>
-<summary>Illustrative result — Mermaid</summary>
+<summary>Output 2 — Skill guidance workspace</summary>
+
+```ruby
+explain :skill_guidance, as: :mermaid
+```
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8,"nodeSpacing":36,"rankSpacing":44,"curve":"basis"}}}%%
 flowchart TD
-  A(["📩 HTTP request"])
-  B(["⚙️ Rack middleware"])
-  subgraph RAILS["Rails application"]
-    C(["🧭 Rails router"])
-    D(["▶️ Controller action"])
-    C -->|dispatch| D
+  subgraph W["Workspace · skill_guidance"]
+    A(["📚 Source · project_zoat"]) -->|provides source| B(["🧩 Apply · zoat-visual-mermaid"])
+    B -->|visual guidance for| F(["📊 Explain understanding · Mermaid"])
+    C(["🎯 Intention · Rails routing"]) -->|focuses| D(["🔎 Inquire · Routing and controllers"])
+    D -->|develops| E(["🧠 Understand · Request lifecycle"])
+    E -->|assess| G{"⚖️ Sufficient?"}
+    G -->|Needs more inquiry| D
+    G -->|Sufficient or qualified| F
   end
-  E(["📤 Response via middleware"])
-  F(["📩 Client receives response"])
 
-  A --> B
-  B -->|request| C
-  D -->|response| E
-  E --> F
-
-  classDef context fill:#D6EAF8,stroke:#496F91,color:#3E342C
-  classDef process fill:#CDEEE4,stroke:#317C6B,color:#3E342C
-  classDef result fill:#DDEDC0,stroke:#607C2E,color:#3E342C
-  class A context
-  class B,C,D process
-  class E,F result
+  classDef source fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  classDef guidance fill:#E3D1F2,stroke:#8050A1,color:#3E342C
+  classDef core fill:#FFE4A8,stroke:#936600,color:#3E342C
+  classDef output fill:#DDEDC0,stroke:#607C2E,color:#3E342C
+  class A source
+  class B guidance
+  class C,D,E,G core
+  class F output
 ```
+
+This diagram describes the workspace declarations and their intended relationships. The source declares the repository, ref and skills path; the skill requests the conversational profile with emoticons. The workspace is proposed notation, and the diagram does not establish that the host loaded the skill.
 
 </details>
 
