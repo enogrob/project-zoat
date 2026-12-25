@@ -32,7 +32,9 @@ The host supplies any actual tool access, execution, permissions and persistence
 - [Overview](#overview)
 - [Architecture](#architecture)
 - [Scope and Status](#scope-and-status)
-- [Experiments and Contributions](#experiments-and-contributions)
+- [Research Directions](#research-directions)
+- [Origin and Authorship](#origin-and-authorship)
+- [Intellectual Property](#intellectual-property)
 - [References](#references)
 
 ## Getting Started
