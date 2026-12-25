@@ -11,6 +11,11 @@ overview, compact architecture and examples. Read
 [interactive help](references/interactive-help.md) for topic routing and exercises.
 Use the introduction and help reference to teach the candidate RAG and MCP scopes.
 
+For Study Mode help, read [interactive help](references/interactive-help.md).
+Treat `:study_mode` as a host surface. Require evidence of native activation
+before starting a lesson explicitly requested in that mode. Offer conversational
+learning separately when activation is unavailable.
+
 ## Interpretation
 
 Interpret ZOAT as experimental Ruby-shaped notation for Intent-Oriented
