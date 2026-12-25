@@ -43,8 +43,77 @@ layout do
   adjust :settings, when: :observed_readability_problem
 end
 
+shared_visual_vocabulary do
+  source :zoat_lang_iop,
+    path: "skills/zoat-lang-iop/iop-language-assistance.zoat",
+    section: :visual_identity_help
+  align :mermaid, :visual_text, with: :shared_concept_symbols
+  preserve :exact_identifiers, :evidence_status
+  prohibit :verification_symbols_for_unverified_results
+  disclose :unknown_or_ambiguous_mapping
+
+  vocabulary do
+    group "Project identities" do
+      label "🟢 ZOAT Lang / declarative language"
+      label "🔴 HOLOFLUX / semantic integration"
+      label "🌀 Cosmic Cycles / optional movement guidance (distinct from the COSMOS knowledge system; do not combine the names)"
+      label "🎯 IOP / Intent-Oriented Programming (use when naming the paradigm; do not replace other specific node identities)"
+    end
+    group "Language and semantic concepts" do
+      label "📚 Source"
+      label "🔖 Reference"
+      label "🌐 Context / Scope"
+      label "🎯 Intention"
+      label "🧭 Orientation"
+      label "👁️ Observation"
+      label "🔎 Inquiry"
+      label "📥 Implicate / Enfolding (inward integration of understanding)"
+      label "🔬 Evidence"
+      label "🧠 Understanding"
+      label "💡 Insight"
+      label "🔗 Relation / Connection"
+      label "💬 Claim"
+      label "💭 Hypothesis"
+      label "🧩 Structure"
+      label "⚡ Realization / Transformation (turning understanding into concrete change)"
+      label "📤 Explicate / Unfolding (outward expression of understanding)"
+      label "📐 Projection / Explicit Form"
+      label "📄 Artifact"
+      label "⚖️ Judgment"
+      label "❓ Unknown / Question"
+    end
+    group "Actions, continuity, and outcomes" do
+      label "▶️ Action"
+      label "⚙️ Capability / Tool"
+      label "🧪 Experiment"
+      label "💾 Checkpoint / Preserved State"
+      label "🔄 Continuity / Revision"
+      label "📦 Package / Delivery"
+      label "📌 Declared"
+      label "⛔ Contradiction"
+      label "⚠️ Warning / Limitation"
+      label "❌ Failed"
+      label "✅ Accepted Result / Verified"
+    end
+    group "Reusable-order identities (experimental; keep identical in Mermaid and visual text)" do
+      label "🌱 Implicated Order / Minimal Coherent Whole (MCW) — reusable contextual seed; not a source file, produced solution, or proof of persistence"
+      label "🗺️ Minimal Sufficient Understanding (MSU) — selected relationships sufficient for the current intention; not the whole seed"
+      label "📝 Intention-bearing Order / bounded IOP order — asks for inquiry and realization; do not replace 🟢 ZOAT Lang identity"
+      label "🌿 Explanatory Potential / Explication Subject — topic rooted in an implicated relation, **not** a completed output"
+      label "📖 Explanation / Learning Material — a requested or observed explanation (qualify as declared vs verified separately)"
+      label "💻 Code / Software Solution — a requested or observed code outcome (do not mark as verified without tests)"
+      label "❔ Quiz / Assessment — generated or requested assessment, distinct from ❓ Unknown / Question"
+      label "🧬 Relational Identity — continuity of constitutive relations, not a URI or brand symbol"
+      label "🧷 Grounded Dependency / Traceability — a subject or output linked back to its essential relation and source"
+      label "🌱 → 🌿 is a *potential unfolding* relation; draw a solid result edge only after the particular output exists. In Mermaid use a dashed, labeled relation for unperformed potential."
+    end
+  end
+end
+
 labels do
   require :functional_symbols, in: :every_eligible_visible_label
+  select :symbols, from: :shared_visual_vocabulary
+  preserve :shared_concept_identity, across: :diagrams
   insert :unicode_symbols, into: :mermaid_node_labels
   prohibit :silent_symbol_removal, :heading_only_symbols, :legend_only_symbols
   report :specific_exception, when: :syntax_exact_text_or_accessibility_blocks_label
