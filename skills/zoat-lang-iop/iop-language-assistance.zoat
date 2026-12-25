@@ -493,7 +493,13 @@ source_context do
   suggest :study_guide, based_on: :youtube_transcript, when: :learning_content
   when :youtube_learning_transcript do
     recommend :accessible_visual_study_guide
+    present :complete_overview, before: :first_lesson_or_question
+    explain :what_the_subject_is, :why_it_matters, :where_it_is_used
+    identify :learning_objectives, :expected_outcomes, :prerequisites
+    outline :all_key_topics, :lesson_sequence, :relationships
+    distinguish :source_scope, :supplementary_examples
     include :one_page_topic_map, :plain_language_overview
+    offer :start_first_lesson, :explore_a_topic, :review_overview
     suggest :familiar_practical_examples, when: :learner_context_available
     sequence :small_concepts, by: :progressive_complexity
     offer :optional_practice, :adaptive_feedback
