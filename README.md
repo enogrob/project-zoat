@@ -103,6 +103,7 @@ flowchart TD
     R(["🔍 ZOAT Reviewer · optional"])
   end
   H(["⚙️ Host realization · external"])
+  H --- SM(["📖 Study Mode · optional host surface"])
   D -->|includes pattern| G(["📚 RAG"])
   H --- M(["🔌 MCP"])
   D -->|uses core concepts| C
@@ -120,6 +121,7 @@ flowchart TD
   style Q fill:#DDEDC0,stroke:#607C2E,color:#3E342C
   style R fill:#E3D1F2,stroke:#8050A1,color:#3E342C
   style H fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  style SM fill:#D6EAF8,stroke:#496F91,color:#3E342C
 ```
 
 ### Example
