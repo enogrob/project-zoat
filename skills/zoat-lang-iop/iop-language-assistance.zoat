@@ -491,6 +491,16 @@ source_context do
   reject :invented_content, :implicit_navigation, :page_instructions
   suggest :contextual_next_intention, when: :relevant_content_available
   suggest :study_guide, based_on: :youtube_transcript, when: :learning_content
+  when :youtube_learning_transcript do
+    recommend :accessible_visual_study_guide
+    include :one_page_topic_map, :plain_language_overview
+    suggest :familiar_practical_examples, when: :learner_context_available
+    sequence :small_concepts, by: :progressive_complexity
+    offer :optional_practice, :adaptive_feedback
+    ground :explanations, in: :transcript
+    distinguish :video_claims, :additional_explanations
+    avoid :requiring_video_playback
+  end
   provide :short_rationale, :copyable_zoat_example
   discover :available_tools, :available_skills, for: :suggested_intention
   name :available_capability, when: :verified
