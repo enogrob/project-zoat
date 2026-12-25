@@ -180,10 +180,10 @@ flowchart TD
   C -->|No match| E(["⚠️ Routing error"])
   D --> F(["📤 Response"])
   E --> F
-  classDef context fill:#D6EAF8,stroke:#496F91,color:#3E342C
-  classDef process fill:#CDEEE4,stroke:#317C6B,color:#3E342C
-  classDef routing fill:#FFE4A8,stroke:#936600,color:#3E342C
-  classDef error fill:#F5C6BD,stroke:#A84B3D,color:#3E342C
+  classDef context fill:#D6EAF8,stroke:#496F91,color:#3E342C,font-size:13px
+  classDef process fill:#CDEEE4,stroke:#317C6B,color:#3E342C,font-size:13px
+  classDef routing fill:#FFE4A8,stroke:#936600,color:#3E342C,font-size:13px
+  classDef error fill:#F5C6BD,stroke:#A84B3D,color:#3E342C,font-size:13px
   class A,F context
   class B,D process
   class C routing
@@ -212,9 +212,9 @@ flowchart TD
   B -.->|guides| G
   W --> H(["📊 Workspace diagram"])
 
-  classDef guidance fill:#E3D1F2,stroke:#8050A1,color:#3E342C
-  classDef core fill:#FFE4A8,stroke:#936600,color:#3E342C
-  classDef output fill:#DDEDC0,stroke:#607C2E,color:#3E342C
+  classDef guidance fill:#E3D1F2,stroke:#8050A1,color:#3E342C,font-size:13px
+  classDef core fill:#FFE4A8,stroke:#936600,color:#3E342C,font-size:13px
+  classDef output fill:#DDEDC0,stroke:#607C2E,color:#3E342C,font-size:13px
   class A,B guidance
   class C,D,E,F core
   class G,H output
