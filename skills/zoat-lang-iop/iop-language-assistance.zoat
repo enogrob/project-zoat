@@ -6,6 +6,21 @@
 
 intention "Provide IOP-first ZOAT language assistance"
 
+skill_load_presentation do
+  on :explicit_apply_skill_zoat_lang_iop do
+    first_line "🟢 ZOAT Lang / declarative language"
+    show :skill_revision, from: :skill_metadata
+    show :content_version, from: :companion_source_snapshot
+    render :markdown_heading, preserve: :green_circle
+    precede :acknowledgment, :command_suggestions
+  end
+  preserve :identity_symbol, even_when: :general_no_emoticons
+  omit :decorative_emoticons, when: :user_requests_no_emoticons
+  disclose :unread_sources
+  reject :banner_as_runtime_or_version_proof
+end
+
+
 # Entry presentation takes priority over silent acknowledgments.
 identity_header do
   on :explicit_zoat_enter do

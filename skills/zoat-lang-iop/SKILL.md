@@ -2,12 +2,21 @@
 name: zoat-lang-iop
 description: Teach and interpret experimental ZOAT Intent-Oriented Programming notation, including architecture, interactive help, examples and review.
 metadata:
-  revision: "r-e987c3c33e5880f99fbd51b3"
+  revision: "r-1c22a58cf130d2b8b38039f6"
 ---
 
 # ZOAT Lang IOP
 
 Read [the ZOAT guidance](iop-language-assistance.zoat) before responding. Use its reference catalog to select the relevant embedded guidance and examples. Treat the notation as experimental, LLM-interpreted semantics. Report source access and host actions only when observed.
+
+For an explicit skill load such as `apply_skill :"zoat-lang-iop", path: ".../SKILL.md"`, start the first response with the exact identity and revision template below, even if the user provided no additional question. This is the skill-load response, independent of `/zoat enter`. Preserve the green circle Unicode character in the rendered Markdown heading. Do not replace it with plain text or omit it for general no-emoji preferences. This specific identity symbol is a visual identifier. Do not wrap the heading in a code block.
+
+**🟢 ZOAT Lang / declarative language**  
+Skill revision: `<revision>`
+
+Content version: `<source snapshot version>`
+
+Use the metadata revision and the companion's declared source snapshot version after reading both files. If either file could not be read, report the limitation without claiming it was read. Show this header once for each explicit skill application, before any acknowledgment. Other decorative emoticons remain optional and should be omitted when the user requests no emoticons.
 
 For an explicit `/zoat enter` (including `silent: true` or `silent: false`), begin the response with the following identity banner, preserving the green-circle character on the first line exactly. Render it as Markdown text, outside a code block. Do this before any acknowledgment or optional learning suggestion, even in silent mode.
 
