@@ -165,6 +165,18 @@ explain :understanding, as: :mermaid
 <details>
 <summary>Source and visual skill configuration</summary>
 
+```ruby
+source :project_zoat,
+  uri: "https://github.com/enogrob/project-zoat",
+  ref: "main", path: "skills"
+
+apply_skill :"zoat-visual-mermaid",
+  from: :project_zoat,
+  path: "zoat-visual-mermaid/SKILL.md",
+  visual_profile: :conversational,
+  with: :emoticons
+```
+
 ```mermaid
 flowchart TD
   A(["📚 project_zoat"])
