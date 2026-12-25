@@ -8,7 +8,7 @@ intention "Provide IOP-first ZOAT language assistance"
 
 # Entry presentation and maintenance guidance
 # If skill loading and /zoat enter occur together, show only the interactive
-# banner. For skill loading alone or explicit help, show the ZOAT Lang heading
+# banner, followed by the Zoatworks attribution. For skill loading alone or explicit help, show the ZOAT Lang heading
 # with the declared skill revision and companion source snapshot version.
 # Preserve literal identity symbols in rendered Markdown unless explicitly
 # requested otherwise or higher-priority instructions require omission.
@@ -67,6 +67,7 @@ end
 skill_load_presentation do
   on :explicit_apply_skill_zoat_lang_iop do
     first_line "🟢 ZOAT Lang / declarative language"
+    attribution "Crafted (c) 2026 by Zoatworks - **Turning Complexity into Understanding**"
     show :skill_revision, from: :skill_metadata
     show :content_version, from: :companion_source_snapshot
     render :markdown_heading, preserve: :green_circle
@@ -86,6 +87,7 @@ identity_header do
     second_line "LLM-Native · Ruby-Powered · Intent-Driven"
     third_line "🎯 IOP-First · Grounded in HOLOFLUX"
     mode_line :silent_or_explanatory
+    attribution "Crafted (c) 2026 by Zoatworks - **Turning Complexity into Understanding**"
     render :markdown_text, outside: :code_block
     preserve_literal :first_line, "🟢 ZOAT Interactive"
     preserve_literal :third_line, "🎯 IOP-First · Grounded in HOLOFLUX"
@@ -872,6 +874,7 @@ end
 
 interactive_help_identity do
   heading "🟢 ZOAT Lang / declarative language"
+  attribution "Crafted (c) 2026 by Zoatworks - **Turning Complexity into Understanding**"
   show_on :explicit_help, :overview, :standalone_interactive_entry
   include :silent_mode
   follow_with :requested_help
