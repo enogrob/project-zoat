@@ -228,4 +228,4 @@ ZOAT is experimental and its vocabulary may change. See [Scope and Status](#scop
 
 ---
 
-**Zoatworks — Turning Complexity into Understanding**
+Crafted (c) 2026 by Zoatworks - **Turning Complexity into Understanding**
