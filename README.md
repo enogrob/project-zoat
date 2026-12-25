@@ -163,34 +163,36 @@ explain :understanding, as: :mermaid
 ```
 
 <details>
-<summary>Script structure — ZOAT and visual guidance</summary>
+<summary>Source and visual skill configuration</summary>
 
 ```mermaid
 flowchart TD
-    A(["📚 Source · project_zoat"]) -->|provides skill location| B(["🧩 Apply · zoat-visual-mermaid"])
-    B -->|guides presentation| C(["🎨 Conversational + emoticons"])
+  A(["📚 project_zoat"])
+  B(["🌐 enogrob/project-zoat"])
+  C(["🔖 Ref · main"])
+  D(["📂 Path · skills"])
+  E(["🧩 zoat-visual-mermaid"])
+  F(["📄 zoat-visual-mermaid/SKILL.md"])
+  G(["🎨 Profile · conversational"])
+  H(["✨ Emoticons"])
 
-    D(["🎯 Intention · Understand Rails routing"])
-    D -->|focuses| E(["🔎 Inquire · Routing and controllers"])
-    E -->|develops| F(["🧠 Understand · Request lifecycle"])
-    F --> G{"⚖️ Sufficient understanding?"}
+  A -->|uri| B
+  A -->|ref| C
+  A -->|path| D
+  E -->|from| A
+  E -->|path| F
+  E -->|visual_profile| G
+  E -->|with| H
 
-    G -->|Needs more inquiry| E
-    G -->|Sufficient or qualified| H(["📊 Explain · Mermaid"])
-
-    C -.->|visual guidance| H
-
-    classDef source fill:#D6EAF8,stroke:#496F91,color:#3E342C
-    classDef guidance fill:#E3D1F2,stroke:#8050A1,color:#3E342C
-    classDef core fill:#FFE4A8,stroke:#936600,color:#3E342C
-    classDef output fill:#DDEDC0,stroke:#607C2E,color:#3E342C
-    class A source
-    class B,C guidance
-    class D,E,F,G core
-    class H output
+  classDef source fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  classDef skill fill:#E3D1F2,stroke:#8050A1,color:#3E342C
+  classDef option fill:#CDEEE4,stroke:#317C6B,color:#3E342C
+  class A,B,C,D source
+  class E,F skill
+  class G,H option
 ```
 
-The diagram describes the script. Skill access and actual execution depend on the host. The following example illustrates the requested Rails explanation.
+This diagram represents the source declaration and visual skill configuration. The host determines whether the source can be accessed and the guidance applied.
 
 </details>
 
