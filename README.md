@@ -68,9 +68,7 @@ source :project_zoat,
 apply_skill :"zoat-lang-iop",
   from: :project_zoat,
   path: "zoat-lang-iop/SKILL.md"
-```
 
-```text
 /zoat enter, silent: false
 ```
 
