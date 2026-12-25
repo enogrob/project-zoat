@@ -17,10 +17,19 @@ end
 
 
 mermaid_label_output do
+  on :apply_skill_with_emoticons do
+    associate :functional_emoticons, with: :subsequent_mermaid_requests
+    retain :visual_profile, :emoticon_option, while: :conversation_context_available
+    preserve :options, through: [:intention, :inquiry, :understanding, :assessment]
+    apply :options, on: :explain_as_mermaid
+  end
   when_requested :functional_emoticons do
     insert :unicode_symbols, into: :visible_node_labels
     preserve :node_ids, :exact_identifiers
     check :emitted_mermaid_source, for: :eligible_label_symbols
+    if :eligible_symbols_missing do
+      revise :node_labels, before: :returning_diagram
+    end
     reject :heading_only, :legend_only, :silent_symbol_removal
   end
   prioritize :explicit_diagram_symbol_request, over: :general_decorative_emoticon_preference
