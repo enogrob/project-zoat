@@ -143,7 +143,7 @@ flowchart TD
 ### Example
 
 ```ruby
-workspace :skill_guidance do
+workspace :rails_routing do
   source :project_zoat,
     uri: "https://github.com/enogrob/project-zoat",
     ref: "main", path: "skills"
@@ -153,60 +153,92 @@ workspace :skill_guidance do
     path: "zoat-visual-mermaid/SKILL.md",
     visual_profile: :conversational,
     with: :emoticons
+
+  intention "Understand Rails request routing"
+  inquire :routing, :controllers
+
+  understand :request_lifecycle
+
+  assess :understanding, for: :sufficiency
+  explain :understanding, as: :mermaid
 end
 
-explain :skill_guidance, as: :mermaid
+explain :rails_routing, as: :mermaid
+invoke :rails_routing
 ```
 
-The proposed workspace groups the source and skill declaration. The explanation below offers two views of that same workspace.
+The example requests two representations. The first describes Rails routing; the second describes the named workspace. `workspace` and `invoke` are proposed conventions whose interpretation depends on the host.
 
 <details>
-<summary>Output 1 — Workspace relationships</summary>
+<summary>Output 1 — Rails request lifecycle</summary>
+
+```ruby
+explain :understanding, as: :mermaid
+```
 
 ```mermaid
 flowchart TD
-  subgraph W["Workspace · skill_guidance"]
-    A(["📚 Source · project_zoat"])
-    B(["🧩 Apply · zoat-visual-mermaid"])
-    B -->|from| A
-  end
+  A(["📩 HTTP request"]) --> B(["⚙️ Rack middleware"])
+  B --> C{"🧭 Rails router"}
+  C -->|Route matched| D(["▶️ Controller action"])
+  C -->|No route| E(["⚠️ Routing error"])
+  D -->|Response| F(["📤 HTTP response"])
+  E --> F
+  F --> G(["🌐 Client"])
 
-  classDef source fill:#D6EAF8,stroke:#496F91,color:#3E342C
-  classDef skill fill:#E3D1F2,stroke:#8050A1,color:#3E342C
-  class A source
-  class B skill
+  classDef context fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  classDef process fill:#CDEEE4,stroke:#317C6B,color:#3E342C
+  classDef routing fill:#FFE4A8,stroke:#936600,color:#3E342C
+  classDef error fill:#F5C6BD,stroke:#A84B3D,color:#3E342C
+  class A,G context
+  class B,D,F process
+  class C routing
+  class E error
 ```
 
-The skill references the named source. The workspace is proposed notation and does not establish successful loading.
+This simplified path illustrates routing. Middleware can also return early, and application callbacks may alter the response.
 
 </details>
 
 <details>
-<summary>Output 2 — Source and skill settings</summary>
+<summary>Output 2 — Rails routing workspace</summary>
+
+```ruby
+explain :rails_routing, as: :mermaid
+```
 
 ```mermaid
 flowchart TD
-  subgraph W["Workspace · skill_guidance"]
-    A(["📚 project_zoat"])
-    B(["🧩 zoat-visual-mermaid"])
-    A -->|uri| C(["🌐 enogrob/project-zoat"])
-    A -->|ref| D(["🔖 main"])
-    A -->|path| E(["📂 skills"])
-    B -->|from| A
-    B -->|path| F(["📄 zoat-visual-mermaid/SKILL.md"])
-    B -->|visual_profile| G(["🎨 conversational"])
-    B -->|with| H(["✨ emoticons"])
+  subgraph W["Workspace · rails_routing"]
+    A(["📚 Source · project_zoat"]) -->|uri| U(["🌐 enogrob/project-zoat"])
+    A -->|ref| V(["🔖 main"])
+    A -->|path| P(["📂 skills"])
+    B(["🧩 Apply · zoat-visual-mermaid"]) -->|from| A
+    B -->|path| S(["📄 zoat-visual-mermaid/SKILL.md"])
+    B -->|visual_profile| T(["🎨 conversational"])
+    B -->|with| N(["✨ emoticons"])
+
+    C(["🎯 Intention · Rails routing"]) -->|focuses| D(["🔎 Inquire · Routing and controllers"])
+    D -->|develops| E(["🧠 Understand · Request lifecycle"])
+    E -->|assess| G{"⚖️ Sufficiency"}
+    G -->|Gap identified| D
+    G -->|Qualified understanding| I(["📤 Explain · Mermaid"])
+    B -.->|visual guidance| I
   end
+  J(["▶️ Invoke · rails_routing"]) -.->|references workspace| W
+  W --> K(["📊 Explain · Workspace as Mermaid"])
 
   classDef source fill:#D6EAF8,stroke:#496F91,color:#3E342C
-  classDef skill fill:#E3D1F2,stroke:#8050A1,color:#3E342C
-  classDef option fill:#CDEEE4,stroke:#317C6B,color:#3E342C
-  class A,C,D,E source
-  class B skill
-  class G,H option
+  classDef guidance fill:#E3D1F2,stroke:#8050A1,color:#3E342C
+  classDef core fill:#FFE4A8,stroke:#936600,color:#3E342C
+  classDef output fill:#DDEDC0,stroke:#607C2E,color:#3E342C
+  class A,U,V,P source
+  class B,S,T,N guidance
+  class C,D,E,G core
+  class I,J,K output
 ```
 
-This detailed view preserves the values declared in the workspace. Source access and skill application depend on the host.
+This view illustrates the workspace declarations and requested relationships. It does not establish that the host loaded the skill or executed an invocation.
 
 </details>
 
