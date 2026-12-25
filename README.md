@@ -143,17 +143,17 @@ flowchart TD
 ### Example
 
 ```ruby
+source :project_zoat,
+  uri: "https://github.com/enogrob/project-zoat",
+  ref: "main", path: "skills"
+
+apply_skill :"zoat-visual-mermaid",
+  from: :project_zoat,
+  path: "zoat-visual-mermaid/SKILL.md",
+  visual_profile: :conversational,
+  with: :emoticons
+
 workspace :rails_routing do
-  source :project_zoat,
-    uri: "https://github.com/enogrob/project-zoat",
-    ref: "main", path: "skills"
-
-  apply_skill :"zoat-visual-mermaid",
-    from: :project_zoat,
-    path: "zoat-visual-mermaid/SKILL.md",
-    visual_profile: :conversational,
-    with: :emoticons
-
   intention "Understand Rails request routing"
   inquire :routing, :controllers
 
@@ -167,7 +167,7 @@ explain :rails_routing, as: :mermaid
 invoke :rails_routing
 ```
 
-The example requests two representations. The first describes Rails routing; the second describes the named workspace. `workspace` and `invoke` are proposed conventions whose interpretation depends on the host.
+Both Mermaid outputs below use the visual guidance requested before the workspace, including the conversational profile and functional emoticons. Source access and application depend on the host. `workspace` and `invoke` are proposed conventions.
 
 <details>
 <summary>Output 1 — Rails request lifecycle</summary>
@@ -209,22 +209,21 @@ explain :rails_routing, as: :mermaid
 
 ```mermaid
 flowchart TD
-  subgraph W["Workspace · rails_routing"]
-    A(["📚 Source · project_zoat"]) -->|uri| U(["🌐 enogrob/project-zoat"])
-    A -->|ref| V(["🔖 main"])
-    A -->|path| P(["📂 skills"])
-    B(["🧩 Apply · zoat-visual-mermaid"]) -->|from| A
-    B -->|path| S(["📄 zoat-visual-mermaid/SKILL.md"])
+  subgraph V["Shared visual configuration"]
+    A(["📚 Source · project_zoat"])
+    B(["🧩 Apply · zoat-visual-mermaid"])
+    B -->|from| A
     B -->|visual_profile| T(["🎨 conversational"])
     B -->|with| N(["✨ emoticons"])
-
+  end
+  subgraph W["Workspace · rails_routing"]
     C(["🎯 Intention · Rails routing"]) -->|focuses| D(["🔎 Inquire · Routing and controllers"])
     D -->|develops| E(["🧠 Understand · Request lifecycle"])
     E -->|assess| G{"⚖️ Sufficiency"}
     G -->|Gap identified| D
     G -->|Qualified understanding| I(["📤 Explain · Mermaid"])
-    B -.->|visual guidance| I
   end
+  B -.->|visual guidance| I
   J(["▶️ Invoke · rails_routing"]) -.->|references workspace| W
   W --> K(["📊 Explain · Workspace as Mermaid"])
 
@@ -232,8 +231,8 @@ flowchart TD
   classDef guidance fill:#E3D1F2,stroke:#8050A1,color:#3E342C
   classDef core fill:#FFE4A8,stroke:#936600,color:#3E342C
   classDef output fill:#DDEDC0,stroke:#607C2E,color:#3E342C
-  class A,U,V,P source
-  class B,S,T,N guidance
+  class A source
+  class B,T,N guidance
   class C,D,E,G core
   class I,J,K output
 ```
