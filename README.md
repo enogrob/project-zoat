@@ -178,20 +178,18 @@ explain :understanding, as: :mermaid
 
 ```mermaid
 flowchart TD
-  A(["📩 HTTP request"]) --> B(["⚙️ Rack middleware"])
-  B --> C{"🧭 Rails router"}
-  C -->|Route matched| D(["▶️ Controller action"])
-  C -->|No route| E(["⚠️ Routing error"])
-  D -->|Response| F(["📤 HTTP response"])
+  A(["📩 Request"]) --> B(["⚙️ Rack"])
+  B --> C{"🧭 Router"}
+  C -->|Match| D(["▶️ Controller"])
+  C -->|No match| E(["⚠️ Routing error"])
+  D --> F(["📤 Response"])
   E --> F
-  F --> G(["🌐 Client"])
-
   classDef context fill:#D6EAF8,stroke:#496F91,color:#3E342C
   classDef process fill:#CDEEE4,stroke:#317C6B,color:#3E342C
   classDef routing fill:#FFE4A8,stroke:#936600,color:#3E342C
   classDef error fill:#F5C6BD,stroke:#A84B3D,color:#3E342C
-  class A,G context
-  class B,D,F process
+  class A,F context
+  class B,D process
   class C routing
   class E error
 ```
@@ -209,32 +207,20 @@ explain :rails_routing, as: :mermaid
 
 ```mermaid
 flowchart TD
-  subgraph V["Shared visual configuration"]
-    A(["📚 Source · project_zoat"])
-    B(["🧩 Apply · zoat-visual-mermaid"])
-    B -->|from| A
-    B -->|visual_profile| T(["🎨 conversational"])
-    B -->|with| N(["✨ emoticons"])
+  A(["📚 Visual skill"]) -.->|guides| F
+  subgraph W["Rails routing"]
+    B(["🎯 Intention"]) --> C(["🔎 Inquiry"])
+    C --> D(["🧠 Understanding"])
+    D --> E{"⚖️ Sufficient?"}
+    E -->|Yes| F(["📤 Explain"])
+    E -->|Gap| C
   end
-  subgraph W["Workspace · rails_routing"]
-    C(["🎯 Intention · Rails routing"]) -->|focuses| D(["🔎 Inquire · Routing and controllers"])
-    D -->|develops| E(["🧠 Understand · Request lifecycle"])
-    E -->|assess| G{"⚖️ Sufficiency"}
-    G -->|Gap identified| D
-    G -->|Qualified understanding| I(["📤 Explain · Mermaid"])
-  end
-  B -.->|visual guidance| I
-  J(["▶️ Invoke · rails_routing"]) -.->|references workspace| W
-  W --> K(["📊 Explain · Workspace as Mermaid"])
-
-  classDef source fill:#D6EAF8,stroke:#496F91,color:#3E342C
   classDef guidance fill:#E3D1F2,stroke:#8050A1,color:#3E342C
   classDef core fill:#FFE4A8,stroke:#936600,color:#3E342C
   classDef output fill:#DDEDC0,stroke:#607C2E,color:#3E342C
-  class A source
-  class B,T,N guidance
-  class C,D,E,G core
-  class I,J,K output
+  class A guidance
+  class B,C,D,E core
+  class F output
 ```
 
 This view illustrates the workspace declarations and requested relationships. It does not establish that the host loaded the skill or executed an invocation.
