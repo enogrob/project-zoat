@@ -153,24 +153,17 @@ apply_skill :"zoat-visual-mermaid",
   visual_profile: :conversational,
   with: :emoticons
 
-workspace :rails_routing do
-  intention "Understand Rails request routing"
-  inquire :routing, :controllers
+intention "Understand Rails request routing"
+inquire :routing, :controllers
 
-  understand :request_lifecycle
+understand :request_lifecycle
 
-  assess :understanding, for: :sufficiency
-  explain :understanding, as: :mermaid
-end
-
-explain :rails_routing, as: :mermaid
-invoke :rails_routing
+assess :understanding, for: :sufficiency
+explain :understanding, as: :mermaid
 ```
 
-Both Mermaid outputs below use the visual guidance requested before the workspace, including the conversational profile and functional emoticons. Source access and application depend on the host. `workspace` and `invoke` are proposed conventions.
-
 <details>
-<summary>Output 1 — Rails request lifecycle</summary>
+<summary>Rails request lifecycle — Mermaid output</summary>
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8}}}%%
@@ -181,6 +174,7 @@ flowchart TD
   C -->|No match| E(["⚠️ Routing error"])
   D --> F(["📤 Response"])
   E --> F
+
   classDef context fill:#D6EAF8,stroke:#496F91,color:#3E342C
   classDef process fill:#CDEEE4,stroke:#317C6B,color:#3E342C
   classDef routing fill:#FFE4A8,stroke:#936600,color:#3E342C
@@ -191,38 +185,7 @@ flowchart TD
   class E error
 ```
 
-This simplified path illustrates routing. Middleware can also return early, and application callbacks may alter the response.
-
-</details>
-
-<details>
-<summary>Output 2 — Rails routing workspace</summary>
-
-```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8}}}%%
-flowchart TD
-  A(["📚 Source"]) --> B(["🧩 Visual skill"])
-
-  subgraph W["rails_routing"]
-    C(["🎯 Intention"]) --> D(["🔎 Inquiry"])
-    D --> E(["🧠 Understanding"])
-    E --> F{"⚖️ Sufficient?"}
-    F -->|Yes| G(["📤 Explain"])
-    F -->|Gap| D
-  end
-
-  B -.->|guides| G
-  W --> H(["📊 Workspace diagram"])
-
-  classDef guidance fill:#E3D1F2,stroke:#8050A1,color:#3E342C
-  classDef core fill:#FFE4A8,stroke:#936600,color:#3E342C
-  classDef output fill:#DDEDC0,stroke:#607C2E,color:#3E342C
-  class A,B guidance
-  class C,D,E,F core
-  class G,H output
-```
-
-This view illustrates the workspace declarations and requested relationships. It does not establish that the host loaded the skill or executed an invocation.
+This illustrative path shows routing through Rack to a controller or a routing error. Middleware may return early, and callbacks may alter the response.
 
 </details>
 
