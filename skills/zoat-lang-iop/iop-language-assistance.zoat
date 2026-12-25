@@ -492,6 +492,11 @@ source_context do
   suggest :contextual_next_intention, when: :relevant_content_available
   suggest :study_guide, based_on: :youtube_transcript, when: :learning_content
   provide :short_rationale, :copyable_zoat_example
+  discover :available_tools, :available_skills, for: :suggested_intention
+  name :available_capability, when: :verified
+  use :authorized_capability, when: :suggestion_accepted
+  prefer :zoat_study, for: :interactive_study, when: :available
+  report :capability_unavailable, when: :required
   keep :suggestion_optional, true
   reject :automatic_guide_creation, :suggestions_based_on_metadata_alone
   include :host_exposed_contextual_sources, when: :sources_requested
