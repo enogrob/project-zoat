@@ -131,8 +131,13 @@ flowchart TD
 ### Example
 
 ```ruby
+source :project_zoat,
+  uri: "https://github.com/enogrob/project-zoat",
+  ref: "main", path: "skills"
+
 apply_skill :"zoat-visual-mermaid",
-  path: "skills/zoat-visual-mermaid/SKILL.md",
+  from: :project_zoat,
+  path: "zoat-visual-mermaid/SKILL.md",
   visual_profile: :conversational,
   with: :emoticons
 
