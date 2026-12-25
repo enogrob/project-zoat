@@ -6,6 +6,22 @@
 
 intention "Provide IOP-first ZOAT language assistance"
 
+# Entry presentation and maintenance guidance
+# If skill loading and /zoat enter occur together, show only the interactive
+# banner. For skill loading alone or explicit help, show the ZOAT Lang heading
+# with the declared skill revision and companion source snapshot version.
+# Preserve literal identity symbols in rendered Markdown unless explicitly
+# requested otherwise or higher-priority instructions require omission.
+# Use silent mode by default; silent: false selects explanatory mode.
+# Ordinary follow-ups do not repeat the banner. Report inaccessible sources.
+# For a skill or companion edit, compute the metadata revision as r- followed
+# by 12 hex characters of the Git blob SHA of SKILL.md with its revision
+# replaced by <auto>, then 12 hex characters of the companion Git blob SHA.
+# Commit both files together and preserve the source snapshot version.
+# Format generated examples with one blank line between related phases.
+# Source verification is guidance, not permission or proof of execution.
+
+
 # Presentation of complete generated ZOAT examples.
 zoat_example_formatting do
   group :intention, :inquire
