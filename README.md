@@ -202,7 +202,7 @@ flowchart TD
   classDef skill fill:#E3D1F2,stroke:#8050A1,color:#3E342C
   classDef option fill:#CDEEE4,stroke:#317C6B,color:#3E342C
   class A,C,D,E source
-  class B,F skill
+  class B skill
   class G,H option
 ```
 
