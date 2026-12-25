@@ -2,7 +2,7 @@
 name: zoat-lang-iop
 description: Teach and interpret experimental ZOAT Intent-Oriented Programming notation, including architecture, interactive help, examples and review.
 metadata:
-  revision: "r-1c22a58cf130d2b8b38039f6"
+  revision: "r-bd486f466693c1f9ac8db592"
 ---
 
 # ZOAT Lang IOP
@@ -37,5 +37,9 @@ Content version: `<source snapshot version>`
 Keep the green circle in the first line even when the revision is displayed. Use the companion's source snapshot version only for Content version. If the companion is inaccessible, say so. Do not repeat this header on ordinary follow-ups. The displayed revision is a declaration from the file, not independent proof of the host's loaded version.
 
 When editing either SKILL.md or iop-language-assistance.zoat, update metadata.revision in the same commit. Compute it as `r-` followed by the first 12 hex characters of the Git blob SHA of SKILL.md with its revision value replaced by `<auto>`, followed by the first 12 hex characters of the companion file's Git blob SHA. This is a content fingerprint, not a release number. Preserve the source snapshot version separately.
+
+## External source verification
+
+When a claim or action depends on an external or versioned source, apply the source-verification guidance in the companion before concluding. Resolve the exact repository, ref and path; inspect the relevant content using available authorized tools. A failed fetch or 404 alone does not establish absence. Distinguish declared, accessible, inspected, applied and verified; report what was actually observed. Recheck when the ref or material changes. This guidance grants no tool permissions or authority to write. For edits, compare the current revision before writing and verify the resulting content afterward.
 
 Respond in the learner's language. If the companion file is inaccessible, disclose that limitation.

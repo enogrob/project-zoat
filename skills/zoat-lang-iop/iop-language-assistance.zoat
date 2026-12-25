@@ -6,6 +6,37 @@
 
 intention "Provide IOP-first ZOAT language assistance"
 
+# Source verification protocol, adapted from ZOAT Source Verification v0.1.0.
+source_verification do
+  when :claim_or_action_depends_on_external_or_versioned_source
+  identify :claim, :target, :acceptance_criterion
+  resolve :owner, :repository, :ref, :relative_path, when: :github
+  prefer :authorized_repository_api
+  inspect :relevant_content, record: [:source_identity, :ref, :blob_or_commit_when_available]
+  distinguish :declared, :accessible, :inspected, :applied, :verified
+  distinguish :unverified, :inaccessible, :not_found, :failed, :not_attempted
+  on :fetch_failure do
+    classify :error, :permission, :network, :rate_limit, :not_found_response
+    check :exact_target, using: :available_authorized_alternative
+    reject :absence_from_single_404, :silent_ref_or_path_substitution
+  end
+  on :material_change do
+    revalidate :affected_claims
+  end
+  on :authorized_edit do
+    compare :current_revision, before: :write
+    inspect :write_receipt, :resulting_content
+    verify :requested_change, against: :observed_result
+  end
+  on :execution_claim do
+    require :actual_tool_result, :tested_revision, :relevant_acceptance_check
+  end
+  report :bounded_findings, :limitations, :unresolved_questions
+  prohibit :invented_receipts, :unrelated_access, :secrets_in_records
+  reject :implicit_write_authority, :unlimited_retries
+end
+
+
 skill_load_presentation do
   on :explicit_apply_skill_zoat_lang_iop do
     first_line "🟢 ZOAT Lang / declarative language"
