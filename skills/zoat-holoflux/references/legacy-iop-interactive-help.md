@@ -230,7 +230,7 @@ When the current understanding is requested **as a downloadable file**, help may
 explicate :understanding, as: :file
 ```
 
-The contextual shorthand `understanding as: :file`, or a plain-language request such as “salve o entendimento atual em um arquivo para baixar”, may carry the same intention. The explicit `explicate` form better distinguishes a requested manifestation from investigation or revision; **neither form is a new reserved word or parser guarantee**.
+The contextual shorthand `understanding as: :file`, or a plain-language request such as “save the current understanding to a downloadable file”, may carry the same intention. The explicit `explicate` form better distinguishes a requested manifestation from investigation or revision; **neither form is a new reserved word or parser guarantee**.
 
 The LLM should preserve the current understanding, provenance, uncertainty and sufficiency qualifications in the resulting content. It may choose Markdown by default when no format is specified, or accept a contextual format such as `format: :markdown`. **Only claim file creation or offer a download link when the host actually created the file.** Saving to GitHub, Drive or another external destination is a separate action requiring the relevant tools and permissions. Reading this help does not itself explicate, create, upload or persist anything; **Help Isolation** remains intact.
 
