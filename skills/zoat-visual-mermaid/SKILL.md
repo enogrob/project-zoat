@@ -17,6 +17,8 @@ The options on an explicit `apply_skill` apply to the subsequent Mermaid output 
 
 For Mermaid diagrams requested with functional icons (including `with: :emoticons`), put the actual Unicode symbols inside the visible node labels in the `mermaid` code block. A heading or legend alone does not satisfy this request. General preferences against decorative emoticons do not remove explicitly requested diagram symbols. Keep node IDs and exact source identifiers unchanged. Use the companion's shared vocabulary where applicable and describe domain-specific choices as such.
 
-Before returning the diagram, inspect each eligible visible label in the emitted source for its symbol. If a label cannot contain one safely, explain the specific exception. If the source contains symbols but the preview does not, report the rendering limitation without claiming a visual pass.
+For example, use `A(["🧠 Understanding"])` and `B(["📤 Explicate"])` in the emitted Mermaid source. Do not report `with: :emoticons` as disabled based solely on a general preference against decorative emoticons. Respect explicit requests to omit symbols and applicable higher-priority instructions.
+
+Before returning the diagram, inspect each eligible visible label in the emitted source for its symbol. If requested symbols are missing, revise the labels before returning the block. If a label cannot contain one safely, explain the specific exception. If the source contains symbols but the preview does not, report the rendering limitation without claiming a visual pass.
 
 If the companion file is inaccessible, disclose that limitation.
