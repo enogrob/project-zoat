@@ -4,6 +4,6 @@ The complete, maintained guide is available in [ezoatworks/zoat — ZOAT Lang IO
 
 It covers the three architectural layers, candidate expressions, examples, interactive help, Host Realization and the Study Mode subsection.
 
-For a short introduction, start with the [ZOAT Lang IOP skill introduction](../skills/zoat-lang-iop/references/introduction.md).
+For a short introduction, start with the [ZOAT Lang IOP skill entry point](../skills/zoat-lang-iop/SKILL.md).
 
 This page points to the canonical guide so architectural updates remain in one place.
