@@ -71,6 +71,10 @@ identity_header do
     third_line "🎯 IOP-First · Grounded in HOLOFLUX"
     mode_line :silent_or_explanatory
     render :markdown_text, outside: :code_block
+    preserve_literal :first_line, "🟢 ZOAT Interactive"
+    preserve_literal :third_line, "🎯 IOP-First · Grounded in HOLOFLUX"
+    check :emitted_first_line, contains: :green_circle_unicode
+    reject :plain_text_substitution, :status_table_before_banner
   end
   show_once_on :entry
   repeat_on :explicit_help_or_overview, using: :help_header

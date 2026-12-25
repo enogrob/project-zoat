@@ -2,7 +2,7 @@
 name: zoat-lang-iop
 description: Teach and interpret experimental ZOAT Intent-Oriented Programming notation, including architecture, interactive help, examples and review.
 metadata:
-  revision: "r-ac3b61550f5972aba9760eb4"
+  revision: "r-b30bfd16b20883d6a82baa2a"
 ---
 
 # ZOAT Lang IOP
@@ -24,6 +24,8 @@ For an explicit `/zoat enter` (including `silent: true` or `silent: false`), beg
 LLM-Native · Ruby-Powered · Intent-Driven  
 🎯 IOP-First · Grounded in HOLOFLUX  
 Mode: silent
+
+For `/zoat enter`, the first output line must contain the literal Unicode sequence `🟢 ZOAT Interactive`. Preserve `🎯` on the third line. Do not replace the banner with a plain-text title or a source-status table. Render the banner first, then any optional explanation. Check the emitted first line for U+1F7E2 before responding. Respect an explicit user request to omit symbols from this banner and applicable higher-priority instructions.
 
 For `silent: false`, use `Mode: explanatory`. Show this entry banner once per explicit entry. Ordinary follow-ups do not repeat it. Explicit help and overview use the help header below. The banner does not prove runtime activation or loaded versions.
 
