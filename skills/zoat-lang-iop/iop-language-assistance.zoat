@@ -11,6 +11,10 @@
 # as a host integration protocol. Both are candidate scopes, not installed
 # capabilities. Use help :rag and help :mcp for read-only topic explanations.
 #
+# Study Mode is a host surface. Learning resources include questions, explanations,
+# analogies, flashcards and feedback. Explain help :study_mode and
+# help :learning_resources without activating the interface. When native mode
+# is explicitly required, wait for host activation evidence and source access.
 # Interactive help
 # On help requests, explain the requested topic with a short example and limits.
 # Help is read-only with respect to the active intention and understanding.
