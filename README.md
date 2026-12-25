@@ -138,6 +138,10 @@ assess :understanding, for: :sufficiency
 explain :understanding, as: :mermaid
 ```
 
+```ruby
+explain :understanding, as: :emoticons
+```
+
 These expressions are interpreted in context. Actual tool access and execution depend on the host.
 
 For the detailed layers, tables, Study Mode, and worked examples, see the [complete ZOAT Lang IOP Guide](docs/zoat-lang-iop-guide.md).
