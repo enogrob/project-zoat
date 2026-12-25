@@ -1,5 +1,11 @@
 intention "Create and review editable Mermaid diagrams"
 
+compatibility do
+  preserve :existing_profile, :layout, :palette, :diagram_families, :relationships, :delivery
+  clarify :functional_symbols, as: :mandatory_existing_behavior
+  reject :unrelated_behavior_changes
+end
+
 identity do
   profile :conversational
   preserve :domain_meaning, :native_notation, :exact_identifiers
