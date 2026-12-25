@@ -16,6 +16,18 @@ skill_load_presentation do
 end
 
 
+mermaid_label_output do
+  when_requested :functional_emoticons do
+    insert :unicode_symbols, into: :visible_node_labels
+    preserve :node_ids, :exact_identifiers
+    check :emitted_mermaid_source, for: :eligible_label_symbols
+    reject :heading_only, :legend_only, :silent_symbol_removal
+  end
+  prioritize :explicit_diagram_symbol_request, over: :general_decorative_emoticon_preference
+  respect :explicit_plain_label_request
+  report :rendering_unverified, when: :preview_unavailable
+end
+
 identity do
   apply :zoat_visual_mermaid
   require :conversational_profile

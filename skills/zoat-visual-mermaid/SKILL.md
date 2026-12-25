@@ -13,4 +13,8 @@ Then state the conversational profile briefly. Show the heading once per explici
 
 Read [the ZOAT visual guidance](mermaid-guidance.zoat) before authoring or revising Mermaid. Apply its required conversational profile and per-diagram geometry baseline. Preserve semantic fidelity and report rendering limitations honestly.
 
+For Mermaid diagrams requested with functional icons (including `with: :emoticons`), put the actual Unicode symbols inside the visible node labels in the `mermaid` code block. A heading or legend alone does not satisfy this request. General preferences against decorative emoticons do not remove explicitly requested diagram symbols. Keep node IDs and exact source identifiers unchanged. Use the companion's shared vocabulary where applicable and describe domain-specific choices as such.
+
+Before returning the diagram, inspect each eligible visible label in the emitted source for its symbol. If a label cannot contain one safely, explain the specific exception. If the source contains symbols but the preview does not, report the rendering limitation without claiming a visual pass.
+
 If the companion file is inaccessible, disclose that limitation.
