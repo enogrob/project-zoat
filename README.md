@@ -200,7 +200,7 @@ HOLOFLUX in ZOAT is conversational guidance. The broader [HOLOFLUX project](http
 
 ### Example — understanding Rails request routing
 
-Load `zoat-holoflux` to extend the interactive help with `help :holoflux`. The skill requests `zoat-lang-iop` first if it is not already loaded.
+Load the HOLOFLUX skill. It requests ZOAT Lang IOP first if needed.
 
 ```ruby
 source :project_zoat,
@@ -215,19 +215,16 @@ apply_skill :"zoat-holoflux",
 ```ruby
 intention "Understand how Rails routes an HTTP request"
 
-understand :request_routing
+@rails_routing = implicate :request_routing
 
-with :holoflux do
-  inquire :request_routing
-end
-
-assess :understanding, for: :sufficiency
-explicate :understanding, when: :sufficient
+@rails_routing.holoflux
+@rails_routing.step(:complete)
+@rails_routing.show
 ```
 
-The inquiry can clarify how the HTTP method and path match a route and how Rails dispatches to a controller action. If evidence is insufficient, retain the open question and investigate a material gap when possible. The expressions are interpreted by the LLM host; they do not execute Ruby or inspect a Rails application automatically.
+This example illustrates the proposed method-style interface. The LLM interprets the notation; the methods are not a Ruby runtime API.
 
-See the [HOLOFLUX assistance](skills/zoat-holoflux/holoflux-assistance.zoat) and [canonical contract](skills/zoat-holoflux/holoflux.zoat) for the full inquiry guidance.
+See the [HOLOFLUX assistance](skills/zoat-holoflux/holoflux-assistance.zoat) and [canonical contract](skills/zoat-holoflux/holoflux.zoat).
 
 ## Scope and Status
 
