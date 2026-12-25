@@ -19,9 +19,9 @@ metadata:
 
 ## Visual profiles and output defaults
 
-**Default:** `visual_profile: :conversational` **with functional emojis in eligible visible concept labels**. Apply this profile whenever a request invokes `zoat-visual-mermaid` without specifying `visual_profile`. Follow [conversational-profile.md](references/conversational-profile.md) and its [palette options](references/conversational-color-profiles.md). This incorporates the previous `zoat-visual-chatgpt` behavior. Use `visual_profile: :semantic` only when explicitly selected by the user or a higher-priority project requirement; semantic and epistemic fidelity still apply to *both* profiles. User-requested emoji omission or exact-text/syntax/accessibility constraints override emoji insertion for the affected labels.
+**Required profile:** Every invocation of `zoat-visual-mermaid` uses `visual_profile: :conversational` with functional emojis in eligible visible concept labels. This applies when the call contains only `apply_skill`; no profile or emoji option is required. Do not silently switch profiles or omit eligible emojis. Apply the [conversational profile](references/conversational-profile.md) and its [palette options](references/conversational-color-profiles.md). Preserve semantic and epistemic fidelity. Explicit user requests for plain labels, or exact-text, syntax and accessibility constraints, override emoji insertion only for the affected labels.
 
-The default conversational profile prioritizes concise capsules, restrained readable colors, functional emojis, and natural geometry. In ordinary flowcharts its capsule convention takes precedence over semantic-profile node shape and grouping defaults; source-grounded edges and truthful domain meaning still prevail. Other diagram families keep their native notation. Use subgraphs for meaningful boundaries when they help explain the architecture. The conversational profile permits a single ungrouped context when grouping adds no information. See the architecture example in the conversational profile.
+The required conversational profile prioritizes concise capsules, restrained readable colors, functional emojis, and natural geometry. In ordinary flowcharts its capsule convention takes precedence over semantic-profile node shape and grouping defaults; source-grounded edges and truthful domain meaning still prevail. Other diagram families keep their native notation. Use subgraphs for meaningful boundaries when they help explain the architecture. The conversational profile permits a single ungrouped context when grouping adds no information. See the architecture example in the conversational profile.
 
 **Delivery:** editable fenced `mermaid` blocks are the default Markdown source. For Jekyll publication, declare the separate `zoat-visual-blog` adapter to add `mermaid: true` and transform the opening `mermaid` fence into `mermaid!` only in publication output. This adaptation never changes the diagram body, shape, colors, labels or topology. The final target renderer must be checked independently.
 
@@ -347,7 +347,7 @@ semantic reason to do otherwise. Apply one wherever a recommended symbol clearly
 fits and the diagram syntax permits it; do not limit emoji to roots or major nodes.
 Keep the same concept on the same emoji throughout a diagram and document. These identities apply to both the semantic and conversational (formerly `zoat-visual-chatgpt`) profiles unless overridden by an explicit user request.
 
-Functional emoji are the default for eligible labels, not optional decoration.
+Functional emoji are required for eligible labels. Record the specific reason for any omission.
 An explicit user instruction to omit them takes precedence. Do not infer that
 preference from a technical topic, professional tone, plain Markdown, or an
 emoji-free source. Never claim that the reader requested omission unless that
@@ -765,6 +765,8 @@ Fence conversion is a publishing concern. Do not modify diagram semantics during
 that conversion.
 
 ## Quality gate
+
+Reject a result that silently uses a different profile or omits eligible functional emojis. Review the actual Mermaid source for conversational capsules, concise labels, meaningful relationships and consistent visual identity. If rendering is unavailable, report that visual inspection remains unverified.
 
 Before accepting a diagram, verify:
 
