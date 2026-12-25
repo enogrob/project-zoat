@@ -98,6 +98,66 @@ topic_guidance do
   end
 end
 
+
+# Operational guidance for the conversational profile
+# Interpret these declarations in context; they do not install a renderer.
+diagram_authoring do
+  intention "Make the requested relationships visible and editable"
+  inquire :domain, :audience, :diagram_family, :target_renderer
+  understand :relationships, :boundaries, :uncertainty
+  assess :understanding, for: :sufficiency
+  explain :understanding, as: :mermaid
+  preserve :source_identifiers, :exact_values, :domain_meaning
+  use :capsules, for: :ordinary_flowchart_concepts
+  use :native_notation, for: :other_diagram_families
+  use :subgraphs, when: :meaningful_boundaries
+  label :edges, with: :actual_relationship
+  distinguish :chronology, :dependency, :evidence, :hypothesis
+  reject :invented_relations, :decorative_nodes
+end
+
+conversational_layout do
+  prefer :top_down, for: :conceptual_flowcharts
+  allow :left_to_right, when: :readability_or_domain_requires
+  prefer :concise_labels, :natural_node_dimensions
+  configure :base_theme, font_size: "13px", min_node_width: 0,
+    wrapping_width: 200, padding: 8, node_spacing: 36, rank_spacing: 44
+  apply :local_init, per: :mermaid_block, when: :renderer_supports
+  reject :fixed_equal_dimensions, :dummy_nodes, :artificial_line_breaks
+  inspect :short_label, :long_label, :wrapping, :font_size, when: :preview_available
+  adjust :local_settings, when: :observed_readability_problem
+end
+
+label_and_color_policy do
+  respect :user_symbol_preferences, :exact_text, :syntax, :accessibility
+  use :functional_symbols, in: :eligible_visible_labels, when: :requested_and_allowed
+  preserve :node_ids, :source_values, :consistent_concept_identity
+  choose :restrained_colors, for: :readability_and_meaning
+  use :rich_pastel, when: :new_semantic_series
+  retain :soft_pastel, when: :established_soft_series
+  preserve :data_series_colors, when: :quantitative_meaning
+  ensure :meaning_without_color_or_symbols
+  reject :invented_status, :silent_profile_fallback
+end
+
+diagram_review do
+  inspect :mermaid_source, for: [:syntax, :labels, :relationships, :requested_profile]
+  check :eligible_labels, for: :requested_symbols
+  revise :affected_labels, when: :requested_symbols_missing
+  inspect :target_preview, when: :available
+  report :rendering_unverified, when: :preview_unavailable
+  report :specific_limitations, when: :renderer_ignores_settings
+  reject :visual_pass_from_source_alone
+end
+
+diagram_delivery do
+  deliver :editable_mermaid_fence
+  export :separate_artifacts, only_when: :requested_or_target_requires
+  use :zoat_visual_blog, when: :jekyll_adapter_requested_and_available
+  preserve :diagram_body, during: :publication_adaptation
+  distinguish :source_review, :rendering, :publication
+end
+
 # Original source wording and examples are retained below for traceability.
 # These snapshots are source material; the semantic guidance above is a candidate interpretation.
 
