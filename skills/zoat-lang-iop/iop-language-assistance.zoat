@@ -12,6 +12,12 @@ source :skill,
   blob_sha: "7891c155961679c402c35a548e2604892b199f08",
   status: :experimental
 
+### Interactive visual vocabulary help
+
+- `help :visual_vocabulary` and `help :icons` are equivalent conversational help requests. Show the Shared visual identity vocabulary grouped into project identities, language and semantic concepts, actions and continuity, and reusable orders.
+- `help :icons, element: :checkpoint` shows only the matching concept, its symbol and meaning. Accept other known concept names in the same way. If ambiguous or unknown, say so without inventing a mapping.
+- Use the actual mappings below, including the visible symbols. Help is read-only and does not activate Mermaid, execute Ruby, or prove which revision the host loaded. These are interpreted conventions, not registered commands.
+
 ### Shared visual identity vocabulary
 
 Recommended vocabulary (functional identities, not decoration):
