@@ -530,52 +530,23 @@ Do **not** reconstruct merely to match another diagram's size.
 
 ## Mandatory conversational geometry verification
 
-When `visual_profile: :conversational` is applied to an existing Markdown document, **inspect and revise every Mermaid block**; declaring a profile or using capsule shapes alone is not evidence that the rendered diagram changed. This is a source-plus-render verification requirement, not an optional styling suggestion.
+The conversational profile is enforced on every authored or revised Mermaid flowchart, including calls that only use `apply_skill`. A profile declaration alone does not satisfy this rule.
 
-For each flowchart, check and record:
-1. Short and long labels can have **different natural node widths**. Do not normalize widths or heights.
-2. Nodes grow with text up to an approximately **200px soft label-wrapping threshold**, after which longer labels wrap. Outer node width can exceed 200px because of padding and shape geometry.
-3. Text should be **slightly smaller than surrounding Markdown prose** (reference: 13px for ~16px Markdown body).
-4. Prefer natural geometry first; where the preview is incorrect, try a **per-diagram, renderer-supported** `theme: base`, `themeVariables.fontSize: 13px`, `flowchart.minNodeWidth: 0`, `flowchart.wrappingWidth: 200`, and modest `flowchart.padding: 8`. Treat these as candidates, not universal guarantees.
-5. Check the real target renderer: compare at least one short label and one long label in the rendered output, verify line wrapping and relative font size, and report any option ignored or stripped. If the target does not honor the needed controls, disclose that limitation and adjust host-level configuration where supported. Do not claim a visual pass from source inspection alone.
+1. Emit a local Mermaid init directive in each flowchart. Start with the following renderer-compatible baseline when no target-specific configuration has been verified.
 
-6. **Leave an auditable review record.** For each revised flowchart, record the applied profile and skill version, the applicable source-level checks, renderer and version, actual render command and output path, visual observations and revisions, and whether the final target Markdown preview was inspected. Mark each check `pass`, `partial`, `fail`, or `not_evaluated`. Include the criteria applicable to the selected profile (for example, capsule shapes and concise labels for conversational flowcharts), and distinguish source review from rendered review. A successful render command or skill declaration alone is not evidence of visual inspection. If the target renderer cannot be reached, mark its preview `not_evaluated` and state why.
+```text
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8,"nodeSpacing":36,"rankSpacing":44,"curve":"basis"}}}%%
+```
 
-Preserve semantics, IDs, labels, topology and supported diagram-specific notation while adapting presentation. Avoid artificial `<br/>`, fixed node widths, invisible spacing, or changes made solely to equalize nodes. A Mermaid init directive is scoped to its own fenced block; repeat it for each affected diagram when needed.
-
+2. Use capsule nodes (`ID(["Label"])`) for ordinary flowchart concepts. Keep labels concise and use functional emojis for eligible labels. Let nodes size to their content. Do not force equal widths or heights, add invisible padding, or insert artificial line breaks.
+3. Keep `wrappingWidth` a soft text-wrap threshold, not a fixed node width. The outer width can exceed it. Adjust typography relative to the surrounding document; 13px is the baseline for approximately 16px Markdown prose.
+4. Review every Mermaid block for the required source settings, readable labels, semantic relationships and consistent colors. Use native notation for non-flowchart diagram types and only settings supported by that type.
+5. Inspect the target rendering when available. Compare a short and a long label, font size, wrapping, and node geometry. Record settings the renderer ignores or strips. Adjust the host configuration where supported. Never claim a visual pass from source inspection alone.
+6. If the target cannot be rendered, mark visual verification `not_evaluated` and state why. The source review remains required. If a renderer cannot honor the baseline, disclose the limitation and record any supported replacement.
 
 ### Source-level rule
 
-Do not encode final presentation size into Mermaid source.
-
-Default authoring intent for both `:semantic` and `:conversational` profiles:
-**content-sized nodes up to a readable wrapping threshold**, with node text
-slightly smaller than surrounding Markdown body text. Short labels should remain
-narrow; longer labels may grow until roughly 200px of label wrapping width, then
-wrap into additional lines. `wrappingWidth` is a soft text-wrap threshold, **not**
-a fixed node width or an exact maximum outer width (padding and geometry add space).
-Use roughly 13px Mermaid labels when Markdown body text is around 16px; adapt to
-actual surrounding typography, accessibility, and renderer behavior.
-
-Prefer the renderer's natural sizing when it already meets these goals. When it
-does not, apply the smallest supported local configuration needed to achieve them.
-Renderer-specific adaptation is allowed when a Markdown preview shows that
-its default minimum width, inner padding, wrapping threshold, or typography
-distorts the intended natural geometry. For flowcharts, tune local `minNodeWidth`,
-`padding`, or `wrappingWidth` only when supported by the target renderer: reduce
-excess minimum width or padding on short nodes, or prevent meaningful labels from
-wrapping into unnecessarily tall nodes. Keep `minNodeWidth` low (including `0`
-when supported) so nodes retain different natural widths based on their labels;
-`wrappingWidth` sets a label line-wrap threshold and must not be used to make all
-nodes a common fixed width. If text appears too large in the actual target preview,
-adjust `themeVariables.fontSize` under Mermaid's `base` theme only when that
-renderer supports it. Mermaid versions and renderers differ in which settings
-they honor (for example, `padding` may be ignored); test each needed setting in
-the real preview and remove options that have no visible effect. These settings
-adapt label layout; they must not force equal node dimensions or fit a
-predetermined canvas.
-
-Configure each fenced Mermaid diagram independently. Repeat verified init settings in every affected block; a renderer configuration in one block does not carry over to another.
+Content-sized geometry is required. A diagram must not normalize nodes to a common size. The baseline controls wrapping, padding and typography where supported; it does not guarantee pixel dimensions in GitHub or other renderers. Configure each fenced block independently. A directive in one block does not apply to another.
 
 Avoid:
 
@@ -651,21 +622,9 @@ height: auto;
 For environments such as GitHub or VS Code that render Mermaid directly, keep the
 same semantic source and allow the host renderer to present it naturally.
 
-## Layout defaults
+## Required flowchart layout baseline
 
-For flowcharts, prefer:
-
-```text
-flowchart TD
-nodeSpacing: 36
-rankSpacing: 44
-curve: basis
-fontSize: 13px (target Mermaid label size for ~16px Markdown body text)
-wrappingWidth: ~200px (soft label break threshold, where supported)
-minNodeWidth: 0 (where supported; short nodes must not be inflated)
-```
-
-These are defaults, not immutable laws.
+Use `flowchart TD` unless a horizontal relation materially improves reading. Include the local init directive in the mandatory geometry section. The baseline uses 13px text, minimum node width 0, a 200px soft wrap threshold, padding 8, node spacing 36 and rank spacing 44. Adapt only for a verified renderer or accessibility need and record the reason. Node sizes follow their labels.
 
 Increase spacing before reducing typography.
 
