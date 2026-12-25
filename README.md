@@ -133,7 +133,6 @@ inquire :routing, :controllers
 understand :request_lifecycle
 
 assess :understanding, for: :sufficiency
-
 explain :understanding, as: :mermaid
 ```
 
