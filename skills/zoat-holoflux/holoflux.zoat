@@ -37,7 +37,12 @@ skill_entry do
   consult :integration_history, from: "references/iop-integration-history.md", when: :historical_interface_requested
   consult :legacy_help, from: "references/legacy-iop-interactive-help.md", when: :historical_help_requested
   disclose :unavailable_sources
-  keep_independent :zoat_lang_iop, :holoflux
+  require :zoat_lang_iop, before: :holoflux
+  check :zoat_lang_iop_loaded, using: :available_session_evidence
+  load :zoat_lang_iop, from: "../zoat-lang-iop/SKILL.md", when: :not_already_loaded
+  read :zoat_lang_iop_companion, from: "../zoat-lang-iop/iop-language-assistance.zoat", when: :needed
+  extend :zoat_lang_iop_interactive_help, with: :holoflux_help
+  keep_independent :base_iop, :optional_holoflux_extension
 end
 
 interface_guidance do
@@ -654,3 +659,20 @@ end
 # disagreed between call forms; C5 unsupported addition needs explanation review.
 # Keep v1.9.1 inquiry paths/inquiries 0–22 unchanged for comparison.
 # Cosmic Cycles unification and multiagent dispatch remain out of scope.
+
+holoflux_help do
+  topic :holoflux do
+    explain :intention, :inquiry, :one_evolving_understanding
+    describe :complete, :understanding, :transformation, :experience
+    explain :coherence, :sufficiency, :conditional_renewal
+    provide :direct_form, :named_order_form, :evolution_evaluation
+  end
+  route :help_holoflux, to: :holoflux
+  preserve :base_help_dispatch, :active_intention, :evidence_history
+  read_only true
+  require :base_skill_and_companion, :holoflux_semantic_source
+  on :dependency_unavailable do
+    report :missing_source
+    do_not :claim_loaded, :activate_extension
+  end
+end
