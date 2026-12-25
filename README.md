@@ -61,8 +61,13 @@ For a host that can read GitHub sources, use the following conversational
 notation to request the skill and enter interactive mode.
 
 ```ruby
+source :project_zoat,
+  uri: "https://github.com/enogrob/project-zoat",
+  ref: "main", path: "skills"
+
 apply_skill :"zoat-lang-iop",
-  path: "https://github.com/enogrob/project-zoat/blob/main/skills/zoat-lang-iop/SKILL.md"
+  from: :project_zoat,
+  path: "zoat-lang-iop/SKILL.md"
 ```
 
 ```text
