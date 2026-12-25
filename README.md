@@ -143,24 +143,30 @@ flowchart TD
 ### Example
 
 ```ruby
-source :project_zoat,
-  uri: "https://github.com/enogrob/project-zoat",
-  ref: "main", path: "skills"
+workspace :skill_guidance do
+  source :project_zoat,
+    uri: "https://github.com/enogrob/project-zoat",
+    ref: "main", path: "skills"
 
-apply_skill :"zoat-visual-mermaid",
-  from: :project_zoat,
-  path: "zoat-visual-mermaid/SKILL.md",
-  visual_profile: :conversational,
-  with: :emoticons
+  apply_skill :"zoat-visual-mermaid",
+    from: :project_zoat,
+    path: "zoat-visual-mermaid/SKILL.md",
+    visual_profile: :conversational,
+    with: :emoticons
 
-intention "Understand Rails request routing"
-inquire :routing, :controllers
+  intention "Understand Rails request routing"
+  inquire :routing, :controllers
 
-understand :request_lifecycle
+  understand :request_lifecycle
 
-assess :understanding, for: :sufficiency
-explain :understanding, as: :mermaid
+  assess :understanding, for: :sufficiency
+  explain :understanding, as: :mermaid
+end
+
+explain :skill_guidance, as: :mermaid
 ```
+
+The named workspace is proposed notation for grouping the example. The final expression requests a diagram of the workspace itself.
 
 <details>
 <summary>Source and visual skill configuration</summary>
