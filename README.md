@@ -199,20 +199,25 @@ This simplified path illustrates routing. Middleware can also return early, and 
 
 ```mermaid
 flowchart TD
-  A(["📚 Visual skill"]) -.->|guides| F
-  subgraph W["Rails routing"]
-    B(["🎯 Intention"]) --> C(["🔎 Inquiry"])
-    C --> D(["🧠 Understanding"])
-    D --> E{"⚖️ Sufficient?"}
-    E -->|Yes| F(["📤 Explain"])
-    E -->|Gap| C
+  A(["📚 Source"]) --> B(["🧩 Visual skill"])
+
+  subgraph W["rails_routing"]
+    C(["🎯 Intention"]) --> D(["🔎 Inquiry"])
+    D --> E(["🧠 Understanding"])
+    E --> F{"⚖️ Sufficient?"}
+    F -->|Yes| G(["📤 Explain"])
+    F -->|Gap| D
   end
+
+  B -.->|guides| G
+  W --> H(["📊 Workspace diagram"])
+
   classDef guidance fill:#E3D1F2,stroke:#8050A1,color:#3E342C
   classDef core fill:#FFE4A8,stroke:#936600,color:#3E342C
   classDef output fill:#DDEDC0,stroke:#607C2E,color:#3E342C
-  class A guidance
-  class B,C,D,E core
-  class F output
+  class A,B guidance
+  class C,D,E,F core
+  class G,H output
 ```
 
 This view illustrates the workspace declarations and requested relationships. It does not establish that the host loaded the skill or executed an invocation.
