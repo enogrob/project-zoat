@@ -480,6 +480,15 @@ source_context do
   recheck :mutable_reference, when: :current_content_required
   discover :selected_browser_tab, when: :source_or_sources_requested
   use :authorized_browser_context, when: :available
+  when :youtube_transcript_unavailable do
+    discover :vidiq_video_transcript, in: :authorized_tools
+    check :tool_cost, :user_authorization, :available_budget
+    retrieve :transcript, using: :vidiq_video_transcript,
+      when: :authorized_and_within_budget
+    retain :actual_tool_response, :video_id, :language, :timestamps
+    report :retrieval_failure, :missing_timestamps, when: :observed
+    prohibit :invented_transcripts, :unsupported_attribution
+  end
   infer :title, :uri, :content_type, from: :observed_tab_content
   read :available_page_text_or_transcript, when: :accessible
   register :relevant_tab_source, with: [:title, :uri, :content_type, :access_status]
@@ -936,3 +945,56 @@ holoflux_interactive_help do
   prohibit :implicit_inquiry, :implicit_state_change, :automatic_host_action
   disclose :missing_extension_sources
 end
+
+# Example — compare two video perspectives using vidIQ transcripts.
+# This is a semantic workflow; the host must call the actual tools.
+# Check credit costs and authorization before paid retrieval.
+vidiq_transcript_comparison_example do
+  intention "Compare Michio Kushi and Walter Cruttenden on long cosmic cycles"
+
+  source :kushi, uri: "https://www.youtube.com/watch?v=y4dhdhukQM4"
+  source :cruttenden, uri: "https://www.youtube.com/watch?v=XiBPDbCkL-M"
+
+  guardrails do
+    require_evidence :actual_tool_response, :timestamped_references
+    prohibit :fabrication, :unsupported_causality
+    disclose :missing_access, :uncertainties
+  end
+
+  inquire :transcripts, using: :vidiq do
+    retrieve :kushi
+    retrieve :cruttenden
+  end
+
+  observe :transcripts
+  assess :transcripts, for: :availability_and_completeness
+
+  if transcripts_available?
+    read :transcripts
+
+    understand :cosmological_views do
+      examine :precession_of_equinoxes, :great_year
+      examine :consciousness, :civilizational_cycles
+      identify :semantic_equivalences, beyond: :literal_terminology
+      distinguish :phenomena, :interpretations, :mechanisms
+    end
+
+    compare :kushi, with: :cruttenden do
+      identify :convergences, :divergences
+      assess :compatibility, :evidential_support
+      qualify :equivalences, confidence: :evidence_based
+    end
+
+    assess :understanding, for: :sufficiency
+    explain :understanding, as: :mermaid
+    explain :semantic_equivalences, as: :table do
+      include :timestamps, :confidence, :justification
+    end
+  else
+    explain :limitations, as: :text
+  end
+end
+
+# Resolve each speaker's identity from the actual source before attribution.
+# A failed retrieval leaves the comparison incomplete. Similar terms alone
+# do not establish equivalent mechanisms or scientific support.
