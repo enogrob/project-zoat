@@ -502,6 +502,10 @@ source_context do
   suggest :study_guide, based_on: :youtube_transcript, when: :learning_content
   when :youtube_learning_transcript do
     recommend :accessible_visual_study_guide
+    begin :executive_summary, before: :complete_overview
+    summarize :subject, :main_ideas, :practical_value, :learning_outcome
+    keep :summary_brief, :accessible_language
+    ground :summary, in: :available_source
     present :complete_overview, before: :first_lesson_or_question
     explain :what_the_subject_is, :why_it_matters, :where_it_is_used
     identify :learning_objectives, :expected_outcomes, :prerequisites
