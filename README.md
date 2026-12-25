@@ -153,101 +153,62 @@ workspace :skill_guidance do
     path: "zoat-visual-mermaid/SKILL.md",
     visual_profile: :conversational,
     with: :emoticons
-
-  intention "Understand Rails request routing"
-  inquire :routing, :controllers
-
-  understand :request_lifecycle
-
-  assess :understanding, for: :sufficiency
-  explain :understanding, as: :mermaid
 end
 
 explain :skill_guidance, as: :mermaid
 ```
 
-The named workspace is proposed notation for grouping the example. The final expression requests a diagram of the workspace itself.
+The proposed workspace groups the source and skill declaration. The explanation below offers two views of that same workspace.
 
 <details>
-<summary>Output 1 — Rails request lifecycle</summary>
-
-```ruby
-explain :understanding, as: :mermaid
-```
-
-```mermaid
-flowchart TD
-  A(["📩 HTTP request"]) --> B(["⚙️ Rack middleware"])
-  B --> C{"🧭 Rails router"}
-  C -->|Route matched| D(["▶️ Controller action"])
-  C -->|No match| E(["⚠️ Routing error"])
-  D -->|Response| F(["📤 Response via middleware"])
-  E -->|Error response| F
-  F --> G(["📩 Client"])
-
-  classDef context fill:#D6EAF8,stroke:#496F91,color:#3E342C
-  classDef process fill:#CDEEE4,stroke:#317C6B,color:#3E342C
-  classDef routing fill:#FFE4A8,stroke:#936600,color:#3E342C
-  classDef result fill:#DDEDC0,stroke:#607C2E,color:#3E342C
-  class A,G context
-  class B,D process
-  class C routing
-  class E,F result
-```
-
-This simplified request path illustrates the understanding requested within the workspace. Application-specific routes and callbacks may change the path.
-
-</details>
-
-<details>
-<summary>Output 2 — Skill guidance workspace</summary>
-
-```ruby
-explain :skill_guidance, as: :mermaid
-```
+<summary>Output 1 — Workspace relationships</summary>
 
 ```mermaid
 flowchart TD
   subgraph W["Workspace · skill_guidance"]
-    A(["📚 Source · project_zoat"]) -->|provides source| B(["🧩 Apply · zoat-visual-mermaid"])
-    B -->|visual guidance for| F(["📊 Explain understanding · Mermaid"])
-    C(["🎯 Intention · Rails routing"]) -->|focuses| D(["🔎 Inquire · Routing and controllers"])
-    D -->|develops| E(["🧠 Understand · Request lifecycle"])
-    E -->|assess| G{"⚖️ Sufficient?"}
-    G -->|Needs more inquiry| D
-    G -->|Sufficient or qualified| F
+    A(["📚 Source · project_zoat"])
+    B(["🧩 Apply · zoat-visual-mermaid"])
+    B -->|from| A
   end
 
   classDef source fill:#D6EAF8,stroke:#496F91,color:#3E342C
-  classDef guidance fill:#E3D1F2,stroke:#8050A1,color:#3E342C
-  classDef core fill:#FFE4A8,stroke:#936600,color:#3E342C
-  classDef output fill:#DDEDC0,stroke:#607C2E,color:#3E342C
+  classDef skill fill:#E3D1F2,stroke:#8050A1,color:#3E342C
   class A source
-  class B guidance
-  class C,D,E,G core
-  class F output
+  class B skill
 ```
 
-This diagram describes the workspace declarations and their intended relationships. The source declares the repository, ref and skills path; the skill requests the conversational profile with emoticons. The workspace is proposed notation, and the diagram does not establish that the host loaded the skill.
+The skill references the named source. The workspace is proposed notation and does not establish successful loading.
 
 </details>
-
-```ruby
-explain :understanding, as: :emoticons
-```
 
 <details>
-<summary>Illustrative result — emoticons</summary>
+<summary>Output 2 — Source and skill settings</summary>
 
-- 📩 **Request** — The client sends an HTTP request.
-- 🛠️ **Middleware** — Rack components process the request.
-- 🧭 **Routing** — Rails selects the matching controller action.
-- ⚙️ **Controller** — The action handles the request and prepares a response.
-- 📤 **Response** — The response passes back through middleware to the client.
+```mermaid
+flowchart TD
+  subgraph W["Workspace · skill_guidance"]
+    A(["📚 project_zoat"])
+    B(["🧩 zoat-visual-mermaid"])
+    A -->|uri| C(["🌐 enogrob/project-zoat"])
+    A -->|ref| D(["🔖 main"])
+    A -->|path| E(["📂 skills"])
+    B -->|from| A
+    B -->|path| F(["📄 zoat-visual-mermaid/SKILL.md"])
+    B -->|visual_profile| G(["🎨 conversational"])
+    B -->|with| H(["✨ emoticons"])
+  end
+
+  classDef source fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  classDef skill fill:#E3D1F2,stroke:#8050A1,color:#3E342C
+  classDef option fill:#CDEEE4,stroke:#317C6B,color:#3E342C
+  class A,C,D,E source
+  class B,F skill
+  class G,H option
+```
+
+This detailed view preserves the values declared in the workspace. Source access and skill application depend on the host.
 
 </details>
-
-These expressions are interpreted in context. Actual tool access and execution depend on the host.
 
 For the detailed layers, tables, Study Mode, and worked examples, see the [complete ZOAT Lang IOP Guide](docs/zoat-lang-iop-guide.md).
 
