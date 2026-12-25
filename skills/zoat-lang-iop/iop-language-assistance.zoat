@@ -567,7 +567,49 @@ architecture_help do
   support :layers, :layer_number, :element, :related_elements, :candidate_expressions, :host_limits
   preserve :three_teaching_layer_numbering
   provide :compact_map, :copyable_example
+  use :expandable_layer_contract, when: :target_supports_details
+  verify :balanced_details, :separate_summaries, :layer_2_and_3_content
 end
+
+expandable_layer_contract do
+  target :github_markdown
+  open :details
+  identify :summary, with: :layer_title
+  separate :summary_and_body, with: :blank_line
+  preserve :body_markdown, :tables, :fenced_mermaid_source
+  close :details, once_per_layer
+  separate :adjacent_details_blocks, with: :blank_line
+  reject :rendered_svg_css_as_markdown_source, :unclosed_tags
+  fallback :headings_and_body, when: :target_cannot_render_details
+  report :rendering_unverified, when: :target_preview_unavailable
+end
+
+# Copyable Markdown source for architecture help. Each layer has its own block.
+markdown_template :architecture_layers, text: <<'ZOAT_ARCHITECTURE_DETAILS'
+<details>
+<summary><strong>Layer 2 — AI Assets</strong></summary>
+
+Describes resources that support the intention, including agents, skills,
+sources, tools, memory and workflows.
+
+| Element | Meaning | Candidate expressions | Example |
+| --- | --- | --- | --- |
+| Agent | Participant with a purpose | `agent`, `goal` | Rails reviewer |
+
+</details>
+
+<details>
+<summary><strong>Layer 3 — Host Realization</strong></summary>
+
+The host supplies available capabilities, permissions and observed results.
+Study Mode is an optional host surface. Activation requires host confirmation.
+
+| Element | Meaning | Candidate expressions | Example |
+| --- | --- | --- | --- |
+| Study Mode | Optional learning interface | `surface`, `open`, `assess` | Check activation |
+
+</details>
+ZOAT_ARCHITECTURE_DETAILS
 
 help_isolation do
   route :help_topics, using: :help_and_overview_reference
