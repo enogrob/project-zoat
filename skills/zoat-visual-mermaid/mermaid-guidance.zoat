@@ -3,7 +3,7 @@ intention "Create and review editable Mermaid diagrams"
 identity do
   profile :conversational
   preserve :domain_meaning, :native_notation, :exact_identifiers
-  respect :user_symbol_preferences, :accessibility
+  respect :accessibility, :exact_text
   reject :implicit_execution
 end
 
@@ -38,11 +38,12 @@ layout do
 end
 
 labels do
-  default :functional_symbols, in: :eligible_visible_labels
-  omit :symbols, when: :syntax_exact_text_accessibility_or_user_request
+  require :functional_symbols, in: :every_eligible_visible_label
+  insert :unicode_symbols, into: :mermaid_node_labels
+  prohibit :silent_symbol_removal, :heading_only_symbols, :legend_only_symbols
+  report :specific_exception, when: :syntax_exact_text_or_accessibility_blocks_label
   preserve :profile_options, through: [:intention, :inquiry, :understanding, :assessment]
   preserve :node_ids, :source_values, :consistent_concept_identity
-  omit :symbols, when: :user_requests_plain_labels
   ensure :meaning_without_color_or_symbols
 end
 
@@ -81,6 +82,7 @@ end
 review do
   inspect :mermaid_source, for: [:syntax, :labels, :relationships, :profile]
   check :eligible_visible_labels, for: :functional_symbols
+  require :all_eligible_labels_have_symbols, before: :delivery
   revise :affected_labels, when: :required_symbols_missing
   inspect :target_preview, when: :available
   report :rendering_unverified, when: :preview_unavailable
