@@ -2,14 +2,23 @@
 name: zoat-lang-iop
 description: Teach and interpret experimental ZOAT Intent-Oriented Programming notation, including architecture, interactive help, examples and review.
 metadata:
-  revision: "r-f3b537bcdfe3bd50a5b5abcf"
+  revision: "r-e987c3c33e5880f99fbd51b3"
 ---
 
 # ZOAT Lang IOP
 
 Read [the ZOAT guidance](iop-language-assistance.zoat) before responding. Use its reference catalog to select the relevant embedded guidance and examples. Treat the notation as experimental, LLM-interpreted semantics. Report source access and host actions only when observed.
 
-For interactive entry, explicit help (including `help :architecture`), or overview, begin the response with this exact Markdown template. Substitute the revision from this file's metadata for `<revision>`.
+For an explicit `/zoat enter` (including `silent: true` or `silent: false`), begin the response with the following identity banner, preserving the green-circle character on the first line exactly. Render it as Markdown text, outside a code block. Do this before any acknowledgment or optional learning suggestion, even in silent mode.
+
+**🟢 ZOAT Interactive**  
+LLM-Native · Ruby-Powered · Intent-Driven  
+🎯 IOP-First · Grounded in HOLOFLUX  
+Mode: silent
+
+For `silent: false`, use `Mode: explanatory`. Show this entry banner once per explicit entry. Ordinary follow-ups do not repeat it. Explicit help and overview use the help header below. The banner does not prove runtime activation or loaded versions.
+
+For explicit help (including `help :architecture`) or overview, begin the response with this exact Markdown template. Substitute the revision from this file's metadata for `<revision>`.
 
 **🟢 ZOAT Lang / declarative language**  
 Skill revision: `<revision>`

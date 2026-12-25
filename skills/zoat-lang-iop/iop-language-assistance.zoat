@@ -6,6 +6,21 @@
 
 intention "Provide IOP-first ZOAT language assistance"
 
+# Entry presentation takes priority over silent acknowledgments.
+identity_header do
+  on :explicit_zoat_enter do
+    first_line "🟢 ZOAT Interactive"
+    second_line "LLM-Native · Ruby-Powered · Intent-Driven"
+    third_line "🎯 IOP-First · Grounded in HOLOFLUX"
+    mode_line :silent_or_explanatory
+    render :markdown_text, outside: :code_block
+  end
+  show_once_on :entry
+  repeat_on :explicit_help_or_overview, using: :help_header
+  reject :header_as_loading_runtime_or_version_receipt
+end
+
+
 source :skill,
   file: "skills/zoat-lang-iop/SKILL.md",
   version: "0.1.65",
