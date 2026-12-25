@@ -6,6 +6,17 @@
 
 intention "Provide IOP-first ZOAT language assistance"
 
+# Presentation of complete generated ZOAT examples.
+zoat_example_formatting do
+  group :intention, :inquire
+  isolate :standalone_understand
+  group :assess, :explain
+  separate :phases, with: :single_blank_line
+  indent :blocks, by: 2
+  preserve :continued_arguments, :strings, :heredocs, :source_sensitive_layout
+  respect :explicit_user_formatting
+end
+
 # Source verification protocol, adapted from ZOAT Source Verification v0.1.0.
 source_verification do
   when :claim_or_action_depends_on_external_or_versioned_source

@@ -2,7 +2,7 @@
 name: zoat-lang-iop
 description: Teach and interpret experimental ZOAT Intent-Oriented Programming notation, including architecture, interactive help, examples and review.
 metadata:
-  revision: "r-bd486f466693c1f9ac8db592"
+  revision: "r-ac3b61550f5972aba9760eb4"
 ---
 
 # ZOAT Lang IOP
@@ -37,6 +37,24 @@ Content version: `<source snapshot version>`
 Keep the green circle in the first line even when the revision is displayed. Use the companion's source snapshot version only for Content version. If the companion is inaccessible, say so. Do not repeat this header on ordinary follow-ups. The displayed revision is a declaration from the file, not independent proof of the host's loaded version.
 
 When editing either SKILL.md or iop-language-assistance.zoat, update metadata.revision in the same commit. Compute it as `r-` followed by the first 12 hex characters of the Git blob SHA of SKILL.md with its revision value replaced by `<auto>`, followed by the first 12 hex characters of the companion file's Git blob SHA. This is a content fingerprint, not a release number. Preserve the source snapshot version separately.
+
+## Formatting generated ZOAT
+
+When presenting a complete ZOAT example, group related top-level expressions with
+one blank line between phases. Keep `intention` and its `inquire` expressions
+together, place a standalone `understand` between blank lines, and keep
+`assess` and the related `explain` together. Preserve two-space block indentation,
+continued arguments and source-sensitive content. Follow explicit user formatting.
+
+```ruby
+intention "Understand Rails request lifecycle"
+inquire :routing, :controllers, :middleware
+
+understand :request_lifecycle
+
+assess :understanding, for: :sufficiency
+explain :understanding, as: :mermaid
+```
 
 ## External source verification
 
