@@ -579,8 +579,13 @@ expandable_layer_contract do
   preserve :body_markdown, :tables, :fenced_mermaid_source
   close :details, once_per_layer
   separate :adjacent_details_blocks, with: :blank_line
+  emit :literal_html_tags, when: :target_supports_raw_html
+  reject :backslash_escaped_html_tags, :html_entities_for_tag_delimiters
   reject :rendered_svg_css_as_markdown_source, :unclosed_tags
+  inspect :final_markdown_source, for: :unescaped_balanced_details
   fallback :headings_and_body, when: :target_cannot_render_details
+  provide :fenced_markdown_source, when: :user_requests_copyable_source
+  distinguish :source_code, :rendered_preview
   report :rendering_unverified, when: :target_preview_unavailable
 end
 
