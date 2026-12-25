@@ -88,8 +88,7 @@ experimental and depend on the host.
 
 ## Architecture
 
-The architecture describes the three layers of responsibility. The diagram shows ZOAT Lang concepts,
-interactive assistance and realization requests alongside the external host.
+ZOAT uses Ruby-shaped semantic notation for Intent-Oriented Programming. Its architecture distinguishes core intent and understanding, AI assets and their relationships, and the host capabilities that realize authorized requests. The diagram provides a compact view of these responsibilities.
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8}}}%%
@@ -121,166 +120,19 @@ flowchart TD
   style H fill:#D6EAF8,stroke:#496F91,color:#3E342C
 ```
 
-### Core IOP
-
-Core IOP describes how a purpose guides inquiry toward qualified understanding.
-The following expressions are interpreted in context.
-
-| Element&nbsp;&nbsp;&nbsp; | Role | Example |
-| --- | --- | --- |
-| 📖&nbsp;Explanation | Expresses understanding in a requested form | `explain :understanding, as: :study_guide` |
-| 🔎&nbsp;Inquiry | Focuses questions and relevant investigation | `inquire :controllers` |
-| 🎯&nbsp;Intention | States what the user wants to understand | `intention "Understand Rails routing"` |
-| ⚖️&nbsp;Sufficiency | Checks whether understanding meets the intention | `assess :understanding, for: :sufficiency` |
-| 🧠&nbsp;Understanding | Summarizes the current supported understanding | `understand :request_lifecycle` |
-
-These are semantic requests, not a fixed execution pipeline. Revise the
-understanding when new evidence warrants it.
-
-<details open>
-<summary>ZOAT example — Understand Rails architecture</summary>
-
-This example shows how an intention guides inquiry, understanding, sufficiency assessment and explanation.
+### Example
 
 ```ruby
-intention "Understand Rails architecture"
-
-inquire :components, :dependencies, :design_decisions
-
-understand :architecture
-
+intention "Understand Rails request routing"
+inquire :routing, :controllers
+understand :request_lifecycle
 assess :understanding, for: :sufficiency
 explain :understanding, as: :mermaid
 ```
 
-If understanding is insufficient, further inquiry can refine it before explanation.
+These expressions are interpreted in context. Actual tool access and execution depend on the host.
 
-</details>
-
-### AI domain
-
-The domain describes the participants and resources relevant to an intention.
-
-For example, consider a proposed review of a Rails change. The following
-roles and resources are illustrative and do not grant host capabilities.
-
-| Element&nbsp;&nbsp;&nbsp; | Role | Example |
-| --- | --- | --- |
-| 🤖&nbsp;Agent | Participant with a purpose and responsibilities | `agent`, `goal`, `knows`, `scope`, `produces` |
-| 📄&nbsp;Artifact | Expected output | `produces`, `explain` |
-| 📌&nbsp;Event | Trigger or occurrence relevant to the work | `on` |
-| 🗂️&nbsp;Memory | Context retained within a stated scope | `remembers` |
-| 🔌&nbsp;MCP | Protocol connection to external tools, resources and prompts | `mcp`, `server`, `expose` |
-| 🛡️&nbsp;Policy | Constraints on work | `follows`, `policy`, `prohibit`, `require_approval` |
-| 📚&nbsp;RAG | Retrieval and generation using relevant source material | `rag`, `retrieve`, `generate` |
-| 🧭&nbsp;Skill | Reusable specialized guidance | `apply_skill`, `skills` |
-| 📚&nbsp;Source | Information to consult | `source` |
-| ⚙️&nbsp;Tool | Capability needed for a task | `uses`, `tools` |
-| 🔄&nbsp;Workflow | Coordination of activities | `discover`, `select`, `execute` |
-
-These are contextual expressions. The host supplies capabilities and enforces policies.
-
-<details>
-<summary>ZOAT example — Rails architecture review</summary>
-
-The following is illustrative, Ruby-shaped ZOAT notation. The named review
-skill and repository reader must be supplied by the host. The policy describes
-a constraint; the host must enforce it.
-
-```ruby
-intention "Review ownership rules in a Rails change"
-
-source :rails_guides,
-  uri: "https://guides.rubyonrails.org/"
-
-source :proposed_change,
-  text: "Project owners may edit tasks; other users may only view them."
-
-agent :rails_reviewer do
-  goal "Review ownership rules"
-  knows :ruby, :rails
-  uses :repository_reader
-  follows :read_only_review
-  prohibit :file_modification
-  remembers :review_decisions, scope: :session
-  produces :review_memo
-end
-
-invoke :rails_reviewer,
-  with: :proposed_change,
-  question: "What ownership tests should be considered?",
-  as: :findings
-
-understand :ownership_rules, from: :findings
-
-assess :understanding, for: :sufficiency
-explain :understanding, as: :review_memo
-```
-
-The review request is the event that starts this example. A workflow can
-inspect the supplied change, assess risks and summarize findings. Source
-access, tool use, memory and execution depend on the host. The example does
-not establish that a review ran or that a memo was saved.
-
-</details>
-
-Interactive help explains these concepts and their context without changing
-the active understanding. Try `help :architecture` or `help :intention`.
-ZOAT Interactive is a conceptual grouping for help and optional review.
-The optional ZOAT Reviewer is a review role, not an automatic step of help.
-When separately available, request `invoke :zoat_reviewer, with: :review_target`
-with an identified source. A review needs actual source content.
-
-<details>
-<summary>ZOAT example — RAG and MCP scopes</summary>
-
-RAG (retrieval-augmented generation) is a retrieval and generation pattern in the AI domain. MCP (Model Context Protocol) connects applications to server tools, resources and prompts at the host boundary. These scopes are proposed teaching notation. The host must supply retrieval, generation and authorized connections and enforce read-only access.
-
-```ruby
-rag :rails_knowledge do
-  knowledge :rails_guides, uri: "https://guides.rubyonrails.org/"
-  retrieve :context, from: :rails_guides, for: :intention
-  generate :answer, with: [:intention, :context]
-end
-
-mcp :rails_repository do
-  server :repository_server
-  expose :repository_reader
-  policy :read_only
-end
-
-agent :rails_reviewer do
-  goal "Review Rails architecture"
-  uses :rails_knowledge, :rails_repository
-  prohibit :file_modification
-end
-```
-
-Try `help :rag` or `help :mcp` for read-only interactive help.
-
-</details>
-
-### Realization requests
-
-`use` and `execute` can express requests to use a capability or perform work.
-Their exact meaning depends on the contextual notation and host integration.
-A request alone does not run an action or grant permission.
-
-### Host realization
-
-The host supplies the model interface, source and tool integrations,
-permissions, state storage when available, and observed results for verification. MCP is one protocol for exposing server capabilities.
-
-| Element | Role | Example |
-| --- | --- | --- |
-| 🔌 MCP | Model Context Protocol connection to server tools, resources and prompts | `mcp`, `server`, `expose` |
-
-For example, describing a Rails reviewer does not grant repository access or
-establish that tests ran.
-
-Dotted arrows indicate capability requests from Core IOP and AI Domain to the host. The host determines whether and how to perform the requested work.
-
-The layers describe responsibilities, not a mandatory execution sequence.
+For the detailed layers, tables, Study Mode, and worked examples, see the [complete ZOAT Lang IOP Guide](docs/zoat-lang-iop-guide.md).
 
 ## Scope and Status
 
@@ -313,11 +165,8 @@ Third-party materials remain subject to their respective licenses and rights. Th
 ## References
 
 - [ZOAT public repository](https://github.com/enogrob/project-zoat)
+- [Complete ZOAT Lang IOP Guide](docs/zoat-lang-iop-guide.md)
 
 ---
 
 **Zoatworks — Turning Complexity into Understanding**
-
-## Study Mode and ZOAT
-
-See the [public skill introduction](skills/zoat-lang-iop/references/introduction.md#study-mode-and-learning-resources) for the three-layer mapping and a guarded learning example. Use `help :study_mode` or `help :learning_resources` for read-only guidance. Native activation depends on the host.
