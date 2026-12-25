@@ -25,6 +25,37 @@
 # The 23 COSMOS numbers are documentary inquiry identities, not clock ticks,
 # runtime indexes or revision numbers. Repeated inquiry definitions must match.
 #
+# Skill entry and reference guidance.
+skill_entry do
+  on :explicit_skill_load do
+    show "ZOAT HOLOFLUX", once: true
+    show "Crafted (c) 2026 by Zoatworks - **Turning Complexity into Understanding**", once: true
+  end
+  omit_banner :ordinary_inquiry
+  read :holoflux_semantic_source, from: "holoflux.zoat"
+  consult :philosophical_documentation, from: "holoflux.md", when: :relevant
+  consult :integration_history, from: "references/iop-integration-history.md", when: :historical_interface_requested
+  consult :legacy_help, from: "references/legacy-iop-interactive-help.md", when: :historical_help_requested
+  disclose :unavailable_sources
+  keep_independent :zoat_lang_iop, :holoflux
+end
+
+interface_guidance do
+  scope :holoflux, to: :contained_inquiries
+  direct_form do
+    understand :subject
+    with :holoflux do
+      inquire :subject
+    end
+    assess :understanding, for: :purpose
+    explicate :understanding, as: :requested_form
+  end
+  named_order_form "inquire @order, using: :holoflux"
+  reject :automatic_legacy_aliases, :runtime_dispatch_claims
+  preserve :active_intention, :one_evolving_understanding
+  report :conformance_checkpoints, when: :explicit_trace_requested
+end
+
 intention "Investigate the active IOP intention through a justified HOLOFLUX path while evolving one evidence-qualified understanding without manufacturing progress"
 
 source :skill,
