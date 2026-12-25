@@ -1,0 +1,2 @@
+# Highlight ZOAT files using the Ruby grammar on GitHub.
+*.zoat linguist-language=Ruby
