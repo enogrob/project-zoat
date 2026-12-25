@@ -17,26 +17,26 @@
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'fontSize':'13px'},'flowchart':{'minNodeWidth':0,'wrappingWidth':200,'padding':8}}}%%
 flowchart TD
-  subgraph IOP["IOP — orientação"]
-    I(["🎯 Intenção e critérios"])
-    U(["🧠 Compreensão atual Uₙ"])
+  subgraph IOP["IOP — orientation"]
+    I(["🎯 Intention and criteria"])
+    U(["🧠 Current understanding Uₙ"])
   end
-  subgraph H["HOLOFLUX — investigação"]
+  subgraph H["HOLOFLUX — investigation"]
     P(["🔎 Perspectiva escolhida"])
-    Q(["🔗 Relações e pressupostos"])
-    E(["❓ Descoberta sustentada?"])
-    T(["🔄 Integrar ou corrigir Uₙ₊₁"])
-    K(["⚠️ Preservar Uₙ e limites"])
-    A(["⚖️ Compreensão suficiente?"])
+    Q(["🔗 Relationships and assumptions"])
+    E(["❓ Discovery supported?"])
+    T(["🔄 Integrate or correct Uₙ₊₁"])
+    K(["⚠️ Preserve Uₙ and limitations"])
+    A(["⚖️ Sufficient understanding?"])
   end
   I --> P
   U --> P
   P --> Q --> E
-  E -->|Sim| T --> A
-  E -->|Não| K --> A
-  A -->|Lacuna investigável| P
-  A -->|Sim| X(["📐 Explicação qualificada"])
-  A -->|Bloqueio| B(["⚠️ Parar com limitações"])
+  E -->|Yes| T --> A
+  E -->|No| K --> A
+  A -->|Investigable gap| P
+  A -->|Yes| X(["📐 Qualified explanation"])
+  A -->|Blocked| B(["⚠️ Stop with limitations"])
   classDef intent fill:#FFE4A8,stroke:#936600,color:#3E342C
   classDef understanding fill:#DDEDC0,stroke:#607C2E,color:#3E342C
   classDef inquiry fill:#D6EAF8,stroke:#496F91,color:#3E342C
@@ -62,13 +62,13 @@ The diagram expresses semantic obligations, not an implemented control loop. An 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'fontSize':'13px'},'flowchart':{'minNodeWidth':0,'wrappingWidth':200,'padding':8}}}%%
 flowchart LR
-  subgraph M["Movimento semântico — compreensão acumulada"]
-    U1(["🧠 U₁: identidade"]) --> R(["🔗 2: relações"])
-    R --> U2(["🧠 U₂: em contexto"])
-    U2 --> S(["💬 3: significado"])
-    S --> U3(["🧠 U₃: sentidos revistos"])
-    U3 --> O(["🧩 4: estrutura"])
-    O --> U4(["🧠 U₄: conjunto integrado"])
+  subgraph M["Semantic movement — accumulated understanding"]
+    U1(["🧠 U₁: identity"]) --> R(["🔗 2: relationships"])
+    R --> U2(["🧠 U₂: in context"])
+    U2 --> S(["💬 3: meaning"])
+    S --> U3(["🧠 U₃: revised meanings"])
+    U3 --> O(["🧩 4: structure"])
+    O --> U4(["🧠 U₄: integrated whole"])
   end
   classDef understanding fill:#DDEDC0,stroke:#607C2E,color:#3E342C
   classDef inquiry fill:#D6EAF8,stroke:#496F91,color:#3E342C
@@ -229,21 +229,21 @@ The path traversal model preserves the established sequences: it places **0, Ope
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'fontSize':'13px'},'flowchart':{'minNodeWidth':0,'wrappingWidth':200,'padding':8}}}%%
 flowchart TD
-  subgraph O["IOP — abertura"]
-    I(["🎯 Intenção"]) --> Z(["🔎 0: Openmind"])
-    Z --> D(["🧭 Selecionar rota"])
+  subgraph O["IOP — opening"]
+    I(["🎯 Intention"]) --> Z(["🔎 0: Openmind"])
+    Z --> D(["🧭 Select path"])
   end
-  subgraph H["HOLOFLUX — trajetórias alternativas"]
+  subgraph H["HOLOFLUX — alternative paths"]
     F(["📥 Folding 1–9"]) --> N(["📤 Unfolding 10–19"])
     N --> C(["🔗 20 → 21 → 22"])
     U(["🧠 Understanding: 1,4,7,10,13,16,19 → 22"])
     T(["🔄 Transformation: 2,5,8,11,14,17 → 20 → 22"])
     X(["⚖️ Experience: 3,6,9,12,15,18 → 21 → 22"])
   end
-  subgraph G["IOP — qualificação"]
-    A(["❓ Compreensão suficiente?"])
-    E(["📐 Explicação qualificada"])
-    B(["⚠️ Parar com limites"])
+  subgraph G["IOP — qualification"]
+    A(["❓ Sufficient understanding?"])
+    E(["📐 Qualified explanation"])
+    B(["⚠️ Stop with limitations"])
   end
   D -->|Complete| F
   D -->|Understanding| U
@@ -253,9 +253,9 @@ flowchart TD
   U --> A
   T --> A
   X --> A
-  A -->|Sim| E
-  A -->|Lacuna investigável| Z
-  A -->|Bloqueio| B
+  A -->|Yes| E
+  A -->|Investigable gap| Z
+  A -->|Blocked| B
   classDef intent fill:#FFE4A8,stroke:#936600,color:#3E342C
   classDef inquiry fill:#D6EAF8,stroke:#496F91,color:#3E342C
   classDef understanding fill:#DDEDC0,stroke:#607C2E,color:#3E342C
