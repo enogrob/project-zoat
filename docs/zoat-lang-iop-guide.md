@@ -1,9 +1,2442 @@
-# ZOAT Lang IOP Guide
+# ZOAT Lang IOP — Interactive Learning Guide
 
-The complete, maintained guide is available in [ezoatworks/zoat — ZOAT Lang IOP Guide](https://github.com/ezoatworks/zoat/blob/main/docs/zoat-lang-iop-guide.md).
+Learn ZOAT one conversation at a time, from your first intention to source-grounded agent collaboration and evidence-based evaluation. Work through the lessons in order or use the contents to revisit a topic.
 
-It covers the three architectural layers, candidate expressions, examples, interactive help, Host Realization and the Study Mode subsection.
+> **Learning contract** · The public [ZOAT Lang IOP skill](https://github.com/enogrob/project-zoat/blob/main/skills/zoat-lang-iop/SKILL.md) and its [companion guidance](https://github.com/enogrob/project-zoat/blob/main/skills/zoat-lang-iop/iop-language-assistance.zoat) are the starting point for this guide. Check the [project README](https://github.com/enogrob/project-zoat#quick-start--start-zoat-interactive-mode) for the current Quick Start. The guide is teaching material; report discrepancies with the living specification.
 
-For a short introduction, start with the [ZOAT Lang IOP skill entry point](../skills/zoat-lang-iop/SKILL.md).
+## Contents
 
-This page points to the canonical guide so architectural updates remain in one place.
+- [Start here](#start-here)
+- [Learning map](#learning-map)
+- [Architecture and learning path](#architecture-and-learning-path)
+- [How to practice](#how-to-practice)
+- [Level 1 — First conversations](#level-1--first-conversations)
+- [Level 2 — Evidence and revision](#level-2--evidence-and-revision)
+- [Level 3 — Sources and skills](#level-3--sources-and-skills)
+- [Level 4 — AI assets and collaboration](#level-4--ai-assets-and-collaboration)
+- [RAG and MCP scopes](#rag-and-mcp-scopes)
+- [Level 5 — Host realization and governance](#level-5--host-realization-and-governance)
+- [Level 6 — Advanced inquiry and evaluation](#level-6--advanced-inquiry-and-evaluation)
+- [Level 7 — Applied projects](#level-7--applied-projects)
+- [Continuous case study](#continuous-case-study--projects-and-tasks)
+- [Interactive help and vocabulary](#interactive-help-and-vocabulary)
+- [Learning checkpoints](#learning-checkpoints)
+- [References](#references)
+
+## Start here
+
+### Quick Start — public project
+
+For a host that can read GitHub, request the public skill and enter the interactive conversation using the same project reference as the [README](https://github.com/enogrob/project-zoat#quick-start--start-zoat-interactive-mode).
+
+```ruby
+source :project_zoat,
+  uri: "https://github.com/enogrob/project-zoat",
+  ref: "main", path: "skills"
+
+apply_skill :"zoat-lang-iop",
+  from: :project_zoat,
+  path: "zoat-lang-iop/SKILL.md"
+
+/zoat enter, silent: false
+```
+
+Example interactive banner
+
+```text
+🟢 ZOAT Interactive
+LLM-Native · Ruby-Powered · Intent-Driven
+🎯 IOP-First · Grounded in HOLOFLUX
+Mode: explanatory
+```
+
+Use `/zoat enter, silent: true` for minimal unsolicited feedback. Ask `help :architecture` or start with `intention "Understand Core IOP"`.
+
+These are conversational conventions, not installed native commands. The host must read `SKILL.md` and its companion. If it cannot access GitHub, supply the complete `skills/zoat-lang-iop` directory when authorized. Ask what was actually read; a banner alone does not prove access or runtime activation.
+
+<details>
+<summary>Alternative — host without skill support</summary>
+
+```text
+Teach me using the ZOAT guide I supplied. Start with intention,
+ask one question at a time, wait for my answer and give feedback.
+Tell me which material you can access and what remains unavailable.
+```
+
+This requests conversational tutoring using the supplied material. It does not install a skill or activate a native study interface.
+
+</details>
+
+## Learning map
+
+Choose a starting point or follow the levels in order. Each level ends with a learning check. The [continuous Rails case](#continuous-case-study--projects-and-tasks) connects all three architectural layers.
+
+| Level | Focus | Evidence of learning |
+| --- | --- | --- |
+| [1. First conversations](#level-1--first-conversations) | Write an intention and distinguish inquiry, understanding, assessment and explanation. | A focused account of how a Rails request reaches a controller. |
+| [2. Evidence and revision](#level-2--evidence-and-revision) | Separate a reported observation, a hypothesis and supporting evidence; revise a claim when its source changes. | A qualified diagnosis of a checkout latency report. |
+| [3. Sources and skills](#level-3--sources-and-skills) | Declare a source, inspect access and request relevant guidance. | A source-grounded explanation of Rails routing. |
+| [4. AI assets and collaboration](#level-4--ai-assets-and-collaboration) | Describe roles, source scope and handoffs; justify specialist selection. | A bounded Rails review with named responsibilities. |
+| [5. Host realization and governance](#level-5--host-realization-and-governance) | Distinguish requested actions, authorization, executed checks and observed receipts. | A release review that identifies its permission and evidence gaps. |
+| [6. Advanced inquiry and evaluation](#level-6--advanced-inquiry-and-evaluation) | Compare alternatives using matched inputs, criteria and traceable evidence. | A bounded comparison with explicit limitations. |
+| [7. Applied projects](#level-7--applied-projects) | Combine intention, sources, roles, constraints and validation into a coherent project inquiry. | A reviewable project plan with acceptance criteria and unresolved questions. |
+
+## Architecture and learning path
+
+ZOAT explores Intent-Oriented Programming (IOP) through Ruby-shaped expressions interpreted in context by an LLM. The architecture below separates three teaching layers. Each layer answers a different question.
+
+| Layer | Question | Main elements |
+| --- | --- | --- |
+| 1. Core IOP | What do we want to understand? | Intention, inquiry, understanding, sufficiency, explanation |
+| 2. AI domain | What participants and resources does the task describe? | Agents, skills, sources, tools, policies, memory, workflows, artifacts and events |
+| 3. Host realization | What can actually happen, under whose authority? | Model interface, source access, tool adapters, permissions, state storage, execution and receipts |
+
+The layers describe responsibilities. They do not require three separate services or a fixed execution sequence. The host can interpret a request conversationally without executing an operational action.
+
+### Architecture overview
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8}}}%%
+flowchart TD
+  C(["🎯 Core IOP"])
+  D(["🧩 AI domain"])
+  U(["▶️ Use / Execute requests"])
+  subgraph I["ZOAT Interactive"]
+    Q(["📖 Interactive help"])
+    R(["🔍 ZOAT Reviewer · optional"])
+  end
+  H(["⚙️ Host realization · external"])
+  H --- SM(["📖 Study Mode · optional host surface"])
+  D -->|includes pattern| G(["📚 RAG"])
+  H --- M(["🔌 MCP"])
+  D -->|uses core concepts| C
+  C -.->|requests capabilities from| H
+  D -.->|requests capabilities from| H
+  Q -->|explains| C
+  Q -->|explains| D
+  R -->|reviews supplied representation| D
+  U -->|requests capabilities from| H
+  Q -->|uses available interface and context| H
+  style I fill:#F5F5F2,stroke:#B8BAB4,color:#3E342C
+  style C fill:#FFE4A8,stroke:#936600,color:#3E342C
+  style D fill:#CDEEE4,stroke:#317C6B,color:#3E342C
+  style U fill:#E6E9ED,stroke:#657180,color:#3E342C
+  style Q fill:#DDEDC0,stroke:#607C2E,color:#3E342C
+  style R fill:#E3D1F2,stroke:#8050A1,color:#3E342C
+  style H fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  style SM fill:#D6EAF8,stroke:#496F91,color:#3E342C
+```
+
+This is the compact architecture diagram from the project README. Core IOP and the AI domain can request host capabilities. Interactive help and optional review explain or inspect the representation. Dotted request edges do not establish execution. Expand the diagrams below for layer detail.
+
+### Layer 1 — Core IOP
+
+Core IOP organizes the work of developing **qualified understanding for a human intention**. The expressions below are interpreted in context. They describe semantic responsibilities and do not prescribe a fixed runtime pipeline.
+
+<details>
+<summary>Detailed diagram — Core IOP</summary>
+
+```mermaid
+flowchart TD
+  I(["🎯 Intention"]) -->|frames| Q(["🔎 Inquiry"])
+  Q -->|informs| U(["🧠 Understanding"])
+  U -->|assessed by| A(["⚖️ Sufficiency"])
+  U -->|represented by| E(["📖 Explanation"])
+  classDef context fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  classDef understanding fill:#DDEDC0,stroke:#607C2E,color:#3E342C
+  classDef output fill:#E3D1F2,stroke:#8050A1,color:#3E342C
+  class I,Q context
+  class U,A understanding
+  class E output
+```
+
+</details>
+
+The five responsibilities are related without requiring a fixed execution order. Inquiry can examine observations and hypotheses; evidence can support or challenge claims, and revision can change understanding. Sufficiency depends on the intention and may leave unknowns open. The table below explains each element.
+
+#### Core responsibilities
+
+| Element | Meaning | Candidate expressions | Example |
+| --- | --- | --- | --- |
+| 💬&nbsp;Claim | A proposition whose support can be examined | A statement in context | Only owners may edit tasks |
+| 📚&nbsp;Evidence | Material supporting or challenging a specific claim | `require_evidence`, `observe` | A passing test report |
+| 📖&nbsp;Explanation | A requested representation of understanding | `explain` | A Rails request diagram |
+| 💡&nbsp;Hypothesis | A provisional explanation | `hypothesize` | A missing ownership check |
+| 🔎&nbsp;Inquiry | Focused questions and missing relationships | `inquire` | Which route handles the request? |
+| 🎯&nbsp;Intention | Purpose, scope and constraints | `intention` | Understand Rails routing |
+| 👁️&nbsp;Observation | What was seen or reported, with provenance | `observe` | A test returned 403 |
+| 🔄&nbsp;Revision | A traceable change to an earlier assertion | `correct` | Correct an earlier assumption |
+| ⚖️&nbsp;Sufficiency | Adequacy for the original purpose | `assess` | Decide whether evidence is adequate |
+| 🧠&nbsp;Understanding | A synthesis with support and unknowns | `understand`, `:understanding` | Summarize the supported access rule |
+
+The first five conversational expressions to learn are `intention`, `inquire`, `understand`, `assess` and `explain`. The other expressions help qualify or revise the inquiry. Claims and evidence are concepts that can be expressed in ordinary language without introducing a new constructor.
+
+#### Explore each responsibility
+
+Expand an element for a copyable example and learning check. Entries follow the table order.
+
+<details>
+<summary>💬 Claim</summary>
+
+A claim is a proposition to examine. This example supplies a claim without establishing it.
+
+```ruby
+intention "Review task ownership"
+
+claim "Only project owners can edit tasks",
+  id: :owner_rule, source: :specification
+
+require_evidence :owner_rule
+```
+
+</details>
+
+<details>
+<summary>🔬 Evidence</summary>
+
+Identify material that could support or challenge a particular claim. This is a request for evidence.
+
+```ruby
+intention "Assess the ownership rule"
+
+require_evidence :owner_rule,
+  from: :cross_user_test_results
+```
+
+</details>
+
+<details>
+<summary>📖 Explanation — choose a representation</summary>
+
+`explain :understanding` requests a representation of the current qualified understanding. The reference needs an identifiable subject in the accessible conversation. Establish an intention and inquiry if none is available.
+
+```ruby
+explain :understanding, as: :text
+```
+
+```ruby
+explain :understanding, as: :mermaid
+```
+
+```ruby
+explain :understanding, as: :zoat
+```
+
+These requests should preserve the relevant relationships, evidence and unknowns. A representation does not itself revise understanding. Mermaid source does not establish a rendered diagram or saved file.
+
+**Try this** · Request text and Mermaid in separate turns. Which qualifications must both preserve?
+
+</details>
+
+<details>
+<summary>💭 Hypothesis</summary>
+
+Keep a possible cause provisional until the relevant evidence is available.
+
+```ruby
+hypothesize "A missing ownership check caused the failure",
+  id: :ownership_gap
+
+inquire :authorization_trace
+```
+
+</details>
+
+<details>
+<summary>🔎 Inquiry — focus the questions</summary>
+
+Inquiry identifies relationships and gaps worth investigating for the intention. Narrow a broad topic to questions that can be answered from available sources.
+
+```ruby
+intention "Understand Rails request routing"
+
+inquire :routes, :controllers
+
+understand :request_lifecycle
+```
+
+For the 404 diagnosis, ask for the request method and path, the relevant route definitions and any available routing logs. Record what is missing. New evidence can redirect the inquiry.
+
+**Try this** · Which question would distinguish an incorrect HTTP verb from a missing route?
+
+</details>
+
+<details>
+<summary>🎯 Intention — establish purpose and scope</summary>
+
+An intention tells the model why the inquiry matters. Include the subject, desired outcome and constraints that materially affect the answer.
+
+```ruby
+intention "Understand how Rails routes an HTTP request"
+```
+
+For a diagnosis, the purpose changes and so does the evidence needed.
+
+```ruby
+intention "Understand why POST /projects returns 404",
+  kind: :epistemic
+```
+
+The candidate `kind:` distinguishes an inquiry from an operational goal such as preparing a fix. A request to change a production application still needs separate authorization.
+
+**Try this** · Rewrite the second intention for someone learning Rails routing. What would count as a useful answer?
+
+</details>
+
+<details>
+<summary>👁️ Observation</summary>
+
+Record what a source reports and preserve its scope.
+
+```ruby
+observe "The request returned 403",
+  source: :sample_request_log, revision: :test_run_a
+```
+
+</details>
+
+<details>
+<summary>🔄 Revision</summary>
+
+Correct a particular report while retaining its earlier scope.
+
+```ruby
+observe "Project access failed", id: :O1, source: :report_v1
+
+correct :O1, to: "Task access failed",
+  reason: :resource_label_error, source: :report_v2
+```
+
+**Combined example — evidence and revision**
+
+Use these fictional reports as exercise inputs. A source declaration or report is not independent verification.
+
+```ruby
+observe "Checkout p95 rose before deployment",
+  id: :O1, source: :report_v1
+
+correct :O1,
+  to: "Search p95 rose before deployment",
+  reason: :endpoint_label_error,
+  source: :report_v2
+```
+
+Retain the earlier assertion as superseded. The corrected report concerns Search. Checkout latency remains unknown from these reports. In a real inquiry, inspect both report versions and their time ranges.
+
+**Try this** · Which claim lost support? What source would you need to answer the Checkout question?
+
+</details>
+
+<details>
+<summary>⚖️ Sufficiency — judge adequacy for the purpose</summary>
+
+Assess whether the current understanding answers the original question with the support that purpose requires. Reporting a symptom may be possible while diagnosing its cause remains blocked.
+
+```ruby
+assess :understanding, for: :sufficiency
+```
+
+If a useful question remains and evidence is accessible, return to inquiry. If evidence is unavailable, report the unresolved question and why it remains open. Ending a round does not establish the missing claim.
+
+**Try this** · Compare sufficiency for describing a latency increase and for proving its cause.
+
+</details>
+
+<details>
+<summary>🧠 Understanding — connect findings and qualify claims</summary>
+
+Understanding connects findings to the intention, including their support and remaining uncertainty. An observation records what was seen or reported. Evidence bears on a specific claim. A hypothesis offers a provisional explanation.
+
+```ruby
+intention "Understand a checkout latency increase"
+
+hypothesize "A database query contributed to the increase"
+inquire :request_metrics, :query_traces
+
+understand :latency_regression
+```
+
+No metrics or traces are supplied in this example. The query remains a hypothesis. Even a confirmed latency increase would not establish its cause by itself.
+
+**Try this** · Name one observation that would support the hypothesis and one that would challenge it.
+
+</details>
+
+#### Read the whole conversation
+
+```ruby
+intention "Understand Rails request routing"
+
+inquire :routes, :controllers
+
+understand :request_lifecycle
+
+assess :understanding, for: :sufficiency
+explain :understanding, as: :text
+```
+
+Read each expression as a contribution to the intention. In an interactive session, send the expressions separately and inspect each response. Ask for a concrete request example when a relationship is unclear.
+
+**Learning check** · Explain the difference between an intention, a hypothesis and evidence. Then write one assessment request for your own example.
+
+### Layer 2 — AI assets and their relationships
+
+<details>
+<summary>Detailed diagram — AI assets and their relationships</summary>
+
+```mermaid
+flowchart TD
+  I(["🎯 Task intention"]) -->|frames| A(["🤖 Agent role"])
+  A -->|requests guidance| S(["🧭 Skill"])
+  A -->|consults when relevant| R(["📚 Source"])
+  A -->|requests capability| T(["⚙️ Tool"])
+  A -->|uses scoped context| M(["🗂️ Memory"])
+  P(["🛡️ Policy"]) -. governs .-> A
+  A -->|declares output| O(["📦 Artifact"])
+  A -->|may use| G(["📚 RAG pattern"])
+  G -->|retrieves from| R
+  A -->|may coordinate via| W(["🔄 Workflow"])
+  A -->|may request connection| X(["🔌 MCP"])
+  X -->|exposes available| T
+  classDef context fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  classDef guidance fill:#CDEEE4,stroke:#317C6B,color:#3E342C
+  classDef governance fill:#FFE4A8,stroke:#936600,color:#3E342C
+  classDef output fill:#E3D1F2,stroke:#8050A1,color:#3E342C
+  class I,A,R,T,M context
+  class S,W,G,X guidance
+  class P governance
+  class O output
+```
+
+</details>
+
+The relationships are illustrative. A workflow may coordinate several agents, and a skill may require a tool. A source provides information; a skill provides specialized guidance. Neither establishes tool access.
+
+| Element&nbsp;&nbsp;&nbsp; | Meaning | Candidate expressions | Example |
+| --- | --- | --- | --- |
+| 🤖&nbsp;Agent | Participant with a purpose and bounded responsibilities | `agent`, `goal`, `knows`, `scope` | Rails reviewer |
+| 📦&nbsp;Artifact | Expected deliverable | `produces`, `explain` | Review memo |
+| ⚖️&nbsp;Evaluation | Judgment against defined criteria | `assess` | Review adequacy |
+| 📌&nbsp;Event | A source-defined trigger | `on` | A reported issue |
+| 📚&nbsp;Evidence | Observations supporting or challenging a claim | `observe`, `require_evidence` | Test results |
+| 🔌&nbsp;MCP | Protocol connection to external tools, resources and prompts | `mcp`, `server`, `expose` | Read-only repository connection |
+| 🗂️&nbsp;Memory | Retained context with a stated scope | `remembers` | Decisions in a project |
+| 🛡️&nbsp;Policy | Rules and decision boundaries | `follows`, `policy`, `require_approval` | Require release approval |
+| 📚&nbsp;RAG | Retrieval and generation using relevant source material | `rag`, `retrieve`, `generate` | Rails Guides review |
+| 🧭&nbsp;Skill | Reusable specialized guidance | `apply_skill`, `skills` | Architecture review guidance |
+| 📚&nbsp;Source | Identified information and provenance | `source`, `sources`, `recall` | Rails Guides |
+| 🛠️&nbsp;Tool | Capability supplied through an integration | `uses`, `tools` | Read a pull request |
+| 🔁&nbsp;Workflow | Coordination, dependencies and transfers | `discover`, `select`, `execute`, `hands_off_to` | Review then hand off |
+
+These expressions are contextual candidates. A source may define additional forms. Universal `tool do`, `policy do`, `memory do` and `workflow do` constructors are not established by this diagram.
+
+#### Explore each AI asset
+
+Expand an element for a practical example and learning check. Entries follow the table order. The host must supply actual access and execution.
+
+<details>
+<summary>🤖 Agent</summary>
+
+Define a participant with a goal and bounded responsibility. The role is a conversational description. Independent execution requires host support.
+
+```ruby
+agent :rails_reviewer do
+  goal "Review Rails ownership rules"
+  knows :ruby, :rails
+  scope :architecture_review
+  produces :review_memo
+end
+
+invoke :rails_reviewer,
+  question: "What should ownership tests cover?"
+```
+
+**Try this** · What does the reviewer own, and which decision still needs human approval?
+
+</details>
+
+<details>
+<summary>📦 Artifact</summary>
+
+An artifact is an expected deliverable. `produces` describes the output contract. A separate save request needs a bound artifact and an authorized destination.
+
+```ruby
+agent :reviewer do
+  produces :review_memo
+end
+
+explain :understanding, as: :review_memo
+save :review_memo, to: "review.md"
+```
+
+**Try this** · Which evidence confirms that review.md was written?
+
+</details>
+
+<details>
+<summary>⚖️ Evaluation</summary>
+
+Evaluation judges a subject against criteria. State the purpose and inspect evidence for each criterion. A proposed check does not establish a passing result.
+
+```ruby
+intention "Assess the review memo"
+
+assess :review_memo,
+  for: :accuracy, :source_coverage
+
+explain :understanding, as: :report
+```
+
+**Try this** · Which criterion cannot be assessed if the source material is missing?
+
+</details>
+
+<details>
+<summary>📅 Event</summary>
+
+An event is a trigger defined by the source contract. The example describes a response to an issue report. A host must supply the event integration.
+
+```ruby
+agent :issue_triage do
+  on :issue_reported do
+    inquire :severity, :missing_diagnostics
+    produces :triage_summary
+  end
+end
+```
+
+**Try this** · What input must accompany an issue event for triage to begin?
+
+</details>
+
+<details>
+<summary>📄 Evidence</summary>
+
+Evidence supports or challenges a specific claim. Preserve its source, revision and scope. A requested test result remains unknown until observed.
+
+```ruby
+intention "Assess whether the change passes tests"
+
+require_evidence :test_results
+observe :test_results
+
+assess :understanding, for: :sufficiency
+```
+
+**Try this** · Does a passing result cover the revision under review?
+
+</details>
+
+<details>
+<summary>🔌 MCP</summary>
+
+Describe a scoped protocol connection. A named server does not establish an active connection.
+
+```ruby
+mcp :repository do
+  server :repository_server
+  expose :repository_reader
+  policy :read_only
+end
+
+agent :reviewer do
+  goal "Review the supplied change"
+  uses :repository
+end
+```
+
+</details>
+
+<details>
+<summary>🗂️ Memory</summary>
+
+Memory describes context retained within a stated scope. A conversational declaration does not prove a durable write or later retrieval.
+
+```ruby
+agent :project_reviewer do
+  remembers :architecture_decisions,
+    scope: :project
+end
+
+inquire :available_decision_history
+```
+
+**Try this** · How would you verify that a decision survived a new session?
+
+</details>
+
+<details>
+<summary>🛡️ Policy</summary>
+
+A policy describes rules and decision boundaries. The host must enforce them where an action occurs.
+
+```ruby
+agent :release_reviewer do
+  follows :release_policy
+  require_approval :production_release
+  prohibit :unapproved_deployment
+end
+```
+
+**Try this** · If tests pass without release approval, what action remains blocked?
+
+</details>
+
+<details>
+<summary>📚 RAG</summary>
+
+Describe retrieval followed by generation using the retrieved material. The host supplies both operations.
+
+```ruby
+intention "Explain Rails routing from the guides"
+
+rag :rails_docs do
+  knowledge :guides, uri: "https://guides.rubyonrails.org/"
+  retrieve :routing_passages, from: :guides
+  generate :explanation, with: :routing_passages
+end
+```
+
+</details>
+
+<details>
+<summary>🧭 Skill</summary>
+
+A skill supplies reusable specialized guidance. Identify its source and path when the host cannot resolve the skill by name.
+
+```ruby
+source :project_zoat,
+  uri: "https://github.com/enogrob/project-zoat",
+  ref: "main", path: "skills"
+
+apply_skill :"zoat-visual-mermaid",
+  from: :project_zoat,
+  path: "zoat-visual-mermaid/SKILL.md"
+
+explain :understanding, as: :mermaid
+```
+
+**Try this** · What guidance must the host read before it can apply the skill?
+
+</details>
+
+<details>
+<summary>📚 Source</summary>
+
+A source identifies material for inquiry. A declaration records the intended reference. Verify which content and revision were actually read.
+
+```ruby
+source :rails_guides,
+  uri: "https://guides.rubyonrails.org/"
+
+intention "Understand Rails routing"
+
+inquire :routing, from: :rails_guides
+```
+
+**Try this** · If the URL is inaccessible, which claims can you still support?
+
+</details>
+
+<details>
+<summary>🛠️ Tool</summary>
+
+A tool is a capability supplied by an integration. A declaration can express a dependency. The host resolves the tool and enforces access.
+
+```ruby
+agent :pr_reviewer do
+  goal "Review a pull request"
+  uses :github_reader
+  scope :read_only
+end
+
+invoke :pr_reviewer,
+  question: "What changed in the supplied pull request?"
+```
+
+**Try this** · What result would show the pull request was actually read?
+
+</details>
+
+<details>
+<summary>🔁 Workflow</summary>
+
+A workflow describes coordination and dependencies. Discover and select relevant roles before requesting their contributions. A handoff transfers responsibility when the source defines it that way.
+
+```ruby
+intention "Review a Rails API design"
+
+discover :required_specialties, from: :intention
+select :candidate_agents, by: :required_specialties
+justify :selected_roles
+
+execute :selected_roles,
+  order: [:architect, :reviewer],
+  with: :requirements,
+  as: :contributions
+```
+
+**Try this** · Which roles were selected, and what happens if a required contribution is missing?
+
+</details>
+
+### Layer 3 — Host realization
+
+The host supplies the capabilities that turn a request into an actual result. Its permissions, available integrations and observed receipts determine what can be claimed.
+
+<details>
+<summary>Detailed diagram — Host realization</summary>
+
+```mermaid
+flowchart TD
+  H(["⚙️ Host realization"])
+  H --- M(["🧠 Model interface"])
+  M --- C(["📝 Context"])
+  H --- T(["⚙️ Capabilities"])
+  T --- R(["📚 Source adapter"])
+  T --- D(["🔌 Tool adapter"])
+  D --- C1(["🔌 MCP connection"])
+  T --- X(["▶️ Execution"])
+  H --- A(["🔐 Authorization"])
+  A --- P(["🛡️ Approval"])
+  H --- S(["🗂️ State"])
+  S --- B(["💾 Storage"])
+  H --- V(["🔬 Verification"])
+  V --- O(["📄 Result receipts"])
+  H --- SM(["📖 Study Mode · optional"])
+  classDef context fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  classDef host fill:#FFDDBD,stroke:#9D5D27,color:#3E342C
+  classDef governance fill:#FFE4A8,stroke:#936600,color:#3E342C
+  classDef evidence fill:#E3D1F2,stroke:#8050A1,color:#3E342C
+  class H,M,C,SM context
+  class T,R,D,C1,X,S,B host
+  class A,P governance
+  class V,O evidence
+```
+
+</details>
+
+The lines group host responsibilities and supporting components. They do not prescribe execution order. A source or tool call still requires authorization for the particular action. Verification depends on the actual result and the scope of the check.
+
+| Element | Meaning | Candidate expressions | Example |
+| --- | --- | --- | --- |
+| 🔐&nbsp;Authorization and approval | Permission for a scoped action | `require_approval` | Require approval for a production release (Evidence: Scoped decision and approval receipt) |
+| ▶️&nbsp;Execution | Runtime work within an authorized environment | `execute`, `validate` | Request a Rails test run (Evidence: Execution result and affected revision) |
+| 🧠&nbsp;Model interface and context | Context supplied to the model | `intention`, `inquire` | Supply the Rails change and review goal (Evidence: Actual response and context scope) |
+| 📚&nbsp;Source adapter | Access to identified source material | `source`, `inquire` | Retrieve the Rails routing guide (Evidence: Retrieved content, revision and access status) |
+| 🗂️&nbsp;State storage | Retention within a defined scope | `remembers`, `save` | Request storage of a review memo (Evidence: Confirmed write and subsequent read) |
+| 🔌&nbsp;Tool adapter | Connection to an available integration | `uses`, `mcp` | Request a read-only repository lookup (Evidence: Tool result or error) |
+| 🔍&nbsp;Verification | Checks against observed results | `assess`, `observe` | Check test results for the reviewed revision (Evidence: Test results, revision and coverage) |
+
+
+#### Host element examples
+
+Expand an element for a candidate request. The host must supply access, permission and results. Entries follow the table order.
+
+<details>
+<summary>🔐 Authorization</summary>
+
+An approval requirement does not grant approval.
+
+```ruby
+require_approval :production_release
+assess :release_approval, for: :evidence
+```
+
+**Related scenario**
+
+The host checks whether the specific action, destination and artifact are permitted. A policy expression can describe a requirement. Enforcement and any required human approval happen through the host.
+
+```ruby
+require_approval :production_release
+```
+
+**Try this** · Tests passed for one revision, but approval covers an older revision. Which decision remains unresolved?
+
+</details>
+
+<details>
+<summary>▶️ Execution</summary>
+
+Request a test run in an authorized host and inspect its result.
+
+```ruby
+validate :ownership_change do
+  test :cross_user_access
+end
+
+observe :test_results
+```
+
+</details>
+
+<details>
+<summary>🧠 Model interface</summary>
+
+Supply bounded context and an intention to a conversational model.
+
+```ruby
+intention "Review a Rails change"
+
+source :change, file: "change.diff"
+inquire :ownership, from: :change
+explain :understanding, as: :review_memo
+```
+
+**Related scenario**
+
+The host supplies the model with the context available for the request. A role description or source URL can guide interpretation. Check which material was actually supplied or retrieved. Conversation context may be truncated and does not establish durable memory.
+
+**Try this** · If the model receives a repository URL, what would show that it read the relevant file?
+
+</details>
+
+<details>
+<summary>📚 Source adapter</summary>
+
+Request a particular source revision. Confirm retrieval separately.
+
+```ruby
+source :routing_guide,
+  uri: "https://guides.rubyonrails.org/routing.html"
+
+inquire :route_matching, from: :routing_guide
+```
+
+</details>
+
+<details>
+<summary>🗂️ State storage</summary>
+
+Declare a retention scope and ask for a confirmed write.
+
+```ruby
+remembers :review_decisions, scope: :project
+save :review_memo, to: "review.md"
+observe :write_receipt
+```
+
+**Related scenario**
+
+A stated memory scope describes what should be retained. Durable storage requires a supported write and a later read within the intended scope. Record the artifact or checkpoint version and any access limits.
+
+```ruby
+explain :execution, as: :execution_report
+save :execution_report, to: "explain.md"
+```
+
+The host must bind the report, authorize the write and confirm its result.
+
+</details>
+
+<details>
+<summary>🔌 Tool adapter</summary>
+
+Request a read-only capability and inspect the returned result.
+
+```ruby
+agent :reviewer do
+  goal "Inspect the supplied change"
+  uses :repository_reader
+  scope :read_only
+end
+
+invoke :reviewer, with: :change
+```
+
+**Related scenario**
+
+A source adapter retrieves material. A tool adapter requests an integration capability. Execution may run a test or build within an authorized environment. Each result has its own scope and can fail independently.
+
+```ruby
+source :review_target, file: "change.diff"
+
+inquire :changed_files, from: :review_target
+require_evidence :test_results
+```
+
+This requests information and evidence. A host must actually read the file and obtain any test results. A missing file or failed call remains visible.
+
+</details>
+
+<details>
+<summary>🔬 Verification</summary>
+
+Match the observed result to the tested revision and criterion.
+
+```ruby
+source :test_report, file: "test-report.txt"
+
+assess :test_report, for: :revision_match, :coverage
+explain :understanding, as: :report
+```
+
+**Related scenario**
+
+A receipt records what a tool or check returned. Match it to the requested action and artifact revision. A passing syntax check establishes syntax for the checked input. Behavioral correctness and deployment require their own evidence.
+
+```ruby
+assess :validation, for: :sufficiency
+observe :deployment
+```
+
+If deployment was not attempted or no receipt is available, report that limit. A proposed validation is not a passed check.
+
+</details>
+
+#### Study Mode — optional host surface
+
+Study Mode belongs to Host realization. Its learning resources and core intentions connect to layers two and one respectively.
+
+<details>
+<summary>Study Mode — activation, learning and verification</summary>
+
+Study Mode is an optional host interface for guided learning. It can support questions, step-by-step explanations, practice, feedback and adjustment to the learner's responses. These learning strategies belong to layer two. The intention and assessment of understanding belong to layer one.
+
+The host must support selecting Study Mode and accessing the supplied material. `surface` identifies the requested interface, `open` requests access, and `assess` checks whether activation is confirmed. These are candidate ZOAT expressions and cannot activate the ChatGPT interface by themselves.
+
+##### Study Mode resources and responsibilities
+
+| Element | Meaning | Candidate expressions | Example |
+| --- | --- | --- | --- |
+| 🃏&nbsp;Analogies and flashcards · layer 2 | Supports comparison and recall | `explain`, `practice` | Compare two concepts and review flashcards |
+| 📝&nbsp;Feedback · layer 2 | Responds to the learner's reasoning | `provide`, `assess` | Explain a misconception and invite another attempt |
+| 🎯&nbsp;Learning intention · layer 1 | Defines the purpose and level of study | `intention`, `learn` | Study a chapter as a beginner |
+| 📚&nbsp;Learning source · layer 2 | Identifies the material to study | `source` | Supply the Kybalion PDF and identify the chapter |
+| 📖&nbsp;Progressive explanations · layer 2 | Builds understanding in manageable steps | `explain`, `adapt` | Explain a concept, then check understanding |
+| 🔎&nbsp;Socratic questions · layer 2 | Prompts the learner to reason through a concept | `ask`, `wait` | Ask one question and wait for the answer |
+| ⚙️&nbsp;Study Mode · layer 3 | Requests the host interface and checks activation | `surface`, `open`, `assess` | Select Study in a supported Chat interface and confirm material access |
+| 🧠&nbsp;Understanding · layer 1 | Checks sufficiency for the learning intention | `understand`, `assess` | Summarize what the learner can explain and what remains unclear |
+
+#### Study Mode element examples
+
+These are candidate conversational requests. Wait for the learner's answer and verify native activation separately. Entries follow the table order.
+
+<details>
+<summary>🃏 Analogies and flashcards</summary>
+
+Use a recall prompt and check the analogy's limits.
+
+```ruby
+explain :router, using: :analogy
+practice :route_parameters, as: :flashcards
+```
+
+</details>
+
+<details>
+<summary>📝 Feedback</summary>
+
+Respond to a supplied answer and adapt the next question.
+
+```ruby
+observe :learner_answer
+provide :feedback
+adapt :difficulty
+```
+
+</details>
+
+<details>
+<summary>🎯 Learning intention</summary>
+
+Define a bounded learning goal.
+
+```ruby
+intention "Explain Rails routing as a beginner"
+```
+
+</details>
+
+<details>
+<summary>📚 Learning source</summary>
+
+Identify the material and check whether it was read.
+
+```ruby
+source :routing_guide,
+  uri: "https://guides.rubyonrails.org/routing.html"
+
+inquire :route_matching, from: :routing_guide
+```
+
+</details>
+
+<details>
+<summary>📖 Progressive explanations</summary>
+
+Explain a concept, then check the learner's understanding.
+
+```ruby
+explain :route_matching, as: :text
+assess :understanding, for: :sufficiency
+```
+
+</details>
+
+<details>
+<summary>🔎 Socratic questions</summary>
+
+Ask one question and wait for the learner.
+
+```ruby
+ask "Which HTTP verb matches this route?"
+wait :user_response
+```
+
+</details>
+
+<details>
+<summary>⚙️ Study Mode</summary>
+
+Request the native surface only if supported and confirm activation.
+
+```ruby
+surface :study_mode, uri: "https://chatgpt.com/studymode"
+open :study_mode
+assess :study_mode, for: :activation
+```
+
+</details>
+
+<details>
+<summary>🧠 Understanding</summary>
+
+Check demonstrated learning against the intention.
+
+```ruby
+understand :learner_explanation, from: :user_response
+assess :understanding, for: :sufficiency
+```
+
+</details>
+
+These expressions describe candidate notation. Learning strategies can also be requested in ordinary language. Only the host can confirm native activation and access to the source.
+
+```ruby
+intention "Study a chapter of The Kybalion"
+
+surface :study_mode, uri: "https://chatgpt.com/studymode"
+open :study_mode
+assess :study_mode, for: :activation
+
+learn :kybalion, from: :beginner, using: :study_mode,
+  when: :activation_confirmed do
+  ask :one_question_at_a_time
+  wait :user_response
+  provide :feedback
+  adapt :difficulty
+end
+```
+
+If activation or access is unconfirmed, ask the learner to select Study in a supported Chat interface and provide the material. See [Study Mode across the layers](#study-mode-across-the-layers) for the host limits and interactive help.
+
+</details>
+
+A declared tool grants no permission. An agent block does not instantiate an independent process. A memory declaration does not establish durable storage. A successful tool call establishes only what its result supports.
+
+### Study Mode across the layers
+
+### Study Mode and learning resources
+
+ChatGPT Study Mode is a host surface (layer 3). Learning materials, Socratic questions, progressive explanations, analogies, flashcards and feedback are contextual learning resources and strategies (layer 2). The learning intention, inquiry, qualified understanding and sufficiency belong to core IOP (layer 1).
+
+```ruby
+intention "Study The Kybalion interactively"
+source :kybalion, file: "The Kybalion - Hermes Trismegistus(2).pdf"
+
+surface :study_mode, uri: "https://chatgpt.com/studymode"
+open :study_mode
+assess :study_mode, for: :activation
+
+learn :kybalion, from: :beginner, using: :study_mode,
+  when: :activation_confirmed do
+  ask :one_question_at_a_time
+  wait :user_response
+  provide :feedback
+  adapt :difficulty
+end
+```
+
+This is candidate notation. Native activation and file access require host support and evidence. If activation is unavailable or unconfirmed, pause the native-mode lesson and offer manual selection. Do not silently substitute conversational tutoring. Use the current [OpenAI Study Mode instructions](https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt) to check the supported interface and availability. A URL or code block alone does not activate the interface.
+
+Try `help :study_mode`, `help :learning_resources` or `help :architecture, element: :study_mode` in a host that interprets the skill. Help is read-only. For a complete exercise, see the [interactive study laboratories](https://github.com/ezoatworks/zoat/blob/main/examples/interactive-study-labs.md). A lesson can use conversational tutoring when explicitly chosen; a native-mode request remains paused until activation is supported and confirmed.
+
+### Follow one request across the layers
+
+```ruby
+intention "Review a Rails change for project ownership"
+
+source :rails_guides,
+  uri: "https://guides.rubyonrails.org/"
+
+agent :reviewer do
+  goal "Review ownership rules"
+  knows :rails, :authorization
+  produces :review_memo
+end
+
+invoke :reviewer,
+  with: :rails_guides,
+  question: "What should the ownership tests cover?"
+
+assess :understanding, for: :sufficiency
+explain :understanding, as: :report
+```
+
+1. Core IOP supplies the review purpose and sufficiency question.
+2. The domain description identifies a reviewer, reference and expected memo.
+3. The host determines whether it can read the source. Reviewing an actual change also requires the change and its requirements.
+4. The answer should distinguish guidance from inspected evidence. Without the change and test results, its conclusions remain advisory.
+
+The example is a candidate conversational representation. No repository review or test run is established by the expression.
+
+### Cross-cutting perspectives
+
+The [architecture study guide](https://github.com/ezoatworks/zoat/blob/main/docs/zoat-architecture-study-guide.md) describes semantic and epistemic perspectives. The semantic view asks what expressions and relationships mean. The epistemic view asks what supports a claim, what remains unknown and whether the understanding is sufficient. Both apply across the three layers.
+
+### Learning path
+
+| Level | Learning outcome |
+| --- | --- |
+| 1 | Write and explain a first IOP conversation |
+| 2 | Revise a claim using evidence |
+| 3 | Identify sources and request specialized guidance |
+| 4 | Describe AI assets and coordinate relevant roles |
+| 5 | Identify authority, execution and verification boundaries |
+| 6 | Evaluate fidelity, experiments and open questions |
+| 7 | Apply the ideas to a project of your choice |
+
+## How to practice
+
+<details>
+<summary>🎯 Choose a lesson</summary>
+
+Select a lesson from the [learning map](#learning-map) and choose a relevant example.
+
+</details>
+
+<details>
+<summary>📋 Copy an example</summary>
+
+Copy the example into your conversation. Send one expression at a time for interactive practice.
+
+</details>
+
+<details>
+<summary>📝 Answer the question</summary>
+
+Answer the **Try this** question in your own words.
+
+</details>
+
+<details>
+<summary>💬 Ask for feedback</summary>
+
+Ask for feedback, then repeat the exercise or continue to the next lesson.
+
+```text
+Teach me the next ZOAT lesson. Ask one question, wait for my answer, then give feedback.
+```
+
+</details>
+
+## Level 1 — First conversations
+
+**Learning objective** · Write an intention and distinguish inquiry, understanding, assessment and explanation.
+
+**Expected outcome** · A focused account of how a Rails request reaches a controller.
+
+<details>
+<summary>📖 Example of a useful response</summary>
+
+> The route matches the HTTP method and path, then dispatches to a controller action. The application-specific route is still unknown.
+
+This is an illustrative response. Actual answers depend on the supplied context and evidence.
+
+**Learning check** · Ask the learner to change the purpose from learning routing to diagnosing a 404.
+
+</details>
+
+<details>
+<summary>🎯 1.1 State a purpose</summary>
+
+An intention describes what you want to understand or accomplish. Start with a specific purpose.
+
+```ruby
+intention "Understand how Rails routes an HTTP request"
+```
+
+**Try this** · Rewrite the intention for understanding how a database transaction works. What would count as a useful answer?
+
+</details>
+
+<details>
+<summary>🔎 1.2 Focus the inquiry</summary>
+
+Inquiry narrows the question to relationships worth investigating.
+
+```ruby
+inquire :routing, :controllers
+```
+
+```ruby
+understand :request_lifecycle
+```
+
+**Check** · Can you explain how a route relates to a controller action? If you cannot, ask for a concrete request example.
+
+</details>
+
+<details>
+<summary>⚖️ 1.3 Assess and explain</summary>
+
+```ruby
+assess :understanding, for: :sufficiency
+```
+
+```ruby
+explain :understanding, as: :text
+```
+
+Sufficiency depends on the original purpose. An explanation of routing may be adequate for a beginner while leaving a production debugging question open.
+
+**Try this** · Ask for `as: :mermaid` in a separate message. Which relationships remain the same?
+
+</details>
+
+<details>
+<summary>🧠 1.4 Read the current understanding</summary>
+
+The candidate `:understanding` reference points to the qualified understanding of the active intention. It requires an identifiable subject in the available conversation. A representation request does not itself revise that understanding.
+
+```ruby
+explain :understanding, as: :zoat
+```
+
+**Check** · Does the representation preserve the original intention, relationships and uncertainty? Report any material loss. Ask for new inquiry explicitly when you want to revise a claim.
+
+</details>
+
+[Learning map](#learning-map) · [Next level](#level-2--evidence-and-revision)
+
+## Level 2 — Evidence and revision
+
+**Learning objective** · Separate a reported observation, a hypothesis and supporting evidence; revise a claim when its source changes.
+
+**Expected outcome** · A qualified diagnosis of a checkout latency report.
+
+<details>
+<summary>📖 Example of a useful response</summary>
+
+> The report describes increased p95 latency. A query is a possible cause; query traces and comparable time windows are missing.
+
+This is an illustrative response. Actual answers depend on the supplied context and evidence.
+
+**Learning check** · Ask what evidence would challenge the proposed cause.
+
+</details>
+
+<details>
+<summary>💭 2.1 Separate a hypothesis from an observation</summary>
+
+```ruby
+intention "Understand a checkout latency increase"
+
+hypothesize "A new query contributed to the increase"
+inquire :query_traces, :request_metrics
+```
+
+No metrics are provided here. The cause remains unknown. An observation records what a source reports; support for a causal claim requires more investigation.
+
+```ruby
+source :metrics, file: "metrics.csv"
+```
+
+**Try this** · If the file is unavailable, what can you still say? Ask which observations would challenge the hypothesis.
+
+</details>
+
+<details>
+<summary>🔄 2.2 Correct a specific claim</summary>
+
+Use this fictional report for practice.
+
+```ruby
+observe "Checkout p95 rose before deployment",
+  id: :O1, source: :report_v1
+```
+
+```ruby
+correct :O1,
+  to: "Search p95 rose before deployment",
+  reason: :endpoint_label_error,
+  source: :report_v2
+```
+
+Retain the old assertion as superseded. The correction does not establish what happened to checkout latency.
+
+**Try this** · Explain which claim is currently supported and which question remains open.
+
+</details>
+
+<details>
+<summary>🔬 2.3 Compare claims in context</summary>
+
+```ruby
+distinguish :observed_fact, :interpretation
+inquire :source_provenance, :time, :environment
+```
+
+Claims may concern different times, environments or perspectives. Compare their subject and scope before calling them contradictory. Preserve incompatible claims and their sources when the conflict remains unresolved.
+
+</details>
+
+<details>
+<summary>❓ 2.4 End with an unknown when necessary</summary>
+
+```ruby
+assess :understanding, for: :sufficiency
+explain :understanding, as: :report
+```
+
+**Check** · Can you report what a log says while leaving root cause unresolved? Ending a bounded inquiry does not establish the missing cause.
+
+</details>
+
+[Learning map](#learning-map) · [Next level](#level-3--sources-and-skills)
+
+## Level 3 — Sources and skills
+
+**Learning objective** · Declare a source, inspect access and request relevant guidance.
+
+**Expected outcome** · A source-grounded explanation of Rails routing.
+
+<details>
+<summary>📖 Example of a useful response</summary>
+
+> The Rails guide describes route matching. I can explain the general convention, but I have not inspected this application's routes.
+
+This is an illustrative response. Actual answers depend on the supplied context and evidence.
+
+**Learning check** · Ask which source was actually read and which application file is still needed.
+
+</details>
+
+<details>
+<summary>📚 3.1 Declare and consult a source</summary>
+
+```ruby
+source :rails_guides,
+  uri: "https://guides.rubyonrails.org/"
+
+intention "Understand Rails routing"
+inquire :routing, from: :rails_guides
+```
+
+A declaration identifies intended input. Check whether the host accessed the relevant material and which version it read. If it cannot read the source, provide the material or keep the answer qualified.
+
+```ruby
+sources
+```
+
+```ruby
+recall :rails_guides
+```
+
+These candidate conventions refer to accessible conversation context. A source name does not guarantee cross-session retrieval. Mutable branches and web pages may need another check.
+
+</details>
+
+<details>
+<summary>🧭 3.2 Apply specialized guidance</summary>
+
+```ruby
+source :project_skills,
+  uri: "https://github.com/enogrob/project-skills",
+  ref: "main", path: "skills"
+
+apply_skill :"zoat-visual-mermaid",
+  from: :project_skills,
+  path: "zoat-visual-mermaid/SKILL.md"
+
+explain :understanding, as: :mermaid
+```
+
+A skill supplies guidance for the current intention. The host needs access to read it. A request to apply it does not install a renderer or authorize tools.
+
+**Try this** · Explain the difference between a source containing documentation and a skill providing specialized guidance.
+
+</details>
+
+<details>
+<summary>🔎 3.3 Discover a skill when the choice is unknown</summary>
+
+```ruby
+intention "Explain a system with an editable diagram"
+
+inquire :required_capabilities, :available_skills
+
+understand :candidate_fit
+
+assess :understanding, for: :sufficiency
+```
+
+After identifying an accessible candidate, request its guidance using its actual name and source. Record unavailable candidates and missing capabilities.
+
+</details>
+
+[Learning map](#learning-map) · [Next level](#level-4--ai-assets-and-collaboration)
+
+## Level 4 — AI assets and collaboration
+
+**Learning objective** · Describe roles, source scope and handoffs; justify specialist selection.
+
+**Expected outcome** · A bounded Rails review with named responsibilities.
+
+<details>
+<summary>📖 Example of a useful response</summary>
+
+> The reviewer checks ownership rules and the database specialist checks constraints. The specification is available; actual independent calls are unverified.
+
+This is an illustrative response. Actual answers depend on the supplied context and evidence.
+
+**Learning check** · Ask who owns the decision when a required contribution is missing.
+
+</details>
+
+<details>
+<summary>🤖 4.1 Describe an agent</summary>
+
+```ruby
+agent :dhh do
+  goal "Explain Ruby and Rails design decisions"
+  knows :ruby, :rails
+
+  source :rails_guides,
+    uri: "https://guides.rubyonrails.org/"
+
+  source :dhh_blog,
+    uri: "https://world.hey.com/dhh"
+end
+
+invoke :dhh,
+  question: "What is convention over configuration?"
+```
+
+This is a candidate conversational role description. A DHH-inspired response is an AI-generated interpretation. David Heinemeier Hansson has not participated. Check which references were actually consulted.
+
+</details>
+
+<details>
+<summary>📚 4.2 Add task-specific context</summary>
+
+```ruby
+source :omarchy,
+  uri: "https://omarchy.org/"
+
+invoke :dhh,
+  with: :omarchy,
+  question: "What is Omarchy?"
+```
+
+In the proposed agent-source convention, sources inside the role block are defaults for relevant inquiries. `with:` adds task-specific context unless the source contract specifies otherwise. Identify conflicts and inaccessible references. A topic outside the role's expertise can be answered directly or referred to a more relevant role.
+
+</details>
+
+<details>
+<summary>🧩 4.3 Represent asset relationships</summary>
+
+| Asset | Candidate expression | Boundary |
+| --- | --- | --- |
+| 🤖 Agent | `agent`, `goal`, `knows`, `scope` | Role description and responsibility |
+| 🧭 Skill | `apply_skill` | Requested guidance |
+| 📚 Source | `source`, `recall` | Intended information |
+| 🛠️ Tool | `uses`, `tools` | Capability requiring host access |
+| 🛡️ Policy | `follows`, `require_approval` | Obligation requiring enforcement |
+| 🗂️ Memory | `remembers` | Retention within a specified scope |
+| 📦 Artifact | `produces`, `explain` | Expected deliverable or representation |
+| 📅 Event | `on` | Trigger as defined by the source |
+| 🔁 Workflow | `hands_off_to`, `execute` | Coordination and dependencies |
+| 📄 Evidence | `observe`, `require_evidence` | Support and verification |
+
+Do not assume universal constructors for every asset. Preserve source-defined contracts and distinguish an expected output from an observed one.
+
+</details>
+
+### RAG and MCP scopes
+
+Use a named RAG scope for the retrieval and generation pattern. Use an MCP scope to describe a host connection and the capabilities it exposes. An agent can use both.
+
+```ruby
+intention "Review Rails architecture using documentation and repository evidence"
+
+rag :rails_knowledge do
+  knowledge :rails_guides, uri: "https://guides.rubyonrails.org/"
+  retrieve :relevant_context, from: :rails_guides, for: :intention
+  generate :grounded_answer, with: [:intention, :relevant_context]
+end
+
+mcp :rails_repository do
+  server :repository_server
+  expose :repository_reader
+  policy :read_only
+end
+
+agent :rails_reviewer do
+  goal "Identify architectural problems"
+  knows :ruby, :rails
+  uses :rails_knowledge, :rails_repository
+  prohibit :file_modification
+  produces :review_memo
+end
+
+invoke :rails_reviewer, as: :review
+assess :review, for: :sufficiency
+explain :review
+```
+
+These are candidate conversational scopes. RAG retrieves relevant source material for generation. MCP exposes server tools, resources and prompts through a protocol; it does not itself retrieve or generate an answer. The host must configure and authorize the connection, enforce read-only access and supply retrieval and generation. A declared URL or server name does not establish access. Inspect retrieved passages and repository results before claiming a grounded review.
+
+**Try this** · If Rails Guides are available but the repository connection is denied, which part of the review can proceed? Explain what remains unknown.
+
+**Interactive help** · Try `help :rag` or `help :mcp`. These requests explain the concepts without performing the operations.
+
+<details>
+<summary>🔎 4.4 Select specialists</summary>
+
+```ruby
+intention "Design a Rails API for projects and tasks"
+
+source :agency,
+  uri: "https://github.com/msitarzewski/agency-agents",
+  ref: "main"
+
+agent :software_architect do
+  apply_skill :"Software Architect",
+    from: :agency,
+    path: "engineering/engineering-software-architect.md"
+
+  agents do
+    discover :required_specialties, from: :intention
+    discover :roles, from: :agency
+    define :roles, as: :candidate_agents
+    select :candidate_agents, by: :required_specialties do
+      justify :selected_roles
+      identify :missing_specialties
+    end
+  end
+end
+```
+
+**Check** · Which roles are relevant and why? Which specialty is missing? Selection does not activate a role. Inspect the source before claiming a role or skill exists at a path.
+
+</details>
+
+<details>
+<summary>🔁 4.5 Coordinate contributions</summary>
+
+```ruby
+execute :selected_roles,
+  order: [:designer, :developer],
+  with: [:requirements, :prior_contributions],
+  as: :contributions
+```
+
+This is a proposed coordination request. The order applies to selected roles only. Pass available contributions, preserve their origin and report missing inputs. A handoff transfers responsibility only when the source defines that relationship.
+
+```ruby
+agent :triage do
+  produces :triage_summary
+
+  hands_off_to :investigation,
+               with: :triage_summary
+end
+```
+
+**Try this** · Describe who owns the next action and what information travels with it. Actual independent calls require host receipts.
+
+</details>
+
+[Learning map](#learning-map) · [Next level](#level-5--host-realization-and-governance)
+
+## Level 5 — Host realization and governance
+
+**Learning objective** · Distinguish requested actions, authorization, executed checks and observed receipts.
+
+**Expected outcome** · A release review that identifies its permission and evidence gaps.
+
+<details>
+<summary>📖 Example of a useful response</summary>
+
+> The proposed tests cover cross-project access. No test run or release approval has been observed, so release remains unapproved.
+
+This is an illustrative response. Actual answers depend on the supplied context and evidence.
+
+**Learning check** · Ask what receipt would establish that the tests ran on the reviewed revision.
+
+</details>
+
+<details>
+<summary>▶️ 5.1 Separate the request from the result</summary>
+
+```ruby
+explain :execution, as: :execution_report
+save :execution_report, to: "explain.md"
+```
+
+An explanation may be returned in chat. Saving requires a bound report, an authorized write and a confirmed result.
+
+| Expression | Requested realization |
+| --- | --- |
+| `generate` | Create an artifact from specified inputs |
+| `save` | Persist a bound artifact |
+| `build` | Build with a named tool and target |
+| `validate`, `test` | Check specified criteria or behavior |
+| `publish` | Publish to a stated destination and visibility |
+| `observe` | Inspect an available result |
+
+</details>
+
+<details>
+<summary>⚖️ 5.2 Define a quality gate</summary>
+
+```ruby
+intention "Review a Rails change before release"
+
+validate :changes do
+  assess :test_results, for: :acceptance_criteria
+  require_evidence :security_review
+end
+
+require_approval :production_release
+```
+
+The gate needs criteria, observed evidence and a decision authority. Test success and release approval are separate. Match evidence and approval to the reviewed revision.
+
+**Try this** · Tests pass, but release approval is absent. What remains blocked?
+
+</details>
+
+<details>
+<summary>🛡️ 5.3 Preserve boundaries</summary>
+
+```ruby
+guardrails do
+  preserve :original_intention
+  require_evidence :test_results
+  disclose :missing_inputs, :assumptions
+  prohibit :unverified_execution_claims
+end
+```
+
+A host must enforce access and policy. If a call fails or is unavailable, report the failure and decide whether an authorized retry is safe. Memory requires a specified scope and evidence of retention.
+
+</details>
+
+<details>
+<summary>🔬 5.4 Keep outcomes traceable</summary>
+
+```ruby
+observe :production_metrics
+feed_into :next_cycle, with: :production_metrics
+```
+
+**Check** · Did the observed outcome meet the original intention? A passing check covers its tested conditions. Improvement requires a relevant baseline and comparable measurements.
+
+</details>
+
+[Learning map](#learning-map) · [Next level](#level-6--advanced-inquiry-and-evaluation)
+
+## Level 6 — Advanced inquiry and evaluation
+
+**Learning objective** · Compare alternatives using matched inputs, criteria and traceable evidence.
+
+**Expected outcome** · A bounded comparison with explicit limitations.
+
+<details>
+<summary>📖 Example of a useful response</summary>
+
+> Both approaches cover the supplied requirements. The comparison lacks independent runs, so a general advantage remains unproven.
+
+This is an illustrative response. Actual answers depend on the supplied context and evidence.
+
+**Learning check** · Ask which variables must be held constant before repeating the comparison.
+
+</details>
+
+<details>
+<summary>📄 6.1 Translate an AI asset faithfully</summary>
+
+Supply an actual skill, workflow or agent definition. A path alone may be inaccessible. Extract purpose, triggers, inputs, outputs, constraints, tools, permissions, state, dependencies, errors and stopping conditions as stated.
+
+```ruby
+intention "Represent the supplied review skill faithfully"
+
+source :asset, file: "SKILL.md"
+inquire :instructions, :input_and_output_contract, from: :asset
+assess :understanding, for: :sufficiency
+explain :understanding, as: :zoat
+```
+
+Default to full fidelity when converting an asset. Map each material source unit to the representation and identify omissions. A short sketch is partial when it omits material obligations. Functional equivalence requires separate host testing.
+
+</details>
+
+<details>
+<summary>🔄 6.2 Compare understanding checkpoints</summary>
+
+```ruby
+evaluate :understanding, with: :evolution,
+  from: :previous, to: :current
+```
+
+Use traceable checkpoints when available. Missing prior state makes evolution indeterminate. Evaluate current claim support separately from the quality of the change.
+
+</details>
+
+<details>
+<summary>🧪 6.3 Design a bounded experiment</summary>
+
+```ruby
+intention "Compare two approaches to reviewing a Rails change"
+
+inquire :task_requirements, :acceptance_criteria
+assess :acceptance_criteria, for: :sufficiency
+```
+
+```ruby
+experiment :selected_approach
+observe :results
+assess :results, for: :accuracy, :usefulness
+```
+
+Use observed results. Record failures and decide whether to retry, change the approach or stop. Correct a claim only when the observations support a revision.
+
+For a test design, a contextual harness can keep cases separate.
+
+```ruby
+harness do
+  scenario :missing_resource do
+    request :resource_lookup
+    simulate :resource_absent
+    expect :not_found
+  end
+end
+```
+
+This describes a fictional test case. Supply concrete inputs and a host test runner before claiming a result. Simulated timeout and an observed HTTP response are different outcomes.
+
+</details>
+
+<details>
+<summary>⚖️ 6.4 Compare like with like</summary>
+
+```ruby
+intention "Compare natural-language and ZOAT-guided answers"
+
+inquire :matched_inputs, :evaluation_criteria, :model_settings
+assess :results, for: :coverage, :claim_support, :readability
+```
+
+Use equivalent information, record model settings and preserve unedited responses. Repeat across independent contexts where practical. One favorable example cannot establish a general advantage.
+
+</details>
+
+<details>
+<summary>🧩 6.5 Compare implementations</summary>
+
+```ruby
+assess :candidate_implementations,
+  for: :semantic_fidelity, :operational_fit
+```
+
+Preserve the same behavioral contract, business invariants and acceptance criteria across runtimes. Trace each claim to its tested revision and evidence. Identify blocking unknowns before selecting an implementation.
+
+</details>
+
+<details>
+<summary>🔎 6.6 Explore perspectives and interpretation</summary>
+
+```ruby
+intention "Explore a source's account of conditioning"
+
+inquire :source_passages
+distinguish :observed_experience, :interpretation
+
+understand :conditioning
+
+assess :understanding, for: :sufficiency
+```
+
+Attribute philosophical claims to their source. A software analogy can clarify a relationship while distorting others. Do not infer subjective awareness or promise insight from a sequence of prompts.
+
+</details>
+
+<details>
+<summary>🎯 6.7 Revisit purpose and consequences</summary>
+
+```ruby
+intention "Assess a proposed AI-assisted review process"
+
+inquire :motivation, :actual_need
+distinguish :capability, :value, :demand
+identify :beneficiaries, :affected_parties, :costs
+assess :understanding, for: :sufficiency
+```
+
+Keep motives and consequences provisional when evidence is missing. Revisit affected questions when new evidence changes a decision. Preserve prior reasoning and leave unrelated work intact.
+
+</details>
+
+[Learning map](#learning-map) · [Next level](#level-7--applied-projects)
+
+## Level 7 — Applied projects
+
+**Learning objective** · Combine intention, sources, roles, constraints and validation into a coherent project inquiry.
+
+**Expected outcome** · A reviewable project plan with acceptance criteria and unresolved questions.
+
+<details>
+<summary>📖 Example of a useful response</summary>
+
+> The plan covers project ownership and task access. The proposed checks remain unexecuted until the host supplies results.
+
+This is an illustrative response. Actual answers depend on the supplied context and evidence.
+
+**Learning check** · Ask the learner to identify one remaining unknown and the next authorized check.
+
+</details>
+
+<details>
+<summary>🤖 7.1 Rails API team</summary>
+
+Start with the [Rails Specialized Agents case study](https://github.com/enogrob/blog-source/blob/main/_posts/2026-12-23-zoat-rails-specialized-agents.md). Inspect its role selection, specification, contribution order and verification claims.
+
+```ruby
+intention "Design a Rails API for projects and tasks"
+
+inquire :requirements, :ownership, :data_constraints
+discover :required_specialties, from: :intention
+select :candidate_agents, by: :required_specialties
+justify :selected_roles
+
+assess :understanding, for: :sufficiency
+explain :understanding, as: :report
+```
+
+Supply the candidate roles and specification before selection. Ask which acceptance tests would verify ownership and project-task relationships.
+
+</details>
+
+<details>
+<summary>🎮 7.2 Browser game</summary>
+
+Read the [Game Specialized Agents case study](https://github.com/enogrob/blog-source/blob/main/_posts/2026-12-23-zoat-game-specialized-agents.md). Identify the intention, specialist contributions, generated code and checks.
+
+```ruby
+intention "Design a playable 3D island game"
+
+inquire :game_requirements, :level_plan, :visual_plan
+assess :understanding, for: :sufficiency
+explain :understanding, as: :game_design
+```
+
+Define movement, collection, completion and restart criteria. Browser testing and publication require available tools and authorization. A design description cannot establish playability.
+
+</details>
+
+<details>
+<summary>📖 7.3 Compose a learning experience</summary>
+
+Read the [AI asset translation reference](https://github.com/enogrob/project-skills/blob/main/skills/zoat-lang-iop/references/ai-assets-to-zoat.md) and the [study example](https://github.com/ezoatworks/zoat/blob/main/docs/zoat-study.md) if available in your checkout. Supply the source material for a study session.
+
+```text
+Study this supplied passage with me. Ask one question per turn.
+Wait for my response, give feedback, and revisit gaps.
+Keep a visible record of what I have demonstrated.
+```
+
+Distinguish learner assessment from the assistant's assessment of its own understanding. An ebook URL requires actual access to its content.
+
+</details>
+
+<details>
+<summary>🎯 7.4 Capstone</summary>
+
+Choose a real project. State the intention, identify sources, describe relevant assets and define success criteria. Separate requested actions from authorized execution. Include an evidence ledger and unresolved questions.
+
+**Try this** · Present your ZOAT representation and ask for a review against the original material. Revise only the parts challenged by evidence.
+
+</details>
+
+[Learning map](#learning-map) · [Continuous case study](#continuous-case-study--projects-and-tasks)
+
+## Interactive help and vocabulary
+
+Help is read-only. It does not change the active intention, understanding, evidence or checkpoints, retrieve sources, invoke a reviewer or execute a tool. Topic names below are conversational conventions; availability depends on the guidance and host.
+
+### Start with the menu
+
+```ruby
+help
+```
+
+The default view contains **Current Session**, **Commands & Expressions** and **Contextual Help**. Unknown session fields should remain unknown. `/zoat help` and `help :commands` request the same overview. A focused topic can be shorter.
+
+### Explore the help topics
+
+The index groups the documented help topics. Expand a group for copyable requests. Send them separately to explore one topic at a time.
+
+<details>
+<summary>🧭 Navigation and syntax</summary>
+
+Find the command menu, syntax conventions and output forms.
+
+`help :commands` · `help :syntax` · `help :examples` · `help :output` · `help :explain` · `help :explicate` · `help :zoat`
+
+```ruby
+help :commands
+help :syntax
+help :examples
+```
+
+</details>
+
+<details>
+<summary>🏗️ Architecture</summary>
+
+Explore Core IOP, AI assets and host realization. Narrow an architecture query to a layer or element.
+
+`help :architecture` · `help :layers` · `help :layer_1` · `help :layer_2` · `help :layer_3` · `help :responsibilities`
+
+```ruby
+help :architecture
+help :architecture, layer: 2
+help :architecture, layer: 3, element: :authorization
+```
+
+</details>
+
+<details>
+<summary>🎯 Intent and inquiry</summary>
+
+Explore purpose, focus, assumptions, qualified understanding and adequacy.
+
+`help :intention` · `help :inquiry` · `help :observation` · `help :attention` · `help :assumptions` · `help :understanding` · `help :sufficiency` · `help :reflection` · `help :judgment`
+
+```ruby
+help :intention
+help :inquiry
+help :understanding
+help :sufficiency
+```
+
+</details>
+
+<details>
+<summary>🔬 Evidence and revision</summary>
+
+Inspect support, competing claims, changes and time scope.
+
+`help :evidence` · `help :claim_support` · `help :contradictions` · `help :correction` · `help :provenance` · `help :traceability` · `help :temporal_scope` · `help :correlation` · `help :reconstruction` · `help :open_to_revision`
+
+```ruby
+help :evidence
+help :provenance
+help :contradictions
+help :correction
+```
+
+</details>
+
+<details>
+<summary>📖 Language and semantics</summary>
+
+Explore meanings, visual identities and contextual vocabulary. Deep semantics is a candidate help option.
+
+`help :semantics` · `help :vocabulary` · `help :visual_vocabulary` · `help :icons` · `help :interpretation` · `help :perspectives` · `help :philosophical_inquiry` · `help :knowledge_transmission`
+
+```ruby
+help :semantics, depth: :deep
+help :vocabulary, topic: :technical
+help :visual_vocabulary
+```
+
+</details>
+
+<details>
+<summary>📚 Sources and assets</summary>
+
+Explore source context, skills, roles and scoped continuity. Help does not read a source or invoke a role.
+
+`help :sources` · `help :skills` · `help :ai_domain` · `help :collaboration` · `help :memory` · `help :orders` · `help :carry`
+
+```ruby
+help :sources
+help :skills
+help :ai_domain
+help :collaboration
+```
+
+</details>
+
+<details>
+<summary>🔌 Retrieval and capabilities</summary>
+
+Separate retrieval patterns, protocol connections and available host capabilities.
+
+`help :rag` · `help :mcp` · `help :generative_ai` · `help :capabilities` · `help :capability_selection` · `help :implementation_selection` · `help :compatibility`
+
+```ruby
+help :rag
+help :mcp
+help :capabilities
+```
+
+</details>
+
+<details>
+<summary>🛡️ Host and governance</summary>
+
+Understand action boundaries, approval, invariants and evidence of results.
+
+`help :realization` · `help :authority` · `help :guardrails` · `help :invariants` · `help :bounded_actions` · `help :outcomes` · `help :verification`
+
+```ruby
+help :realization
+help :authority
+help :guardrails
+help :verification
+```
+
+</details>
+
+<details>
+<summary>🧪 Experiments and evaluation</summary>
+
+Explore bounded comparisons, criteria and observed results.
+
+`help :experiment` · `help :harness` · `help :benchmarks` · `help :correlation` · `help :claim_support`
+
+```ruby
+help :experiment
+help :harness
+help :benchmarks
+```
+
+</details>
+
+<details>
+<summary>💡 Purpose and consequences</summary>
+
+Examine needs, beneficiaries and possible consequences.
+
+`help :motivation` · `help :value` · `help :consequences` · `help :use_cases`
+
+```ruby
+help :motivation
+help :value
+help :consequences
+```
+
+</details>
+
+<details>
+<summary>🎓 Learning and readability</summary>
+
+Explore guided practice and host-dependent Study Mode availability.
+
+`help :practice` · `help :skill_development` · `help :study_mode` · `help :learning_resources` · `help :readability`
+
+```ruby
+help :practice
+help :study_mode
+help :learning_resources
+```
+
+</details>
+
+<details>
+<summary>🔄 Human direction and continuity</summary>
+
+Explore revisiting work, changing direction and resuming from available context.
+
+`help :cycles` · `help :revisit` · `help :interrupt` · `help :redirect` · `help :cancel` · `help :resume`
+
+```ruby
+help :interrupt
+help :redirect
+help :resume
+```
+
+</details>
+
+<details>
+<summary>🔍 Help isolation and review</summary>
+
+Inspect help boundaries and optional review scope. Help never starts a review.
+
+`help :isolation` · `help :help_isolation` · `help :reviewer`
+
+```ruby
+help :isolation
+help :reviewer
+```
+
+</details>
+
+### Scoped help examples
+
+```ruby
+help :architecture, element: :agent
+help :architecture, layer: 3, element: :authorization
+help :vocabulary, topic: :narrative
+help :vocabulary, full: true
+```
+
+These requests explain a scope or display vocabulary. They do not activate a layer, load a skill or change the current understanding. Options such as `depth:` and `layer:` are interpreted help conventions.
+
+### Interactive help — sources and reviewer
+
+Help explains a topic without changing the active intention or starting a review. Use the reviewer only when you explicitly request a review.
+
+<details>
+<summary>📚 1. Discover available sources</summary>
+
+```ruby
+help :sources
+
+sources
+```
+
+The source list can include declared references and host-exposed document or tab metadata. Ask which content was actually read. A visible URL or tab title does not establish access to its contents.
+
+</details>
+
+<details>
+<summary>🌐 2. Refer to the current source</summary>
+
+```ruby
+help :sources
+
+inquire :provenance, from: :current
+```
+
+`:current` refers to the unambiguous active contextual source. Use `:current_tab` only when the host exposes the selected tab. If several sources qualify, name the intended source. If none is available, provide the content or an explicit reference.
+
+```ruby
+source :review_target, text: "Only project owners may edit tasks."
+
+inquire :ownership_rules, from: :review_target
+```
+
+</details>
+
+<details>
+<summary>🔍 3. Review an inferred target</summary>
+
+```ruby
+help :reviewer
+
+sources
+```
+
+After identifying the intended source, request the review separately.
+
+```ruby
+invoke :zoat_reviewer
+
+explain :review_report, as: :text
+```
+
+With no `with:`, the reviewer can resolve an unambiguous current source. It should report the resolved target and its origin. If the target is ambiguous or inaccessible, it should ask for the source. Listing sources alone does not start a review.
+
+</details>
+
+<details>
+<summary>📌 4. Select an explicit target</summary>
+
+```ruby
+source :review_target, text: "Only project owners may edit tasks."
+
+invoke :zoat_reviewer, with: :review_target
+
+explain :review_report, as: :text
+```
+
+An explicit `with:` takes precedence over the current source. If that target cannot be read, report the limitation without silently substituting another source. Review findings are read-only. Syntax checks require an available parser and do not establish semantic correctness or execution.
+
+</details>
+
+**Try this** · Supply a short ZOAT example, request `help :reviewer`, then invoke the reviewer. Which source did it inspect? Which checks were actually run?
+
+### Use help and its resources
+
+<details>
+<summary>📖 Open topic help</summary>
+
+Send one request at a time. Start with the overview, then choose a topic.
+
+```text
+/zoat help
+```
+
+```ruby
+help :intention
+```
+
+```ruby
+help :semantics, depth: :deep
+```
+
+Topic help explains meanings, status, examples and limits. The deep semantics request is a candidate convention for exploring documented commitments, hypotheses and unresolved questions. Help does not revise the active understanding or invoke a tool or reviewer.
+
+**Try this** · Ask for `help :sufficiency`, then explain how the answer depends on your intention.
+
+</details>
+
+<details>
+<summary>📚 Inspect sources and recall context</summary>
+
+Declare a source once with a stable name. A URL or path identifies intended material. Check whether the host actually read it.
+
+```ruby
+source :rails_guides,
+  uri: "https://guides.rubyonrails.org/"
+```
+
+```ruby
+help :sources
+```
+
+```ruby
+sources
+```
+
+```ruby
+recall :rails_guides
+```
+
+`help :sources` explains the convention. `sources` requests an inventory of accessible conversational references and their access status. `recall` refers to previously identified context. These expressions do not guarantee a fresh fetch or durable memory.
+
+```ruby
+intention "Understand Rails routing"
+
+inquire :routing, from: :rails_guides
+```
+
+Ask which pages and revisions were read. If only a URL was declared, supply the relevant content or request authorized retrieval. A host may expose a current document or tab. The candidate `:current` refers to an unambiguous current source, while `:current_tab` requires an exposed selected tab. If several sources qualify, name the intended one.
+
+**Try this** · Which is stronger evidence for a routing claim, a declared URL or a relevant passage actually read?
+
+</details>
+
+<details>
+<summary>🔍 Use the optional ZOAT reviewer</summary>
+
+First read the reviewer help. This explains the role without starting a review.
+
+```ruby
+help :reviewer
+```
+
+Provide the actual target. For example, declare a repository file and request its review.
+
+```ruby
+source :review_target,
+  uri: "https://github.com/ezoatworks/zoat",
+  ref: "main",
+  path: "docs/zoat-lang-iop-guide.md"
+```
+
+```ruby
+invoke :zoat_reviewer, with: :review_target
+```
+
+```ruby
+explain :review_report, as: :text
+```
+
+The reviewer checks the supplied source for intention, semantic fidelity, vocabulary, collaboration and authority boundaries. It also examines formatting and, when a suitable parser is available, Ruby syntax without executing the examples. Inspect the report for source locations, evidence, limitations and suggested corrections.
+
+When there is one unambiguous current source, the candidate form `invoke :zoat_reviewer` can resolve it from accessible context. An explicit `with:` takes precedence. If the target is ambiguous or inaccessible, provide the file or its contents. The reviewer does not automatically edit or publish it.
+
+A review can be interpreted in the current conversation. Independent agent execution requires a supported, authorized host and evidence of invocation.
+
+**Try this** · Ask the reviewer to distinguish syntax findings, semantic findings and unverified execution claims. Which checks actually ran?
+
+</details>
+
+### Help resources
+
+- [Help and language overview](https://github.com/enogrob/project-skills/blob/main/skills/zoat-lang-iop/references/help-and-overview.md) — topic routing, source context and read-only help.
+- [Interactive mode](https://github.com/enogrob/project-skills/blob/main/skills/zoat-lang-iop/references/interactive-mode.md) — entry, presentation and help isolation.
+- [ZOAT reviewer guidance](https://github.com/enogrob/project-skills/blob/main/skills/zoat-lang-iop/references/zoat-reviewer.md) — review scope, syntax checks and report conventions.
+- [Language reference](https://github.com/ezoatworks/zoat/blob/main/docs/zoat-language-reference.md) — contextual expression meanings and status.
+
+## Continuous case study — Projects and tasks
+
+Follow one fictional Rails API review across the three layers. The example is a teaching fixture. No repository, tests or production system have been accessed.
+
+<details>
+<summary>📋 Shared specification</summary>
+
+- A project belongs to one user.
+- A task belongs to one project.
+- A user may read or modify only projects and tasks they own.
+- A request for a task under another user's project must not disclose its contents.
+- The review should identify missing tests and constraints. Production changes require separate authorization.
+
+The specification leaves the response status for unauthorized requests open. Ask the product owner to decide the contract before asserting an exact status code.
+
+</details>
+
+<details>
+<summary>🎯 Step 1 — Core IOP</summary>
+
+```ruby
+intention "Understand whether the Rails API design preserves project ownership"
+
+inquire :ownership_rules, :task_access, :acceptance_criteria
+
+understand :ownership_model
+
+assess :understanding, for: :sufficiency
+
+explain :understanding, as: :report
+```
+
+**Example response** · A task inherits access constraints from its project. The stated rule supports an ownership check for nested task requests. The exact denial response remains open.
+
+**Try this** · Explain why checking only that a task exists would be insufficient.
+
+</details>
+
+<details>
+<summary>🧩 Step 2 — AI assets</summary>
+
+```ruby
+source :api_spec, file: "project-task-spec.md"
+
+agent :rails_reviewer do
+  goal "Review ownership behavior against the specification"
+  knows :rails, :authorization
+
+  source :rails_guides,
+    uri: "https://guides.rubyonrails.org/"
+
+  produces :review_memo
+end
+
+invoke :rails_reviewer,
+  with: :api_spec,
+  question: "Which ownership tests should the review require?"
+```
+
+For practice, save the shared specification above as `project-task-spec.md` or paste it into the conversation. The file declaration alone does not create or read it. The role and invocation are candidate conversational expressions.
+
+**Example response** · Check that an owner can access their own task and that another user cannot access its contents. Check the nested project-task relationship. The denial status needs a product decision. These are proposed tests.
+
+**Try this** · Which source supplies the business rule, and which source could explain Rails conventions?
+
+</details>
+
+<details>
+<summary>⚙️ Step 3 — Host realization</summary>
+
+```ruby
+intention "Review the ownership tests for the supplied revision"
+
+require_evidence :test_results
+require_approval :production_release
+
+assess :validation, for: :sufficiency
+explain :understanding, as: :report
+```
+
+A host needs the actual repository revision, test environment, permission to run tests and any required release approval. Ask for the test command, revision, results and coverage. The request itself does not run tests.
+
+**Example response** · No test receipt or release approval was supplied. The proposed checks cover cross-user access, but implementation correctness and release readiness remain unverified.
+
+**Try this** · If a test passes on an older revision, what must be checked before applying it to the current revision?
+
+</details>
+
+<details>
+<summary>🔄 Step 4 — Review and revise</summary>
+
+Suppose a fictional test report for revision A says the owner test passed. It contains no cross-user test. The report supports the owner case only. Request the missing test and retain the limitation in the review memo.
+
+```ruby
+observe "Owner access test passed on revision A",
+  source: :sample_test_report
+
+hypothesize "Cross-user access may be insufficiently restricted"
+
+inquire :cross_user_test, :reviewed_revision
+
+assess :understanding, for: :sufficiency
+```
+
+**Example response** · The sample report supports owner access on revision A. Cross-user denial remains untested in the supplied report. The hypothesis is unresolved.
+
+**Learning check** · Write a short review separating the supported claim, the open question and the next authorized check.
+
+</details>
+
+[Learning map](#learning-map) · [Interactive help](#interactive-help-and-vocabulary)
+
+## Learning checkpoints
+
+| Topic | Evidence to collect | Status |
+| --- | --- | --- |
+| 🎯 Intention | Learner writes a scoped intention | Not assessed |
+| 🔎 Inquiry | Learner identifies a focused question | Not assessed |
+| 📚 Evidence | Learner distinguishes a hypothesis from support | Not assessed |
+| 🔗 Sources | Learner identifies access and provenance | Not assessed |
+| 🤖 Agents | Learner explains scope and handoff | Not assessed |
+| ⚙️ Host | Learner identifies a permission or result gap | Not assessed |
+| 🏁 Capstone | Learner maps intention to evidence | Not assessed |
+
+Update the table from actual learner responses. Ask for a hint, a review or a different topic at any point. When resuming, provide the checkpoint and recheck its source and scope. The transcript alone does not guarantee persistent memory.
+
+## References
+
+### Teaching authority
+
+- [Public ZOAT Lang IOP skill](https://github.com/enogrob/project-zoat/blob/main/skills/zoat-lang-iop/SKILL.md) — concise entry point and interactive banner.
+- [Public language guidance](https://github.com/enogrob/project-zoat/blob/main/skills/zoat-lang-iop/iop-language-assistance.zoat) — detailed semantics, source verification, formatting and help.
+- [Public Quick Start](https://github.com/enogrob/project-zoat#quick-start--start-zoat-interactive-mode) — current project-based invocation.
+- [Help and language overview](https://github.com/enogrob/project-skills/blob/main/skills/zoat-lang-iop/references/help-and-overview.md) — topic routing and help isolation.
+- [Interactive mode](https://github.com/enogrob/project-skills/blob/main/skills/zoat-lang-iop/references/interactive-mode.md) — entry and presentation conventions.
+- [AI asset translation](https://github.com/enogrob/project-skills/blob/main/skills/zoat-lang-iop/references/ai-assets-to-zoat.md) — fidelity and source review.
+
+### Visual guidance
+
+- [ZOAT Visual Mermaid](https://github.com/enogrob/project-skills/blob/main/skills/zoat-visual-mermaid/SKILL.md) — editable diagrams, truthful edges and readable labels.
+- [ZOAT Visual Text](https://github.com/enogrob/project-skills/blob/main/skills/zoat-visual-text/SKILL.md) — semantic callouts and accessible emphasis.
+- [ZOAT Visual Rich](https://github.com/enogrob/project-skills/blob/main/skills/zoat-visual-rich/SKILL.md) — portable visual components when needed.
+- [ZOAT Visual Infograph](https://github.com/enogrob/project-skills/blob/main/skills/zoat-visual-infograph/SKILL.md) — illustrated visual briefs requiring inspected references and actual image capabilities.
+
+### Project references
+
+- [Living IOP specification](https://github.com/ezoatworks/zoat/blob/main/docs/zoat-lang-iop.md)
+- [Architecture study guide](https://github.com/ezoatworks/zoat/blob/main/docs/zoat-architecture-study-guide.md)
+- [Language reference](https://github.com/ezoatworks/zoat/blob/main/docs/zoat-language-reference.md)
+- [Semantic vocabulary](https://github.com/ezoatworks/zoat/blob/main/docs/zoat-vocabulary.md)
+- [Semantic contract](https://github.com/ezoatworks/zoat/blob/main/docs/zoat-semantic-contract.md)
+- [AI asset layers](https://github.com/ezoatworks/zoat/blob/main/docs/zoat-ai-asset-layers.md)
+- [Agent specialties](https://github.com/ezoatworks/zoat/blob/main/docs/zoat-agent-specialties.md)
+- [Self-describing skills proposal](https://github.com/ezoatworks/zoat/blob/main/docs/zoat-skill-definition.md)
+- [Applied patterns](https://github.com/ezoatworks/zoat/blob/main/docs/zoat-applied-patterns.md)
+- [Examples](https://github.com/ezoatworks/zoat/blob/main/examples/README.md)
+- [Optional HOLOFLUX guide](https://github.com/ezoatworks/zoat/blob/main/docs/zoat-lang-holoflux-guide.md) — separate specialized guidance.
+
+### Case studies
+
+- [ZOAT Beyond Context Engineering](https://github.com/enogrob/blog-source/blob/main/_posts/2026-12-22-zoat-beyond-context-engineering.md)
+- [ZOAT Rails Specialized Agents](https://github.com/enogrob/blog-source/blob/main/_posts/2026-12-23-zoat-rails-specialized-agents.md)
+- [ZOAT Game Specialized Agents](https://github.com/enogrob/blog-source/blob/main/_posts/2026-12-23-zoat-game-specialized-agents.md)
+
+Case studies illustrate applications. Check their evidence and scope before treating reported outcomes as independently verified.
