@@ -217,15 +217,25 @@ intention "Understand how Rails routes an HTTP request"
 
 @rails_routing = implicate :request_routing
 
+# Checkpoint 1 — record the initial understanding in the conversation.
+@rails_routing.show
+
 @rails_routing.holoflux
 @rails_routing.step(:complete)
+
+# Checkpoint 2 — record the understanding after inquiry.
 @rails_routing.show
 
 assess :understanding, for: :sufficiency
 explicate :understanding, as: :mermaid, when: :sufficient
 
-evaluate :understanding, with: :evolution
+evaluate :understanding,
+  with: :evolution,
+  from: :previous,
+  to: :current
 ```
+
+The two `show` requests expose the initial and subsequent understanding. Preserve both outputs in the conversation or host storage for comparison. If the baseline is unavailable, evolution is `:indeterminate`. Evaluation considers the quality of change and claim support separately.
 
 This example illustrates the proposed method-style interface. The LLM interprets the notation; the methods are not a Ruby runtime API.
 
