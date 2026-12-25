@@ -136,9 +136,34 @@ assess :understanding, for: :sufficiency
 explain :understanding, as: :mermaid
 ```
 
+<details>
+<summary>Illustrative result — Mermaid</summary>
+
+```mermaid
+flowchart TD
+  A["HTTP request"] --> B["Rack middleware"]
+  B --> C["Rails router"]
+  C --> D["Controller action"]
+  D --> E["Response"]
+  E --> F["Middleware and client"]
+```
+
+</details>
+
 ```ruby
 explain :understanding, as: :emoticons
 ```
+
+<details>
+<summary>Illustrative result — emoticons</summary>
+
+- 📩 **Request** — The client sends an HTTP request.
+- 🛠️ **Middleware** — Rack components process the request.
+- 🧭 **Routing** — Rails selects the matching controller action.
+- ⚙️ **Controller** — The action handles the request and prepares a response.
+- 📤 **Response** — The response passes back through middleware to the client.
+
+</details>
 
 These expressions are interpreted in context. Actual tool access and execution depend on the host.
 
