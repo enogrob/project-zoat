@@ -4242,3 +4242,12 @@ All forms are **conversational help conventions**, not native parsed command sig
 6. Preserve provenance and qualification; avoid asserting causal influence from chronology alone.
 7. Present as an LLM-interpreted ZOAT proposal, not executable Ruby or persisted state.
 ZOAT_REF_UNDERSTANDING_VOCABULARY
+
+
+## Interactive help identity for ZOAT Lang
+
+At the start of each explicitly requested interactive help or overview response, display the language identity as the first heading, exactly as follows:
+
+**🟢 ZOAT Lang / declarative language**
+
+This is the ZOAT Lang identity defined by the visual vocabulary. Include it without requiring the Mermaid skill or an emoji option. Keep the existing ZOAT Interactive and IOP identity lines where the entry contract requires them. Do not repeat the heading on ordinary follow-up responses. This presentation rule does not change help isolation or establish host execution.
