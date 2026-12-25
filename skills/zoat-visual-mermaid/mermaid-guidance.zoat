@@ -38,7 +38,9 @@ layout do
 end
 
 labels do
-  use :functional_symbols, in: :eligible_visible_labels, when: :requested_and_allowed
+  default :functional_symbols, in: :eligible_visible_labels
+  omit :symbols, when: :syntax_exact_text_accessibility_or_user_request
+  preserve :profile_options, through: [:intention, :inquiry, :understanding, :assessment]
   preserve :node_ids, :source_values, :consistent_concept_identity
   omit :symbols, when: :user_requests_plain_labels
   ensure :meaning_without_color_or_symbols
@@ -78,7 +80,8 @@ end
 
 review do
   inspect :mermaid_source, for: [:syntax, :labels, :relationships, :profile]
-  revise :affected_labels, when: :requested_symbols_missing
+  check :eligible_visible_labels, for: :functional_symbols
+  revise :affected_labels, when: :required_symbols_missing
   inspect :target_preview, when: :available
   report :rendering_unverified, when: :preview_unavailable
   reject :visual_pass_from_source_alone
