@@ -8,8 +8,8 @@
 
 ZOAT is an **experimental, LLM-native language that implements the
 Intent-Oriented Programming (IOP) paradigm at the level of semantic notation**.
-It uses Ruby-shaped expressions to describe intentions, inquiry, evolving
-understanding and coherent realization. An LLM interprets these expressions in
+It uses [Ruby-inspired expressions](https://www.ruby-lang.org/en/) to describe
+intentions, inquiry, evolving understanding and coherent realization. An LLM interprets these expressions in
 context. ZOAT does not currently imply an executable Ruby runtime.
 
 ### From Ruby objects to intent
