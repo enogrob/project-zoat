@@ -242,7 +242,7 @@ This illustrative path shows routing through Rack to a controller or a routing e
 
 </details>
 
-For the detailed layers, tables, Study Mode, and worked examples, see the [complete ZOAT Lang IOP Guide](docs/zoat-lang-iop-guide.md).
+For the detailed layers, tables, Study Mode, and worked examples, see the 🟢 [complete ZOAT Lang IOP Guide](docs/zoat-lang-iop-guide.md).
 
 ## ZOAT and HOLOFLUX
 
