@@ -20,27 +20,15 @@ The ontology describes Core IOP. AI assets use the core concepts and may add the
 
 ```mermaid
 flowchart TD
-  subgraph Core["🎯 Layer 1 · Core IOP"]
-    O(["🧩 Core IOP ontology"])
-    S(["🔗 Semantic commitments"])
-    N(["🟢 ZOAT expressions"])
-    O -->|describes concepts for| S
-    S -->|guides interpretation of| N
-  end
-  D(["🧩 Layer 2 · AI assets"])
-  H(["⚙️ Layer 3 · Host realization"])
-  D -->|uses core concepts| O
-  N -.->|requests capabilities from| H
-  D -.->|requests capabilities from| H
-  style Core fill:#FFF3D6,stroke:#936600,color:#3E342C
-  style O fill:#FFE6A3,stroke:#936600,color:#3E342C
-  style S fill:#DCEFD6,stroke:#86A878,color:#3E342C
-  style N fill:#ECEBE8,stroke:#9C9992,color:#3E342C
+  D(["🧩 AI assets"]) -->|use| C(["🎯 Core IOP · ontology"])
+  C -.->|request capabilities from| H(["⚙️ Host realization"])
+  D -.->|request capabilities from| H
+  style C fill:#FFF1BF,stroke:#C8A84E,color:#3E342C
   style D fill:#DDF3E8,stroke:#78AA91,color:#3E342C
   style H fill:#D9EAF7,stroke:#7AA6C2,color:#3E342C
 ```
 
-The arrows describe relationships and requests. They do not prescribe a fixed execution pipeline.
+Solid arrows show conceptual use. Dashed arrows show capability requests. The diagram does not prescribe an execution pipeline.
 
 ## Concepts
 
