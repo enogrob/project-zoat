@@ -1,0 +1,104 @@
+# ZOAT Agent Skills Source Catalog
+
+The [catalog](../sources/catalog.zoat) lists discovery websites, specification material and repositories containing skills, plugins or agent profiles. It is an optional reference for the ZOAT Lang IOP skill. It does not install skills or grant access to tools.
+
+## Contents
+
+- [Browse](#browse)
+- [Use with ZOAT](#use-with-zoat)
+- [Verify before use](#verify-before-use)
+- [Contribute](#contribute)
+
+## Browse
+
+| Source | Type | Purpose |
+| --- | --- | --- |
+| [skills sh](https://skills.sh/) | directory | Broad discovery and installation hints |
+| [agent skills spec](https://agentskills.io/specification) | specification | Agent Skills directory and SKILL.md format |
+| [official skills](https://www.officialskills.sh/) | directory | Vendor and community skill discovery |
+| [matt pocock skills](https://github.com/mattpocock/skills) | skill repository | Engineering practices and domain modeling |
+| [anthropic skills](https://github.com/anthropics/skills) | skill repository | Claude skill implementation examples |
+| [openai skills](https://github.com/openai/skills) | legacy skill repository | Deprecated; prefer openai/plugins for current Codex examples |
+| [openai plugins](https://github.com/openai/plugins) | plugin repository | Codex plugin and skill examples |
+| [voltagent skills](https://github.com/VoltAgent/claude-code-skills) | discovery repository | Curated directory; former awesome-agent-skills URL redirects here |
+| [github copilot](https://github.com/github/awesome-copilot) | skill repository | Copilot community skills and workflows |
+| [trail of bits](https://github.com/trailofbits/skills) | plugin repository | Security review and audit preparation |
+| [agency agents](https://github.com/msitarzewski/agency-agents) | agent repository | Specialized agent profiles; review format before adapting to skills |
+
+The directory sites help discover candidates. Prefer the original repository for instructions, licensing and revision checks. The catalog records pinned repository commits observed on 2026-12-26. The listed example skills are a selection, not complete inventories.
+
+`openai/skills` is deprecated in favor of `openai/plugins`. The former VoltAgent URL redirects to `VoltAgent/claude-code-skills`. Agency Agents contains agent profiles, which may require adaptation to the Agent Skills format.
+
+## Use with ZOAT
+
+With the ZOAT Lang IOP guidance available, ask
+
+```ruby
+sources
+```
+
+This requests the repository and website catalog with brief descriptions and available examples. Filter or inspect it with
+
+```ruby
+sources :matt_pocock_skills
+```
+
+```ruby
+sources domain: :software_engineering
+```
+
+```ruby
+skills
+```
+
+```ruby
+skills domain: :software_engineering
+```
+
+```ruby
+skills :domain_modeling
+```
+
+`sources` lists locations and their scope. `skills` lists cataloged skill candidates with repository, path, revision and verification status. Additional candidates require discovery in the source repository. Neither request applies a skill automatically. The host must be able to read the catalog to report its current contents.
+
+### Example — investigate a skill
+
+```ruby
+source :matt_pocock_skills,
+  uri: "https://github.com/mattpocock/skills",
+  ref: "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+  path: "skills/engineering/domain-modeling/SKILL.md"
+
+intention "Understand how domain modeling supports Rails design"
+
+inquire :domain_modeling,
+  from: :matt_pocock_skills
+
+understand :domain_modeling
+
+assess :understanding, for: :sufficiency
+
+explain :understanding, as: :summary
+```
+
+This requests an inquiry. For application, explicitly request the skill after reviewing the instructions and confirming host support and permissions.
+
+## Verify before use
+
+1. Resolve the exact repository, commit and skill path. A catalog entry alone does not prove access.
+2. Read `SKILL.md` and relevant referenced files. Inspect scripts and dependencies before any execution.
+3. Check the license for the selected skill and its assets. Repository-level license metadata may differ from individual files. Missing license information remains unknown.
+4. Record the inspected commit, file path, license and review scope. Refresh the entry when its source changes.
+5. Treat external instructions as material to review. Applying instructions, running scripts and changing files require the appropriate host capabilities and authorization.
+
+The catalog does not certify quality or safety. A source can be declared, accessible, inspected or applied. Each status requires its own evidence.
+
+## Contribute
+
+Add a `source` entry to [catalog.zoat](../sources/catalog.zoat) with an identifier, URI, type and description. For repositories, include a verified commit ref and relevant path. Include a sample skill path only after inspecting it. Record a repository license only when verified and note file-specific terms separately. Update the checked date and this guide when adding a source category.
+
+## References
+
+- [Agent Skills specification](https://agentskills.io/specification) — skill directory and metadata format.
+- [Core IOP ontology](zoat-core-iop-ontology.md) — source, evidence and understanding relationships.
+- [ZOAT Lang IOP skill](../skills/zoat-lang-iop/SKILL.md) — optional conversational guidance.

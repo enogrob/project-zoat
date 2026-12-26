@@ -10,6 +10,7 @@ Learn ZOAT one conversation at a time, from your first intention to source-groun
 - [Learning map](#learning-map)
 - [Architecture and learning path](#architecture-and-learning-path)
 - [Core IOP ontology](zoat-core-iop-ontology.md)
+- [Agent Skills source catalog](zoat-source-catalog.md)
 - [How to practice](#how-to-practice)
 - [Level 1 — First conversations](#level-1--first-conversations)
 - [Level 2 — Evidence and revision](#level-2--evidence-and-revision)
@@ -1311,6 +1312,9 @@ explain :understanding, as: :report
 
 ## Level 3 — Sources and skills
 
+Use `sources` to browse the [source catalog](zoat-source-catalog.md), then `skills` to list cataloged candidates. Narrow the result with `sources :matt_pocock_skills` or `skills :domain_modeling`. These are read-only requests. Review the pinned source and its license before applying a skill.
+
+
 **Learning objective** · Declare a source, inspect access and request relevant guidance.
 
 **Expected outcome** · A source-grounded explanation of Rails routing.
@@ -2407,6 +2411,8 @@ Update the table from actual learner responses. Ask for a hint, a review or a di
 ## References
 
 ### Teaching authority
+
+- [Agent Skills source catalog](zoat-source-catalog.md) — discovery, examples and verification.
 
 - [Core IOP ontology](zoat-core-iop-ontology.md) — conceptual relationships and interpretation constraints.
 

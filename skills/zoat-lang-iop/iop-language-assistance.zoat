@@ -1013,3 +1013,28 @@ end
 # Resolve each speaker's identity from the actual source before attribution.
 # A failed retrieval leaves the comparison incomplete. Similar terms alone
 # do not establish equivalent mechanisms or scientific support.
+
+# Read-only discovery of external skill sources.
+source_catalog_help do
+  reference :agent_skill_sources, file: "../../sources/catalog.zoat"
+  reference :catalog_guide, file: "../../docs/zoat-source-catalog.md"
+  on :sources do
+    list :repositories, :directories, :specifications
+    include :description, :ref, :path, :example_skill, :access_status
+    provide :copyable_source_declaration, :relevant_zoat_example
+  end
+  on :skills do
+    list :cataloged_skill_candidates
+    include :repository, :ref, :skill_path, :license_status
+    provide :copyable_zoat_example, when: :candidate_path_known
+    distinguish :cataloged, :inspected, :applied
+  end
+  support :named_source, :named_skill, :domain_filter
+  match :symbol_identifiers, to: :hyphenated_skill_names
+  provide :copyable_zoat_example
+  discover :additional_candidates, when: :authorized_and_accessible
+  verify :selected_file, :revision, :license, before: :application
+  review :instructions, :scripts, :dependencies, before: :execution
+  prohibit :automatic_installation, :implicit_application
+  disclose :missing_catalog, :unverified_license, :inaccessible_source
+end

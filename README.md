@@ -32,6 +32,7 @@ The host supplies any actual tool access, execution, permissions and persistence
 - [Overview](#overview)
 - [Architecture](#architecture)
 - [Core IOP ontology](docs/zoat-core-iop-ontology.md)
+- [Agent Skills source catalog](docs/zoat-source-catalog.md)
 - [ZOAT and HOLOFLUX](#zoat-and-holoflux)
 - [Scope and Status](#scope-and-status)
 - [Research Directions](#research-directions)
@@ -247,6 +248,10 @@ This example illustrates the proposed method-style interface. The LLM interprets
 
 See the [HOLOFLUX assistance](skills/zoat-holoflux/holoflux-assistance.zoat) and [canonical contract](skills/zoat-holoflux/holoflux.zoat).
 
+## Agent Skills source catalog
+
+Use `sources` to discover repositories and `skills` to list cataloged candidates with the optional ZOAT Lang IOP guidance. The [source catalog guide](docs/zoat-source-catalog.md) includes usage, pinned references and verification steps.
+
 ## Scope and Status
 
 ZOAT is an **experimental semantic language project**. This public overview presents its vision, core concepts and intended characteristics. It does not imply a production-ready implementation or independently verified capabilities.
@@ -281,6 +286,7 @@ ZOAT is experimental and its vocabulary may change. See [Scope and Status](#scop
 
 - [ZOAT public repository](https://github.com/enogrob/project-zoat)
 - [Complete ZOAT Lang IOP Guide](docs/zoat-lang-iop-guide.md)
+- [Agent Skills source catalog](docs/zoat-source-catalog.md)
 
 ---
 

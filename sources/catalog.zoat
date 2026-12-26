@@ -1,0 +1,118 @@
+# ZOAT source catalog · experimental semantic notation
+# Curated discovery snapshot, 2026-12-26. References grant no permissions.
+# Repository licenses below describe root metadata; check each selected file.
+# Paths and example skills are selected samples, not exhaustive inventories.
+
+catalog :agent_skill_sources do
+  source :skills_sh,
+    domains: [:discovery],
+    uri: "https://skills.sh/",
+    type: :directory,
+    description: "Broad discovery and installation hints"
+
+  source :agent_skills_spec,
+    domains: [:standards],
+    uri: "https://agentskills.io/specification",
+    type: :specification,
+    description: "Agent Skills directory and SKILL.md format"
+
+  source :official_skills,
+    domains: [:discovery],
+    uri: "https://www.officialskills.sh/",
+    type: :directory,
+    description: "Vendor and community skill discovery"
+
+  source :matt_pocock_skills,
+    domains: [:software_engineering, :domain_modeling, :testing],
+    uri: "https://github.com/mattpocock/skills",
+    type: :skill_repository,
+    description: "Engineering practices and domain modeling",
+    ref: "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+    path: "skills/engineering",
+    repository_license: "MIT",
+    example_skills: [
+      {name: "domain-modeling", path: "skills/engineering/domain-modeling/SKILL.md"},
+      {name: "tdd", path: "skills/engineering/tdd/SKILL.md"},
+      {name: "grill-with-docs", path: "skills/engineering/grill-with-docs/SKILL.md"}
+    ],
+    example_skill: "domain-modeling",
+    example_path: "skills/engineering/domain-modeling/SKILL.md",
+    checked_on: "2026-12-26"
+
+  source :anthropic_skills,
+    domains: [:documents, :development],
+    uri: "https://github.com/anthropics/skills",
+    type: :skill_repository,
+    description: "Claude skill implementation examples",
+    ref: "719bc4d770751e89b8937629f83a2f87bcdef070",
+    path: "skills",
+    example_skill: "pdf",
+    example_path: "skills/pdf/SKILL.md",
+    checked_on: "2026-12-26"
+
+  source :openai_skills,
+    domains: [:development, :codex],
+    uri: "https://github.com/openai/skills",
+    type: :legacy_skill_repository,
+    description: "Deprecated; prefer openai/plugins for current Codex examples",
+    ref: "49f948faa9258a0c61caceaf225e179651397431",
+    path: "skills/.curated",
+    example_skill: "cli-creator",
+    example_path: "skills/.curated/cli-creator/SKILL.md",
+    checked_on: "2026-12-26"
+
+  source :openai_plugins,
+    domains: [:development, :codex],
+    uri: "https://github.com/openai/plugins",
+    type: :plugin_repository,
+    description: "Codex plugin and skill examples",
+    ref: "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+    path: "plugins",
+    example_skill: "requesting-code-review",
+    example_path: "plugins/superpowers/skills/requesting-code-review/SKILL.md",
+    checked_on: "2026-12-26"
+
+  source :voltagent_skills,
+    domains: [:discovery],
+    uri: "https://github.com/VoltAgent/claude-code-skills",
+    type: :discovery_repository,
+    description: "Curated directory; former awesome-agent-skills URL redirects here",
+    ref: "ce4763dc3ae92b1b6d1afb95ac8fc3d3fcdabdad",
+    former_uri: "https://github.com/VoltAgent/awesome-agent-skills",
+    checked_on: "2026-12-26"
+
+  source :github_copilot,
+    domains: [:software_engineering, :development],
+    uri: "https://github.com/github/awesome-copilot",
+    type: :skill_repository,
+    description: "Copilot community skills and workflows",
+    ref: "72b50b3a8e3730d0d4f715cb8202740894414f74",
+    path: "skills",
+    repository_license: "MIT",
+    example_skill: "postgresql-code-review",
+    example_path: "skills/postgresql-code-review/SKILL.md",
+    checked_on: "2026-12-26"
+
+  source :trail_of_bits,
+    domains: [:security, :testing],
+    uri: "https://github.com/trailofbits/skills",
+    type: :plugin_repository,
+    description: "Security review and audit preparation",
+    ref: "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+    path: "plugins",
+    repository_license: "CC-BY-SA-4.0",
+    example_skill: "audit-context-building",
+    example_path: "plugins/audit-context-building/skills/audit-context-building/SKILL.md",
+    checked_on: "2026-12-26"
+
+  source :agency_agents,
+    domains: [:software_engineering, :agents],
+    uri: "https://github.com/msitarzewski/agency-agents",
+    type: :agent_repository,
+    description: "Specialized agent profiles; review format before adapting to skills",
+    ref: "687985bce193e5e3f21a40723bab5cba8a7b0a4b",
+    path: "engineering",
+    repository_license: "MIT",
+    checked_on: "2026-12-26"
+
+end
