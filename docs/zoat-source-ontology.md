@@ -345,18 +345,18 @@ mcp_servers action: :inspect, source: :mcp_registry
 
 These are independent requests. Default to listing matching catalog entries. Discovery, inspection and assessment follow the unified interface and require appropriate access. External discovery and execution remain separate actions.
 
-## Source coverage by ZOAT element
+## 📚 Source coverage by ZOAT element
 
 The catalog groups agent-skill entries and broader reference entries in one file. The roles and element mappings are suggestions for inquiry. A source can serve several roles.
 
 | Contribution | Examples | Useful elements |
 | --- | --- | --- |
-| Knowledge | Rails Guides, Ruby documentation | `inquire`, `understand`, `explain` |
-| Books | Project Gutenberg | `inquire`, `study`, `implicate` |
-| Evidence discovery | OpenAlex | `inquire`, `compare`, `assess` |
-| Requirements | EPUB, OpenAPI, JSON Schema | `inquire`, `assess`, `review` |
-| Capabilities | MCP Registry, EPUBCheck | `inquire`, `select`, `assess` |
-| Provenance and concepts | W3C PROV, SKOS | `inquire`, `relate`, `evaluate` |
+| 🧠 Knowledge | Rails Guides, Ruby documentation | `inquire`, `understand`, `explain` |
+| 📖 Books | Project Gutenberg | `inquire`, `study`, `implicate` |
+| 🔬 Evidence discovery | OpenAlex | `inquire`, `compare`, `assess` |
+| 📐 Requirements | EPUB, OpenAPI, JSON Schema | `inquire`, `assess`, `review` |
+| ⚙️ Capabilities | MCP Registry, EPUBCheck | `inquire`, `select`, `assess` |
+| 🔖 Provenance and concepts | W3C PROV, SKOS | `inquire`, `relate`, `evaluate` |
 
 The recorded access status refers to landing pages. A paper, book, server or executable requires separate inspection and access checks. Catalog entries do not establish evidence for a specific claim.
 
