@@ -8,6 +8,8 @@ This is an experimental conceptual model. The examples use Ruby-shaped semantic 
 
 - [Architecture](#architecture)
 - [Source dimensions](#source-dimensions)
+- [Unified sources interface](#unified-sources-interface)
+- [Specialized source views](#specialized-source-views)
 - [Relationships](#relationships)
 - [Interpretation rules](#interpretation-rules)
 - [Examples](#examples)
@@ -22,16 +24,19 @@ This is an experimental conceptual model. The examples use Ruby-shaped semantic 
 | Layer 2 · AI assets | Describes catalogs, documents, skills and other knowledge resources |
 | Layer 3 · Host realization | Supplies retrieval, parsing, authentication and permissions when available |
 
+The three layers have distinct responsibilities. AI assets use Core IOP concepts. Host capabilities can be requested when retrieval or execution is needed.
+
 ```mermaid
 flowchart LR
-  C(["🎯 Core IOP"]) -->|guides inquiry into| S(["📚 Sources"])
-  S -->|may provide evidence for| U(["🧠 Understanding"])
-  S -.->|access via| H(["⚙️ Host"])
+  D(["🧩 Layer 2 · AI assets"]) -->|use| C(["🎯 Layer 1 · Core IOP"])
+  C -.->|request capability| H(["⚙️ Layer 3 · Host realization"])
+  D -.->|request capability| H
   style C fill:#FFF1BF,stroke:#C8A84E,color:#3E342C
-  style S fill:#D9EAF7,stroke:#7AA6C2,color:#3E342C
-  style U fill:#DCEFD6,stroke:#86A878,color:#3E342C
-  style H fill:#ECEBE8,stroke:#9C9992,color:#3E342C
+  style D fill:#DDF3E8,stroke:#78AA91,color:#3E342C
+  style H fill:#D9EAF7,stroke:#7AA6C2,color:#3E342C
 ```
+
+Solid arrows indicate conceptual use. Dashed arrows indicate conditional capability requests. Source catalogs and documents are AI assets; access depends on the host.
 
 ## Source dimensions
 
@@ -39,14 +44,69 @@ Describe each source using the dimensions relevant to the inquiry. A source can 
 
 | Dimension | Examples | Meaning |
 | --- | --- | --- |
-| Kind | `:ebook`, `:documentation`, `:video`, `:repository`, `:dataset`, `:research_paper` | What kind of resource it is |
-| Format | `:pdf`, `:epub`, `:markdown`, `:html`, `:csv` | How its content is encoded |
-| Location | `uri:`, `from: :local_library`, repository path | Where a host might obtain it |
-| Role | `:reference`, `:evidence`, `:skill`, `:specification` | How the resource is used for this intention |
-| Access | `:unverified`, `:available`, `:restricted`, `:inaccessible` | Observed access in the current host and scope |
-| Provenance | Author, edition, commit, retrieval date, section, license | Origin, version and terms of the material |
+| 📚 Kind | `:ebook`, `:documentation`, `:video`, `:repository`, `:dataset`, `:research_paper` | What kind of resource it is |
+| 📄 Format | `:pdf`, `:epub`, `:markdown`, `:html`, `:csv` | How its content is encoded |
+| 🌐 Location | `uri:`, `from: :local_library`, repository path | Where a host might obtain it |
+| 🧭 Role | `:reference`, `:evidence`, `:skill`, `:specification` | How the resource is used for this intention |
+| ⚙️ Access | `:unverified`, `:available`, `:restricted`, `:inaccessible` | Observed access in the current host and scope |
+| 🔖 Provenance | Author, edition, commit, retrieval date, section, license | Origin, version and terms of the material |
 
 Kinds are examples, not a closed vocabulary. A research paper can be a PDF at a web URL and serve as evidence for one claim. An API is usually an access interface to a resource. A skill repository may contain both instructions and supporting documentation.
+
+## Unified sources interface
+
+The `sources` command is the conversational entry point for listing, discovering and inspecting sources. An unqualified request lists catalog entries. Options select the action, scope, criteria and output.
+
+| Option | Purpose | Examples |
+| --- | --- | --- |
+| ▶️ `action:` | Select an operation | `:list`, `:discover`, `:inspect`, `:assess`, `:refresh`, `:curate`, `:manage` |
+| 📚 `type:` / `types:` | Filter resource kinds | `:ebook`, `:skill`, `:research_paper` |
+| 🧭 `role:` / `roles:` | Filter by intended use | `:knowledge`, `:evidence`, `:validation` |
+| 🌐 `scope:` | Bound the search | `:catalog`, `:available`, `:external` |
+| 🎯 `for:` | Specify the topic or intention | `:ebook_publishing` |
+| ⚖️ `assess:` | Select assessment criteria | `:relevance`, `:authority`, `:license`, `:freshness` |
+| ⚡ `changes:` | Select the change request | `:propose` by default, `:apply` with authorization and host support |
+| 📐 `as:` | Select the output form | `:table`, `:summary`, `:report` |
+
+```ruby
+sources action: :discover,
+  for: :ebook_publishing,
+  types: [:skill, :specification],
+  as: :table
+```
+
+Discovery and inspection require available host resources. A proposed change does not establish persistence. Report what was cataloged, inspected or applied according to the observed result.
+
+## Specialized source views
+
+The unified `sources` interface supports specialized read-only views of the same catalog. List the views with `sources as: :views`. Each view defaults to listing matching entries and shares the action, scope and assessment options of `sources`.
+
+| 📚 View | Matching kinds | Example |
+| --- | --- | --- |
+| ⚙️ `skills` | `:skill_repository`, `:legacy_skill_repository`, `:plugin_repository`, `:discovery_repository`, relevant specifications or directories | `skills` |
+| 📖 `books` | `:book`, `:ebook`, `:book_catalog` | `books` |
+| 📄 `docs` | `:documentation` | `docs` |
+| 🔬 `papers` | `:research_paper`, `:research_catalog` | `papers` |
+| 📐 `specs` | `:specification` | `specs` |
+| ⚙️ `tools` | `:tool_repository` | `tools` |
+| 🧩 `agents` | `:agent_repository` | `agents` |
+| 🌐 `mcp_servers` | `:mcp_registry`, `:mcp_server` | `mcp_servers` |
+
+For shared kinds, restrict matches to the relevant domain or identity. A catalog entry identifies a candidate and does not establish access to its contents or permission to run it.
+
+```ruby
+sources as: :views
+
+agents action: :list, for: :rails
+```
+
+```ruby
+papers action: :discover,
+  for: :retrieval_augmented_generation,
+  scope: :available
+```
+
+Discovery depends on available host resources. Applying a skill or changing the catalog requires separate authorization and host support.
 
 ## Relationships
 
@@ -54,19 +114,21 @@ Kinds are examples, not a closed vocabulary. A research paper can be a PDF at a 
 flowchart TD
   I(["🎯 Intention"]) -->|guides| Q(["🔎 Inquiry"])
   Q -->|consults when accessible| S(["📚 Source"])
-  S -->|may provide| E(["🔬 Evidence"])
+  S -->|may yield| O(["👁️ Observation"])
+  O -->|may provide| E(["🔬 Evidence"])
   E -->|supports or challenges| C(["💬 Claim"])
   C -->|contributes to| U(["🧠 Understanding"])
   Q -->|informs| U
   style I fill:#FFF1BF,stroke:#C8A84E,color:#3E342C
   style Q fill:#D9EAF7,stroke:#7AA6C2,color:#3E342C
   style S fill:#D9EAF7,stroke:#7AA6C2,color:#3E342C
+  style O fill:#DDF3E8,stroke:#78AA91,color:#3E342C
   style E fill:#E8DDF5,stroke:#A68BC4,color:#3E342C
   style C fill:#FFF1BF,stroke:#C8A84E,color:#3E342C
   style U fill:#DCEFD6,stroke:#86A878,color:#3E342C
 ```
 
-A source declaration identifies a resource. A particular passage or observation can support or challenge a claim. The diagrams follow the [ZOAT Visual Mermaid guidance](../skills/zoat-visual-mermaid/SKILL.md) with the conversational profile and shared symbols. Multiple inquiries can contribute to one evolving understanding for the active intention.
+A source declaration identifies a resource. An observation records what was actually seen or reported, with its scope. A particular passage or observation can support or challenge a claim. The diagrams follow the [ZOAT Visual Mermaid guidance](../skills/zoat-visual-mermaid/SKILL.md) with the conversational profile and shared symbols. Multiple inquiries can contribute to one evolving understanding for the active intention.
 
 ## Interpretation rules
 
@@ -283,18 +345,18 @@ mcp_servers action: :inspect, source: :mcp_registry
 
 These are independent requests. Default to listing matching catalog entries. Discovery, inspection and assessment follow the unified interface and require appropriate access. External discovery and execution remain separate actions.
 
-## Source coverage by ZOAT element
+## 📚 Source coverage by ZOAT element
 
 The catalog groups agent-skill entries and broader reference entries in one file. The roles and element mappings are suggestions for inquiry. A source can serve several roles.
 
-| Contribution | Examples | Useful elements |
+| 🧩 Contribution | Examples | Useful elements |
 | --- | --- | --- |
-| Knowledge | Rails Guides, Ruby documentation | `inquire`, `understand`, `explain` |
-| Books | Project Gutenberg | `inquire`, `study`, `implicate` |
-| Evidence discovery | OpenAlex | `inquire`, `compare`, `assess` |
-| Requirements | EPUB, OpenAPI, JSON Schema | `inquire`, `assess`, `review` |
-| Capabilities | MCP Registry, EPUBCheck | `inquire`, `select`, `assess` |
-| Provenance and concepts | W3C PROV, SKOS | `inquire`, `relate`, `evaluate` |
+| 🧠 Knowledge | Rails Guides, Ruby documentation | `inquire`, `understand`, `explain` |
+| 📖 Books | Project Gutenberg | `inquire`, `study`, `implicate` |
+| 🔬 Evidence discovery | OpenAlex | `inquire`, `compare`, `assess` |
+| 📐 Requirements | EPUB, OpenAPI, JSON Schema | `inquire`, `assess`, `review` |
+| ⚙️ Capabilities | MCP Registry, EPUBCheck | `inquire`, `select`, `assess` |
+| 🔖 Provenance and concepts | W3C PROV, SKOS | `inquire`, `relate`, `evaluate` |
 
 The recorded access status refers to landing pages. A paper, book, server or executable requires separate inspection and access checks. Catalog entries do not establish evidence for a specific claim.
 
