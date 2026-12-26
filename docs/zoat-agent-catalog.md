@@ -16,6 +16,7 @@ The [built-in catalog](../agents/catalog.zoat) contains reusable semantic profil
 | `:agent_reviewer` | Compare external agent profiles | Agent and skill repositories |
 | `:analyst` | Synthesize qualified findings | Books, papers, documentation, specifications |
 | `:source_reviewer` | Check provenance and claim support | Referenced source material |
+| `:transcript_researcher` | Retrieve and inspect video transcripts | Videos, transcripts |
 | `:visualizer` | Explain understanding visually | Understanding and evidence |
 | `:zoat_reviewer` | Review ZOAT semantics and syntax where tools are available | Supplied ZOAT artifacts |
 
@@ -92,7 +93,7 @@ project-zoat/
 
 ## Agent groups
 
-[groups.zoat](../agents/groups.zoat) defines `:source_research`, `:technical_learning`, `:research_review`, `:visual_learning`, `:zoat_review` and `:capability_review`. Members refer to profiles in the built-in catalog.
+[groups.zoat](../agents/groups.zoat) defines `:source_research`, `:technical_learning`, `:research_review`, `:visual_learning`, `:zoat_review`, `:capability_review` and `:video_research`. Members refer to profiles in the built-in catalog.
 
 ```ruby
 agents as: :groups
@@ -118,4 +119,35 @@ Prefer `agent:` to select a role and `rag:` to select a retrieval collection. Th
 inquire :attention,
   agent: :reader,
   rag: :krishnamurti
+```
+
+## Transcript researcher
+
+The `:transcript_researcher` profile requests an authorized transcript capability. It prefers vidIQ when the host exposes a suitable capability. Check the actual tool response for availability, language, timestamps and completeness. Report missing captions and request authorization before any paid call.
+
+```ruby
+intention "Summarize the main ideas in a video transcript"
+
+source :video,
+  uri: "https://www.youtube.com/watch?v=M6mYodf0dJM"
+
+inquire :transcript,
+  from: :video,
+  agent: :transcript_researcher
+
+assess :transcript, for: :completeness
+
+explain :transcript,
+  as: :summary,
+  with: :timestamped_references
+```
+
+This is a candidate request. The example does not establish that vidIQ can retrieve this video's transcript. If the host lacks a suitable integration, report the limitation and request a supplied transcript or authorized alternative. Do not invent timestamps or speakers.
+
+```ruby
+agents :transcript_researcher, scope: :builtin
+
+agents as: :groups
+
+agent_group :video_research, from: :zoat_agents
 ```
