@@ -2578,3 +2578,9 @@ tools :vidiq, where: { capability: :transcript }
 The provider name is a conversational selector. The host resolves it against its actual inventory. Show observed tool identifiers, descriptions and capabilities, plus cost and authorization status when known. If the host cannot enumerate tools, report that limitation and offer catalog references. Listing does not invoke vidIQ or consume execution credits.
 
 To use a tool, request the task separately and check access and cost first. For example, `inquire :transcript, from: :video, using: :vidiq` requests a transcript when the host can resolve and authorize the provider.
+
+---
+
+Crafted (c) 2026 by Zoatworks - **Turning Complexity into Understanding**
+
+Licensed under the [Apache License 2.0](../LICENSE), unless otherwise indicated.
