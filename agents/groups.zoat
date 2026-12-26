@@ -21,6 +21,12 @@ agent_groups :zoat_agents do
     agent :source_reviewer
   end
 
+  agent_group :video_research do
+    agent :transcript_researcher
+    agent :analyst
+    agent :source_reviewer
+  end
+
   agent_group :visual_learning do
     agent :reader
     agent :analyst

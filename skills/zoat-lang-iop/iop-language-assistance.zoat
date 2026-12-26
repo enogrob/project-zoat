@@ -1452,3 +1452,17 @@ source_binding_commands do
   prohibit :publishing_private_locations, :storing_credentials, :inventing_folder_urls
   reject :declared_binding_as_verified_access, :assumed_cross_session_persistence
 end
+
+# Video transcript agent selection is separate from tool authorization.
+transcript_agent_guidance do
+  reference :transcript_researcher, file: "../../agents/catalog.zoat"
+  on :inquire, agent: :transcript_researcher do
+    resolve :selected_video_source
+    check :authorized_transcript_capability, using: :host_inventory
+    prefer :vidiq, when: :suitable_capability_available
+    require :authorization, before: :paid_tool_call
+    preserve :source_identity, :language, :timestamps, :speaker_labels, when: :observed
+    report :availability, :completeness, :missing_access
+    prohibit :invented_transcript, :implicit_tool_execution
+  end
+end

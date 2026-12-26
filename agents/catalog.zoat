@@ -92,6 +92,19 @@ catalog :zoat_agents do
     require :authorized_access
   end
 
+  agent :transcript_researcher do
+    intention "Retrieve and inspect transcripts from authorized video sources"
+    role :transcript_research
+    capability :discover, :retrieve, :inspect, :summarize
+    source_type :video, :transcript
+    prefer_tool :vidiq, when: :transcript_capability_available
+    preserve :source_identity, :language, :timestamps, :speaker_labels, when: :available
+    report :availability, :completeness, :retrieval_limitations
+    require :authorized_host_access, :observed_tool_result
+    prohibit :invented_transcripts, :unsupported_attribution
+    guidance "Use an authorized transcript capability when exposed. Report missing captions or access. Request authorization before paid calls."
+  end
+
   agent :visualizer do
     intention "Explain qualified understanding visually"
     role :visual_explanation
