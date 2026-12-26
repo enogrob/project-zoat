@@ -4,6 +4,7 @@
 
 catalog :personal_sources do
   source :calibre_drive,
+    provider: :google_drive,
     type: :book_catalog,
     format: :mixed,
     uri: "https://drive.google.com/drive/folders/REPLACE_WITH_FOLDER_ID",

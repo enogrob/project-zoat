@@ -37,13 +37,22 @@ catalog :zoat_rags do
     require :source_binding, :authorized_access
     guidance "Use available Calibre metadata or observed file metadata. Parse supported formats and report unavailable text."
   end
+  rag :calibre do
+    kind :collection
+    profile :calibre_library
+    source :calibre_drive
+    include :ebooks
+    require :source_binding, :authorized_access
+    guidance "Resolve the logical source in sources/catalog.zoat, then its host or private binding."
+  end
+
   rag :krishnamurti do
     kind :collection
     profile :html_collection
     source :krishnamurti_collection
     include :talks, :ebooks
     preserve :title, :date, :chapter, :source_uri
-    require :private_source_binding, :authorized_access
-    guidance "Resolve the source identifier from the explicitly provided private catalog. Keep its Drive location private."
+    require :source_binding, :authorized_access
+    guidance "Resolve the logical source in sources/catalog.zoat, then its host or private binding. Keep the Drive location private."
   end
 end

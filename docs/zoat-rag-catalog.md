@@ -28,7 +28,19 @@ list :talks, rag: :krishnamurti
 list :ebooks, rag: :krishnamurti
 ```
 
-Provide `:krishnamurti_collection` in the private `src/sources.zoat` catalog, pointing to the authorized Google Drive folder. The public catalog contains no private folder URL. A duplicate `src/rags.zoat` definition is unnecessary. The host must resolve the source and supply retrieval access.
+The logical source is declared in [the source catalog](../sources/catalog.zoat) with `provider: :google_drive`. Its private location can be supplied in `src/sources.zoat` using the same identifier.
+
+```ruby
+source :krishnamurti_collection,
+  provider: :google_drive,
+  uri: "https://drive.google.com/drive/folders/FOLDER_ID",
+  type: :book_catalog,
+  format: :html
+```
+
+The host first resolves the RAG source identifier, then looks for its location in an explicitly provided private catalog or host binding. If missing, ask the user for the folder URL. Offer to save it privately only when the host supports writable persistent storage and the user authorizes saving. Otherwise use the location for the current session. Do not assume access across sessions or hosts.
+
+Select the authorized Google Drive connector for `provider: :google_drive` and verify access to the bound folder. Report missing connectors, permissions or ambiguous bindings. Never store credentials in the catalog. The notation describes host behavior and does not install a runtime. A duplicate `src/rags.zoat` definition is unnecessary.
 
 ## Define a collection
 
@@ -104,16 +116,17 @@ The host resolves source bindings and supplies ingestion, parsing, embeddings, s
 
 ## Calibre library
 
-The `:calibre_library` profile supports browsing and retrieving ebooks from a Calibre export or a Drive folder. Bind the collection privately in `src/rags.zoat`.
+The `:calibre_library` profile supports browsing and retrieving ebooks from a Calibre export or a Drive folder. The built-in `:calibre` collection references `:calibre_drive` in the source catalog. Bind its location privately in `src/sources.zoat`.
 
 ```ruby
-rag :calibre do
-  profile :calibre_library
-  source :calibre_drive
-end
+source :calibre_drive,
+  provider: :google_drive,
+  uri: "https://drive.google.com/drive/folders/FOLDER_ID",
+  type: :book_catalog,
+  format: :mixed
 ```
 
-The local source catalog must define `:calibre_drive`. The host needs authorized access to the files and any exported metadata. Keep the active Calibre `metadata.db` local and avoid concurrent syncing of a live library.
+The host resolves this private location using the same binding flow as Krishnamurti. If it is missing, ask for the folder URL and offer private storage when supported. The host needs authorized access to the files and any exported metadata. Keep the active Calibre `metadata.db` local and avoid concurrent syncing of a live library.
 
 ```ruby
 rags :calibre
