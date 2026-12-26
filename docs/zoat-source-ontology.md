@@ -8,6 +8,7 @@ This is an experimental conceptual model. The examples use Ruby-shaped semantic 
 
 - [Architecture](#architecture)
 - [Source dimensions](#source-dimensions)
+- [Unified sources interface](#unified-sources-interface)
 - [Source browsing views](#source-browsing-views)
 - [Relationships](#relationships)
 - [Interpretation rules](#interpretation-rules)
@@ -51,6 +52,30 @@ Describe each source using the dimensions relevant to the inquiry. A source can 
 | 🔖 Provenance | Author, edition, commit, retrieval date, section, license | Origin, version and terms of the material |
 
 Kinds are examples, not a closed vocabulary. A research paper can be a PDF at a web URL and serve as evidence for one claim. An API is usually an access interface to a resource. A skill repository may contain both instructions and supporting documentation.
+
+## Unified sources interface
+
+The `sources` command is the conversational entry point for listing, discovering and inspecting sources. An unqualified request lists catalog entries. Options select the action, scope, criteria and output.
+
+| Option | Purpose | Examples |
+| --- | --- | --- |
+| ▶️ `action:` | Select an operation | `:list`, `:discover`, `:inspect`, `:assess`, `:refresh`, `:curate`, `:manage` |
+| 📚 `type:` / `types:` | Filter resource kinds | `:ebook`, `:skill`, `:research_paper` |
+| 🧭 `role:` / `roles:` | Filter by intended use | `:knowledge`, `:evidence`, `:validation` |
+| 🌐 `scope:` | Bound the search | `:catalog`, `:available`, `:external` |
+| 🎯 `for:` | Specify the topic or intention | `:ebook_publishing` |
+| ⚖️ `assess:` | Select assessment criteria | `:relevance`, `:authority`, `:license`, `:freshness` |
+| ⚡ `changes:` | Select the change request | `:propose` by default, `:apply` with authorization and host support |
+| 📐 `as:` | Select the output form | `:table`, `:summary`, `:report` |
+
+```ruby
+sources action: :discover,
+  for: :ebook_publishing,
+  types: [:skill, :specification],
+  as: :table
+```
+
+Discovery and inspection require available host resources. A proposed change does not establish persistence. Report what was cataloged, inspected or applied according to the observed result.
 
 ## Source browsing views
 
