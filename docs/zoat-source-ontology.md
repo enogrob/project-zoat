@@ -81,7 +81,7 @@ Discovery and inspection require available host resources. A proposed change doe
 
 The unified `sources` interface supports specialized read-only views of the same catalog. List the views with `sources as: :views`. Each view defaults to listing matching entries and shares the action, scope and assessment options of `sources`.
 
-| View | Matching kinds | Example |
+| 📚 View | Matching kinds | Example |
 | --- | --- | --- |
 | ⚙️ `skills` | `:skill_repository`, `:legacy_skill_repository`, `:plugin_repository`, `:discovery_repository`, relevant specifications or directories | `skills` |
 | 📖 `books` | `:book`, `:ebook`, `:book_catalog` | `books` |
@@ -349,7 +349,7 @@ These are independent requests. Default to listing matching catalog entries. Dis
 
 The catalog groups agent-skill entries and broader reference entries in one file. The roles and element mappings are suggestions for inquiry. A source can serve several roles.
 
-| Contribution | Examples | Useful elements |
+| 🧩 Contribution | Examples | Useful elements |
 | --- | --- | --- |
 | 🧠 Knowledge | Rails Guides, Ruby documentation | `inquire`, `understand`, `explain` |
 | 📖 Books | Project Gutenberg | `inquire`, `study`, `implicate` |
