@@ -34,6 +34,7 @@ The host supplies any actual tool access, execution, permissions and persistence
 - [Core IOP ontology](docs/zoat-core-iop-ontology.md)
 - [Source ontology](docs/zoat-source-ontology.md)
 - [Source catalog and browsing views](docs/zoat-source-catalog.md)
+- [RAG catalog](docs/zoat-rag-catalog.md)
 - [ZOAT and HOLOFLUX](#zoat-and-holoflux)
 - [Scope and Status](#scope-and-status)
 - [Research Directions](#research-directions)
@@ -112,7 +113,7 @@ experimental and depend on the host.
 
 The [Core IOP ontology](docs/zoat-core-iop-ontology.md) describes the concepts, relationships and interpretation constraints behind ZOAT expressions. The [source ontology](docs/zoat-source-ontology.md) describes source kinds, provenance and evidence across the same layers. The [catalog](docs/zoat-source-catalog.md) covers agent skills and broader reference sources, with specialized browsing views. These references add no runtime layer.
 
-ZOAT uses Ruby-shaped semantic notation for Intent-Oriented Programming. Its architecture distinguishes core intent and understanding, AI assets and their relationships, and the host capabilities that realize authorized requests. The diagram provides a compact view of these responsibilities.
+ZOAT uses Ruby-shaped semantic notation for Intent-Oriented Programming. Its architecture distinguishes core intent and understanding, AI assets and their relationships, and the host capabilities that realize authorized requests. The diagram provides a compact view of these responsibilities. RAG profiles reference logical sources; the host resolves private locations and checks connector permissions.
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8}}}%%
@@ -128,6 +129,8 @@ flowchart TD
   H --- SM(["📖 Study Mode · optional host surface"])
   D -->|describes| S(["📚 Sources · catalog"])
   D -->|includes pattern| G(["📚 RAG"])
+  G -->|references logical source| S
+  S -.->|requests authorized access via binding| H
   H --- M(["🔌 MCP"])
   O(["🧩 Core IOP ontology"])
   C --- O
@@ -150,6 +153,18 @@ flowchart TD
   style H fill:#D6EAF8,stroke:#496F91,color:#3E342C
   style SM fill:#D6EAF8,stroke:#496F91,color:#3E342C
 ```
+
+### Named RAG collections
+
+The [RAG catalog](rags/catalog.zoat) connects `:krishnamurti` to `:krishnamurti_collection` and `:calibre` to `:calibre_drive`. Both logical sources declare `provider: :google_drive` in the [source catalog](sources/catalog.zoat). Supply the folder URLs privately in `src/sources.zoat`.
+
+```ruby
+list :talks, rag: :krishnamurti
+
+list :ebooks, rag: :calibre
+```
+
+The host resolves the source identifier and private location, then checks authorized Drive access. If the location is missing, ask for it. Saving requires private persistent storage and user authorization. See the [RAG guide](docs/zoat-rag-catalog.md) for the resolution flow.
 
 ### Source browsing
 

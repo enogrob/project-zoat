@@ -112,6 +112,8 @@ flowchart TD
   H --- SM(["📖 Study Mode · optional host surface"])
   D -->|describes| S(["📚 Sources · catalog"])
   D -->|includes pattern| G(["📚 RAG"])
+  G -->|references logical source| S
+  S -.->|requests authorized access via binding| H
   H --- M(["🔌 MCP"])
   O(["🧩 Core IOP ontology"])
   C --- O
@@ -135,7 +137,7 @@ flowchart TD
   style SM fill:#D6EAF8,stroke:#496F91,color:#3E342C
 ```
 
-This architecture view follows the project README. The [source ontology](zoat-source-ontology.md) describes source kinds, roles and provenance. The agent-skill catalog is one collection of sources. Core IOP and the AI domain can request host capabilities. Interactive help and optional review explain or inspect the representation. Dotted request edges do not establish execution. Expand the diagrams below for layer detail.
+This architecture view follows the project README. The [source ontology](zoat-source-ontology.md) describes source kinds, roles and provenance. The agent-skill catalog is one collection of sources. Core IOP and the AI domain can request host capabilities. Interactive help and optional review explain or inspect the representation. RAG profiles reference logical sources. The host resolves private locations and checks connector permissions. Dotted request edges do not establish execution. Expand the diagrams below for layer detail.
 
 ### Layer 1 — Core IOP
 
@@ -406,7 +408,7 @@ flowchart TD
   P(["🛡️ Policy"]) -. governs .-> A
   A -->|declares output| O(["📦 Artifact"])
   A -->|may use| G(["📚 RAG pattern"])
-  G -->|retrieves from| R
+  G -->|references logical source| R
   A -->|may coordinate via| W(["🔄 Workflow"])
   A -->|may request connection| X(["🔌 MCP"])
   X -->|exposes available| T
@@ -712,6 +714,8 @@ flowchart TD
   M --- C(["📝 Context"])
   H --- T(["⚙️ Capabilities"])
   T --- R(["📚 Source adapter"])
+  R --- L[Source location binding]
+  R --- A
   T --- D(["🔌 Tool adapter"])
   D --- C1(["🔌 MCP connection"])
   T --- X(["▶️ Execution"])
@@ -727,14 +731,14 @@ flowchart TD
   classDef governance fill:#FFE4A8,stroke:#936600,color:#3E342C
   classDef evidence fill:#E3D1F2,stroke:#8050A1,color:#3E342C
   class H,M,C,SM context
-  class T,R,D,C1,X,S,B host
+  class T,R,D,C1,X,S,B,L host
   class A,P governance
   class V,O evidence
 ```
 
 </details>
 
-The lines group host responsibilities and supporting components. They do not prescribe execution order. A source or tool call still requires authorization for the particular action. Verification depends on the actual result and the scope of the check.
+The lines group host responsibilities and supporting components. They do not prescribe execution order. The source adapter resolves the location binding and checks authorization for the particular call. Storage can retain a binding only with user authorization and supported persistence. Verification depends on the actual result and the scope of the check.
 
 | Element | Meaning | Candidate expressions | Example |
 | --- | --- | --- | --- |
@@ -1520,6 +1524,16 @@ Do not assume universal constructors for every asset. Preserve source-defined co
 </details>
 
 ### RAG and MCP scopes
+
+The [RAG catalog](zoat-rag-catalog.md) includes named collections. `:krishnamurti` resolves to `:krishnamurti_collection` and `:calibre` to `:calibre_drive`. Both declare Google Drive as their provider in the [source catalog](../sources/catalog.zoat). The host resolves the private location and checks connector access.
+
+```ruby
+list :talks, rag: :krishnamurti
+
+list :ebooks, rag: :calibre
+```
+
+When a location is missing, ask the user for the folder URL. Save it privately only with authorization and persistent storage support. Listing does not establish that the books have been read.
 
 Use a named RAG scope for the retrieval and generation pattern. Use an MCP scope to describe a host connection and the capabilities it exposes. An agent can use both.
 
