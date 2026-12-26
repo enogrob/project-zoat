@@ -2480,3 +2480,21 @@ Update the table from actual learner responses. Ask for a hint, a review or a di
 - [Public Quick Start](https://github.com/enogrob/project-zoat#quick-start--start-zoat-interactive-mode) — current project-based invocation.
 
 
+
+## Browsing source views
+
+Use `sources as: :views` to discover the specialized browsing commands. The views `skills`, `books`, `docs`, `papers`, `specs`, `tools`, `agents` and `mcp_servers` share the [source catalog](zoat-source-catalog.md) and the unified source options.
+
+```ruby
+sources as: :views
+```
+
+```ruby
+docs domain: :rails
+```
+
+```ruby
+specs action: :inspect, source: :epub_specification
+```
+
+Listing is read-only. Discovery beyond the catalog, inspection and execution depend on available host capabilities and permissions. See the [source ontology](zoat-source-ontology.md#specialized-source-views) for category mappings.

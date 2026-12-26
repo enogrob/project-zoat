@@ -252,6 +252,37 @@ sources action: :manage,
 
 Management coordinates discovery, inspection, assessment and proposed curation. Report inaccessible sources and distinguish catalog metadata from inspected content. Applying changes requires explicit authorization and a writable host. Scheduling requires a separate host capability and authorization. The curated catalog includes agent skills and reference sources; further discovery depends on available resources.
 
+## Specialized source views
+
+The `sources as: :views` request lists the browsing views. Views share the source dimensions and unified actions; they do not create separate catalogs or grant host capabilities.
+
+| View | Matching resource kinds |
+| --- | --- |
+| `skills` | `:skill_repository`, `:legacy_skill_repository`, `:plugin_repository`, `:discovery_repository` |
+| `books` | `:book`, `:ebook`, `:book_catalog` |
+| `docs` | `:documentation` |
+| `papers` | `:research_paper`, `:research_catalog` |
+| `specs` | `:specification` |
+| `tools` | `:tool_repository` |
+| `agents` | `:agent_repository` |
+| `mcp_servers` | `:mcp_registry`, `:mcp_server` |
+
+For shared kinds, restrict matches to the relevant domain or identity. For example, a generic registry is an MCP server resource only when identified as such. A catalog is a discovery resource and does not establish access to every item it indexes.
+
+```ruby
+sources as: :views
+```
+
+```ruby
+papers action: :discover, for: :retrieval_augmented_generation, scope: :available
+```
+
+```ruby
+mcp_servers action: :inspect, source: :mcp_registry
+```
+
+These are independent requests. Default to listing matching catalog entries. Discovery, inspection and assessment follow the unified interface and require appropriate access. External discovery and execution remain separate actions.
+
 ## Source coverage by ZOAT element
 
 The catalog groups agent-skill entries and broader reference entries in one file. The roles and element mappings are suggestions for inquiry. A source can serve several roles.
