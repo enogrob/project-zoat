@@ -6,6 +6,18 @@ Keep private configuration under `src/`. Git ignores local files here. The track
 
 Public logical sources in [the catalog](../sources/catalog.zoat) identify the provider. Supply the location under the same identifier in `src/sources.zoat`. For `:calibre_drive` and `:krishnamurti_collection`, use `provider: :google_drive` and your authorized folder URL. The host must check access. If the location is missing, ask the user and offer private storage only when supported and authorized.
 
+You can request interactive configuration when the host supports it.
+
+```ruby
+sources action: :bind,
+  from: :calibre_drive
+
+sources action: :check,
+  from: :calibre_drive
+```
+
+The host may reuse a supplied private binding or ask for the folder URL. Saving requires user authorization and writable private persistent storage. Otherwise the binding may be available only for the current session. A check does not modify the binding. See [binding statuses](../docs/zoat-source-catalog.md#bind-and-check-sources).
+
 ## Google Drive and Calibre
 
 Copy `sources.example.zoat` to `sources.zoat` and replace the placeholder with your authorized Drive folder URL. Export selected books from Calibre. Keep the live Calibre `metadata.db` local and avoid concurrent syncing of an active library.

@@ -1395,7 +1395,10 @@ end
 source_binding_commands do
   on :sources do
     list :source_identifier, :provider, :binding_status, when: :known
-    distinguish :declared, :configured, :access_verified, :access_denied, :unknown
+    report :unbound, :configured, when: :binding_state_known
+    report :accessible, :denied, :unverified, when: :access_state_known
+    distinguish :binding_status, :access_status
+    allow :configured_with_denied_or_unverified_access
     offer :bind_missing_sources, when: :relevant
     keep :listing_read_only
     redact :private_locations, :credentials
