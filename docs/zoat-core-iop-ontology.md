@@ -46,17 +46,17 @@ The arrows describe relationships and requests. They do not prescribe a fixed ex
 
 | Concept | Meaning | Related expression |
 | --- | --- | --- |
-| Intention | Purpose and scope that guide inquiry or a requested outcome | `intention` |
-| Inquiry | Focused investigation of a question or relationship | `inquire` |
-| Source | Identifiable material or context from which information may be obtained | `source` |
-| Observation | What was observed or reported, qualified by its origin and scope | `observe` |
-| Claim | A proposition whose support can be assessed | A statement in context |
-| Hypothesis | A provisional explanation to investigate | `hypothesize` |
-| Evidence | Material that supports or challenges a specific claim | `require_evidence` requests support |
-| Understanding | The evolving integration of relevant findings and uncertainties for an intention | `understand` |
-| Assessment | Judgment against a criterion, including sufficiency for the intention | `assess` |
-| Explanation | A representation of understanding in a requested form | `explain` |
-| Realization | A requested or observed concrete outcome, subject to host capabilities and authorization | Host-dependent request |
+| 🎯 Intention | Purpose and scope that guide inquiry or a requested outcome | `intention` |
+| 🔎 Inquiry | Focused investigation of a question or relationship | `inquire` |
+| 📚 Source | Identifiable material or context from which information may be obtained | `source` |
+| 👁️ Observation | What was observed or reported, qualified by its origin and scope | `observe` |
+| 💬 Claim | A proposition whose support can be assessed | A statement in context |
+| 💭 Hypothesis | A provisional explanation to investigate | `hypothesize` |
+| 🔬 Evidence | Material that supports or challenges a specific claim | `require_evidence` requests support |
+| 🧠 Understanding | The evolving integration of relevant findings and uncertainties for an intention | `understand` |
+| ⚖️ Assessment | Judgment against a criterion, including sufficiency for the intention | `assess` |
+| 📖 Explanation | A representation of understanding in a requested form | `explain` |
+| ⚡ Realization | A requested or observed concrete outcome, subject to host capabilities and authorization | Host-dependent request |
 
 An expression can refer to a concept without creating an independent object. In particular, a source declaration does not establish access, and an evidence request does not establish support.
 
