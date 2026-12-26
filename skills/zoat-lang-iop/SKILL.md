@@ -2,7 +2,7 @@
 name: zoat-lang-iop
 description: Interpret experimental ZOAT IOP notation and provide interactive help, architecture, examples and review.
 metadata:
-  revision: "r-7f58a095e3e0840887bff4f5"
+  revision: "r-1174b4a44f69fa3ccec008d4"
 ---
 
 # ZOAT Lang IOP
@@ -30,3 +30,5 @@ For `sources as: :views`, list the specialized browsing views. Support `skills`,
 For source browsing, consult the [source catalog](../../sources/catalog.zoat) and [catalog guide](../../docs/zoat-source-catalog.md) when accessible. List candidates and copyable examples without applying external skills automatically.
 
 For source types, provenance and mixed-source inquiry, consult the [source ontology](../../docs/zoat-source-ontology.md) when relevant and accessible. Use it to qualify access and evidence; the [catalog](../../sources/catalog.zoat) lists agent-skill and broader reference resources.
+
+When a local private catalog is explicitly provided, consult the [local source guidance](../../src/README.md). Use authorized host access for Google Drive files, distinguish catalog entries from retrieved content, and keep private identifiers out of public output.

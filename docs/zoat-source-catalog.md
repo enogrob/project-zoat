@@ -11,6 +11,16 @@ The [Source Ontology](zoat-source-ontology.md) describes the broader source mode
 - [Verify before use](#verify-before-use)
 - [Contribute](#contribute)
 
+## Local sources
+
+Private source configurations can live in [src/](../src/README.md). Copy the example to `src/sources.zoat` and configure a Google Drive folder locally. Only the public template is tracked. The host must have authorized Drive access to retrieve files.
+
+```ruby
+sources type: :ebook, scope: :available
+```
+
+When the host can read the local catalog, use its declared source name in an inquiry. Catalog discovery and file reading require separate access checks.
+
 ## Browse
 
 | Source | Type | Purpose |

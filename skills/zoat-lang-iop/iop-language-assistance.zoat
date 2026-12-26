@@ -1151,3 +1151,16 @@ source_browsing_views do
   route :view_actions, through: :unified_sources_interface
   disclose :empty_catalog_matches, :unavailable_external_discovery
 end
+
+# Local private catalogs are optional and remain outside the public catalog.
+local_source_guidance do
+  reference :local_source_guide, file: "../../src/README.md"
+  reference :local_source_example, file: "../../src/sources.example.zoat"
+  on :local_catalog_explicitly_provided do
+    inspect :local_catalog, when: :host_accessible
+    distinguish :cataloged, :retrieved, :read
+    request :authorized_host_retrieval, when: :content_needed
+    preserve :edition, :file_identity, :passage, when: :available
+    prohibit :publishing_private_identifiers, :storing_credentials_in_catalog
+  end
+end

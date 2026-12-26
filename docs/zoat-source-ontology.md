@@ -73,6 +73,10 @@ flowchart TD
 
 A source declaration identifies a resource. An observation records what was actually seen or reported, with its scope. A particular passage or observation can support or challenge a claim. The diagrams follow the [ZOAT Visual Mermaid guidance](../skills/zoat-visual-mermaid/SKILL.md) with the conversational profile and shared symbols. Multiple inquiries can contribute to one evolving understanding for the active intention.
 
+## Local private collections
+
+A private collection may be declared in a local catalog under `src/` and point to a Google Drive folder. The folder is a location; individual ebooks remain distinct sources with their own provenance and access status. See [local sources](../src/README.md) for the setup. A declaration does not authenticate the host or establish that a file has been read.
+
 ## Interpretation rules
 
 1. Preserve source identity and scope. Record the edition, commit, date or passage location when available. A chapter and a whole book have different scopes.
