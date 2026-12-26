@@ -846,14 +846,26 @@ architecture_help do
   preserve :three_teaching_layer_numbering
   provide :compact_map, :copyable_example
   use :expandable_layer_contract, when: :target_supports_details
+  on :layer_number do
+    show :requested_layer_only
+    omit :other_layer_bodies
+  end
+  distinguish :foldable_source, :interactive_rendering
+  fallback :separate_headings, when: :chat_cannot_confirm_foldable_rendering
   verify :balanced_details, :separate_summaries, :layer_2_and_3_content
 end
 
 expandable_layer_contract do
-  target :github_markdown
+  distinguish :chat_rendering, :github_markdown_source
+  default :headings_and_body, when: :chat_renderer_supports_details_unknown_or_false
+  use :native_expandable_control, only_when: :host_exposes_supported_control
+  target :github_markdown, when: :requested_or_renderer_confirmed
   open :details
   identify :summary, with: :layer_title
   separate :summary_and_body, with: :blank_line
+  separate :body_and_closing_tag, with: :blank_line
+  place :fenced_code_blocks, at: :column_zero
+  prohibit :wrapping_rendered_sections_in_code_fences
   preserve :body_markdown, :tables, :fenced_mermaid_source
   close :details, once_per_layer
   separate :adjacent_details_blocks, with: :blank_line
@@ -864,6 +876,9 @@ expandable_layer_contract do
   fallback :headings_and_body, when: :target_cannot_render_details
   provide :fenced_markdown_source, when: :user_requests_copyable_source
   distinguish :source_code, :rendered_preview
+  example do
+    markdown "<details>\n<summary>Layer 1 — Core IOP</summary>\n\nMeaning and examples go here.\n\n</details>"
+  end
   report :rendering_unverified, when: :target_preview_unavailable
 end
 
