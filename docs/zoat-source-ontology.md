@@ -26,7 +26,7 @@ This is an experimental conceptual model. The examples use Ruby-shaped semantic 
 flowchart LR
   C(["🎯 Core IOP"]) -->|guides inquiry into| S(["📚 Sources"])
   S -->|may provide evidence for| U(["🧠 Understanding"])
-  S -.->|requests access from| H(["⚙️ Host"])
+  S -.->|access via| H(["⚙️ Host"])
   style C fill:#FFF1BF,stroke:#C8A84E,color:#3E342C
   style S fill:#D9EAF7,stroke:#7AA6C2,color:#3E342C
   style U fill:#DCEFD6,stroke:#86A878,color:#3E342C
@@ -66,7 +66,7 @@ flowchart TD
   style U fill:#DCEFD6,stroke:#86A878,color:#3E342C
 ```
 
-A source declaration identifies a resource. A particular passage or observation can support or challenge a claim. Multiple inquiries can contribute to one evolving understanding for the active intention.
+A source declaration identifies a resource. A particular passage or observation can support or challenge a claim. The diagrams follow the [ZOAT Visual Mermaid guidance](../skills/zoat-visual-mermaid/SKILL.md) with the conversational profile and shared symbols. Multiple inquiries can contribute to one evolving understanding for the active intention.
 
 ## Interpretation rules
 

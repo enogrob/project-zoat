@@ -110,8 +110,11 @@ flowchart TD
   end
   H(["⚙️ Host realization · external"])
   H --- SM(["📖 Study Mode · optional host surface"])
+  D -->|describes| S(["📚 Sources · catalog"])
   D -->|includes pattern| G(["📚 RAG"])
   H --- M(["🔌 MCP"])
+  O(["🧩 Core IOP ontology"])
+  C --- O
   D -->|uses core concepts| C
   C -.->|requests capabilities from| H
   D -.->|requests capabilities from| H
@@ -121,6 +124,8 @@ flowchart TD
   U -->|requests capabilities from| H
   Q -->|uses available interface and context| H
   style I fill:#F5F5F2,stroke:#B8BAB4,color:#3E342C
+  style S fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  style O fill:#FFE4A8,stroke:#936600,color:#3E342C
   style C fill:#FFE4A8,stroke:#936600,color:#3E342C
   style D fill:#CDEEE4,stroke:#317C6B,color:#3E342C
   style U fill:#E6E9ED,stroke:#657180,color:#3E342C
@@ -130,7 +135,7 @@ flowchart TD
   style SM fill:#D6EAF8,stroke:#496F91,color:#3E342C
 ```
 
-This is the compact architecture diagram from the project README. Core IOP and the AI domain can request host capabilities. Interactive help and optional review explain or inspect the representation. Dotted request edges do not establish execution. Expand the diagrams below for layer detail.
+This architecture view follows the project README. The [source ontology](zoat-source-ontology.md) describes source kinds, roles and provenance. The agent-skill catalog is one collection of sources. Core IOP and the AI domain can request host capabilities. Interactive help and optional review explain or inspect the representation. Dotted request edges do not establish execution. Expand the diagrams below for layer detail.
 
 ### Layer 1 — Core IOP
 
@@ -152,7 +157,8 @@ flowchart TD
   classDef output fill:#E3D1F2,stroke:#8050A1,color:#3E342C
   class I,Q context
   class U,A understanding
-  class E output
+  classDef evidence fill:#E8DDF5,stroke:#A68BC4,color:#3E342C
+  class E evidence
 ```
 
 </details>
@@ -164,9 +170,9 @@ The five responsibilities are related without requiring a fixed execution order.
 | Element | Meaning | Candidate expressions | Example |
 | --- | --- | --- | --- |
 | 💬&nbsp;Claim | A proposition whose support can be examined | A statement in context | Only owners may edit tasks |
-| 📚&nbsp;Evidence | Material supporting or challenging a specific claim | `require_evidence`, `observe` | A passing test report |
+| 🔬&nbsp;Evidence | Material supporting or challenging a specific claim | `require_evidence`, `observe` | A passing test report |
 | 📖&nbsp;Explanation | A requested representation of understanding | `explain` | A Rails request diagram |
-| 💡&nbsp;Hypothesis | A provisional explanation | `hypothesize` | A missing ownership check |
+| 💭&nbsp;Hypothesis | A provisional explanation | `hypothesize` | A missing ownership check |
 | 🔎&nbsp;Inquiry | Focused questions and missing relationships | `inquire` | Which route handles the request? |
 | 🎯&nbsp;Intention | Purpose, scope and constraints | `intention` | Understand Rails routing |
 | 👁️&nbsp;Observation | What was seen or reported, with provenance | `observe` | A test returned 403 |
@@ -394,6 +400,7 @@ flowchart TD
   I(["🎯 Task intention"]) -->|frames| A(["🤖 Agent role"])
   A -->|requests guidance| S(["🧭 Skill"])
   A -->|consults when relevant| R(["📚 Source"])
+  R -->|may provide| E(["🔬 Evidence"])
   A -->|requests capability| T(["⚙️ Tool"])
   A -->|uses scoped context| M(["🗂️ Memory"])
   P(["🛡️ Policy"]) -. governs .-> A
@@ -408,6 +415,7 @@ flowchart TD
   classDef governance fill:#FFE4A8,stroke:#936600,color:#3E342C
   classDef output fill:#E3D1F2,stroke:#8050A1,color:#3E342C
   class I,A,R,T,M context
+  class E output
   class S,W,G,X guidance
   class P governance
   class O output
@@ -415,7 +423,7 @@ flowchart TD
 
 </details>
 
-The relationships are illustrative. A workflow may coordinate several agents, and a skill may require a tool. A source provides information; a skill provides specialized guidance. Neither establishes tool access.
+The relationships are illustrative. A workflow may coordinate several agents, and a skill may require a tool. A source identifies material that may provide evidence. A skill provides specialized guidance. Neither establishes tool access. The [source ontology](zoat-source-ontology.md) describes provenance and access separately.
 
 | Element&nbsp;&nbsp;&nbsp; | Meaning | Candidate expressions | Example |
 | --- | --- | --- | --- |
@@ -423,14 +431,14 @@ The relationships are illustrative. A workflow may coordinate several agents, an
 | 📦&nbsp;Artifact | Expected deliverable | `produces`, `explain` | Review memo |
 | ⚖️&nbsp;Evaluation | Judgment against defined criteria | `assess` | Review adequacy |
 | 📌&nbsp;Event | A source-defined trigger | `on` | A reported issue |
-| 📚&nbsp;Evidence | Observations supporting or challenging a claim | `observe`, `require_evidence` | Test results |
+| 🔬&nbsp;Evidence | Observations supporting or challenging a claim | `observe`, `require_evidence` | Test results |
 | 🔌&nbsp;MCP | Protocol connection to external tools, resources and prompts | `mcp`, `server`, `expose` | Read-only repository connection |
 | 🗂️&nbsp;Memory | Retained context with a stated scope | `remembers` | Decisions in a project |
 | 🛡️&nbsp;Policy | Rules and decision boundaries | `follows`, `policy`, `require_approval` | Require release approval |
 | 📚&nbsp;RAG | Retrieval and generation using relevant source material | `rag`, `retrieve`, `generate` | Rails Guides review |
 | 🧭&nbsp;Skill | Reusable specialized guidance | `apply_skill`, `skills` | Architecture review guidance |
 | 📚&nbsp;Source | Identified information and provenance | `source`, `sources`, `recall` | Rails Guides |
-| 🛠️&nbsp;Tool | Capability supplied through an integration | `uses`, `tools` | Read a pull request |
+| ⚙️&nbsp;Tool | Capability supplied through an integration | `uses`, `tools` | Read a pull request |
 | 🔁&nbsp;Workflow | Coordination, dependencies and transfers | `discover`, `select`, `execute`, `hands_off_to` | Review then hand off |
 
 These expressions are contextual candidates. A source may define additional forms. Universal `tool do`, `policy do`, `memory do` and `workflow do` constructors are not established by this diagram.
@@ -515,7 +523,7 @@ end
 </details>
 
 <details>
-<summary>📄 Evidence</summary>
+<summary>🔬 Evidence</summary>
 
 Evidence supports or challenges a specific claim. Preserve its source, revision and scope. A requested test result remains unknown until observed.
 
@@ -616,8 +624,13 @@ source :project_zoat,
 
 apply_skill :"zoat-visual-mermaid",
   from: :project_zoat,
-  path: "zoat-visual-mermaid/SKILL.md"
+  path: "zoat-visual-mermaid/SKILL.md",
+  visual_profile: :conversational,
+  with: :emoticons
 
+intention "Explain Rails request routing"
+inquire :routing, from: :rails_guides
+understand :request_routing
 explain :understanding, as: :mermaid
 ```
 
@@ -644,7 +657,7 @@ inquire :routing, from: :rails_guides
 </details>
 
 <details>
-<summary>🛠️ Tool</summary>
+<summary>⚙️ Tool</summary>
 
 A tool is a capability supplied by an integration. A declaration can express a dependency. The host resolves the tool and enforces access.
 
@@ -1318,6 +1331,36 @@ The [source ontology](zoat-source-ontology.md) separates source kind, format, lo
 Use `sources` to browse the [source catalog](zoat-source-catalog.md), then `skills` to list cataloged candidates. Narrow the result with `sources :matt_pocock_skills` or `skills :domain_modeling`. These are read-only requests. Review the pinned source and its license before applying a skill.
 
 
+<details>
+<summary>📚 Compare two kinds of source</summary>
+
+```ruby
+intention "Understand Rails request architecture"
+
+source :rails_guides,
+  type: :documentation,
+  uri: "https://guides.rubyonrails.org/routing.html"
+
+source :architecture_book,
+  type: :ebook,
+  format: :epub,
+  from: :local_library
+
+inquire :request_lifecycle,
+  from: [:rails_guides, :architecture_book]
+
+understand :request_lifecycle
+
+assess :understanding, for: :sufficiency
+explain :understanding, as: :mermaid
+```
+
+The book is a placeholder. Provide the actual edition and file or an authorized library reference. If only the guide is accessible, state which claims it supports and leave the book unverified.
+
+For a conversational diagram, request the [ZOAT Visual Mermaid](../skills/zoat-visual-mermaid/SKILL.md) skill with `visual_profile: :conversational` and `with: :emoticons` when available.
+
+</details>
+
 **Learning objective** · Declare a source, inspect access and request relevant guidance.
 
 **Expected outcome** · A source-grounded explanation of Rails routing.
@@ -1329,7 +1372,7 @@ Use `sources` to browse the [source catalog](zoat-source-catalog.md), then `skil
 
 This is an illustrative response. Actual answers depend on the supplied context and evidence.
 
-**Learning check** · Ask which source was actually read and which application file is still needed.
+**Learning check** · Ask which source was actually read and which application file is still needed. Then compare a guide with a supplied project document and identify the claims each can support.
 
 </details>
 
@@ -1362,13 +1405,15 @@ These candidate conventions refer to accessible conversation context. A source n
 <summary>🧭 3.2 Apply specialized guidance</summary>
 
 ```ruby
-source :project_skills,
-  uri: "https://github.com/enogrob/project-skills",
+source :project_zoat,
+  uri: "https://github.com/enogrob/project-zoat",
   ref: "main", path: "skills"
 
 apply_skill :"zoat-visual-mermaid",
-  from: :project_skills,
-  path: "zoat-visual-mermaid/SKILL.md"
+  from: :project_zoat,
+  path: "zoat-visual-mermaid/SKILL.md",
+  visual_profile: :conversational,
+  with: :emoticons
 
 explain :understanding, as: :mermaid
 ```
@@ -1859,7 +1904,7 @@ Define movement, collection, completion and restart criteria. Browser testing an
 <details>
 <summary>📖 7.3 Compose a learning experience</summary>
 
-Read the [AI asset translation reference](https://github.com/enogrob/project-skills/blob/main/skills/zoat-lang-iop/references/ai-assets-to-zoat.md) and the [study example](https://github.com/ezoatworks/zoat/blob/main/docs/zoat-study.md) if available in your checkout. Supply the source material for a study session.
+Read the [language companion](../skills/zoat-lang-iop/iop-language-assistance.zoat) for AI asset guidance and the [learning path](#learning-path) for practice. Supply the source material for a study session.
 
 ```text
 Study this supplied passage with me. Ask one question per turn.
@@ -2228,7 +2273,17 @@ sources
 recall :rails_guides
 ```
 
-`help :sources` explains the convention. `sources` requests an inventory of accessible conversational references and their access status. `recall` refers to previously identified context. These expressions do not guarantee a fresh fetch or durable memory.
+`help :sources` explains the convention. `sources` requests the available source inventory, distinguishing catalog entries, conversation references and host-exposed resources. Report which content was read. `recall` refers to previously identified context and does not guarantee a fresh fetch or durable memory.
+
+```ruby
+sources type: :documentation
+```
+
+```ruby
+skills domain: :software_engineering
+```
+
+These filters apply when source kinds or skill domains are known. See the [source ontology](zoat-source-ontology.md) and [catalog](zoat-source-catalog.md) for scope and verification.
 
 ```ruby
 intention "Understand Rails routing"
@@ -2280,10 +2335,10 @@ A review can be interpreted in the current conversation. Independent agent execu
 
 ### Help resources
 
-- [Help and language overview](https://github.com/enogrob/project-skills/blob/main/skills/zoat-lang-iop/references/help-and-overview.md) — topic routing, source context and read-only help.
-- [Interactive mode](https://github.com/enogrob/project-skills/blob/main/skills/zoat-lang-iop/references/interactive-mode.md) — entry, presentation and help isolation.
-- [ZOAT reviewer guidance](https://github.com/enogrob/project-skills/blob/main/skills/zoat-lang-iop/references/zoat-reviewer.md) — review scope, syntax checks and report conventions.
-- [Language reference](https://github.com/ezoatworks/zoat/blob/main/docs/zoat-language-reference.md) — contextual expression meanings and status.
+- [Help and language overview](../skills/zoat-lang-iop/iop-language-assistance.zoat) — topic routing, source context and read-only help.
+- [Interactive mode](../skills/zoat-lang-iop/iop-language-assistance.zoat) — see `interactive_entry` and `help_isolation`.
+- [ZOAT reviewer guidance](../skills/zoat-lang-iop/iop-language-assistance.zoat) — see `reviewer` for scope and checks.
+- [Core IOP ontology](zoat-core-iop-ontology.md) — conceptual meanings and interpretation constraints.
 
 ## Continuous case study — Projects and tasks
 

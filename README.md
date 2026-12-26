@@ -110,7 +110,7 @@ experimental and depend on the host.
 
 ## Architecture
 
-The [Core IOP ontology](docs/zoat-core-iop-ontology.md) describes the concepts, relationships and interpretation constraints behind ZOAT expressions. It belongs to Layer 1 and does not add a runtime layer.
+The [Core IOP ontology](docs/zoat-core-iop-ontology.md) describes the concepts, relationships and interpretation constraints behind ZOAT expressions. The [source ontology](docs/zoat-source-ontology.md) describes source kinds, provenance and evidence across the same layers. The [catalog](docs/zoat-source-catalog.md) currently covers agent-skill discovery. These references add no runtime layer.
 
 ZOAT uses Ruby-shaped semantic notation for Intent-Oriented Programming. Its architecture distinguishes core intent and understanding, AI assets and their relationships, and the host capabilities that realize authorized requests. The diagram provides a compact view of these responsibilities.
 
@@ -126,9 +126,10 @@ flowchart TD
   end
   H(["⚙️ Host realization · external"])
   H --- SM(["📖 Study Mode · optional host surface"])
+  D -->|describes| S(["📚 Sources · catalog"])
   D -->|includes pattern| G(["📚 RAG"])
   H --- M(["🔌 MCP"])
-  O(["Core IOP ontology"])
+  O(["🧩 Core IOP ontology"])
   C --- O
   D -->|uses core concepts| C
   C -.->|requests capabilities from| H
@@ -139,6 +140,7 @@ flowchart TD
   U -->|requests capabilities from| H
   Q -->|uses available interface and context| H
   style I fill:#F5F5F2,stroke:#B8BAB4,color:#3E342C
+  style S fill:#D6EAF8,stroke:#496F91,color:#3E342C
   style O fill:#FFE4A8,stroke:#936600,color:#3E342C
   style C fill:#FFE4A8,stroke:#936600,color:#3E342C
   style D fill:#CDEEE4,stroke:#317C6B,color:#3E342C
