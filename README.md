@@ -18,7 +18,7 @@ Object-Oriented Programming (OOP) and Intent-Oriented Programming (IOP) are prog
 
 ![OOP = Data + behavior; IOP = Intention + understanding](images/oop-iop-comparison.svg)
 
-Ruby's DSL tradition makes domain concepts readable through declarations.
+[Ruby's DSL tradition](https://www.ruby-lang.org/en/about/#blocks-a-truly-expressive-feature) makes domain concepts readable through declarations.
 ZOAT implements the IOP paradigm as experimental Ruby-shaped semantic notation.
 An LLM interprets the expressions in context. The host supplies actual
 capabilities and permissions.
