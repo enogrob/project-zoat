@@ -27,4 +27,14 @@ catalog :zoat_rags do
     preserve :source_uri, :version, :section
     require :source_binding, :authorized_access
   end
+  rag :calibre_library do
+    kind :profile
+    format :pdf, :epub, :mobi, :azw3, :html
+    include :ebooks
+    index :title, :authors, :tags, :series, :identifiers, :passage
+    capability :list, :search, :retrieve
+    preserve :source_uri, :edition, :chapter, :page_reference
+    require :source_binding, :authorized_access
+    guidance "Use available Calibre metadata or observed file metadata. Parse supported formats and report unavailable text."
+  end
 end

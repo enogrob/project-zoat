@@ -89,3 +89,32 @@ Listing and searching require an authorized host. Indexing and refreshing reques
 ## Host boundaries
 
 The host resolves source bindings and supplies ingestion, parsing, embeddings, storage and retrieval as available. A definition supplies no credentials or execution engine. Return grounded passages with provenance when retrieved. Mark unavailable content and unsupported checks as unverified.
+
+## Calibre library
+
+The `:calibre_library` profile supports browsing and retrieving ebooks from a Calibre export or a Drive folder. Bind the collection privately in `src/rags.zoat`.
+
+```ruby
+rag :calibre do
+  profile :calibre_library
+  source :calibre_drive
+end
+```
+
+The local source catalog must define `:calibre_drive`. The host needs authorized access to the files and any exported metadata. Keep the active Calibre `metadata.db` local and avoid concurrent syncing of a live library.
+
+```ruby
+rags :calibre
+
+list :ebooks, rag: :calibre
+
+search :rails, rag: :calibre
+
+inquire :request_routing,
+  agent: :reader,
+  rag: :calibre
+
+ask "Which books discuss Rails routing?", rag: :calibre
+```
+
+The host may filter by title, author, tag or series when metadata is available. Listing can use the catalog without an embedding index. Passage search requires an available retrieval index or another supported search capability. Report formats that cannot be parsed and preserve edition and passage references when available.

@@ -1340,6 +1340,12 @@ rag_catalog_guidance do
     report :proposed_changes, when: :write_unavailable
     prohibit :infer_deletion_from_partial_listing
   end
+  on :calibre_library do
+    preserve :title, :authors, :tags, :series, :identifiers, when: :available
+    distinguish :catalog_listing, :passage_retrieval
+    report :unsupported_formats, :unavailable_metadata
+    prohibit :concurrent_live_database_sync
+  end
   distinguish :source_identity, :agent_role, :rag_binding, :host_capability
   preserve :legacy_using_in_context
   prefer :agent_selector, :rag_selector, for: :new_examples
