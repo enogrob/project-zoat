@@ -44,6 +44,11 @@ skill_routing do
     distinguish :builtin_profiles, :external_sources, :private_profiles
     prohibit :implicit_tool_execution
   end
+  on :rags, :rag_selection do
+    consult :rag_catalog, file: "../../rags/catalog.zoat", when: :accessible
+    consult :rag_guide, file: "../../docs/zoat-rag-catalog.md", when: :accessible
+    use :rag_catalog_guidance
+  end
   on :help, :review, :formatting do
     use :relevant_companion_guidance
     resolve :historical_references, through: :historical_reference_catalog, when: :needed
@@ -1275,4 +1280,68 @@ agent_catalog_guidance do
   route :external_discovery_and_inspection, through: :unified_sources_interface
   relate :zoat_reviewer, to: :existing_reviewer_guidance
   prohibit :implicit_agent_execution, :implicit_skill_application, :publishing_private_identifiers
+end
+
+# Named RAG profiles and explicit inquiry selectors.
+rag_catalog_guidance do
+  reference :rag_catalog, file: "../../rags/catalog.zoat"
+  reference :private_rags, file: "src/rags.zoat", when: :explicitly_provided_and_accessible
+  reference :rag_guide, file: "../../docs/zoat-rag-catalog.md"
+  on :rags do
+    list :builtin_profiles, :configured_private_collections, separately: true
+    disclose :missing_private_catalog, when: :requested
+  end
+  on :rags, scope: :builtin do
+    list :builtin_profiles
+  end
+  on :rags, scope: :private do
+    list :explicitly_provided_private_collections
+    disclose :missing_private_catalog
+  end
+  on :rags, identifier: :rag_identifier do
+    inspect :matching_definition
+    disclose :ambiguous_identifier, :missing_binding
+  end
+  on :inquire, agent: :agent_identifier, rag: :rag_identifier do
+    resolve :agent_identifier, within: :authorized_agent_catalogs
+    resolve :rag_identifier, within: :authorized_rag_catalogs
+    distinguish :agent_role, :retrieval_collection
+    request :retrieved_passages, when: :authorized_host_available
+    preserve :source_identity, :passage_location, :source_uri, when: :available
+    disclose :unavailable_retrieval, :unsupported_claims
+  end
+  on :inquire, agent: :agent_identifier do
+    select :agent_role, identified_by: :agent_identifier
+  end
+  on :inquire, rag: :rag_identifier do
+    select :retrieval_collection, identified_by: :rag_identifier
+    require :source_binding, :authorized_host_access
+  end
+  on :inquire, rag: :rag_identifier, from: :source_identifier do
+    check :source_membership, in: :rag_binding
+    report :conflicting_selection, when: :mismatch
+  end
+  on :ask, form: :question_string do
+    interpret :direct_inquiry
+    support :agent, :rag, :from
+    return :answer, :references_when_available
+  end
+  on :list, rag: :rag_identifier do
+    request :collection_metadata, when: :authorized_host_available
+    preserve :document_kind, :title, :date, :source_identity
+    disclose :partial_results
+  end
+  on :search, rag: :rag_identifier do
+    request :relevant_passages, when: :authorized_host_available
+    preserve :provenance, :passage_location
+  end
+  on :index, :refresh, rag: :rag_identifier do
+    require :explicit_write_authorization, :writable_host
+    report :proposed_changes, when: :write_unavailable
+    prohibit :infer_deletion_from_partial_listing
+  end
+  distinguish :source_identity, :agent_role, :rag_binding, :host_capability
+  preserve :legacy_using_in_context
+  prefer :agent_selector, :rag_selector, for: :new_examples
+  prohibit :implicit_indexing, :implicit_agent_execution, :publishing_private_identifiers
 end

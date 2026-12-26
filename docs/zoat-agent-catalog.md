@@ -109,3 +109,13 @@ explain :understanding,
 ```
 
 Group selection supplies guidance for the requested intention. It does not start agents automatically. The named source must be available in the authorized host context.
+
+## Agent and RAG selectors
+
+Prefer `agent:` to select a role and `rag:` to select a retrieval collection. They can be used together in an inquiry. See the [RAG guide](zoat-rag-catalog.md).
+
+```ruby
+inquire :attention,
+  agent: :reader,
+  rag: :krishnamurti
+```

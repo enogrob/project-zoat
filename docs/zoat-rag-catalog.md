@@ -1,0 +1,91 @@
+# ZOAT RAG Catalog
+
+A named RAG definition describes retrieval-augmented generation over a source collection. A source identifies material, an agent describes a specialized role, and a RAG definition describes retrieval for a collection. The host provides authentication, indexing and retrieval. These expressions are experimental semantic guidance.
+
+## Browse
+
+```ruby
+rags
+
+rags scope: :builtin
+
+rags scope: :private
+
+rags :html_collection
+```
+
+The [built-in catalog](../rags/catalog.zoat) contains reusable profiles. Private bindings can be provided in `src/rags.zoat`, which is ignored by Git. Listing a profile does not create an index or establish access.
+
+## Define a collection
+
+For example, a private HTML collection can bind the built-in profile to an explicitly supplied source identifier.
+
+```ruby
+rag :krishnamurti do
+  profile :html_collection
+  source :krishnamurti_collection
+  include :talks, :ebooks
+  preserve :title, :date, :chapter, :source_uri
+  require :authorized_access
+end
+```
+
+This example belongs in `src/rags.zoat` when the binding is private. Define `:krishnamurti_collection` in the local source catalog. The source identifier alone does not grant access.
+
+## Select an agent and a RAG
+
+Use `agent:` for a role and `rag:` for a named retrieval collection.
+
+```ruby
+intention "Explore Krishnamurti's discussion of attention"
+
+inquire :attention,
+  agent: :reader,
+  rag: :krishnamurti
+
+assess :understanding, for: :sufficiency
+
+explain :understanding,
+  as: :summary,
+  with: :references
+```
+
+An agent can also work directly with a source.
+
+```ruby
+inquire :request_routing,
+  agent: :reader,
+  from: :rails_guides
+```
+
+A RAG can be selected without an agent.
+
+```ruby
+inquire :attention, rag: :krishnamurti
+
+ask "What is attention?",
+  rag: :krishnamurti,
+  agent: :reader
+```
+
+`ask` is a concise request for an answer with references when available. `from:` selects a direct source. When both `rag:` and `from:` are supplied, check that the source belongs to the RAG binding and report conflicts. Existing `using:` expressions remain interpretable in their original context. Prefer the explicit selectors for new examples.
+
+## List and maintain collection contents
+
+```ruby
+list :talks, rag: :krishnamurti
+
+list :ebooks, rag: :krishnamurti
+
+search :attention, rag: :krishnamurti
+
+index :collection, rag: :krishnamurti
+
+refresh :collection, rag: :krishnamurti
+```
+
+Listing and searching require an authorized host. Indexing and refreshing request changes to an index and require explicit authorization and a writable host. Report partial listings, unsupported formats and missing access. Preserve document identity, version, passage location and source links when available. Never infer a deletion from a partial listing.
+
+## Host boundaries
+
+The host resolves source bindings and supplies ingestion, parsing, embeddings, storage and retrieval as available. A definition supplies no credentials or execution engine. Return grounded passages with provenance when retrieved. Mark unavailable content and unsupported checks as unverified.

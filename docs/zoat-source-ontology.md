@@ -271,3 +271,7 @@ A collection identifier can select a local catalog entry that points to a Drive 
 ### Agent and source relationships
 
 The [ZOAT Agent Catalog](../agents/catalog.zoat) describes reusable roles and relevant source kinds. A selected profile can guide an inquiry over an authorized source. Its capabilities describe intended work and do not grant host permissions. See the [agent catalog guide](zoat-agent-catalog.md).
+
+### Retrieval bindings
+
+A RAG definition binds a source collection to a retrieval profile. The source retains its identity and provenance. An agent can contribute a role to an inquiry using that RAG. Host capabilities determine access and retrieval. See the [RAG catalog guide](zoat-rag-catalog.md).
