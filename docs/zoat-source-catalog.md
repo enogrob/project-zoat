@@ -166,7 +166,8 @@ Use `sources as: :views` to list the available views. Source views filter the ca
 | `docs` | Documentation and guides | `rails_guides` |
 | `papers` | Research papers and scholarly catalogs | `openalex` |
 | `specs` | Standards and specifications | `epub_specification` |
-| `tools` | Tool repositories and capability resources | `epubcheck` |
+| `tools` | Tool repositories and host-reported capabilities | `epubcheck` |
+| `plugins` | Plugin repositories and host-reported plugins | `openai_plugins` |
 | `agents` | Built-in profiles and external agent sources | `agency_agents` |
 | `mcp_servers` | MCP registries and server resources | `mcp_registry` |
 
@@ -256,3 +257,19 @@ Add a `source` entry to [catalog.zoat](../sources/catalog.zoat) with an identifi
 ## Agent profiles
 
 The [ZOAT Agent Catalog](../agents/catalog.zoat) provides built-in semantic profiles. Use `agents` to list built-in profiles and external agent sources separately. See the [agent catalog guide](zoat-agent-catalog.md) for selection and scope options.
+
+## Host tools and plugins
+
+```ruby
+tools scope: :catalog
+
+tools scope: :available
+
+plugins scope: :catalog
+
+plugins scope: :available
+```
+
+The default view lists catalog references. The available view also requests an inventory from the current host when supported. Separate catalog references from observed installed, connected and authorized capabilities. A plugin can bundle several capabilities. A catalog entry or repository URL does not establish installation.
+
+Include a copyable ZOAT identifier and observed status when available. Label new identifiers as proposals. If the host cannot enumerate its inventory, report the limitation. Listing never installs or executes anything.

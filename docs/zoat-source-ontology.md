@@ -295,3 +295,9 @@ flowchart TD
 | `:calibre` | `:calibre_drive` | `:google_drive` |
 
 If a binding is missing, ask the user for the location. Save it only with authorization and private writable persistent storage. Otherwise retain it for the current session when possible. A binding conveys no credentials or access rights. See the [RAG guide](zoat-rag-catalog.md).
+
+## Tool and plugin availability
+
+A tool repository describes a capability resource. A plugin repository can describe a package of skills, tools or other integrations. Catalog membership establishes neither installation nor authorization. Host inventory is a separate observation scoped to the current session.
+
+Use `tools scope: :available` or `plugins scope: :available` to request host-reported capabilities when supported. Preserve the distinction between cataloged, installed, connected and authorized. See the [source catalog](zoat-source-catalog.md#host-tools-and-plugins).

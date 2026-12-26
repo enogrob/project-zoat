@@ -1151,6 +1151,7 @@ end
 source_browsing_views do
   on :sources, as: :views do
     list :view_names, :source_scopes, :example_sources
+    include :plugins, :tools
     keep :active_intention, :understanding, :evidence_ledger
   end
   default :list, within: :selected_view
@@ -1186,9 +1187,18 @@ source_browsing_views do
     example_source :epub_specification
   end
   view :tools do
-    describes "Tool repositories and capability resources"
+    describes "Tool references and host-reported tool capabilities"
     include_kinds :tool_repository
     example_source :epubcheck
+    use :host_capability_inventory, when: :host_can_enumerate_tools
+    support :catalog_scope, :available_scope
+  end
+  view :plugins do
+    describes "Plugin repositories and host-reported plugins"
+    include_kinds :plugin_repository
+    example_source :openai_plugins
+    use :host_plugin_inventory, when: :host_can_enumerate_plugins
+    support :catalog_scope, :available_scope
   end
   view :agents do
     describes "External specialized agent sources; built-in profiles are listed separately"
@@ -1202,6 +1212,17 @@ source_browsing_views do
     example_source :mcp_registry
   end
   route :view_actions, through: :unified_sources_interface
+  on :tools, :plugins do
+    default :catalog
+    distinguish :cataloged_reference, :installed, :connected, :authorized_capability
+    report :copyable_zoat_identifier, :resource_type, :observed_status, when: :known
+    label :proposed_identifier, when: :no_registered_identifier
+  end
+  on :tools, :plugins, scope: :available do
+    request :host_inventory, when: :authorized_and_supported
+    disclose :inventory_unavailable, when: :host_cannot_enumerate
+    prohibit :infer_installation_from_catalog, :implicit_execution, :implicit_installation
+  end
   disclose :empty_catalog_matches, :unavailable_external_discovery
 end
 
