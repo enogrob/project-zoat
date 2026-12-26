@@ -173,7 +173,7 @@ The host resolves the source identifier and private location, then checks author
 
 ### Source browsing
 
-Use `sources as: :views` to list the specialized views. The commands `skills`, `books`, `docs`, `papers`, `specs`, `tools`, `agents` and `mcp_servers` share the unified catalog and source options.
+Use `sources as: :views` to list the specialized views. The commands `skills`, `books`, `docs`, `papers`, `specs`, `tools`, `plugins`, `agents` and `mcp_servers` share the unified catalog and source options.
 
 ```ruby
 docs domain: :rails

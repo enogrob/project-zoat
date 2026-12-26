@@ -2502,7 +2502,7 @@ Update the table from actual learner responses. Ask for a hint, a review or a di
 
 ## Browsing source views
 
-Use `sources as: :views` to discover the specialized browsing commands. The views `skills`, `books`, `docs`, `papers`, `specs`, `tools`, `agents` and `mcp_servers` share the [source catalog](zoat-source-catalog.md) and the unified source options.
+Use `sources as: :views` to discover the specialized browsing commands. The views `skills`, `books`, `docs`, `papers`, `specs`, `tools`, `plugins`, `agents` and `mcp_servers` share the [source catalog](zoat-source-catalog.md) and the unified source options.
 
 ```ruby
 sources as: :views
@@ -2517,3 +2517,13 @@ specs action: :inspect, source: :epub_specification
 ```
 
 Listing is read-only. Discovery beyond the catalog, inspection and execution depend on available host capabilities and permissions. See the [source ontology](zoat-source-ontology.md#specialized-source-views) for category mappings.
+
+### Browse host capabilities
+
+```ruby
+tools scope: :available
+
+plugins scope: :available
+```
+
+These requests depend on host inventory support. Check the observed status before assuming a capability is connected or authorized. See the [source catalog](zoat-source-catalog.md#host-tools-and-plugins).
