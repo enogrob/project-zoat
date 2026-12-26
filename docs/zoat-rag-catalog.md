@@ -16,21 +16,33 @@ rags :html_collection
 
 The [built-in catalog](../rags/catalog.zoat) contains reusable profiles. Private bindings can be provided in `src/rags.zoat`, which is ignored by Git. Listing a profile does not create an index or establish access.
 
-## Define a collection
+## Krishnamurti collection
 
-For example, a private HTML collection can bind the built-in profile to an explicitly supplied source identifier.
+The [built-in catalog](../rags/catalog.zoat) defines `:krishnamurti` using the `:html_collection` profile and the source identifier `:krishnamurti_collection`.
 
 ```ruby
-rag :krishnamurti do
+rags :krishnamurti
+
+list :talks, rag: :krishnamurti
+
+list :ebooks, rag: :krishnamurti
+```
+
+Provide `:krishnamurti_collection` in the private `src/sources.zoat` catalog, pointing to the authorized Google Drive folder. The public catalog contains no private folder URL. A duplicate `src/rags.zoat` definition is unnecessary. The host must resolve the source and supply retrieval access.
+
+## Define a collection
+
+For additional collections, bind a reusable profile in `src/rags.zoat`.
+
+```ruby
+rag :my_html_collection do
   profile :html_collection
-  source :krishnamurti_collection
+  source :my_private_source
   include :talks, :ebooks
   preserve :title, :date, :chapter, :source_uri
   require :authorized_access
 end
 ```
-
-This example belongs in `src/rags.zoat` when the binding is private. Define `:krishnamurti_collection` in the local source catalog. The source identifier alone does not grant access.
 
 ## Select an agent and a RAG
 
