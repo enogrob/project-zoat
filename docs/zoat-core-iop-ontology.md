@@ -90,22 +90,64 @@ These are interpretation guidelines. The conceptual relationships do not introdu
 
 ## Example
 
+### Exploring the Core IOP ontology
+
 ```ruby
-intention "Understand Rails request routing"
+intention "Understand how Core IOP concepts relate"
 
-inquire :routing
-understand :request_routing
+source :ontology,
+  from: "docs/zoat-core-iop-ontology.md"
 
-inquire :controllers
-understand :request_lifecycle
+inquire :concepts, :relationships,
+  from: :ontology
+
+understand :core_iop_structure
+
+inquire :semantic_constraints,
+  from: :ontology
+
+understand :core_iop_semantics
 
 assess :understanding, for: :sufficiency
+
 explain :understanding, as: :mermaid
 ```
 
-The first focus relates HTTP methods and paths to route matches. The second integrates controller actions and response generation into the same understanding. The assessment asks whether that understanding meets the intention. The diagram request expresses the resulting relationships.
+### What this example demonstrates
 
-A particular conversation could be represented as a knowledge graph linking its intention, sources, claims and assessment. Such a graph is an instance of the conceptual model; ZOAT does not require a graph database.
+| Expression | Role in this inquiry |
+| --- | --- |
+| `intention` | Sets the purpose of understanding Core IOP relationships |
+| `source` | Identifies the ontology document as the material to consult |
+| `inquire` | Focuses on concepts and relationships, then interpretation constraints |
+| `understand` | Integrates each focus into the understanding for the same intention |
+| `assess` | Checks sufficiency for understanding the relationships |
+| `explain` | Requests a Mermaid representation of the understanding |
+
+The first inquiry connects intention, inquiry and understanding. The second adds the constraint that named understanding focuses belong to one evolving understanding for the active intention. It also distinguishes evidence support from host authorization.
+
+### Understanding evolution
+
+```mermaid
+flowchart TD
+  I(["🎯 Intention"]) --> Q1(["🔎 Investigate concepts"])
+  Q1 --> U1(["🧠 Initial understanding"])
+  U1 --> Q2(["🔎 Investigate constraints"])
+  Q2 --> U2(["🧠 Integrated understanding"])
+  U2 --> A(["⚖️ Sufficiency assessment"])
+  U2 --> X(["📖 Explanation"])
+  style I fill:#FFF1BF,stroke:#C8A84E,color:#3E342C
+  style Q1 fill:#D9EAF7,stroke:#7AA6C2,color:#3E342C
+  style Q2 fill:#D9EAF7,stroke:#7AA6C2,color:#3E342C
+  style U1 fill:#DCEFD6,stroke:#86A878,color:#3E342C
+  style U2 fill:#DCEFD6,stroke:#86A878,color:#3E342C
+  style A fill:#ECEBE8,stroke:#9C9992,color:#3E342C
+  style X fill:#ECEBE8,stroke:#9C9992,color:#3E342C
+```
+
+The two understanding nodes show conceptual stages of one evolving understanding. The diagram does not imply that the host saved checkpoints or executed a workflow.
+
+A particular inquiry could also be represented as a knowledge graph linking its intention, sources, claims and assessment. That graph would be an instance of the conceptual model.
 
 ## Validation and open questions
 
