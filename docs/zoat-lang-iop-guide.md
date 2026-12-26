@@ -30,6 +30,14 @@ Learn ZOAT one conversation at a time, from your first intention to source-groun
 
 ### Quick Start — public project
 
+For a better interactive experience, install the [ChatGPT Chrome extension](https://chromewebstore.google.com/detail/chatgpt/hehggadaopoacecdllhhajmbjkdcmajg) and open it alongside this article.
+
+1. Add the extension to Chrome.
+2. Open the Extensions menu and pin ChatGPT to the toolbar.
+3. Click the pinned ChatGPT icon to open the side panel.
+4. Keep this article open beside the chat. You can select passages and explore them in the conversation.
+5. Paste the bootstrap below into the chat to enter ZOAT interactive mode.
+
 For a host that can read GitHub, request the public skill and enter the interactive conversation using the same project reference as the [README](https://github.com/enogrob/project-zoat#quick-start--start-zoat-interactive-mode).
 
 ```ruby
