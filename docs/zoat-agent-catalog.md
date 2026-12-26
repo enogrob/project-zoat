@@ -71,3 +71,41 @@ A local `src/agents.zoat` may provide additional profiles using the same declara
 - Missing private catalogs are reported without inventing profiles.
 - Selecting a profile does not execute scripts or grant tool permissions.
 - Unavailable content and syntax checks remain unverified.
+
+## Project structure
+
+```text
+project-zoat/
+├── agents/
+│   ├── catalog.zoat       # Built-in profiles
+│   └── groups.zoat        # Reusable profile groups
+├── sources/
+│   └── catalog.zoat      # Public source references
+├── skills/
+│   └── zoat-lang-iop/    # Language interpretation guidance
+├── docs/
+│   └── zoat-agent-catalog.md
+└── src/
+    ├── agents.zoat       # Optional private profiles, ignored
+    └── sources.zoat      # Optional private sources, ignored
+```
+
+## Agent groups
+
+[groups.zoat](../agents/groups.zoat) defines `:source_research`, `:technical_learning`, `:research_review`, `:visual_learning`, `:zoat_review` and `:capability_review`. Members refer to profiles in the built-in catalog.
+
+```ruby
+agents as: :groups
+
+agent_group :visual_learning, from: :zoat_agents
+
+inquire :number_archetypes,
+  from: :calibre_drive,
+  using: :reader
+
+explain :understanding,
+  as: :infograph,
+  using: :visualizer
+```
+
+Group selection supplies guidance for the requested intention. It does not start agents automatically. The named source must be available in the authorized host context.

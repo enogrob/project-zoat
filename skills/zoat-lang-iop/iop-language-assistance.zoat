@@ -1192,10 +1192,18 @@ end
 agent_catalog_guidance do
   reference :zoat_agents, file: "../../agents/catalog.zoat"
   reference :agent_catalog_guide, file: "../../docs/zoat-agent-catalog.md"
+  reference :agent_groups, file: "../../agents/groups.zoat"
   reference :private_agents, file: "src/agents.zoat", when: :explicitly_provided_and_accessible
   on :agents do
     list :builtin_profiles, :cataloged_external_sources, separately: true
     report :profile_name, :role, :capabilities, :source_types, when: :available
+  end
+  on :agents, as: :groups do
+    list :builtin_agent_groups
+  end
+  on :agent_group, from: :zoat_agents do
+    resolve :group_members, within: :zoat_agents
+    disclose :unknown_or_ambiguous_members
   end
   on :agents, scope: :builtin do
     list :zoat_agents
