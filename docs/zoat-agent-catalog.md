@@ -1,0 +1,111 @@
+# ZOAT Agent Catalog
+
+The [built-in catalog](../agents/catalog.zoat) contains reusable semantic profiles for working with ZOAT sources. Definitions use `do ... end` blocks and multiple symbol arguments. They describe intended contributions. The host supplies tools and enforces permissions.
+
+## Profiles
+
+| Agent | Purpose | Relevant sources |
+| --- | --- | --- |
+| `:researcher` | Discover and filter candidates | Catalogs, directories, repositories |
+| `:reader` | Read and summarize selected material | Books, ebooks, documentation, papers |
+| `:documentation_guide` | Explain versioned technical guidance | Documentation, specifications |
+| `:paper_analyst` | Assess methods and findings | Papers, research catalogs |
+| `:specification_reviewer` | Interpret requirements | Specifications, documentation |
+| `:skill_reviewer` | Inspect skill instructions and dependencies | Skill and plugin repositories |
+| `:tool_evaluator` | Evaluate advertised and available capabilities | Tool repositories, MCP registries |
+| `:agent_reviewer` | Compare external agent profiles | Agent and skill repositories |
+| `:analyst` | Synthesize qualified findings | Books, papers, documentation, specifications |
+| `:source_reviewer` | Check provenance and claim support | Referenced source material |
+| `:visualizer` | Explain understanding visually | Understanding and evidence |
+| `:zoat_reviewer` | Review ZOAT semantics and syntax where tools are available | Supplied ZOAT artifacts |
+
+## Browse and select
+
+```ruby
+agents
+
+agents scope: :builtin
+
+agents :reader, scope: :builtin
+
+agents scope: :external
+
+agents scope: :private
+```
+
+`agents` lists built-in profiles and cataloged external agent sources in separate groups. `scope: :builtin` limits the list to this catalog. `scope: :external` lists external agent repositories. `scope: :private` reads explicitly provided private profiles when accessible. External source discovery and inspection remain available through the shared source options.
+
+```ruby
+agents action: :inspect, source: :agency_agents
+```
+
+## Use with sources
+
+```ruby
+intention "Understand Rails request routing"
+
+agent :reader, from: :zoat_agents
+
+inquire :request_routing,
+  from: :rails_guides,
+  using: :reader
+
+assess :understanding, for: :sufficiency
+```
+
+Selecting a profile supplies guidance for the inquiry. It does not start an autonomous agent, grant access or prove that a source was read.
+
+```ruby
+agents :zoat_reviewer, scope: :builtin
+```
+
+The ZOAT reviewer follows the existing `help :zoat_reviewer` guidance. It requires actual target content, reports available parser results separately from semantic findings, and makes no unrequested edits.
+
+## Private profiles
+
+A local `src/agents.zoat` may provide additional profiles using the same declaration shape. Keep it ignored by Git and explicitly provide it to the host. Report name collisions and require an explicit catalog selection when ambiguous. Private definitions and identifiers stay in the authorized context.
+
+## Review checks
+
+- Listing labels built-in profiles and external source repositories separately.
+- Missing private catalogs are reported without inventing profiles.
+- Selecting a profile does not execute scripts or grant tool permissions.
+- Unavailable content and syntax checks remain unverified.
+
+## Project structure
+
+```text
+project-zoat/
+├── agents/
+│   ├── catalog.zoat       # Built-in profiles
+│   └── groups.zoat        # Reusable profile groups
+├── sources/
+│   └── catalog.zoat      # Public source references
+├── skills/
+│   └── zoat-lang-iop/    # Language interpretation guidance
+├── docs/
+│   └── zoat-agent-catalog.md
+└── src/
+    ├── agents.zoat       # Optional private profiles, ignored
+    └── sources.zoat      # Optional private sources, ignored
+```
+
+## Agent groups
+
+[groups.zoat](../agents/groups.zoat) defines `:source_research`, `:technical_learning`, `:research_review`, `:visual_learning`, `:zoat_review` and `:capability_review`. Members refer to profiles in the built-in catalog.
+
+```ruby
+agents as: :groups
+
+agent_group :visual_learning, from: :zoat_agents
+
+inquire :number_archetypes,
+  from: :calibre_drive,
+  using: :reader
+
+explain :understanding,
+  as: :infograph,
+  using: :visualizer
+```
+
+Group selection supplies guidance for the requested intention. It does not start agents automatically. The named source must be available in the authorized host context.

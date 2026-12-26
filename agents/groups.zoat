@@ -1,0 +1,41 @@
+# Reusable selections of built-in ZOAT agent profiles.
+# Group membership provides guidance for an intention; the host controls execution.
+
+agent_groups :zoat_agents do
+  agent_group :source_research do
+    agent :researcher
+    agent :reader
+    agent :analyst
+    agent :source_reviewer
+  end
+
+  agent_group :technical_learning do
+    agent :documentation_guide
+    agent :specification_reviewer
+    agent :reader
+  end
+
+  agent_group :research_review do
+    agent :paper_analyst
+    agent :analyst
+    agent :source_reviewer
+  end
+
+  agent_group :visual_learning do
+    agent :reader
+    agent :analyst
+    agent :visualizer
+    agent :source_reviewer
+  end
+
+  agent_group :zoat_review do
+    agent :zoat_reviewer
+    agent :source_reviewer
+  end
+
+  agent_group :capability_review do
+    agent :skill_reviewer
+    agent :agent_reviewer
+    agent :tool_evaluator
+  end
+end

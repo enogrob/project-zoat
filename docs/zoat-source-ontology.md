@@ -73,6 +73,10 @@ flowchart TD
 
 A source declaration identifies a resource. An observation records what was actually seen or reported, with its scope. A particular passage or observation can support or challenge a claim. The diagrams follow the [ZOAT Visual Mermaid guidance](../skills/zoat-visual-mermaid/SKILL.md) with the conversational profile and shared symbols. Multiple inquiries can contribute to one evolving understanding for the active intention.
 
+## Local private collections
+
+A private collection may be declared in a local catalog under `src/` and point to a Google Drive folder. The folder is a location; individual ebooks remain distinct sources with their own provenance and access status. See [local sources](../src/README.md) for the setup. A declaration does not authenticate the host or establish that a file has been read.
+
 ## Interpretation rules
 
 1. Preserve source identity and scope. Record the edition, commit, date or passage location when available. A chapter and a whole book have different scopes.
@@ -259,3 +263,11 @@ These scenarios are proposed checks. They have not been run as model conformance
 - [Source catalog guide](zoat-source-catalog.md) — curated discovery and verification guidance.
 - [Catalog entries](../sources/catalog.zoat) — agent skills and reference sources.
 - [ZOAT Lang IOP guide](zoat-lang-iop-guide.md) — interactive learning examples.
+
+### Private collection discovery and refresh
+
+A collection identifier can select a local catalog entry that points to a Drive folder. Recursive discovery can yield individual file identities and formats. Refresh compares observed versions or modification times to a previous snapshot. A partial listing cannot establish deletion. See the [catalog guide](zoat-source-catalog.md#local-sources) for the command forms and access checks.
+
+### Agent and source relationships
+
+The [ZOAT Agent Catalog](../agents/catalog.zoat) describes reusable roles and relevant source kinds. A selected profile can guide an inquiry over an authorized source. Its capabilities describe intended work and do not grant host permissions. See the [agent catalog guide](zoat-agent-catalog.md).

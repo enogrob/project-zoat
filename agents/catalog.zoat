@@ -1,0 +1,116 @@
+# ZOAT built-in agent profiles · experimental semantic definitions.
+# Profiles describe roles. Host tools and permissions remain separate.
+
+catalog :zoat_agents do
+  agent :researcher do
+    intention "Discover relevant sources for an intention"
+    role :research
+    capability :search, :discover, :filter
+    source_type :book_catalog, :research_catalog, :documentation, :directory, :repository
+    guidance "Record source identity and distinguish discovery from reading."
+    require :authorized_access
+  end
+
+  agent :reader do
+    intention "Read selected books and documents"
+    role :reading
+    capability :read, :summarize, :extract_evidence
+    source_type :book, :ebook, :documentation, :research_paper
+    guidance "Preserve edition and passage locations when available."
+    require :authorized_access
+  end
+
+  agent :documentation_guide do
+    intention "Explain technical documentation"
+    role :documentation
+    capability :navigate, :explain, :compare
+    source_type :documentation, :specification
+    guidance "Track product versions and distinguish examples from requirements."
+    require :authorized_access
+  end
+
+  agent :paper_analyst do
+    intention "Evaluate research methods and findings"
+    role :research_analysis
+    capability :assess, :compare, :extract_evidence
+    source_type :research_paper, :research_catalog
+    guidance "Separate reported results, limitations and inference."
+    require :authorized_access
+  end
+
+  agent :specification_reviewer do
+    intention "Interpret standards and requirements"
+    role :specification_review
+    capability :inspect, :compare, :assess
+    source_type :specification, :documentation
+    guidance "Record the version and distinguish normative requirements from examples."
+    require :authorized_access
+  end
+
+  agent :skill_reviewer do
+    intention "Review agent skill instructions"
+    role :skill_review
+    capability :inspect, :assess, :compare
+    source_type :skill_repository, :legacy_skill_repository, :plugin_repository, :discovery_repository
+    guidance "Inspect instructions and dependencies before proposing application."
+    require :authorized_access
+  end
+
+  agent :tool_evaluator do
+    intention "Assess tools and MCP resources"
+    role :tool_evaluation
+    capability :discover, :inspect, :assess
+    source_type :tool_repository, :registry, :mcp_server
+    guidance "Separate advertised capabilities from host-confirmed availability."
+    require :authorized_access
+  end
+
+  agent :agent_reviewer do
+    intention "Compare external agent profiles"
+    role :agent_review
+    capability :inspect, :compare, :assess
+    source_type :agent_repository, :skill_repository
+    guidance "Preserve provenance and do not activate profiles implicitly."
+    require :authorized_access
+  end
+
+  agent :analyst do
+    intention "Synthesize findings across sources"
+    role :analysis
+    capability :compare, :relate, :synthesize
+    source_type :book, :ebook, :documentation, :research_paper, :specification
+    guidance "Keep conflicting claims and their evidence scopes visible."
+    require :authorized_access
+  end
+
+  agent :source_reviewer do
+    intention "Check source provenance and evidence"
+    role :source_verification
+    capability :inspect, :verify, :assess
+    source_type :book, :ebook, :documentation, :research_paper, :specification, :repository
+    guidance "Mark unread content and unsupported claims as unverified."
+    require :authorized_access
+  end
+
+  agent :visualizer do
+    intention "Explain qualified understanding visually"
+    role :visual_explanation
+    capability :explain, :visualize
+    input :understanding, :evidence
+    guidance "Preserve source references and label interpretive choices."
+    require :authorized_access
+  end
+
+  agent :zoat_reviewer do
+    intention "Review supplied ZOAT expressions and artifacts"
+    role :zoat_review
+    capability :inspect, :assess, :review
+    source_type :zoat, :skill, :workflow, :agent
+    reference :zoat_reviewer, from: :zoat_lang_iop, topic: :zoat_reviewer
+    require :actual_target_content
+    review :core_iop, :domain_vocabulary, :collaboration, :evidence, :host_authority
+    check :ruby_syntax, :tree_sitter_structure, when: :available
+    report :findings, :limitations, :suggested_corrections
+    prohibit :unrequested_modification, :implicit_execution
+  end
+end

@@ -1,0 +1,13 @@
+# Copy to src/sources.zoat and replace the placeholder locally.
+# Experimental semantic notation. Retrieval depends on the host.
+# Use books from: :calibre_drive to browse the collection when accessible.
+
+catalog :personal_sources do
+  source :calibre_drive,
+    type: :book_catalog,
+    format: :mixed,
+    uri: "https://drive.google.com/drive/folders/REPLACE_WITH_FOLDER_ID",
+    roles: [:knowledge],
+    description: "Private Calibre book exports in Google Drive",
+    access: :unverified
+end

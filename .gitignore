@@ -1,3 +1,5 @@
-src/
+/src/*
+!/src/README.md
+!/src/sources.example.zoat
 Icon*
 .DS_Store

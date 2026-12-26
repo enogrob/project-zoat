@@ -1064,7 +1064,7 @@ unified_sources_interface do
   on :sources do
     default action: :list
     support :source_identifier, :action, :type, :types, :role, :roles
-    support :for, :scope, :assess, :changes, :as
+    support :for, :scope, :assess, :changes, :as, :from, :recursive
     distinguish :source_kind, :format, :role, :access, :provenance
   end
   action :list, describes: :catalog_entries
@@ -1076,6 +1076,7 @@ unified_sources_interface do
   action :manage, describes: :coordinate_discovery_inspection_assessment_and_curation
   scope :catalog, means: :registered_entries
   scope :available, means: :accessible_catalog_and_host_resources
+  scope :private, means: :explicitly_provided_private_catalog_entries
   scope :external, means: :external_discovery_when_authorized
   default changes: :propose
   require :explicit_write_authorization, :writable_host, for: :apply
@@ -1101,7 +1102,7 @@ source_browsing_views do
     keep :active_intention, :understanding, :evidence_ledger
   end
   default :list, within: :selected_view
-  share :action, :source_identifier, :type, :role, :domain, :for, :scope, :assess, :changes, :as
+  share :action, :source_identifier, :type, :role, :domain, :for, :scope, :assess, :changes, :as, :from, :recursive
   distinguish :cataloged, :discovered, :inspected, :applied
   require :explicit_write_authorization, :writable_host, for: :apply
   prohibit :implicit_installation, :implicit_execution
@@ -1138,7 +1139,7 @@ source_browsing_views do
     example_source :epubcheck
   end
   view :agents do
-    describes "Specialized agent profiles"
+    describes "External specialized agent sources; built-in profiles are listed separately"
     include_kinds :agent_repository
     example_source :agency_agents
   end
@@ -1150,4 +1151,84 @@ source_browsing_views do
   end
   route :view_actions, through: :unified_sources_interface
   disclose :empty_catalog_matches, :unavailable_external_discovery
+end
+
+# Local private catalogs are optional and remain outside the public catalog.
+local_source_guidance do
+  reference :local_source_guide, file: "../../src/README.md"
+  reference :local_source_example, file: "../../src/sources.example.zoat"
+  reference :local_catalog, file: "src/sources.zoat", when: :explicitly_provided_and_accessible
+  on :sources, scope: :private do
+    list :explicitly_provided_private_catalog_entries
+    disclose :missing_local_catalog
+  end
+  on :books, from: :collection_identifier do
+    resolve :collection_identifier, within: :authorized_catalogs
+    filter :books_and_ebooks, from: :collection_identifier
+  end
+  on :sources, action: :discover, from: :collection_identifier do
+    resolve :collection_identifier, within: :authorized_catalogs
+    request :host_listing, when: :authorized
+    traverse :descendant_folders, when: :recursive_true
+    follow :all_result_pages, when: :supported
+    preserve :file_identity, :parent, :format, :modified_time, when: :available
+    disclose :partial_results, :inaccessible_folders, :unsupported_formats
+  end
+  on :sources, action: :refresh, from: :collection_identifier do
+    request :host_listing, when: :authorized
+    traverse :descendant_folders, when: :recursive_true
+    compare :observed_metadata, with: :previous_snapshot, when: :available
+    propose :added_entries, :changed_entries, :possibly_missing_entries
+    prohibit :infer_deletion_from_partial_listing
+    require :explicit_write_authorization, :writable_local_host, for: :apply
+    default :propose
+  end
+  default :recursive_false
+  distinguish :cataloged, :retrieved, :read
+  prohibit :publishing_private_identifiers, :storing_credentials_in_catalog
+end
+
+# Built-in semantic profiles and external agent source browsing.
+agent_catalog_guidance do
+  reference :zoat_agents, file: "../../agents/catalog.zoat"
+  reference :agent_catalog_guide, file: "../../docs/zoat-agent-catalog.md"
+  reference :agent_groups, file: "../../agents/groups.zoat"
+  reference :private_agents, file: "src/agents.zoat", when: :explicitly_provided_and_accessible
+  on :agents do
+    list :builtin_profiles, :cataloged_external_sources, separately: true
+    report :profile_name, :role, :capabilities, :source_types, when: :available
+  end
+  on :agents, as: :groups do
+    list :builtin_agent_groups
+  end
+  on :agent_group, from: :zoat_agents do
+    resolve :group_members, within: :zoat_agents
+    disclose :unknown_or_ambiguous_members
+  end
+  on :agents, scope: :builtin do
+    list :zoat_agents
+  end
+  on :agents, scope: :external do
+    list :cataloged_agent_sources
+  end
+  on :agents, scope: :private do
+    list :explicitly_provided_private_profiles
+    disclose :missing_private_catalog
+  end
+  on :agents, identifier: :agent_identifier do
+    inspect :matching_profile_or_source
+    disclose :ambiguous_identifier
+  end
+  on :agent, from: :zoat_agents do
+    resolve :profile_in_catalog
+    use :profile_guidance_for_requested_intention
+  end
+  on :inquire, using: :agent_identifier do
+    resolve :selected_profile, :source
+    preserve :provenance, :access_limits, :evidence
+    require :authorized_host_capabilities, for: :tool_execution
+  end
+  route :external_discovery_and_inspection, through: :unified_sources_interface
+  relate :zoat_reviewer, to: :existing_reviewer_guidance
+  prohibit :implicit_agent_execution, :implicit_skill_application, :publishing_private_identifiers
 end
