@@ -288,6 +288,17 @@ documentation_contract do
   reject :source_declaration_as_read_receipt
 end
 
+# Conceptual reference for Core IOP. Consult when relevant and accessible.
+core_iop_ontology do
+  reference :core_iop_ontology, file: "../../docs/zoat-core-iop-ontology.md"
+  describe :concepts, :relationships, :interpretation_constraints
+  scope :one_evolving_understanding, to: :active_intention
+  integrate :inquiry_focus, into: :understanding
+  assess :sufficiency, relative_to: :intention
+  distinguish :conceptual_model, :host_realization
+  reject :mandatory_new_layer, :implicit_runtime, :automatic_persistence
+end
+
 semantic_commitments do
   sc_01 :separate_epistemic_investigation_and_operational_authorization
   sc_02 :preserve_context_and_mark_material_unknowns

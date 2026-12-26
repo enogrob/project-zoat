@@ -31,6 +31,7 @@ The host supplies any actual tool access, execution, permissions and persistence
 - [Getting Started](#getting-started)
 - [Overview](#overview)
 - [Architecture](#architecture)
+- [Core IOP ontology](docs/zoat-core-iop-ontology.md)
 - [ZOAT and HOLOFLUX](#zoat-and-holoflux)
 - [Scope and Status](#scope-and-status)
 - [Research Directions](#research-directions)
@@ -107,6 +108,8 @@ experimental and depend on the host.
 
 ## Architecture
 
+The [Core IOP ontology](docs/zoat-core-iop-ontology.md) describes the concepts, relationships and interpretation constraints behind ZOAT expressions. It belongs to Layer 1 and does not add a runtime layer.
+
 ZOAT uses Ruby-shaped semantic notation for Intent-Oriented Programming. Its architecture distinguishes core intent and understanding, AI assets and their relationships, and the host capabilities that realize authorized requests. The diagram provides a compact view of these responsibilities.
 
 ```mermaid
@@ -123,6 +126,8 @@ flowchart TD
   H --- SM(["📖 Study Mode · optional host surface"])
   D -->|includes pattern| G(["📚 RAG"])
   H --- M(["🔌 MCP"])
+  O(["Core IOP ontology"])
+  C --- O
   D -->|uses core concepts| C
   C -.->|requests capabilities from| H
   D -.->|requests capabilities from| H
@@ -132,6 +137,7 @@ flowchart TD
   U -->|requests capabilities from| H
   Q -->|uses available interface and context| H
   style I fill:#F5F5F2,stroke:#B8BAB4,color:#3E342C
+  style O fill:#FFE4A8,stroke:#936600,color:#3E342C
   style C fill:#FFE4A8,stroke:#936600,color:#3E342C
   style D fill:#CDEEE4,stroke:#317C6B,color:#3E342C
   style U fill:#E6E9ED,stroke:#657180,color:#3E342C

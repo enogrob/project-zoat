@@ -1,0 +1,123 @@
+# ZOAT Core IOP Ontology
+
+The Core IOP ontology is a conceptual reference for the kinds of things involved in an intention-directed inquiry, their relationships, and the constraints on interpreting ZOAT expressions. It makes existing semantic commitments easier to inspect. It introduces no additional architecture layer.
+
+ZOAT remains experimental Ruby-shaped semantic notation interpreted in context by an LLM. This document does not define an executable Ruby API, an OWL ontology, or a required runtime.
+
+## Contents
+
+- [Architecture](#architecture)
+- [Concepts](#concepts)
+- [Relationships](#relationships)
+- [Interpretation contract](#interpretation-contract)
+- [Example](#example)
+- [Validation and open questions](#validation-and-open-questions)
+- [References](#references)
+
+## Architecture
+
+The ontology describes Core IOP. AI assets use the core concepts and may add their own domain vocabulary. The host supplies tools, permissions and observed results. The ontology does not grant any of them.
+
+```mermaid
+flowchart TD
+  subgraph Core["Layer 1 · Core IOP"]
+    O["Core IOP ontology"]
+    S["Semantic commitments"]
+    N["ZOAT expressions"]
+    O -->|describes concepts for| S
+    S -->|guides interpretation of| N
+  end
+  D["Layer 2 · AI assets"]
+  H["Layer 3 · Host realization"]
+  D -->|uses core concepts| O
+  N -.->|requests capabilities from| H
+  D -.->|requests capabilities from| H
+  style Core fill:#FFF3D6,stroke:#936600,color:#3E342C
+  style D fill:#CDEEE4,stroke:#317C6B,color:#3E342C
+  style H fill:#D6EAF8,stroke:#496F91,color:#3E342C
+```
+
+The arrows describe relationships and requests. They do not prescribe a fixed execution pipeline.
+
+## Concepts
+
+| Concept | Meaning | Related expression |
+| --- | --- | --- |
+| Intention | Purpose and scope that guide inquiry or a requested outcome | `intention` |
+| Inquiry | Focused investigation of a question or relationship | `inquire` |
+| Source | Identifiable material or context from which information may be obtained | `source` |
+| Observation | What was observed or reported, qualified by its origin and scope | `observe` |
+| Claim | A proposition whose support can be assessed | A statement in context |
+| Hypothesis | A provisional explanation to investigate | `hypothesize` |
+| Evidence | Material that supports or challenges a specific claim | `require_evidence` requests support |
+| Understanding | The evolving integration of relevant findings and uncertainties for an intention | `understand` |
+| Assessment | Judgment against a criterion, including sufficiency for the intention | `assess` |
+| Explanation | A representation of understanding in a requested form | `explain` |
+| Realization | A requested or observed concrete outcome, subject to host capabilities and authorization | Host-dependent request |
+
+An expression can refer to a concept without creating an independent object. In particular, a source declaration does not establish access, and an evidence request does not establish support.
+
+## Relationships
+
+```mermaid
+flowchart TD
+  I["Intention"] -->|guides| Q["Inquiry"]
+  I -->|scopes| U["Understanding"]
+  Q -->|contributes to| U
+  S["Source"] -->|may provide| E["Evidence"]
+  E -->|supports or challenges a claim in| U
+  U -->|is assessed by| A["Assessment"]
+  A -->|uses criteria from| I
+  U -->|may be expressed through| X["Explanation"]
+  U -.->|may inform| R["Realization"]
+  R -.->|observed feedback may revise| U
+  style I fill:#FFE4A8,stroke:#936600,color:#3E342C
+  style U fill:#DDEDC0,stroke:#607C2E,color:#3E342C
+  style R fill:#D6EAF8,stroke:#496F91,color:#3E342C
+```
+
+This is a conceptual relationship diagram. Evidence supports or challenges a particular claim; it does not establish the entire understanding automatically. Dashed edges denote conditional relationships.
+
+## Interpretation contract
+
+1. **Intention scope** — For ordinary Core IOP use, interpret one evolving understanding per active intention. A named subject in `understand :request_routing` or `understand :request_lifecycle` identifies a focus within it. A new intention establishes a new scope unless the conversation explicitly links the scopes.
+2. **Integration** — Subsequent inquiries can refine, challenge or leave understanding unchanged. Preserve material unknowns and distinguish inference from observation.
+3. **Evidence** — Identify the claim, source and scope of support. When evidence is corrected or withdrawn, reconsider dependent claims and preserve the reason for revision.
+4. **Sufficiency** — Assess adequacy for the original intention and stated criteria. Sufficiency can be partial or indeterminate. It does not imply operational authorization.
+5. **Representation** — Explanation changes the form of the understanding. It need not change the understanding itself.
+6. **Host boundary** — Tool access, execution, persistence and permissions require actual host capabilities and results. A ZOAT expression alone supplies none of them.
+7. **History** — Do not assume durable or automatic checkpoints. An explicit evolution request compares accessible prior and current understanding, and reports a missing prior state as indeterminate. HOLOFLUX may provide additional guidance when explicitly used.
+
+These are interpretation guidelines. The conceptual relationships do not introduce mandatory constructors or an automatic execution order.
+
+## Example
+
+```ruby
+intention "Understand Rails request routing"
+
+inquire :routing
+understand :request_routing
+
+inquire :controllers
+understand :request_lifecycle
+
+assess :understanding, for: :sufficiency
+explain :understanding, as: :mermaid
+```
+
+The first focus relates HTTP methods and paths to route matches. The second integrates controller actions and response generation into the same understanding. The assessment asks whether that understanding meets the intention. The diagram request expresses the resulting relationships.
+
+A particular conversation could be represented as a knowledge graph linking its intention, sources, claims and assessment. Such a graph is an instance of the conceptual model; ZOAT does not require a graph database.
+
+## Validation and open questions
+
+Use paired examples to check whether an interpretation preserves intention scope, integrates a second inquiry, and revises only claims affected by corrected evidence. Compare the results with an ordinary-language prompt under matched conditions before claiming an accuracy benefit.
+
+Open questions include how to reference understanding across distinct intentions and how to exchange a structured graph between hosts. RDF/OWL and automated reasoning are optional research directions. No formal reasoner or conformance tests are supplied by this document.
+
+## References
+
+- [Interactive learning guide](zoat-lang-iop-guide.md) — examples and learning path.
+- [ZOAT Lang IOP skill](../skills/zoat-lang-iop/SKILL.md) and [companion guidance](../skills/zoat-lang-iop/iop-language-assistance.zoat) — conversational interpretation and help.
+- [Project overview](../README.md) — architecture and host boundaries.
+- [Ontology, taxonomy and knowledge graphs — video](https://www.youtube.com/watch?v=DIRcJBbRRUo) — conceptual background; the application to ZOAT is a proposed design.

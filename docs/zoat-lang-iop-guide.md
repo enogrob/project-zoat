@@ -9,6 +9,7 @@ Learn ZOAT one conversation at a time, from your first intention to source-groun
 - [Start here](#start-here)
 - [Learning map](#learning-map)
 - [Architecture and learning path](#architecture-and-learning-path)
+- [Core IOP ontology](zoat-core-iop-ontology.md)
 - [How to practice](#how-to-practice)
 - [Level 1 — First conversations](#level-1--first-conversations)
 - [Level 2 — Evidence and revision](#level-2--evidence-and-revision)
@@ -130,6 +131,8 @@ flowchart TD
 This is the compact architecture diagram from the project README. Core IOP and the AI domain can request host capabilities. Interactive help and optional review explain or inspect the representation. Dotted request edges do not establish execution. Expand the diagrams below for layer detail.
 
 ### Layer 1 — Core IOP
+
+The [Core IOP ontology](zoat-core-iop-ontology.md) makes the concepts and relationships in this layer explicit. For ordinary use, multiple `understand` expressions contribute to one evolving understanding scoped to the active intention. The ontology also describes evidence, sufficiency and host boundaries.
 
 Core IOP organizes the work of developing **qualified understanding for a human intention**. The expressions below are interpreted in context. They describe semantic responsibilities and do not prescribe a fixed runtime pipeline.
 
@@ -2404,6 +2407,8 @@ Update the table from actual learner responses. Ask for a hint, a review or a di
 ## References
 
 ### Teaching authority
+
+- [Core IOP ontology](zoat-core-iop-ontology.md) — conceptual relationships and interpretation constraints.
 
 - [Public ZOAT Lang IOP skill](https://github.com/enogrob/project-zoat/blob/main/skills/zoat-lang-iop/SKILL.md) — concise entry point and interactive banner.
 - [Public language guidance](https://github.com/enogrob/project-zoat/blob/main/skills/zoat-lang-iop/iop-language-assistance.zoat) — detailed semantics, source verification, formatting and help.
