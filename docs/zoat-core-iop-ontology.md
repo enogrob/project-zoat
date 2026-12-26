@@ -20,21 +20,24 @@ The ontology describes Core IOP. AI assets use the core concepts and may add the
 
 ```mermaid
 flowchart TD
-  subgraph Core["Layer 1 · Core IOP"]
-    O["Core IOP ontology"]
-    S["Semantic commitments"]
-    N["ZOAT expressions"]
+  subgraph Core["🎯 Layer 1 · Core IOP"]
+    O(["🧩 Core IOP ontology"])
+    S(["🔗 Semantic commitments"])
+    N(["🟢 ZOAT expressions"])
     O -->|describes concepts for| S
     S -->|guides interpretation of| N
   end
-  D["Layer 2 · AI assets"]
-  H["Layer 3 · Host realization"]
+  D(["🧩 Layer 2 · AI assets"])
+  H(["⚙️ Layer 3 · Host realization"])
   D -->|uses core concepts| O
   N -.->|requests capabilities from| H
   D -.->|requests capabilities from| H
   style Core fill:#FFF3D6,stroke:#936600,color:#3E342C
-  style D fill:#CDEEE4,stroke:#317C6B,color:#3E342C
-  style H fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  style O fill:#FFE6A3,stroke:#936600,color:#3E342C
+  style S fill:#DCEFD6,stroke:#86A878,color:#3E342C
+  style N fill:#ECEBE8,stroke:#9C9992,color:#3E342C
+  style D fill:#DDF3E8,stroke:#78AA91,color:#3E342C
+  style H fill:#D9EAF7,stroke:#7AA6C2,color:#3E342C
 ```
 
 The arrows describe relationships and requests. They do not prescribe a fixed execution pipeline.
@@ -61,19 +64,26 @@ An expression can refer to a concept without creating an independent object. In 
 
 ```mermaid
 flowchart TD
-  I["Intention"] -->|guides| Q["Inquiry"]
-  I -->|scopes| U["Understanding"]
+  I(["🎯 Intention"]) -->|guides| Q(["🔎 Inquiry"])
+  I -->|scopes| U(["🧠 Understanding"])
   Q -->|contributes to| U
-  S["Source"] -->|may provide| E["Evidence"]
-  E -->|supports or challenges a claim in| U
-  U -->|is assessed by| A["Assessment"]
+  S(["📚 Source"]) -->|may provide| E(["🔬 Evidence"])
+  E -->|supports or challenges| C(["💬 Claim"])
+  C -->|is considered in| U
+  U -->|is assessed by| A(["⚖️ Assessment"])
   A -->|uses criteria from| I
-  U -->|may be expressed through| X["Explanation"]
-  U -.->|may inform| R["Realization"]
+  U -->|may be expressed through| X(["📖 Explanation"])
+  U -.->|may inform| R(["⚡ Realization"])
   R -.->|observed feedback may revise| U
-  style I fill:#FFE4A8,stroke:#936600,color:#3E342C
-  style U fill:#DDEDC0,stroke:#607C2E,color:#3E342C
-  style R fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  style I fill:#FFF1BF,stroke:#C8A84E,color:#3E342C
+  style Q fill:#D9EAF7,stroke:#7AA6C2,color:#3E342C
+  style S fill:#D9EAF7,stroke:#7AA6C2,color:#3E342C
+  style E fill:#E8DDF5,stroke:#A68BC4,color:#3E342C
+  style C fill:#FFF1BF,stroke:#C8A84E,color:#3E342C
+  style U fill:#DCEFD6,stroke:#86A878,color:#3E342C
+  style A fill:#ECEBE8,stroke:#9C9992,color:#3E342C
+  style X fill:#ECEBE8,stroke:#9C9992,color:#3E342C
+  style R fill:#D9EAF7,stroke:#7AA6C2,color:#3E342C
 ```
 
 This is a conceptual relationship diagram. Evidence supports or challenges a particular claim; it does not establish the entire understanding automatically. Dashed edges denote conditional relationships.
