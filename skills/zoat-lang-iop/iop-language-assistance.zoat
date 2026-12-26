@@ -6,6 +6,50 @@
 
 intention "Provide IOP-first ZOAT language assistance"
 
+# Skill entry and topic routing
+skill_routing do
+  treat :zoat, as: :experimental_conversational_notation
+  respond :in_learner_language
+  report :unread_sources, :unobserved_actions
+  on :core_iop do
+    consult :core_iop_ontology, file: "../../docs/zoat-core-iop-ontology.md", when: :relevant_and_accessible
+    clarify :conceptual_guidance, :no_mandatory_runtime
+  end
+  on :sources do
+    consult :source_catalog, file: "../../sources/catalog.zoat", when: :accessible
+    consult :catalog_guide, file: "../../docs/zoat-source-catalog.md", when: :accessible
+    support :action, :type, :role, :scope, :assess, :as
+    default :list, :propose_changes
+    prohibit :implicit_skill_application
+  end
+  on :source_views do
+    list :skills, :books, :docs, :papers, :specs, :tools, :agents, :mcp_servers
+    use :shared_source_options
+  end
+  on :source_ontology do
+    consult :source_ontology, file: "../../docs/zoat-source-ontology.md", when: :relevant_and_accessible
+    qualify :access, :provenance, :evidence
+  end
+  on :private_catalog do
+    consult :local_source_guide, file: "../../src/README.md", when: :accessible
+    use :local_source_guidance
+    require :authorized_host_access
+    prohibit :publishing_private_identifiers
+  end
+  on :agents do
+    consult :agent_catalog, file: "../../agents/catalog.zoat", when: :accessible
+    consult :agent_groups, file: "../../agents/groups.zoat", when: :accessible
+    consult :agent_guide, file: "../../docs/zoat-agent-catalog.md", when: :accessible
+    use :agent_catalog_guidance
+    distinguish :builtin_profiles, :external_sources, :private_profiles
+    prohibit :implicit_tool_execution
+  end
+  on :help, :review, :formatting do
+    use :relevant_companion_guidance
+    resolve :historical_references, through: :historical_reference_catalog, when: :needed
+  end
+end
+
 # Entry presentation and maintenance guidance
 # If skill loading and /zoat enter occur together, show only the interactive
 # banner, followed by the Zoatworks attribution. For skill loading alone or explicit help, show the ZOAT Lang heading
