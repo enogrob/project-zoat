@@ -13,19 +13,19 @@ The [Source Ontology](zoat-source-ontology.md) describes the broader source mode
 
 ## Browse
 
-| Source | Type | Purpose |
-| --- | --- | --- |
-| [skills sh](https://skills.sh/) | directory | Broad discovery and installation hints |
-| [agent skills spec](https://agentskills.io/specification) | specification | Agent Skills directory and SKILL.md format |
-| [official skills](https://www.officialskills.sh/) | directory | Vendor and community skill discovery |
-| [matt pocock skills](https://github.com/mattpocock/skills) | skill repository | Engineering practices and domain modeling |
-| [anthropic skills](https://github.com/anthropics/skills) | skill repository | Claude skill implementation examples |
-| [openai skills](https://github.com/openai/skills) | legacy skill repository | Deprecated; prefer openai/plugins for current Codex examples |
-| [openai plugins](https://github.com/openai/plugins) | plugin repository | Codex plugin and skill examples |
-| [voltagent skills](https://github.com/VoltAgent/claude-code-skills) | discovery repository | Curated directory; former awesome-agent-skills URL redirects here |
-| [github copilot](https://github.com/github/awesome-copilot) | skill repository | Copilot community skills and workflows |
-| [trail of bits](https://github.com/trailofbits/skills) | plugin repository | Security review and audit preparation |
-| [agency agents](https://github.com/msitarzewski/agency-agents) | agent repository | Specialized agent profiles; review format before adapting to skills |
+| ZOAT identifier | Source | Type | Purpose |
+| --- | --- | --- | --- |
+| `:skills_sh` | [skills sh](https://skills.sh/) | directory | Broad discovery and installation hints |
+| `:agent_skills_spec` | [agent skills spec](https://agentskills.io/specification) | specification | Agent Skills directory and SKILL.md format |
+| `:official_skills` | [official skills](https://www.officialskills.sh/) | directory | Vendor and community skill discovery |
+| `:matt_pocock_skills` | [matt pocock skills](https://github.com/mattpocock/skills) | skill_repository | Engineering practices and domain modeling |
+| `:anthropic_skills` | [anthropic skills](https://github.com/anthropics/skills) | skill_repository | Claude skill implementation examples |
+| `:openai_skills` | [openai skills](https://github.com/openai/skills) | legacy_skill_repository | Deprecated; prefer openai/plugins for current Codex examples |
+| `:openai_plugins` | [openai plugins](https://github.com/openai/plugins) | plugin_repository | Codex plugin and skill examples |
+| `:voltagent_skills` | [voltagent skills](https://github.com/VoltAgent/claude-code-skills) | discovery_repository | Curated directory; former awesome-agent-skills URL redirects here |
+| `:github_copilot` | [github copilot](https://github.com/github/awesome-copilot) | skill_repository | Copilot community skills and workflows |
+| `:trail_of_bits` | [trail of bits](https://github.com/trailofbits/skills) | plugin_repository | Security review and audit preparation |
+| `:agency_agents` | [agency agents](https://github.com/msitarzewski/agency-agents) | agent_repository | Specialized agent profiles; review format before adapting to skills |
 
 The directory sites help discover candidates. Prefer the original repository for instructions, licensing and revision checks. The catalog records pinned repository commits observed on 2026-12-26. The listed example skills are a selection, not complete inventories.
 
@@ -39,7 +39,7 @@ With the ZOAT Lang IOP guidance available, ask
 sources
 ```
 
-This requests the repository and website catalog with brief descriptions and available examples. Filter or inspect it with
+This requests the catalog with exact copyable ZOAT identifiers, linked names, types and purposes. Include relevant copyable queries and inquiry examples when useful. Filter or inspect it with
 
 ```ruby
 sources :matt_pocock_skills
@@ -87,15 +87,22 @@ This requests an inquiry. For application, explicitly request the skill after re
 
 ## Reference sources
 
-The `:reference_sources` catalog includes the following entries. See the catalog for URLs and suggested ZOAT elements.
+| ZOAT identifier | Source | Type | Purpose |
+| --- | --- | --- | --- |
+| `:rails_guides` | [rails guides](https://guides.rubyonrails.org/) | documentation | Rails application guides |
+| `:ruby_documentation` | [ruby documentation](https://www.ruby-lang.org/en/documentation/) | documentation | Ruby documentation directory |
+| `:project_gutenberg` | [project gutenberg](https://www.gutenberg.org/) | book_catalog | Catalog of ebooks; check rights for each edition |
+| `:openalex` | [openalex](https://help.openalex.org/api/) | research_catalog | Scholarly works discovery and API documentation |
+| `:epub_specification` | [epub specification](https://www.w3.org/TR/epub-33/) | specification | EPUB 3.3 authoring requirements |
+| `:openapi_specification` | [openapi specification](https://spec.openapis.org/oas/latest.html) | specification | OpenAPI specification; pin a version before using it as a contract |
+| `:json_schema` | [json schema](https://json-schema.org/specification) | specification | JSON Schema specification resources |
+| `:mcp_registry` | [mcp registry](https://registry.modelcontextprotocol.io/) | registry | Discovery metadata for public MCP servers; availability is host-dependent |
+| `:epubcheck` | [epubcheck](https://github.com/w3c/epubcheck) | tool_repository | EPUB conformance checker; execution requires an installed tool |
+| `:rspec_core` | [rspec core](https://github.com/rspec/rspec-core) | tool_repository | Ruby test framework core; actual test results require execution |
+| `:w3c_prov` | [w3c prov](https://www.w3.org/TR/prov-overview/) | specification | Overview of provenance specifications |
+| `:w3c_skos` | [w3c skos](https://www.w3.org/TR/skos-reference/) | specification | Concept schemes and knowledge organization |
 
-| Role | Entries |
-| --- | --- |
-| Knowledge | Rails Guides, Ruby documentation, Project Gutenberg |
-| Evidence discovery | OpenAlex |
-| Specifications | EPUB 3.3, OpenAPI, JSON Schema, W3C PROV, W3C SKOS |
-| Capability discovery | MCP Registry |
-| Validation tools | EPUBCheck, RSpec Core |
+Use the exact identifier in a query such as `sources :rails_guides`. Identifiers are catalog symbols and may differ from display names or skill names.
 
 The recorded checks cover landing pages. Check specific documents, editions, licenses and runtime availability before use.
 

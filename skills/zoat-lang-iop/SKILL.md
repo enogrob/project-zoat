@@ -2,7 +2,7 @@
 name: zoat-lang-iop
 description: Interpret experimental ZOAT IOP notation and provide interactive help, architecture, examples and review.
 metadata:
-  revision: "r-0b93c9678dc49de9c87ff86e"
+  revision: "r-9f2bd5d51a93fb7004c0ae1f"
 ---
 
 # ZOAT Lang IOP
@@ -25,6 +25,6 @@ For the Core IOP concepts and relationships, consult the [ontology](../../docs/z
 
 For `sources`, support the unified action, type, role, scope, assessment and output options in the companion. Default to listing and propose changes unless authorized to write.
 
-For `sources` and `skills`, consult the [source catalog](../../sources/catalog.zoat) and [catalog guide](../../docs/zoat-source-catalog.md) when accessible. List candidates and copyable examples without applying external skills automatically.
+For `sources` and `skills`, consult the [source catalog](../../sources/catalog.zoat) and [catalog guide](../../docs/zoat-source-catalog.md) when accessible. For source listings, include the exact copyable catalog identifier (for example `:agent_skills_spec`), linked source name, type and purpose. Show a copyable `sources :identifier` example and relevant ZOAT inquiry examples when useful. Never invent identifiers or apply external skills automatically.
 
 For source types, provenance and mixed-source inquiry, consult the [source ontology](../../docs/zoat-source-ontology.md) when relevant and accessible. Use it to qualify access and evidence; the [catalog](../../sources/catalog.zoat) lists agent-skill and broader reference resources.

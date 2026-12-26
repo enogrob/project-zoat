@@ -1020,8 +1020,13 @@ source_catalog_help do
   reference :catalog_guide, file: "../../docs/zoat-source-catalog.md"
   on :sources do
     list :repositories, :directories, :specifications
+    include :zoat_identifier, :linked_name, :type, :purpose
     include :description, :ref, :path, :example_skill, :access_status
-    provide :copyable_source_declaration, :relevant_zoat_example
+    preserve :exact_catalog_symbol, as: :zoat_identifier
+    provide :copyable_sources_query, :copyable_source_declaration
+    provide :relevant_zoat_example, when: :useful
+    distinguish :catalog_identifier, :skill_name, :unverified_alias
+    prohibit :invented_identifiers
   end
   on :skills do
     list :cataloged_skill_candidates
@@ -1066,6 +1071,10 @@ unified_sources_interface do
     support :source_identifier, :action, :type, :types, :role, :roles
     support :for, :scope, :assess, :changes, :as
     distinguish :source_kind, :format, :role, :access, :provenance
+    on :list do
+      include :exact_catalog_identifier, :linked_name, :type, :purpose
+      provide :copyable_query, when: :helpful
+    end
   end
   action :list, describes: :catalog_entries
   action :discover, describes: :find_candidates
