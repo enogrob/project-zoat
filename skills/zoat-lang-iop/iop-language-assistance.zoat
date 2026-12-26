@@ -1139,7 +1139,7 @@ source_browsing_views do
     example_source :epubcheck
   end
   view :agents do
-    describes "Specialized agent profiles"
+    describes "External specialized agent sources; built-in profiles are listed separately"
     include_kinds :agent_repository
     example_source :agency_agents
   end
@@ -1186,4 +1186,41 @@ local_source_guidance do
   default :recursive_false
   distinguish :cataloged, :retrieved, :read
   prohibit :publishing_private_identifiers, :storing_credentials_in_catalog
+end
+
+# Built-in semantic profiles and external agent source browsing.
+agent_catalog_guidance do
+  reference :zoat_agents, file: "../../agents/catalog.zoat"
+  reference :agent_catalog_guide, file: "../../docs/zoat-agent-catalog.md"
+  reference :private_agents, file: "src/agents.zoat", when: :explicitly_provided_and_accessible
+  on :agents do
+    list :builtin_profiles, :cataloged_external_sources, separately: true
+    report :profile_name, :role, :capabilities, :source_types, when: :available
+  end
+  on :agents, scope: :builtin do
+    list :zoat_agents
+  end
+  on :agents, scope: :external do
+    list :cataloged_agent_sources
+  end
+  on :agents, scope: :private do
+    list :explicitly_provided_private_profiles
+    disclose :missing_private_catalog
+  end
+  on :agents, identifier: :agent_identifier do
+    inspect :matching_profile_or_source
+    disclose :ambiguous_identifier
+  end
+  on :agent, from: :zoat_agents do
+    resolve :profile_in_catalog
+    use :profile_guidance_for_requested_intention
+  end
+  on :inquire, using: :agent_identifier do
+    resolve :selected_profile, :source
+    preserve :provenance, :access_limits, :evidence
+    require :authorized_host_capabilities, for: :tool_execution
+  end
+  route :external_discovery_and_inspection, through: :unified_sources_interface
+  relate :zoat_reviewer, to: :existing_reviewer_guidance
+  prohibit :implicit_agent_execution, :implicit_skill_application, :publishing_private_identifiers
 end

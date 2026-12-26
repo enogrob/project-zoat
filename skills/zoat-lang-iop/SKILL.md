@@ -2,7 +2,7 @@
 name: zoat-lang-iop
 description: Interpret experimental ZOAT IOP notation and provide interactive help, architecture, examples and review.
 metadata:
-  revision: "r-36900cd7eb49e466d54555e9"
+  revision: "r-b2232ba00a95ef225feeb84e"
 ---
 
 # ZOAT Lang IOP
@@ -32,3 +32,5 @@ For source browsing, consult the [source catalog](../../sources/catalog.zoat) an
 For source types, provenance and mixed-source inquiry, consult the [source ontology](../../docs/zoat-source-ontology.md) when relevant and accessible. Use it to qualify access and evidence; the [catalog](../../sources/catalog.zoat) lists agent-skill and broader reference resources.
 
 When a local private catalog is provided, consult the [local source guidance](../../src/README.md). Support private scope, named collection browsing, recursive discovery and proposed refresh using the companion guidance. Use authorized host access for Google Drive files. Keep private identifiers out of public output and distinguish catalog entries from retrieved content.
+
+For `agents`, consult the [ZOAT Agent Catalog](../../agents/catalog.zoat) and [agent catalog guide](../../docs/zoat-agent-catalog.md). List built-in profiles separately from external agent sources. Support `scope: :builtin`, `:external` and explicitly supplied `:private` catalogs. Use the companion guidance for selection and source coordination. Agent definitions remain in the project catalog. Selection does not authorize tool execution.

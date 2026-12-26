@@ -128,7 +128,7 @@ This requests an inquiry. For application, explicitly request the skill after re
 
 ## Browse source views
 
-Use `sources as: :views` to list the available views. Each view filters the same catalog; it can return no matches. The example IDs below are catalog entries, not inspected individual resources.
+Use `sources as: :views` to list the available views. Source views filter the catalog; they can return no matches. The `agents` view also lists built-in profiles separately. The example IDs below are catalog entries, not inspected individual resources.
 
 | Command | Scope | Example source ID |
 | --- | --- | --- |
@@ -138,7 +138,7 @@ Use `sources as: :views` to list the available views. Each view filters the same
 | `papers` | Research papers and scholarly catalogs | `openalex` |
 | `specs` | Standards and specifications | `epub_specification` |
 | `tools` | Tool repositories and capability resources | `epubcheck` |
-| `agents` | Specialized agent profiles | `agency_agents` |
+| `agents` | Built-in profiles and external agent sources | `agency_agents` |
 | `mcp_servers` | MCP registries and server resources | `mcp_registry` |
 
 ```ruby
@@ -223,3 +223,7 @@ Add a `source` entry to [catalog.zoat](../sources/catalog.zoat) with an identifi
 - [Source ontology](zoat-source-ontology.md) — source dimensions and interpretation rules.
 - [Core IOP ontology](zoat-core-iop-ontology.md) — source, evidence and understanding relationships.
 - [ZOAT Lang IOP skill](../skills/zoat-lang-iop/SKILL.md) — optional conversational guidance.
+
+## Agent profiles
+
+The [ZOAT Agent Catalog](../agents/catalog.zoat) provides built-in semantic profiles. Use `agents` to list built-in profiles and external agent sources separately. See the [agent catalog guide](zoat-agent-catalog.md) for selection and scope options.

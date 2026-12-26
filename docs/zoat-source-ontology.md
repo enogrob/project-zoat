@@ -267,3 +267,7 @@ These scenarios are proposed checks. They have not been run as model conformance
 ### Private collection discovery and refresh
 
 A collection identifier can select a local catalog entry that points to a Drive folder. Recursive discovery can yield individual file identities and formats. Refresh compares observed versions or modification times to a previous snapshot. A partial listing cannot establish deletion. See the [catalog guide](zoat-source-catalog.md#local-sources) for the command forms and access checks.
+
+### Agent and source relationships
+
+The [ZOAT Agent Catalog](../agents/catalog.zoat) describes reusable roles and relevant source kinds. A selected profile can guide an inquiry over an authorized source. Its capabilities describe intended work and do not grant host permissions. See the [agent catalog guide](zoat-agent-catalog.md).

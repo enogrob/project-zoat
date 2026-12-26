@@ -307,7 +307,8 @@ ZOAT is experimental and its vocabulary may change. See [Scope and Status](#scop
 
 - [ZOAT public repository](https://github.com/enogrob/project-zoat)
 - [Complete ZOAT Lang IOP Guide](docs/zoat-lang-iop-guide.md)
-- [Agent Skills source catalog](docs/zoat-source-catalog.md)
+- [Source catalog](docs/zoat-source-catalog.md)
+- [ZOAT Agent Catalog](docs/zoat-agent-catalog.md)
 
 ---
 
