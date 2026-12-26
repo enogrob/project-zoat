@@ -1328,9 +1328,21 @@ rag_catalog_guidance do
     return :answer, :references_when_available
   end
   on :list, rag: :rag_identifier do
+    apply :requested_filters, when: :supported_by_observed_metadata
     request :collection_metadata, when: :authorized_host_available
     preserve :document_kind, :title, :date, :source_identity
-    disclose :partial_results
+    provide :copyable_zoat_source_name, for: :each_listed_item
+    include :source_name, :title, :year, :location, :source_uri, when: :available
+    prefer :existing_registered_identifier, when: :available
+    otherwise do
+      propose :stable_ruby_symbol, from: :observed_title_date_location
+      disambiguate :name_collisions, using: :source_identity
+      provide :copyable_source_declaration, when: :location_available
+      label :proposed_name_as_unregistered
+    end
+    show :inquiry_using_selected_source_name
+    disclose :partial_results, :unverified_metadata
+    prohibit :inventing_source_uris, :claiming_unread_content
   end
   on :search, rag: :rag_identifier do
     request :relevant_passages, when: :authorized_host_available
