@@ -143,6 +143,78 @@ explain :understanding, as: :summary
 
 Request captions through an authorized host when available. Preserve timestamps and language when citing a transcript. A video URL alone does not establish transcript access.
 
+### Discover ebook skills from a catalog
+
+A catalog is a discovery source. Its entries describe candidates and their locations. Reading a candidate's instructions is a separate step.
+
+```ruby
+intention "Discover skills for ebook creation and publishing"
+
+source :skill_catalog,
+  type: :catalog,
+  uri: "https://github.com/enogrob/project-zoat/blob/main/sources/catalog.zoat",
+  format: :zoat
+
+inquire :skills, from: :skill_catalog do
+  explore :epub_creation, :ebook_conversion
+  explore :book_layout, :publishing
+end
+
+assess :skills, for: :relevance
+explain :skills, as: :table
+```
+
+The catalog may yield no dedicated publishing skill. If discovery expands to linked directories or a broader search, record that expansion and distinguish newly found candidates from catalog entries. Listing a candidate does not apply it.
+
+### Compare publishing workflows
+
+```ruby
+intention "Compare ebook publishing workflow candidates"
+
+source :ebook_publishing,
+  type: :skill,
+  uri: "https://github.com/arturseo-geo/ebook-publishing-skill/blob/main/SKILL.md",
+  blob_sha: "a629b394a4f7d5f812722cf5a37b310693f04592"
+
+source :kindlepub,
+  type: :skill,
+  uri: "https://github.com/jessl2juice/kindlepub/blob/main/SKILL.md",
+  blob_sha: "82c88d079003ba9c54a6df5d88d0ed054d5ee629"
+
+inquire :publishing_coverage,
+  from: [:ebook_publishing, :kindlepub]
+
+understand :platforms, :validation, :submission_boundaries
+
+assess :understanding, for: :sufficiency
+explain :understanding, as: :comparison
+```
+
+These inspected instructions describe broad multi-platform guidance and an Amazon KDP workflow respectively. Their descriptions provide evidence of declared scope. They do not establish successful EPUB validation or publication. The blob hashes identify the inspected files; the branch links may change. Neither candidate is implied to be part of the curated catalog.
+
+| Dimension | Ebook Publishing | KindlePub |
+| --- | --- | --- |
+| Kind and format | Skill, Markdown | Skill, Markdown |
+| Role | Reference for workflow coverage | Reference for KDP workflow coverage |
+| Access observed | Skill instructions retrieved | Skill instructions retrieved |
+| Execution evidence | Not tested | Not tested |
+
+### Separate publication guidance from host action
+
+```ruby
+intention "Prepare an EPUB for publication"
+
+source :manuscript, from: :user_document
+
+inquire :publication_requirements, from: :selected_platform
+understand :format_requirements, :submission_steps
+
+assess :manuscript, for: :publication_readiness
+explain :understanding, as: :checklist
+```
+
+This example requests preparation guidance. A host would need the actual manuscript, current platform requirements and a validation result to report readiness. Uploading or publishing also requires the relevant account access and user authorization. Preserve the distinction between a proposed submission and a confirmed platform receipt.
+
 ## Validation scenarios
 
 | Scenario | Expected interpretation |
