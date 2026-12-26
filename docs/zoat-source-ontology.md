@@ -13,6 +13,7 @@ This is an experimental conceptual model. The examples use Ruby-shaped semantic 
 - [Examples](#examples)
 - [Validation scenarios](#validation-scenarios)
 - [References](#references)
+- [Provider and location resolution](#provider-and-location-resolution)
 
 ## Architecture
 
@@ -275,3 +276,22 @@ The [ZOAT Agent Catalog](../agents/catalog.zoat) describes reusable roles and re
 ### Retrieval bindings
 
 A RAG definition binds a source collection to a retrieval profile. The source retains its identity and provenance. An agent can contribute a role to an inquiry using that RAG. Host capabilities determine access and retrieval. See the [RAG catalog guide](zoat-rag-catalog.md).
+
+## Provider and location resolution
+
+A logical source names the provider and expected content. A private binding supplies the location. The host checks its connector and access before listing or retrieving content.
+
+```mermaid
+flowchart TD
+  R[Named RAG] --> S[Logical source]
+  S --> B[Private location binding]
+  B -.-> H[Authorized host connector]
+  H -.-> D[Drive folder]
+```
+
+| RAG | Logical source | Provider |
+| --- | --- | --- |
+| `:krishnamurti` | `:krishnamurti_collection` | `:google_drive` |
+| `:calibre` | `:calibre_drive` | `:google_drive` |
+
+If a binding is missing, ask the user for the location. Save it only with authorization and private writable persistent storage. Otherwise retain it for the current session when possible. A binding conveys no credentials or access rights. See the [RAG guide](zoat-rag-catalog.md).

@@ -6,11 +6,16 @@ The [Source Ontology](zoat-source-ontology.md) describes the broader source mode
 
 ## Contents
 
+- [Logical collection sources](#logical-collection-sources)
 - [Local sources](#local-sources)
 - [Browse](#browse)
 - [Use with ZOAT](#use-with-zoat)
 - [Verify before use](#verify-before-use)
 - [Contribute](#contribute)
+
+## Logical collection sources
+
+The [source catalog](../sources/catalog.zoat) declares `:calibre_drive` and `:krishnamurti_collection` with `provider: :google_drive`. Their corresponding RAGs are `:calibre` and `:krishnamurti`. Supply the private folder location using the same source identifier in `src/sources.zoat`. The host requests missing locations and checks authorized connector access. See the [RAG guide](zoat-rag-catalog.md).
 
 ## Local sources
 
