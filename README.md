@@ -238,6 +238,8 @@ For the detailed layers, tables, Study Mode, and worked examples, see the [compl
 
 ## ZOAT and HOLOFLUX
 
+![ZOAT + HOLOFLUX — Intent-Guided Inquiry](images/context-zoat-holoflux-illustrated.webp)
+
 ZOAT expresses intent and evolving understanding through Ruby-shaped semantic notation. Its optional [HOLOFLUX skill](skills/zoat-holoflux/README.md) adds a relational approach to inquiry, helping a learner revisit assumptions and express a qualified understanding as evidence changes.
 
 HOLOFLUX in ZOAT is conversational guidance. The broader [HOLOFLUX project](https://github.com/enogrob/project-holoflux#zoat-and-holoflux) explores meaning across representations and includes an experimental Ruby runtime for bounded epistemic work. The ZOAT skill does not establish integration with that runtime.
