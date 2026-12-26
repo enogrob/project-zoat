@@ -62,7 +62,7 @@ The companion files must be accessible to the host. The skill is optional.
 
 ### Quick Start — start ZOAT interactive mode
 
-### For a better interactive experience, install the [ChatGPT Chrome extension](https://chromewebstore.google.com/detail/chatgpt/hehggadaopoacecdllhhajmbjkdcmajg) and open it alongside this article.
+For a better interactive experience, install the [ChatGPT Chrome extension](https://chromewebstore.google.com/detail/chatgpt/hehggadaopoacecdllhhajmbjkdcmajg) and open it alongside this article.
 
 1. Add the extension to Chrome.
 2. Open the Extensions menu and pin ChatGPT to the toolbar.
