@@ -215,6 +215,43 @@ explain :understanding, as: :checklist
 
 This example requests preparation guidance. A host would need the actual manuscript, current platform requirements and a validation result to report readiness. Uploading or publishing also requires the relevant account access and user authorization. Preserve the distinction between a proposed submission and a confirmed platform receipt.
 
+## Unified sources interface
+
+Use `sources` as the conversational entry point. An unqualified request lists the catalog. Options select the action, source dimensions and output. The interface is experimental and requires host support for retrieval or writes.
+
+| Option | Values |
+| --- | --- |
+| `action:` | `:list`, `:discover`, `:inspect`, `:assess`, `:refresh`, `:curate`, `:manage` |
+| `type:` / `types:` | `:ebook`, `:skill`, `:specification`, `:repository`, `:video` |
+| `role:` / `roles:` | `:knowledge`, `:capability`, `:evidence`, `:validation` |
+| `for:` | Topic or intention |
+| `scope:` | `:catalog`, `:available`, `:external` |
+| `assess:` | Criteria such as `:relevance`, `:authority`, `:license`, `:freshness` |
+| `changes:` | `:propose` (default), `:apply` (requires write authorization) |
+| `as:` | `:table`, `:summary`, `:report`, `:mermaid` |
+
+```ruby
+sources
+
+sources :matt_pocock_skills
+
+sources action: :discover,
+  for: :ebook_publishing,
+  types: [:skill, :specification],
+  as: :table
+```
+
+```ruby
+sources action: :manage,
+  for: :ebook_publishing,
+  scope: :available,
+  assess: [:relevance, :authority, :license, :freshness],
+  changes: :propose,
+  as: :report
+```
+
+Management coordinates discovery, inspection, assessment and proposed curation. Report inaccessible sources and distinguish catalog metadata from inspected content. Applying changes requires explicit authorization and a writable host. Scheduling requires a separate host capability and authorization. The current curated catalog covers agent skills; broader discovery depends on available resources.
+
 ## Validation scenarios
 
 | Scenario | Expected interpretation |

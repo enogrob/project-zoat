@@ -85,6 +85,23 @@ explain :understanding, as: :summary
 
 This requests an inquiry. For application, explicitly request the skill after reviewing the instructions and confirming host support and permissions.
 
+## Unified source management
+
+The experimental `sources` interface accepts `action:`, `type:`, `role:`, `for:`, `scope:`, `assess:`, `changes:` and `as:`. Use `sources` to list entries by default. Use `action: :discover` for candidates, `:inspect` for content, `:assess` for evaluation, `:refresh` for version checks, `:curate` for proposed edits and `:manage` to coordinate these steps.
+
+```ruby
+sources action: :manage,
+  for: :ebook_publishing,
+  scope: :available,
+  assess: [:relevance, :license, :freshness],
+  changes: :propose,
+  as: :report
+```
+
+The catalog currently lists agent-skill resources. Broader discovery depends on accessible host resources. Catalog changes remain proposals unless the user authorizes writes and the host supports them. A source listing never applies a skill.
+
+See the [Source Ontology](zoat-source-ontology.md#unified-sources-interface) for options and boundaries.
+
 ## Verify before use
 
 1. Resolve the exact repository, commit and skill path. A catalog entry alone does not prove access.

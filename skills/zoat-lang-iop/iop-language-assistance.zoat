@@ -1058,3 +1058,28 @@ source_ontology_help do
   reject :declared_access_as_read, :source_role_as_verified_evidence
   reject :implicit_tool_execution, :license_as_access_permission
 end
+
+# Unified sources interface. Experimental conversational guidance.
+unified_sources_interface do
+  on :sources do
+    default action: :list
+    support :source_identifier, :action, :type, :types, :role, :roles
+    support :for, :scope, :assess, :changes, :as
+    distinguish :source_kind, :format, :role, :access, :provenance
+  end
+  action :list, describes: :catalog_entries
+  action :discover, describes: :find_candidates
+  action :inspect, describes: :retrieve_available_content_and_metadata
+  action :assess, describes: :evaluate_against_selected_criteria
+  action :refresh, describes: :compare_source_versions
+  action :curate, describes: :propose_catalog_changes
+  action :manage, describes: :coordinate_discovery_inspection_assessment_and_curation
+  scope :catalog, means: :registered_entries
+  scope :available, means: :accessible_catalog_and_host_resources
+  scope :external, means: :external_discovery_when_authorized
+  default changes: :propose
+  require :explicit_write_authorization, :writable_host, for: :apply
+  preserve :provenance, :versions, :access_status, :license_status
+  report :unavailable_resources, :unverified_claims, :observed_results
+  reject :implicit_skill_application, :automatic_scheduling, :unconfirmed_persistence
+end
