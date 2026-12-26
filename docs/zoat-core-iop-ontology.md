@@ -19,10 +19,10 @@ ZOAT remains experimental Ruby-shaped semantic notation interpreted in context b
 The ontology describes Core IOP. AI assets use the core concepts and may add their own domain vocabulary. The host supplies tools, permissions and observed results. The ontology does not grant any of them.
 
 ```mermaid
-flowchart TD
-  D(["🧩 AI assets"]) -->|use| C(["🎯 Core IOP · ontology"])
-  C -.->|request capabilities from| H(["⚙️ Host realization"])
-  D -.->|request capabilities from| H
+flowchart LR
+  D(["🧩 AI assets"]) -->|use| C(["🎯 Core IOP"])
+  C -.->|request| H(["⚙️ Host"])
+  D -.->|request| H
   style C fill:#FFF1BF,stroke:#C8A84E,color:#3E342C
   style D fill:#DDF3E8,stroke:#78AA91,color:#3E342C
   style H fill:#D9EAF7,stroke:#7AA6C2,color:#3E342C
@@ -129,20 +129,14 @@ The first inquiry connects intention, inquiry and understanding. The second adds
 ### Understanding evolution
 
 ```mermaid
-flowchart TD
-  I(["🎯 Intention"]) --> Q1(["🔎 Investigate concepts"])
-  Q1 --> U1(["🧠 Initial understanding"])
-  U1 --> Q2(["🔎 Investigate constraints"])
-  Q2 --> U2(["🧠 Integrated understanding"])
-  U2 --> A(["⚖️ Sufficiency assessment"])
-  U2 --> X(["📖 Explanation"])
+flowchart LR
+  I(["🎯 Intention"]) --> U1(["🧠 Initial understanding"])
+  U1 -->|integrate constraints| U2(["🧠 Current understanding"])
+  U2 -->|assess sufficiency| A(["⚖️ Assessment"])
   style I fill:#FFF1BF,stroke:#C8A84E,color:#3E342C
-  style Q1 fill:#D9EAF7,stroke:#7AA6C2,color:#3E342C
-  style Q2 fill:#D9EAF7,stroke:#7AA6C2,color:#3E342C
   style U1 fill:#DCEFD6,stroke:#86A878,color:#3E342C
   style U2 fill:#DCEFD6,stroke:#86A878,color:#3E342C
   style A fill:#ECEBE8,stroke:#9C9992,color:#3E342C
-  style X fill:#ECEBE8,stroke:#9C9992,color:#3E342C
 ```
 
 The two understanding nodes show conceptual stages of one evolving understanding. The diagram does not imply that the host saved checkpoints or executed a workflow.
