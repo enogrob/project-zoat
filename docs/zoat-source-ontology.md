@@ -263,3 +263,7 @@ These scenarios are proposed checks. They have not been run as model conformance
 - [Source catalog guide](zoat-source-catalog.md) — curated discovery and verification guidance.
 - [Catalog entries](../sources/catalog.zoat) — agent skills and reference sources.
 - [ZOAT Lang IOP guide](zoat-lang-iop-guide.md) — interactive learning examples.
+
+### Private collection discovery and refresh
+
+A collection identifier can select a local catalog entry that points to a Drive folder. Recursive discovery can yield individual file identities and formats. Refresh compares observed versions or modification times to a previous snapshot. A partial listing cannot establish deletion. See the [catalog guide](zoat-source-catalog.md#local-sources) for the command forms and access checks.

@@ -17,3 +17,26 @@ Keep the active Calibre `metadata.db` local. Export a catalog or selected books 
 The example declares a resource. It does not grant access or prove that any book was read. Use the host's existing authorization flow. Never commit credentials, private folder IDs, book files or private reading notes to the public repository. Git ignore rules do not protect files already tracked by Git. Check `git status --ignored` before committing.
 
 The `src/` directory is local to each checkout. The tracked files here document the convention; no private collection is included.
+
+## Browse and refresh
+
+With the local catalog available to the host, use these conversational requests.
+
+```ruby
+sources scope: :private
+
+books from: :calibre_drive
+
+sources action: :discover,
+  from: :calibre_drive,
+  recursive: true
+
+sources action: :refresh,
+  from: :calibre_drive,
+  recursive: true,
+  changes: :propose
+```
+
+The first request lists private catalog entries. The second filters the named collection to books. Recursive discovery requests descendants of the configured folder, following all result pages when supported. Refresh compares observed file metadata with the previous catalog snapshot and proposes changes. It does not write by default. Applying changes requires explicit authorization and a writable local host.
+
+The host must provide authorized Drive access. Report incomplete pagination, inaccessible folders and unsupported formats. A missing item in a partial listing is not evidence of deletion. Keep any generated index and identifiers under the ignored `src/` directory.

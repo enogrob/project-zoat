@@ -6,6 +6,7 @@ The [Source Ontology](zoat-source-ontology.md) describes the broader source mode
 
 ## Contents
 
+- [Local sources](#local-sources)
 - [Browse](#browse)
 - [Use with ZOAT](#use-with-zoat)
 - [Verify before use](#verify-before-use)
@@ -19,7 +20,37 @@ Private source configurations can live in [src/](../src/README.md). Copy the exa
 sources type: :ebook, scope: :available
 ```
 
-When the host can read the local catalog, use its declared source name in an inquiry. Catalog discovery and file reading require separate access checks.
+When the host can read the local catalog, browse private entries or select a named collection.
+
+```ruby
+sources scope: :private
+
+books from: :calibre_drive
+
+sources action: :discover,
+  from: :calibre_drive,
+  recursive: true
+
+sources action: :refresh,
+  from: :calibre_drive,
+  recursive: true,
+  changes: :propose
+```
+
+`scope: :private` selects entries from the explicitly provided private catalog. `from:` selects a source or collection by its ZOAT identifier. `recursive: true` requests descendants when the host supports folder traversal. Refresh compares file identities and observed revisions or modification times. Changes are proposed by default. Writing a local index requires explicit authorization and a writable host.
+
+### Discovery and refresh checks
+
+| Scenario | Expected interpretation |
+| --- | --- |
+| Drive folder accessible | List selected descendants, following every page and preserving file IDs |
+| Folder inaccessible | Report the access failure and leave prior entries intact |
+| Listing incomplete | Mark results partial and avoid inferring removals |
+| File revision changed | Propose a metadata update and recheck affected evidence when needed |
+| No writable local host | Return a proposed diff without claiming persistence |
+| File listed but unread | Mark it cataloged and request content only for an inquiry that needs it |
+
+These are host-dependent conversational requests. No command installs a connector or grants access. Private identifiers and content remain in the authorized context.
 
 ## Browse
 

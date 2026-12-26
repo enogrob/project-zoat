@@ -1,5 +1,6 @@
 # Copy to src/sources.zoat and replace the placeholder locally.
 # Experimental semantic notation. Retrieval depends on the host.
+# Use books from: :calibre_drive to browse the collection when accessible.
 
 catalog :personal_sources do
   source :calibre_drive,
