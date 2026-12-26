@@ -243,3 +243,18 @@ catalog :reference_sources do
     checked_on: "2026-12-26"
 
 end
+
+# Logical collection sources. Locations are supplied by each host or user.
+catalog :collection_sources do
+  source :calibre_drive,
+    provider: :google_drive,
+    type: :book_catalog,
+    format: :mixed,
+    binding: :required
+
+  source :krishnamurti_collection,
+    provider: :google_drive,
+    type: :book_catalog,
+    format: :html,
+    binding: :required
+end

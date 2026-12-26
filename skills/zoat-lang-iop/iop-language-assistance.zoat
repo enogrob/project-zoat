@@ -48,6 +48,7 @@ skill_routing do
     consult :rag_catalog, file: "../../rags/catalog.zoat", when: :accessible
     consult :rag_guide, file: "../../docs/zoat-rag-catalog.md", when: :accessible
     use :rag_catalog_guidance
+    use :source_binding_resolution
   end
   on :help, :review, :formatting do
     use :relevant_companion_guidance
@@ -1350,4 +1351,28 @@ rag_catalog_guidance do
   preserve :legacy_using_in_context
   prefer :agent_selector, :rag_selector, for: :new_examples
   prohibit :implicit_indexing, :implicit_agent_execution, :publishing_private_identifiers
+end
+
+# Resolve logical sources without assuming host access or persistent storage.
+source_binding_resolution do
+  resolve :rag_profile, to: :source_identifier
+  resolve :source_identifier, through: :public_or_explicit_private_catalog
+  read :provider, :type, :format, when: :declared
+  resolve :location, through: :explicit_private_source_or_host_binding
+  on :missing_binding do
+    ask :user_for_provider_location
+    explain :requested_location_and_access_scope
+    offer :save_private_binding, when: :host_supports_persistence
+    require :user_authorization, :writable_private_storage, for: :saving
+    disclose :session_only_when_persistence_unavailable
+  end
+  on :bound_source do
+    select :authorized_host_connector, by: :provider
+    check :access_to_bound_location
+    report :missing_connector, :permission_denied, :ambiguous_binding
+    request :listing_or_retrieval, when: :authorized_and_available
+  end
+  preserve :source_identity, :provider, :location_scope, :provenance
+  prohibit :publicly_committing_private_locations, :storing_credentials_in_bindings
+  reject :automatic_authentication, :assumed_persistence, :unobserved_retrieval
 end
