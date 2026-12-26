@@ -845,7 +845,8 @@ architecture_help do
   support :layers, :layer_number, :element, :related_elements, :candidate_expressions, :host_limits
   preserve :three_teaching_layer_numbering
   provide :compact_map, :copyable_example
-  use :expandable_layer_contract, when: :target_supports_details
+  use :expandable_layer_contract, for: :all_layer_help
+  fallback :headings_and_body, when: :target_supports_details_unknown_or_false
   on :layer_number do
     show :requested_layer_only
     omit :other_layer_bodies
@@ -858,6 +859,9 @@ end
 expandable_layer_contract do
   distinguish :chat_rendering, :github_markdown_source
   default :headings_and_body, when: :chat_renderer_supports_details_unknown_or_false
+  prefer :markdown_headings, :tables, :fenced_examples, for: :chat_responses
+  prohibit :raw_details_in_chat_without_confirmed_renderer_support
+  prohibit :backslash_escaping_html_as_a_rendering_strategy
   use :native_expandable_control, only_when: :host_exposes_supported_control
   target :github_markdown, when: :requested_or_renderer_confirmed
   open :details
