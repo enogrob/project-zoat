@@ -9,7 +9,6 @@ This is an experimental conceptual model. The examples use Ruby-shaped semantic 
 - [Architecture](#architecture)
 - [Source dimensions](#source-dimensions)
 - [Unified sources interface](#unified-sources-interface)
-- [Specialized source views](#specialized-source-views)
 - [Relationships](#relationships)
 - [Interpretation rules](#interpretation-rules)
 - [Examples](#examples)
@@ -76,37 +75,6 @@ sources action: :discover,
 ```
 
 Discovery and inspection require available host resources. A proposed change does not establish persistence. Report what was cataloged, inspected or applied according to the observed result.
-
-## Specialized source views
-
-The unified `sources` interface supports specialized read-only views of the same catalog. List the views with `sources as: :views`. Each view defaults to listing matching entries and shares the action, scope and assessment options of `sources`.
-
-| 📚 View | Matching kinds | Example |
-| --- | --- | --- |
-| ⚙️ `skills` | `:skill_repository`, `:legacy_skill_repository`, `:plugin_repository`, `:discovery_repository`, relevant specifications or directories | `skills` |
-| 📖 `books` | `:book`, `:ebook`, `:book_catalog` | `books` |
-| 📄 `docs` | `:documentation` | `docs` |
-| 🔬 `papers` | `:research_paper`, `:research_catalog` | `papers` |
-| 📐 `specs` | `:specification` | `specs` |
-| ⚙️ `tools` | `:tool_repository` | `tools` |
-| 🧩 `agents` | `:agent_repository` | `agents` |
-| 🌐 `mcp_servers` | `:mcp_registry`, `:mcp_server` | `mcp_servers` |
-
-For shared kinds, restrict matches to the relevant domain or identity. A catalog entry identifies a candidate and does not establish access to its contents or permission to run it.
-
-```ruby
-sources as: :views
-
-agents action: :list, for: :rails
-```
-
-```ruby
-papers action: :discover,
-  for: :retrieval_augmented_generation,
-  scope: :available
-```
-
-Discovery depends on available host resources. Applying a skill or changing the catalog requires separate authorization and host support.
 
 ## Relationships
 
