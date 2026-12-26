@@ -8,8 +8,6 @@ This is an experimental conceptual model. The examples use Ruby-shaped semantic 
 
 - [Architecture](#architecture)
 - [Source dimensions](#source-dimensions)
-- [Unified sources interface](#unified-sources-interface)
-- [Specialized source views](#specialized-source-views)
 - [Relationships](#relationships)
 - [Interpretation rules](#interpretation-rules)
 - [Examples](#examples)
@@ -52,61 +50,6 @@ Describe each source using the dimensions relevant to the inquiry. A source can 
 | 🔖 Provenance | Author, edition, commit, retrieval date, section, license | Origin, version and terms of the material |
 
 Kinds are examples, not a closed vocabulary. A research paper can be a PDF at a web URL and serve as evidence for one claim. An API is usually an access interface to a resource. A skill repository may contain both instructions and supporting documentation.
-
-## Unified sources interface
-
-The `sources` command is the conversational entry point for listing, discovering and inspecting sources. An unqualified request lists catalog entries. Options select the action, scope, criteria and output.
-
-| Option | Purpose | Examples |
-| --- | --- | --- |
-| ▶️ `action:` | Select an operation | `:list`, `:discover`, `:inspect`, `:assess`, `:refresh`, `:curate`, `:manage` |
-| 📚 `type:` / `types:` | Filter resource kinds | `:ebook`, `:skill`, `:research_paper` |
-| 🧭 `role:` / `roles:` | Filter by intended use | `:knowledge`, `:evidence`, `:validation` |
-| 🌐 `scope:` | Bound the search | `:catalog`, `:available`, `:external` |
-| 🎯 `for:` | Specify the topic or intention | `:ebook_publishing` |
-| ⚖️ `assess:` | Select assessment criteria | `:relevance`, `:authority`, `:license`, `:freshness` |
-| ⚡ `changes:` | Select the change request | `:propose` by default, `:apply` with authorization and host support |
-| 📐 `as:` | Select the output form | `:table`, `:summary`, `:report` |
-
-```ruby
-sources action: :discover,
-  for: :ebook_publishing,
-  types: [:skill, :specification],
-  as: :table
-```
-
-Discovery and inspection require available host resources. A proposed change does not establish persistence. Report what was cataloged, inspected or applied according to the observed result.
-
-## Specialized source views
-
-The unified `sources` interface supports specialized read-only views of the same catalog. List the views with `sources as: :views`. Each view defaults to listing matching entries and shares the action, scope and assessment options of `sources`.
-
-| 📚 View | Matching kinds | Example |
-| --- | --- | --- |
-| ⚙️ `skills` | `:skill_repository`, `:legacy_skill_repository`, `:plugin_repository`, `:discovery_repository`, relevant specifications or directories | `skills` |
-| 📖 `books` | `:book`, `:ebook`, `:book_catalog` | `books` |
-| 📄 `docs` | `:documentation` | `docs` |
-| 🔬 `papers` | `:research_paper`, `:research_catalog` | `papers` |
-| 📐 `specs` | `:specification` | `specs` |
-| ⚙️ `tools` | `:tool_repository` | `tools` |
-| 🧩 `agents` | `:agent_repository` | `agents` |
-| 🌐 `mcp_servers` | `:mcp_registry`, `:mcp_server` | `mcp_servers` |
-
-For shared kinds, restrict matches to the relevant domain or identity. A catalog entry identifies a candidate and does not establish access to its contents or permission to run it.
-
-```ruby
-sources as: :views
-
-agents action: :list, for: :rails
-```
-
-```ruby
-papers action: :discover,
-  for: :retrieval_augmented_generation,
-  scope: :available
-```
-
-Discovery depends on available host resources. Applying a skill or changing the catalog requires separate authorization and host support.
 
 ## Relationships
 
@@ -276,74 +219,6 @@ explain :understanding, as: :checklist
 ```
 
 This example requests preparation guidance. A host would need the actual manuscript, current platform requirements and a validation result to report readiness. Uploading or publishing also requires the relevant account access and user authorization. Preserve the distinction between a proposed submission and a confirmed platform receipt.
-
-## Unified sources interface
-
-Use `sources` as the conversational entry point. An unqualified request lists the catalog. Options select the action, source dimensions and output. The interface is experimental and requires host support for retrieval or writes.
-
-| Option | Values |
-| --- | --- |
-| `action:` | `:list`, `:discover`, `:inspect`, `:assess`, `:refresh`, `:curate`, `:manage` |
-| `type:` / `types:` | `:ebook`, `:skill`, `:specification`, `:repository`, `:video` |
-| `role:` / `roles:` | `:knowledge`, `:capability`, `:evidence`, `:validation` |
-| `for:` | Topic or intention |
-| `scope:` | `:catalog`, `:available`, `:external` |
-| `assess:` | Criteria such as `:relevance`, `:authority`, `:license`, `:freshness` |
-| `changes:` | `:propose` (default), `:apply` (requires write authorization) |
-| `as:` | `:table`, `:summary`, `:report`, `:mermaid` |
-
-```ruby
-sources
-
-sources :matt_pocock_skills
-
-sources action: :discover,
-  for: :ebook_publishing,
-  types: [:skill, :specification],
-  as: :table
-```
-
-```ruby
-sources action: :manage,
-  for: :ebook_publishing,
-  scope: :available,
-  assess: [:relevance, :authority, :license, :freshness],
-  changes: :propose,
-  as: :report
-```
-
-Management coordinates discovery, inspection, assessment and proposed curation. Report inaccessible sources and distinguish catalog metadata from inspected content. Applying changes requires explicit authorization and a writable host. Scheduling requires a separate host capability and authorization. The curated catalog includes agent skills and reference sources; further discovery depends on available resources.
-
-## Specialized source views
-
-The `sources as: :views` request lists the browsing views. Views share the source dimensions and unified actions; they do not create separate catalogs or grant host capabilities.
-
-| View | Matching resource kinds |
-| --- | --- |
-| `skills` | `:skill_repository`, `:legacy_skill_repository`, `:plugin_repository`, `:discovery_repository` |
-| `books` | `:book`, `:ebook`, `:book_catalog` |
-| `docs` | `:documentation` |
-| `papers` | `:research_paper`, `:research_catalog` |
-| `specs` | `:specification` |
-| `tools` | `:tool_repository` |
-| `agents` | `:agent_repository` |
-| `mcp_servers` | `:mcp_registry`, `:mcp_server` |
-
-For shared kinds, restrict matches to the relevant domain or identity. For example, a generic registry is an MCP server resource only when identified as such. A catalog is a discovery resource and does not establish access to every item it indexes.
-
-```ruby
-sources as: :views
-```
-
-```ruby
-papers action: :discover, for: :retrieval_augmented_generation, scope: :available
-```
-
-```ruby
-mcp_servers action: :inspect, source: :mcp_registry
-```
-
-These are independent requests. Default to listing matching catalog entries. Discovery, inspection and assessment follow the unified interface and require appropriate access. External discovery and execution remain separate actions.
 
 ## 📚 Source coverage by ZOAT element
 
