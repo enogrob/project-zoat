@@ -157,3 +157,7 @@ Open questions include how to reference understanding across distinct intentions
 - [ZOAT Lang IOP skill](../skills/zoat-lang-iop/SKILL.md) and [companion guidance](../skills/zoat-lang-iop/iop-language-assistance.zoat) — conversational interpretation and help.
 - [Project overview](../README.md) — architecture and host boundaries.
 - [Ontology, taxonomy and knowledge graphs — video](https://www.youtube.com/watch?v=DIRcJBbRRUo) — conceptual background; the application to ZOAT is a proposed design.
+
+### Agent and RAG selection
+
+The experimental `agent:` selector identifies a specialized role and `rag:` identifies a retrieval collection. These are AI asset conventions that can inform an inquiry. A `from:` selector identifies a direct source. Host capabilities and permissions remain separate. See the [RAG catalog guide](zoat-rag-catalog.md).

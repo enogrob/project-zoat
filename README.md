@@ -309,6 +309,7 @@ ZOAT is experimental and its vocabulary may change. See [Scope and Status](#scop
 - [Complete ZOAT Lang IOP Guide](docs/zoat-lang-iop-guide.md)
 - [Source catalog](docs/zoat-source-catalog.md)
 - [ZOAT Agent Catalog](docs/zoat-agent-catalog.md)
+- [ZOAT RAG Catalog](docs/zoat-rag-catalog.md)
 
 ---
 
