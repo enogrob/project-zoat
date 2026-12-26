@@ -44,6 +44,30 @@ sources action: :refresh,
 
 `scope: :private` selects entries from the explicitly provided private catalog. `from:` selects a source or collection by its ZOAT identifier. `recursive: true` requests descendants when the host supports folder traversal. Refresh compares file identities and observed revisions or modification times. Changes are proposed by default. Writing a local index requires explicit authorization and a writable host.
 
+### Bind and check sources
+
+```ruby
+sources
+
+sources action: :bind,
+  from: :krishnamurti_collection
+
+sources action: :check,
+  from: :krishnamurti_collection
+```
+
+Listing is read-only. A bind request looks for an explicitly supplied private binding, asks for a missing location, and offers to save it privately with authorization. Replacing an existing binding requires confirmation. A check requests current access verification without modifying the binding.
+
+| Status | Meaning |
+| --- | --- |
+| `:unbound` | No location is configured |
+| `:configured` | A location is known |
+| `:accessible` | The current host verified access |
+| `:denied` | The connector reported access denied |
+| `:unverified` | Access has not been checked or could not be established |
+
+Binding and access are separate. A configured source may also be unverified or denied. Redact private locations and credentials in listings. These are conversational requests whose results depend on host capabilities.
+
 ### Discovery and refresh checks
 
 | Scenario | Expected interpretation |

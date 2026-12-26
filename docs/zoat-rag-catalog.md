@@ -42,6 +42,19 @@ The host first resolves the RAG source identifier, then looks for its location i
 
 Select the authorized Google Drive connector for `provider: :google_drive` and verify access to the bound folder. Report missing connectors, permissions or ambiguous bindings. Never store credentials in the catalog. The notation describes host behavior and does not install a runtime. A duplicate `src/rags.zoat` definition is unnecessary.
 
+## Check a binding before listing
+
+```ruby
+sources action: :check,
+  from: :krishnamurti_collection
+
+list :talks,
+  rag: :krishnamurti,
+  where: { year: 1949 }
+```
+
+The host resolves the RAG to its logical source and checks the private location using the authorized connector. If the location is missing, request it with `sources action: :bind, from: :krishnamurti_collection`. Saving requires authorization and private persistent storage. A configured location alone does not verify access. See [source binding statuses](zoat-source-catalog.md#bind-and-check-sources).
+
 ## Define a collection
 
 For additional collections, bind a reusable profile in `src/rags.zoat`.
