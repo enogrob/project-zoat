@@ -301,3 +301,17 @@ If a binding is missing, ask the user for the location. Save it only with author
 A tool repository describes a capability resource. A plugin repository can describe a package of skills, tools or other integrations. Catalog membership establishes neither installation nor authorization. Host inventory is a separate observation scoped to the current session.
 
 Use `tools scope: :available` or `plugins scope: :available` to request host-reported capabilities when supported. Preserve the distinction between cataloged, installed, connected and authorized. See the [source catalog](zoat-source-catalog.md#host-tools-and-plugins).
+
+### Inspect a connected provider
+
+The direct `tools` view requests the current host inventory when supported. A provider filter narrows the observed inventory without invoking its tools.
+
+```ruby
+tools :vidiq
+tools :vidiq, as: :table, with: :capabilities
+tools :vidiq, where: { capability: :transcript }
+```
+
+Report the actual tool identifier and description when exposed. Keep the proposed ZOAT provider name separate from the host's exact identifier. Include cost or permission information only when the host reports it. If enumeration is unavailable, say so and offer catalog references. Listing never calls a tool or consumes its execution credits.
+
+The `sources as: :tools` view remains a catalog view by default. A connected provider need not have a catalog entry. Connection alone does not establish permission to execute.

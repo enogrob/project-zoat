@@ -1226,6 +1226,44 @@ source_browsing_views do
   disclose :empty_catalog_matches, :unavailable_external_discovery
 end
 
+# Read-only discovery of capabilities actually exposed by the host.
+# These are conversational requests, not installed CLI commands.
+connected_tool_discovery do
+  on :tools do
+    default :list
+    default_scope :available
+    accept :provider_identifier, when: :positional_identifier_present
+    support :provider, :action, :scope, :as, :with, :where
+    request :host_capability_inventory, when: :authorized_and_supported
+    distinguish :provider, :tool_identifier, :capability, :access_status
+    report :observed_tool_identifier, :provider, :description, :capability, when: :known
+    report :cost, :permissions, :execution_effects, when: :host_reports
+    preserve :active_intention, :evidence_ledger
+    prohibit :implicit_execution, :credit_consumption, :implicit_installation
+    disclose :inventory_unavailable, when: :host_cannot_enumerate
+  end
+  on :tools, provider: :provider_identifier do
+    filter :observed_provider, when: :known
+    disclose :no_matching_tools, when: :inventory_has_no_match
+  end
+  on :tools, action: :inspect do
+    describe :selected_tool, when: :host_exposes_metadata
+    prohibit :invented_parameters, :invented_permissions
+  end
+  on :tools, scope: :catalog do
+    route :cataloged_references, through: :unified_sources_interface
+  end
+  example do
+    tools
+    tools :vidiq
+    tools :vidiq, as: :table, with: :capabilities
+    tools :vidiq, where: { capability: :transcript }
+  end
+  distinguish :cataloged_reference, :connected, :authorized, :executed
+  require :explicit_task_authorization, :cost_check, for: :paid_tool_call
+  prohibit :infer_execution_from_inventory, :expose_secrets
+end
+
 # Local private catalogs are optional and remain outside the public catalog.
 local_source_guidance do
   reference :local_source_guide, file: "../../src/README.md"

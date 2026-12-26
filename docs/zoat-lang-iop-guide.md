@@ -2527,3 +2527,19 @@ plugins scope: :available
 ```
 
 These requests depend on host inventory support. Check the observed status before assuming a capability is connected or authorized. See the [source catalog](zoat-source-catalog.md#host-tools-and-plugins).
+
+### Inspect one connected provider
+
+To see the tools that the current host exposes for a provider, request a read-only inventory.
+
+```ruby
+tools :vidiq
+
+tools :vidiq, as: :table, with: :capabilities
+
+tools :vidiq, where: { capability: :transcript }
+```
+
+The provider name is a conversational selector. The host resolves it against its actual inventory. Show observed tool identifiers, descriptions and capabilities, plus cost and authorization status when known. If the host cannot enumerate tools, report that limitation and offer catalog references. Listing does not invoke vidIQ or consume execution credits.
+
+To use a tool, request the task separately and check access and cost first. For example, `inquire :transcript, from: :video, using: :vidiq` requests a transcript when the host can resolve and authorize the provider.

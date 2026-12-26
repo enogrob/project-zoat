@@ -270,6 +270,14 @@ plugins scope: :catalog
 plugins scope: :available
 ```
 
-The default view lists catalog references. The available view also requests an inventory from the current host when supported. Separate catalog references from observed installed, connected and authorized capabilities. A plugin can bundle several capabilities. A catalog entry or repository URL does not establish installation.
+The catalog view lists registered references. The direct `tools` view defaults to the available host inventory when supported. The source-catalog view `sources as: :tools` remains catalog-first. Separate catalog references from observed installed, connected and authorized capabilities. A plugin can bundle several capabilities. A catalog entry or repository URL does not establish installation.
 
 Include a copyable ZOAT identifier and observed status when available. Label new identifiers as proposals. If the host cannot enumerate its inventory, report the limitation. Listing never installs or executes anything.
+
+Filter an observed provider without executing its tools.
+
+```ruby
+tools :vidiq, as: :table, with: :capabilities
+```
+
+Provider filtering and inventory depend on the host. Report missing inventory explicitly.
