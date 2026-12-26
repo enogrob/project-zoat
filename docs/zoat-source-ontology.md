@@ -250,7 +250,28 @@ sources action: :manage,
   as: :report
 ```
 
-Management coordinates discovery, inspection, assessment and proposed curation. Report inaccessible sources and distinguish catalog metadata from inspected content. Applying changes requires explicit authorization and a writable host. Scheduling requires a separate host capability and authorization. The current curated catalog covers agent skills; broader discovery depends on available resources.
+Management coordinates discovery, inspection, assessment and proposed curation. Report inaccessible sources and distinguish catalog metadata from inspected content. Applying changes requires explicit authorization and a writable host. Scheduling requires a separate host capability and authorization. The curated catalog includes agent skills and reference sources; further discovery depends on available resources.
+
+## Source coverage by ZOAT element
+
+The catalog groups agent-skill entries and broader reference entries in one file. The roles and element mappings are suggestions for inquiry. A source can serve several roles.
+
+| Contribution | Examples | Useful elements |
+| --- | --- | --- |
+| Knowledge | Rails Guides, Ruby documentation | `inquire`, `understand`, `explain` |
+| Books | Project Gutenberg | `inquire`, `study`, `implicate` |
+| Evidence discovery | OpenAlex | `inquire`, `compare`, `assess` |
+| Requirements | EPUB, OpenAPI, JSON Schema | `inquire`, `assess`, `review` |
+| Capabilities | MCP Registry, EPUBCheck | `inquire`, `select`, `assess` |
+| Provenance and concepts | W3C PROV, SKOS | `inquire`, `relate`, `evaluate` |
+
+The recorded access status refers to landing pages. A paper, book, server or executable requires separate inspection and access checks. Catalog entries do not establish evidence for a specific claim.
+
+```ruby
+sources role: :validation,
+  for: :epub,
+  as: :table
+```
 
 ## Validation scenarios
 
@@ -267,6 +288,6 @@ These scenarios are proposed checks. They have not been run as model conformance
 ## References
 
 - [Core IOP ontology](zoat-core-iop-ontology.md) — intention, evidence and understanding.
-- [Agent Skills source catalog](zoat-source-catalog.md) — curated discovery and verification guidance.
-- [Catalog entries](../sources/catalog.zoat) — current agent-skill sources.
+- [Source catalog guide](zoat-source-catalog.md) — curated discovery and verification guidance.
+- [Catalog entries](../sources/catalog.zoat) — agent skills and reference sources.
 - [ZOAT Lang IOP guide](zoat-lang-iop-guide.md) — interactive learning examples.

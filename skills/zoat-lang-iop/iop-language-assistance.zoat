@@ -1083,3 +1083,13 @@ unified_sources_interface do
   report :unavailable_resources, :unverified_claims, :observed_results
   reject :implicit_skill_application, :automatic_scheduling, :unconfirmed_persistence
 end
+
+reference_source_catalog do
+  reference :catalog, file: "../../sources/catalog.zoat"
+  distinguish :agent_skill_sources, :reference_sources
+  support :knowledge, :evidence, :capability, :specification, :validation
+  relate :source_roles, :suggested_zoat_elements
+  qualify :landing_page_observed, as: :limited_access_check
+  require :claim_specific_evidence, for: :verified_claim
+  require :host_confirmation, for: :tool_execution
+end

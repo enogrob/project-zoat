@@ -2,8 +2,8 @@
 # Curated discovery snapshot, 2026-12-26. References grant no permissions.
 # Repository licenses below describe root metadata; check each selected file.
 # Paths and example skills are selected samples, not exhaustive inventories.
-# This catalog covers agent-skill discovery. See docs/zoat-source-ontology.md
-# for the broader model of source kinds, access, provenance and evidence.
+# This catalog covers agent skills and broader reference sources.
+# See docs/zoat-source-ontology.md for source kinds, access, provenance and evidence.
 
 catalog :agent_skill_sources do
   source :skills_sh,
@@ -115,6 +115,119 @@ catalog :agent_skill_sources do
     ref: "687985bce193e5e3f21a40723bab5cba8a7b0a4b",
     path: "engineering",
     repository_license: "MIT",
+    checked_on: "2026-12-26"
+
+end
+
+# Broader reference discovery. Roles and ZOAT elements are contextual suggestions.
+# Landing-page access does not establish full-content access or tool availability.
+catalog :reference_sources do
+  source :rails_guides,
+    type: :documentation,
+    uri: "https://guides.rubyonrails.org/",
+    roles: [:knowledge],
+    zoat_elements: [:inquire, :understand, :explain],
+    description: "Rails application guides",
+    access: :landing_page_observed,
+    checked_on: "2026-12-26"
+
+  source :ruby_documentation,
+    type: :documentation,
+    uri: "https://www.ruby-lang.org/en/documentation/",
+    roles: [:knowledge],
+    zoat_elements: [:inquire, :study, :explain],
+    description: "Ruby documentation directory",
+    access: :landing_page_observed,
+    checked_on: "2026-12-26"
+
+  source :project_gutenberg,
+    type: :book_catalog,
+    uri: "https://www.gutenberg.org/",
+    roles: [:knowledge],
+    zoat_elements: [:inquire, :study, :implicate],
+    description: "Catalog of ebooks; check rights for each edition",
+    access: :landing_page_observed,
+    checked_on: "2026-12-26"
+
+  source :openalex,
+    type: :research_catalog,
+    uri: "https://help.openalex.org/api/",
+    roles: [:knowledge, :evidence],
+    zoat_elements: [:inquire, :compare, :assess],
+    description: "Scholarly works discovery and API documentation",
+    access: :landing_page_observed,
+    checked_on: "2026-12-26"
+
+  source :epub_specification,
+    type: :specification,
+    uri: "https://www.w3.org/TR/epub-33/",
+    roles: [:knowledge, :specification, :validation],
+    zoat_elements: [:inquire, :assess, :validate],
+    description: "EPUB 3.3 authoring requirements",
+    access: :landing_page_observed,
+    checked_on: "2026-12-26"
+
+  source :openapi_specification,
+    type: :specification,
+    uri: "https://spec.openapis.org/oas/latest.html",
+    roles: [:specification, :knowledge],
+    zoat_elements: [:inquire, :assess, :review],
+    description: "OpenAPI specification; pin a version before using it as a contract",
+    access: :landing_page_observed,
+    checked_on: "2026-12-26"
+
+  source :json_schema,
+    type: :specification,
+    uri: "https://json-schema.org/specification",
+    roles: [:specification, :validation],
+    zoat_elements: [:inquire, :assess, :validate],
+    description: "JSON Schema specification resources",
+    access: :landing_page_observed,
+    checked_on: "2026-12-26"
+
+  source :mcp_registry,
+    type: :registry,
+    uri: "https://registry.modelcontextprotocol.io/",
+    roles: [:capability],
+    zoat_elements: [:inquire, :select, :assess],
+    description: "Discovery metadata for public MCP servers; availability is host-dependent",
+    access: :landing_page_observed,
+    checked_on: "2026-12-26"
+
+  source :epubcheck,
+    type: :tool_repository,
+    uri: "https://github.com/w3c/epubcheck",
+    roles: [:validation, :capability],
+    zoat_elements: [:inquire, :select, :assess],
+    description: "EPUB conformance checker; execution requires an installed tool",
+    access: :landing_page_observed,
+    checked_on: "2026-12-26"
+
+  source :rspec_core,
+    type: :tool_repository,
+    uri: "https://github.com/rspec/rspec-core",
+    roles: [:capability, :validation],
+    zoat_elements: [:inquire, :select, :assess],
+    description: "Ruby test framework core; actual test results require execution",
+    access: :landing_page_observed,
+    checked_on: "2026-12-26"
+
+  source :w3c_prov,
+    type: :specification,
+    uri: "https://www.w3.org/TR/prov-overview/",
+    roles: [:knowledge, :specification],
+    zoat_elements: [:inquire, :understand, :evaluate],
+    description: "Overview of provenance specifications",
+    access: :landing_page_observed,
+    checked_on: "2026-12-26"
+
+  source :w3c_skos,
+    type: :specification,
+    uri: "https://www.w3.org/TR/skos-reference/",
+    roles: [:knowledge, :specification],
+    zoat_elements: [:inquire, :relate, :understand],
+    description: "Concept schemes and knowledge organization",
+    access: :landing_page_observed,
     checked_on: "2026-12-26"
 
 end
