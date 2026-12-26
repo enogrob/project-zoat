@@ -220,11 +220,11 @@ explain :understanding, as: :checklist
 
 This example requests preparation guidance. A host would need the actual manuscript, current platform requirements and a validation result to report readiness. Uploading or publishing also requires the relevant account access and user authorization. Preserve the distinction between a proposed submission and a confirmed platform receipt.
 
-## 📚 Source coverage by ZOAT element
+## Source coverage by ZOAT element
 
 The catalog groups agent-skill entries and broader reference entries in one file. The roles and element mappings are suggestions for inquiry. A source can serve several roles.
 
-| 🧩 Contribution | Examples | Useful elements |
+| Contribution | Examples | Useful elements |
 | --- | --- | --- |
 | 🧠 Knowledge | Rails Guides, Ruby documentation | `inquire`, `understand`, `explain` |
 | 📖 Books | Project Gutenberg | `inquire`, `study`, `implicate` |
