@@ -1,5 +1,7 @@
 # ZOAT Lang IOP — Interactive Learning Guide
 
+![ZOAT Lang IOP interactive learning guide cover showing Core IOP, AI Domain and Host Realization](../images/zoat-lang-iop-guide-cover.webp)
+
 Learn ZOAT one conversation at a time, from your first intention to source-grounded agent collaboration and evidence-based evaluation. Work through the lessons in order or use the contents to revisit a topic.
 
 > **Learning contract** · The public [ZOAT Lang IOP skill](https://github.com/enogrob/project-zoat/blob/main/skills/zoat-lang-iop/SKILL.md) and its [companion guidance](https://github.com/enogrob/project-zoat/blob/main/skills/zoat-lang-iop/iop-language-assistance.zoat) are the starting point for this guide. Check the [project README](https://github.com/enogrob/project-zoat#quick-start--start-zoat-interactive-mode) for the current Quick Start. The guide is teaching material; report discrepancies with the living specification.
