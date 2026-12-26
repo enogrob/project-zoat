@@ -1117,7 +1117,9 @@ unified_sources_interface do
     support :for, :scope, :assess, :changes, :as, :from, :recursive
     distinguish :source_kind, :format, :role, :access, :provenance
   end
-  action :list, describes: :catalog_entries
+  action :list, describes: :catalog_entries_and_binding_status
+  action :bind, describes: :configure_private_source_location
+  action :check, describes: :verify_binding_and_current_host_access
   action :discover, describes: :find_candidates
   action :inspect, describes: :retrieve_available_content_and_metadata
   action :assess, describes: :evaluate_against_selected_criteria
@@ -1387,4 +1389,42 @@ source_binding_resolution do
   preserve :source_identity, :provider, :location_scope, :provenance
   prohibit :publicly_committing_private_locations, :storing_credentials_in_bindings
   reject :automatic_authentication, :assumed_persistence, :unobserved_retrieval
+end
+
+# Interactive source binding. These requests require host support.
+source_binding_commands do
+  on :sources do
+    list :source_identifier, :provider, :binding_status, when: :known
+    distinguish :declared, :configured, :access_verified, :access_denied, :unknown
+    offer :bind_missing_sources, when: :relevant
+    keep :listing_read_only
+    redact :private_locations, :credentials
+  end
+
+  on :sources, action: :bind, from: :source_identifier do
+    resolve :source_identifier, through: :public_or_explicit_private_catalog
+    read :provider, when: :declared
+    search :explicitly_provided_private_bindings, :authorized_host_configuration
+    reuse :existing_binding, when: :unambiguous
+    ask :user_for_provider_location, when: :missing_or_ambiguous
+    verify :provider_and_location_scope, using: :authorized_host_connector, when: :available
+    report :access_denied, :missing_connector, :unverified_access, when: :applicable
+    request :confirmation_before_replacing_existing_binding
+    offer :save_private_binding, when: :private_persistent_storage_available
+    require :user_authorization, :writable_private_storage, for: :saving
+    otherwise :use_session_binding_when_possible
+    report :binding_status, :observed_access, :save_result
+  end
+
+  on :sources, action: :check, from: :source_identifier do
+    resolve :existing_binding
+    check :current_host_access, when: :authorized_connector_available
+    report :observed_status, :limitations
+    prohibit :modifying_binding
+  end
+
+  example "sources action: :bind, from: :krishnamurti_collection"
+  example "sources action: :check, from: :krishnamurti_collection"
+  prohibit :publishing_private_locations, :storing_credentials, :inventing_folder_urls
+  reject :declared_binding_as_verified_access, :assumed_cross_session_persistence
 end
