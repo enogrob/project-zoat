@@ -32,6 +32,7 @@ The host supplies any actual tool access, execution, permissions and persistence
 - [Overview](#overview)
 - [Architecture](#architecture)
 - [Core IOP ontology](docs/zoat-core-iop-ontology.md)
+- [Source ontology](docs/zoat-source-ontology.md)
 - [Agent Skills source catalog](docs/zoat-source-catalog.md)
 - [ZOAT and HOLOFLUX](#zoat-and-holoflux)
 - [Scope and Status](#scope-and-status)
@@ -247,6 +248,10 @@ The two `show` requests expose the initial and subsequent understanding. Preserv
 This example illustrates the proposed method-style interface. The LLM interprets the notation; the methods are not a Ruby runtime API.
 
 See the [HOLOFLUX assistance](skills/zoat-holoflux/holoflux-assistance.zoat) and [canonical contract](skills/zoat-holoflux/holoflux.zoat).
+
+## Source ontology
+
+The [source ontology](docs/zoat-source-ontology.md) describes source kinds, formats, locations, roles, access and provenance across the existing layers. It explains how material can support an intention through inquiry and evidence. The [agent skills catalog](docs/zoat-source-catalog.md) remains a curated collection within this broader model.
 
 ## Agent Skills source catalog
 

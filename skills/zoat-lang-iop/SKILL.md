@@ -2,7 +2,7 @@
 name: zoat-lang-iop
 description: Interpret experimental ZOAT IOP notation and provide interactive help, architecture, examples and review.
 metadata:
-  revision: "r-25b9f610c23a115ba777a42d"
+  revision: "r-cff8a009636dff420858527b"
 ---
 
 # ZOAT Lang IOP
@@ -24,3 +24,5 @@ Treat ZOAT as experimental conversational notation. Use the companion for source
 For the Core IOP concepts and relationships, consult the [ontology](../../docs/zoat-core-iop-ontology.md) when relevant and accessible. It is conceptual guidance and introduces no runtime or mandatory syntax.
 
 For `sources` and `skills`, consult the [source catalog](../../sources/catalog.zoat) and [catalog guide](../../docs/zoat-source-catalog.md) when accessible. List candidates and copyable examples without applying external skills automatically.
+
+For source types, provenance and mixed-source inquiry, consult the [source ontology](../../docs/zoat-source-ontology.md) when relevant and accessible. Use it to qualify access and evidence; the [catalog](../../sources/catalog.zoat) currently lists agent-skill resources.

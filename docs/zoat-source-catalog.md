@@ -2,6 +2,8 @@
 
 The [catalog](../sources/catalog.zoat) lists discovery websites, specification material and repositories containing skills, plugins or agent profiles. It is an optional reference for the ZOAT Lang IOP skill. It does not install skills or grant access to tools.
 
+The [Source Ontology](zoat-source-ontology.md) describes the broader source model, including documents, websites, videos and datasets. This catalog currently lists agent-skill discovery resources.
+
 ## Contents
 
 - [Browse](#browse)
@@ -100,5 +102,6 @@ Add a `source` entry to [catalog.zoat](../sources/catalog.zoat) with an identifi
 ## References
 
 - [Agent Skills specification](https://agentskills.io/specification) — skill directory and metadata format.
+- [Source ontology](zoat-source-ontology.md) — source dimensions and interpretation rules.
 - [Core IOP ontology](zoat-core-iop-ontology.md) — source, evidence and understanding relationships.
 - [ZOAT Lang IOP skill](../skills/zoat-lang-iop/SKILL.md) — optional conversational guidance.

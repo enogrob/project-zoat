@@ -11,6 +11,7 @@ Learn ZOAT one conversation at a time, from your first intention to source-groun
 - [Architecture and learning path](#architecture-and-learning-path)
 - [Core IOP ontology](zoat-core-iop-ontology.md)
 - [Agent Skills source catalog](zoat-source-catalog.md)
+- [Source ontology](zoat-source-ontology.md)
 - [How to practice](#how-to-practice)
 - [Level 1 — First conversations](#level-1--first-conversations)
 - [Level 2 — Evidence and revision](#level-2--evidence-and-revision)
@@ -1312,6 +1313,8 @@ explain :understanding, as: :report
 
 ## Level 3 — Sources and skills
 
+The [source ontology](zoat-source-ontology.md) separates source kind, format, location, role, access and provenance. A local ebook and a web document can contribute to the same understanding when their content is available. Compare claims within their source scopes and report missing access.
+
 Use `sources` to browse the [source catalog](zoat-source-catalog.md), then `skills` to list cataloged candidates. Narrow the result with `sources :matt_pocock_skills` or `skills :domain_modeling`. These are read-only requests. Review the pinned source and its license before applying a skill.
 
 
@@ -2413,6 +2416,7 @@ Update the table from actual learner responses. Ask for a hint, a review or a di
 ### Teaching authority
 
 - [Agent Skills source catalog](zoat-source-catalog.md) — discovery, examples and verification.
+- [Source ontology](zoat-source-ontology.md) — dimensions, mixed-source examples and validation scenarios.
 
 - [Core IOP ontology](zoat-core-iop-ontology.md) — conceptual relationships and interpretation constraints.
 

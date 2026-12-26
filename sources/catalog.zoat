@@ -2,6 +2,8 @@
 # Curated discovery snapshot, 2026-12-26. References grant no permissions.
 # Repository licenses below describe root metadata; check each selected file.
 # Paths and example skills are selected samples, not exhaustive inventories.
+# This catalog covers agent-skill discovery. See docs/zoat-source-ontology.md
+# for the broader model of source kinds, access, provenance and evidence.
 
 catalog :agent_skill_sources do
   source :skills_sh,

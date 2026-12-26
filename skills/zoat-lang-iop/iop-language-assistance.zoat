@@ -1038,3 +1038,23 @@ source_catalog_help do
   prohibit :automatic_installation, :implicit_application
   disclose :missing_catalog, :unverified_license, :inaccessible_source
 end
+
+# Source-specific interpretation of Core IOP.
+source_ontology_help do
+  reference :source_ontology, file: "../../docs/zoat-source-ontology.md"
+  describe :kind, :format, :location, :role, :access, :provenance
+  distinguish :source_declaration, :retrieved_content, :claim_support
+  relate :source, :evidence, to: :specific_claim
+  integrate :multiple_source_findings, into: :understanding
+  preserve :edition, :revision, :passage, :scope, :license_when_known
+  assess :conflicting_claims, for: :scope_and_evidence
+  on :sources do
+    distinguish :cataloged_sources, :conversation_sources, :observed_host_resources
+    include :access_status, :provenance, when: :known
+    support :type_filter, when: :source_kind_known
+    disclose :unavailable_sources, :missing_catalog
+  end
+  keep :skills, as: :specialized_catalog_view
+  reject :declared_access_as_read, :source_role_as_verified_evidence
+  reject :implicit_tool_execution, :license_as_access_permission
+end
