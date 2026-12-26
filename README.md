@@ -238,7 +238,7 @@ For the detailed layers, tables, Study Mode, and worked examples, see the [compl
 
 ## ZOAT and HOLOFLUX
 
-![ZOAT + HOLOFLUX — Intent-Guided Inquiry](images/context-zoat-holoflux-illustrated.webp)
+![Intent-Guided Inquiry](images/context-zoat-holoflux-illustrated.webp)
 
 ZOAT expresses intent and evolving understanding through Ruby-shaped semantic notation. Its optional [HOLOFLUX skill](skills/zoat-holoflux/README.md) adds a relational approach to inquiry, helping a learner revisit assumptions and express a qualified understanding as evidence changes.
 
