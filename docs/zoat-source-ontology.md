@@ -14,6 +14,7 @@ This is an experimental conceptual model. The examples use Ruby-shaped semantic 
 - [Validation scenarios](#validation-scenarios)
 - [References](#references)
 - [Provider and location resolution](#provider-and-location-resolution)
+- [Browser tabs as sources](#browser-tabs-as-sources)
 
 ## Architecture
 
@@ -315,3 +316,21 @@ tools :vidiq, where: { capability: :transcript }
 Report the actual tool identifier and description when exposed. Keep the proposed ZOAT provider name separate from the host's exact identifier. Include cost or permission information only when the host reports it. If enumeration is unavailable, say so and offer catalog references. Listing never calls a tool or consumes its execution credits.
 
 The `sources as: :tools` view remains a catalog view by default. A connected provider need not have a catalog entry. Connection alone does not establish permission to execute.
+
+## Browser tabs as sources
+
+The source list can include the selected tab or other context exposed by the host. It does not establish a complete browser inventory. Request `tabs` to list metadata from the authorized browser session when the host supports enumeration.
+
+```ruby
+tabs
+
+tabs where: { domain: "github.com" }
+```
+
+Use the identifier actually returned by the host to select a review target. Replace `TAB_ID` below with that identifier, preserving it as an opaque value.
+
+```ruby
+invoke :zoat_reviewer, tab: "TAB_ID"
+```
+
+The reviewer resolves and reads the selected tab only when access is available. A title or URL alone does not establish that page content was read. If enumeration or access is unavailable, report the limitation and ask for a URL or the relevant content. Listing tabs does not start a review or navigate the browser.

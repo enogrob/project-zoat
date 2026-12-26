@@ -289,6 +289,7 @@ reference_guidance do
     distinguish :representation, :runtime_realization
   end
   topic :zoat_reviewer do
+    resolve :explicit_tab_selector, when: :provided
     inspect :supplied_source, :expandable_content, :evidence
     assess :semantic_fidelity, :syntax_when_available
     report :findings, :limitations, :suggested_corrections
@@ -540,6 +541,7 @@ source_context do
   recall :named_reference, when: :available_in_context
   recheck :mutable_reference, when: :current_content_required
   discover :selected_browser_tab, when: :source_or_sources_requested
+  route :explicit_tab_requests, through: :browser_tab_discovery
   use :authorized_browser_context, when: :available
   when :youtube_transcript_unavailable do
     discover :vidiq_video_transcript, in: :authorized_tools
@@ -1262,6 +1264,46 @@ connected_tool_discovery do
   distinguish :cataloged_reference, :connected, :authorized, :executed
   require :explicit_task_authorization, :cost_check, for: :paid_tool_call
   prohibit :infer_execution_from_inventory, :expose_secrets
+end
+
+# Browser tab discovery is scoped to the current authorized host session.
+browser_tab_discovery do
+  on :tabs do
+    default :list
+    default_scope :host_exposed_browser_session
+    request :host_tab_inventory, when: :authorized_and_supported
+    report :tab_identifier, :title, :uri, :selection_status, when: :host_reports
+    support :where, :action, :tab
+    filter :observed_domain, when: :requested
+    preserve :opaque_tab_identifier, :host_provenance
+    disclose :inventory_unavailable, when: :host_cannot_enumerate_tabs
+    prohibit :implicit_navigation, :implicit_page_read, :invented_tab_identifiers
+  end
+  on :tabs, action: :inspect do
+    resolve :observed_tab_identifier, within: :authorized_inventory
+    read :tab_metadata, when: :available
+    distinguish :tab_metadata, :page_content, :transcript
+  end
+  on :sources do
+    include :host_exposed_contextual_sources, when: :available
+    distinguish :contextual_sources, :complete_tab_inventory
+    prohibit :infer_all_tabs_from_selected_tab
+  end
+  on :invoke, agent: :zoat_reviewer, tab: :tab_identifier do
+    resolve :explicit_tab_identifier, within: :authorized_browser_session
+    read :selected_tab_content, when: :authorized_and_accessible
+    review :observed_content, when: :readable
+    report :resolved_target, :access_status, :content_scope, :limitations
+    disclose :missing_or_inaccessible_tab, when: :unresolved
+    prohibit :silent_target_substitution, :unrequested_file_modification
+  end
+  example do
+    tabs
+    tabs where: { domain: "github.com" }
+    invoke :zoat_reviewer, tab: "TAB_ID"
+  end
+  preserve :explicit_target_precedence, :active_intention
+  prohibit :implicit_review, :implicit_execution
 end
 
 # Local private catalogs are optional and remain outside the public catalog.

@@ -2243,6 +2243,31 @@ An explicit `with:` takes precedence over the current source. If that target can
 
 </details>
 
+<details>
+<summary>Review a selected browser tab</summary>
+
+```ruby
+tabs
+```
+
+When the host exposes the current browser session, the response can include each tab's identifier, title and URL. Narrow the list if useful.
+
+```ruby
+tabs where: { domain: "github.com" }
+```
+
+Copy the identifier returned for the intended tab. Replace `TAB_ID` with that exact value.
+
+```ruby
+invoke :zoat_reviewer, tab: "TAB_ID"
+
+explain :review_report, as: :text
+```
+
+The reviewer must resolve the selected tab and read accessible content before assessing it. If the host cannot enumerate tabs or read the target, provide a URL or paste the content. `sources` may show host-exposed context, but it does not guarantee a list of all tabs. Listing does not navigate or start a review.
+
+</details>
+
 **Try this** · Supply a short ZOAT example, request `help :reviewer`, then invoke the reviewer. Which source did it inspect? Which checks were actually run?
 
 ### Use help and its resources
