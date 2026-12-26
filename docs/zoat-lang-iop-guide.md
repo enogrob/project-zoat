@@ -102,7 +102,7 @@ The layers describe responsibilities. They do not require three separate service
 %%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8}}}%%
 flowchart TD
   C(["🎯 Core IOP"])
-  D(["🧩 AI domain"])
+  D(["🧩 AI domain · AI assets"])
   U(["▶️ Use / Execute requests"])
   subgraph I["ZOAT Interactive"]
     Q(["📖 Interactive help"])
@@ -111,7 +111,12 @@ flowchart TD
   H(["⚙️ Host realization · external"])
   H --- SM(["📖 Study Mode · optional host surface"])
   D -->|describes| S(["📚 Sources · catalog"])
+  D -->|describes| K["Skills"]
+  D -->|describes| A["Agents"]
   D -->|includes pattern| G(["📚 RAG"])
+  A -->|uses guidance| K
+  A -->|consults| S
+  A -->|may use| G
   G -->|references logical source| S
   S -.->|requests authorized access via binding| H
   H --- M(["🔌 MCP"])
@@ -137,7 +142,7 @@ flowchart TD
   style SM fill:#D6EAF8,stroke:#496F91,color:#3E342C
 ```
 
-This architecture view follows the project README. The [source ontology](zoat-source-ontology.md) describes source kinds, roles and provenance. The agent-skill catalog is one collection of sources. Core IOP and the AI domain can request host capabilities. Interactive help and optional review explain or inspect the representation. RAG profiles reference logical sources. The host resolves private locations and checks connector permissions. Dotted request edges do not establish execution. Expand the diagrams below for layer detail.
+This architecture view follows the project README. The [source ontology](zoat-source-ontology.md) describes source kinds, roles and provenance. The agent-skill catalog is one collection of sources. Core IOP and the AI domain can request host capabilities. Interactive help and optional review explain or inspect the representation. The AI domain includes Sources, Skills, Agents and RAG. Agents may consult sources, use skill guidance and select RAG profiles. RAG profiles reference logical sources. The host resolves private locations and checks connector permissions. Dotted request edges do not establish execution. Expand the diagrams below for layer detail.
 
 ### Layer 1 — Core IOP
 

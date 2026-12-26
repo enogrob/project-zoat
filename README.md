@@ -113,13 +113,13 @@ experimental and depend on the host.
 
 The [Core IOP ontology](docs/zoat-core-iop-ontology.md) describes the concepts, relationships and interpretation constraints behind ZOAT expressions. The [source ontology](docs/zoat-source-ontology.md) describes source kinds, provenance and evidence across the same layers. The [catalog](docs/zoat-source-catalog.md) covers agent skills and broader reference sources, with specialized browsing views. These references add no runtime layer.
 
-ZOAT uses Ruby-shaped semantic notation for Intent-Oriented Programming. Its architecture distinguishes core intent and understanding, AI assets and their relationships, and the host capabilities that realize authorized requests. The diagram provides a compact view of these responsibilities. RAG profiles reference logical sources; the host resolves private locations and checks connector permissions.
+ZOAT uses Ruby-shaped semantic notation for Intent-Oriented Programming. Its architecture distinguishes core intent and understanding, AI assets and their relationships, and the host capabilities that realize authorized requests. The diagram provides a compact view of these responsibilities. AI assets include Sources, Skills, Agents and RAG. Agents may use skills, sources and RAG profiles. RAG profiles reference logical sources, and the host resolves private locations and checks connector permissions.
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8}}}%%
 flowchart TD
   C(["🎯 Core IOP"])
-  D(["🧩 AI domain"])
+  D(["🧩 AI domain · AI assets"])
   U(["▶️ Use / Execute requests"])
   subgraph I["ZOAT Interactive"]
     Q(["📖 Interactive help"])
@@ -128,7 +128,12 @@ flowchart TD
   H(["⚙️ Host realization · external"])
   H --- SM(["📖 Study Mode · optional host surface"])
   D -->|describes| S(["📚 Sources · catalog"])
+  D -->|describes| K["Skills"]
+  D -->|describes| A["Agents"]
   D -->|includes pattern| G(["📚 RAG"])
+  A -->|uses guidance| K
+  A -->|consults| S
+  A -->|may use| G
   G -->|references logical source| S
   S -.->|requests authorized access via binding| H
   H --- M(["🔌 MCP"])
