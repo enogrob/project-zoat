@@ -1,6 +1,6 @@
 # ZOAT Source Catalog
 
-The [catalog](../sources/catalog.zoat) lists discovery websites, specification material and repositories containing skills, plugins or agent profiles. It is an optional reference for the ZOAT Lang IOP skill. It does not install skills or grant access to tools.
+The [catalog](../sources/catalog.zoat) lists discovery websites, specification material, repositories and broader reference resources. It is an optional reference for the ZOAT Lang IOP skill. It does not install skills or grant access to tools.
 
 The [Source Ontology](zoat-source-ontology.md) describes the broader source model, including documents, websites, videos and datasets. The catalog includes agent-skill discovery resources and broader reference sources.
 
@@ -84,6 +84,48 @@ explain :understanding, as: :summary
 ```
 
 This requests an inquiry. For application, explicitly request the skill after reviewing the instructions and confirming host support and permissions.
+
+## Browse source views
+
+Use `sources as: :views` to list the available views. Each view filters the same catalog; it can return no matches. The example IDs below are catalog entries, not inspected individual resources.
+
+| Command | Scope | Example source ID |
+| --- | --- | --- |
+| `skills` | Skill repositories, directories and skill candidates | `agent_skills_spec` |
+| `books` | Books, ebooks and book catalogs | `project_gutenberg` |
+| `docs` | Documentation and guides | `rails_guides` |
+| `papers` | Research papers and scholarly catalogs | `openalex` |
+| `specs` | Standards and specifications | `epub_specification` |
+| `tools` | Tool repositories and capability resources | `epubcheck` |
+| `agents` | Specialized agent profiles | `agency_agents` |
+| `mcp_servers` | MCP registries and server resources | `mcp_registry` |
+
+```ruby
+sources as: :views
+books
+docs domain: :rails
+papers for: :ai_agents
+specs :epub_specification
+tools :epubcheck
+agents
+mcp_servers
+```
+
+The lines above illustrate independent requests. Topic discovery beyond the catalog requires an available, authorized host. Shared options include `action:`, `role:`, `domain:`, `for:`, `scope:`, `assess:`, `changes:` and `as:`. A view preserves its category when applying these options.
+
+```ruby
+books action: :discover, for: :cosmology, scope: :available, as: :table
+```
+
+```ruby
+docs action: :inspect, source: :rails_guides
+```
+
+```ruby
+specs action: :assess, source: :epub_specification, assess: :authority
+```
+
+A view is conversational guidance. Listing a source does not retrieve a book, execute a tool, connect an MCP server or apply a skill. Use `sources` for the complete catalog and its management options.
 
 ## Reference sources
 

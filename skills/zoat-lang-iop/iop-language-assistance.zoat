@@ -1093,3 +1093,61 @@ reference_source_catalog do
   require :claim_specific_evidence, for: :verified_claim
   require :host_confirmation, for: :tool_execution
 end
+
+# Specialized read-only views of the unified source catalog.
+source_browsing_views do
+  on :sources, as: :views do
+    list :view_names, :source_scopes, :example_sources
+    keep :active_intention, :understanding, :evidence_ledger
+  end
+  default :list, within: :selected_view
+  share :action, :source_identifier, :type, :role, :domain, :for, :scope, :assess, :changes, :as
+  distinguish :cataloged, :discovered, :inspected, :applied
+  require :explicit_write_authorization, :writable_host, for: :apply
+  prohibit :implicit_installation, :implicit_execution
+  view :skills do
+    describes "Skill repositories, directories and skill candidates"
+    include_kinds :skill_repository, :legacy_skill_repository, :plugin_repository, :discovery_repository, :directory, :specification
+    filter :relevant_domain_or_identity, when: :kind_is_shared
+    example_source :agent_skills_spec
+  end
+  view :books do
+    describes "Books, ebooks and book catalogs"
+    include_kinds :book, :ebook, :book_catalog
+    example_source :project_gutenberg
+  end
+  view :docs do
+    describes "Documentation and guides"
+    include_kinds :documentation
+    example_source :rails_guides
+  end
+  view :papers do
+    describes "Research papers and scholarly catalogs"
+    include_kinds :research_paper, :research_catalog
+    example_source :openalex
+  end
+  view :specs do
+    describes "Standards and specifications"
+    include_kinds :specification
+    filter :relevant_domain_or_identity, when: :kind_is_shared
+    example_source :epub_specification
+  end
+  view :tools do
+    describes "Tool repositories and capability resources"
+    include_kinds :tool_repository
+    example_source :epubcheck
+  end
+  view :agents do
+    describes "Specialized agent profiles"
+    include_kinds :agent_repository
+    example_source :agency_agents
+  end
+  view :mcp_servers do
+    describes "MCP registries and server resources"
+    include_kinds :registry, :mcp_server
+    filter :relevant_domain_or_identity, when: :kind_is_shared
+    example_source :mcp_registry
+  end
+  route :view_actions, through: :unified_sources_interface
+  disclose :empty_catalog_matches, :unavailable_external_discovery
+end

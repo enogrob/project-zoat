@@ -33,7 +33,7 @@ The host supplies any actual tool access, execution, permissions and persistence
 - [Architecture](#architecture)
 - [Core IOP ontology](docs/zoat-core-iop-ontology.md)
 - [Source ontology](docs/zoat-source-ontology.md)
-- [Agent Skills source catalog](docs/zoat-source-catalog.md)
+- [Source catalog and browsing views](docs/zoat-source-catalog.md)
 - [ZOAT and HOLOFLUX](#zoat-and-holoflux)
 - [Scope and Status](#scope-and-status)
 - [Research Directions](#research-directions)
@@ -110,7 +110,7 @@ experimental and depend on the host.
 
 ## Architecture
 
-The [Core IOP ontology](docs/zoat-core-iop-ontology.md) describes the concepts, relationships and interpretation constraints behind ZOAT expressions. The [source ontology](docs/zoat-source-ontology.md) describes source kinds, provenance and evidence across the same layers. The [catalog](docs/zoat-source-catalog.md) currently covers agent-skill discovery. These references add no runtime layer.
+The [Core IOP ontology](docs/zoat-core-iop-ontology.md) describes the concepts, relationships and interpretation constraints behind ZOAT expressions. The [source ontology](docs/zoat-source-ontology.md) describes source kinds, provenance and evidence across the same layers. The [catalog](docs/zoat-source-catalog.md) covers agent skills and broader reference sources, with specialized browsing views. These references add no runtime layer.
 
 ZOAT uses Ruby-shaped semantic notation for Intent-Oriented Programming. Its architecture distinguishes core intent and understanding, AI assets and their relationships, and the host capabilities that realize authorized requests. The diagram provides a compact view of these responsibilities.
 
@@ -150,6 +150,20 @@ flowchart TD
   style H fill:#D6EAF8,stroke:#496F91,color:#3E342C
   style SM fill:#D6EAF8,stroke:#496F91,color:#3E342C
 ```
+
+### Source browsing
+
+Use `sources as: :views` to list the specialized views. The commands `skills`, `books`, `docs`, `papers`, `specs`, `tools`, `agents` and `mcp_servers` share the unified catalog and source options.
+
+```ruby
+docs domain: :rails
+```
+
+```ruby
+books action: :discover, for: :cosmology, scope: :available
+```
+
+See the [source catalog guide](docs/zoat-source-catalog.md#browse-source-views) for mappings and limitations. Browsing does not execute tools or apply skills.
 
 ### Example
 

@@ -123,6 +123,7 @@ end
 # Landing-page access does not establish full-content access or tool availability.
 catalog :reference_sources do
   source :rails_guides,
+    domains: [:rails, :software_engineering],
     type: :documentation,
     uri: "https://guides.rubyonrails.org/",
     roles: [:knowledge],
@@ -132,6 +133,7 @@ catalog :reference_sources do
     checked_on: "2026-12-26"
 
   source :ruby_documentation,
+    domains: [:ruby, :software_engineering],
     type: :documentation,
     uri: "https://www.ruby-lang.org/en/documentation/",
     roles: [:knowledge],
@@ -141,6 +143,7 @@ catalog :reference_sources do
     checked_on: "2026-12-26"
 
   source :project_gutenberg,
+    domains: [:literature, :books],
     type: :book_catalog,
     uri: "https://www.gutenberg.org/",
     roles: [:knowledge],
@@ -150,6 +153,7 @@ catalog :reference_sources do
     checked_on: "2026-12-26"
 
   source :openalex,
+    domains: [:research],
     type: :research_catalog,
     uri: "https://help.openalex.org/api/",
     roles: [:knowledge, :evidence],
@@ -159,6 +163,7 @@ catalog :reference_sources do
     checked_on: "2026-12-26"
 
   source :epub_specification,
+    domains: [:publishing, :epub],
     type: :specification,
     uri: "https://www.w3.org/TR/epub-33/",
     roles: [:knowledge, :specification, :validation],
@@ -168,6 +173,7 @@ catalog :reference_sources do
     checked_on: "2026-12-26"
 
   source :openapi_specification,
+    domains: [:api, :development],
     type: :specification,
     uri: "https://spec.openapis.org/oas/latest.html",
     roles: [:specification, :knowledge],
@@ -177,6 +183,7 @@ catalog :reference_sources do
     checked_on: "2026-12-26"
 
   source :json_schema,
+    domains: [:data, :development],
     type: :specification,
     uri: "https://json-schema.org/specification",
     roles: [:specification, :validation],
@@ -186,6 +193,7 @@ catalog :reference_sources do
     checked_on: "2026-12-26"
 
   source :mcp_registry,
+    domains: [:mcp, :development],
     type: :registry,
     uri: "https://registry.modelcontextprotocol.io/",
     roles: [:capability],
@@ -195,6 +203,7 @@ catalog :reference_sources do
     checked_on: "2026-12-26"
 
   source :epubcheck,
+    domains: [:epub, :publishing],
     type: :tool_repository,
     uri: "https://github.com/w3c/epubcheck",
     roles: [:validation, :capability],
@@ -204,6 +213,7 @@ catalog :reference_sources do
     checked_on: "2026-12-26"
 
   source :rspec_core,
+    domains: [:ruby, :testing],
     type: :tool_repository,
     uri: "https://github.com/rspec/rspec-core",
     roles: [:capability, :validation],
@@ -213,6 +223,7 @@ catalog :reference_sources do
     checked_on: "2026-12-26"
 
   source :w3c_prov,
+    domains: [:provenance],
     type: :specification,
     uri: "https://www.w3.org/TR/prov-overview/",
     roles: [:knowledge, :specification],
@@ -222,6 +233,7 @@ catalog :reference_sources do
     checked_on: "2026-12-26"
 
   source :w3c_skos,
+    domains: [:knowledge_organization],
     type: :specification,
     uri: "https://www.w3.org/TR/skos-reference/",
     roles: [:knowledge, :specification],
