@@ -8,7 +8,19 @@ catalog :zoat_workflows do
     group :blog_editorial
     skill :zoat_blog_editor
 
+    realization do
+      use :github, when: :authorized
+      use :image_generation, when: :available_and_requested
+      validate :jekyll_build, when: :available_and_authorized
+
+      require :author_approval, before: :publish
+      require :host_authorization, before: :write
+      report :unavailable_capabilities, :unverified_checks
+    end
+
     phase :discovery do
+      retrieve :blog_history, using: :github_search_and_file_reads
+      use :user_provided_posts, when: :github_unavailable_and_material_provided
       inquire :editorial_context,
         agent: :blog_researcher, rag: :blog_history
       identify :related_posts, :gaps, :insights

@@ -21,9 +21,15 @@ workflow_guidance do
   follow :phase_order, when: :workflow_requested
   preserve :author_decisions, :publication_approval
   distinguish :workflow_description, from: :host_execution
+  use :github_connector, when: :authorized_and_available
+  require :author_approval, before: :publish
+  require :host_authorization, before: :write
+  report :unavailable_capabilities, :unverified_checks
 end
 
 discovery do
+  retrieve :blog_history, using: :github_search_and_file_reads
+  guidance "No separate vector database or service is required for GitHub-based discovery."
   inquire :editorial_context, agent: :blog_researcher, rag: :blog_history
   inspect :relevant_posts, :sections, :references, :linked_posts
   compare :prior_conclusions, :terminology, :writing_patterns
