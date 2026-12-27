@@ -93,6 +93,9 @@ skill_routing do
     use :rag_catalog_guidance
     use :source_binding_resolution
   end
+  on :explore do
+    use :interactive_explore_guidance
+  end
   on :help, :review, :formatting do
     use :relevant_companion_guidance
     resolve :historical_references, through: :historical_reference_catalog, when: :needed
@@ -141,10 +144,28 @@ end
 # Source verification is guidance, not permission or proof of execution.
 
 
+# Read-only suggestions for exploring available ZOAT material.
+interactive_explore_guidance do
+  recognize "/zoat explore", "explore :examples"
+  support :elements, :catalogs, :skills, :agents, :rags, :examples
+  support_filters :from, :for
+  default :suggest_examples
+  consult :catalog_index, file: "../../catalogs/index.zoat",
+    when: :relevant_and_accessible
+  resolve :selected_catalog, relative_to: :repository_root,
+    when: :accessible
+  suggest :use_cases, :copyable_examples, :related_elements
+  label :catalog_example, :generated_example
+  format :understand, with: :single_blank_line_before_and_after
+  report :unavailable_catalogs, :unverified_references, when: :relevant
+  preserve :active_intention, :understanding, :checkpoints
+  prohibit :implicit_execution, :implicit_skill_application, :catalog_writes
+end
+
 # Presentation of complete generated ZOAT examples.
 zoat_example_formatting do
   group :intention, :inquire
-  isolate :standalone_understand
+  isolate :understand, with: :single_blank_line_before_and_after
   group :assess, :explain
   separate :phases, with: :single_blank_line
   indent :blocks, by: 2

@@ -27,6 +27,7 @@ Learn ZOAT one conversation at a time, from your first intention to source-groun
 - [Level 7 — Applied projects](#level-7--applied-projects)
 - [Continuous case study](#continuous-case-study--projects-and-tasks)
 - [Interactive help and vocabulary](#interactive-help-and-vocabulary)
+- [Explore examples and catalogs](#explore-examples-and-catalogs)
 - [Visualizing a skill's complete architecture](#visualizing-a-skills-complete-architecture)
 - [Learning checkpoints](#learning-checkpoints)
 - [References](#references)
@@ -283,6 +284,7 @@ intention "Understand Rails request routing"
 inquire :routes, :controllers
 
 understand :request_lifecycle
+
 ```
 
 For the 404 diagnosis, ask for the request method and path, the relevant route definitions and any available routing logs. Record what is missing. New evidence can redirect the inquiry.
@@ -384,6 +386,7 @@ hypothesize "A database query contributed to the increase"
 inquire :request_metrics, :query_traces
 
 understand :latency_regression
+
 ```
 
 No metrics or traces are supplied in this example. The query remains a hypothesis. Even a confirmed latency increase would not establish its cause by itself.
@@ -648,7 +651,9 @@ use_skill :zoat_visual_mermaid,
 
 intention "Explain Rails request routing"
 inquire :routing, from: :rails_guides
+
 understand :request_routing
+
 explain :understanding, as: :mermaid
 ```
 
@@ -1043,7 +1048,9 @@ assess :study_mode, for: :activation
 Check demonstrated learning against the intention.
 
 ```ruby
+
 understand :learner_explanation, from: :user_response
+
 assess :understanding, for: :sufficiency
 ```
 
@@ -1219,7 +1226,9 @@ inquire :routing, :controllers
 ```
 
 ```ruby
+
 understand :request_lifecycle
+
 ```
 
 **Check** · Can you explain how a route relates to a controller action? If you cannot, ask for a concrete request example.
@@ -1956,6 +1965,38 @@ Choose a real project. State the intention, identify sources, describe relevant 
 
 [Learning map](#learning-map) · [Continuous case study](#continuous-case-study--projects-and-tasks)
 
+## Explore examples and catalogs
+
+Use `/zoat explore` to request practical examples of ZOAT elements and catalog entries. Explore is a conversational, read-only convention. It preserves the active intention and does not execute examples, activate skills or change catalogs.
+
+| Request | Suggested view |
+| --- | --- |
+| `/zoat explore` | A short menu of relevant examples |
+| `/zoat explore :elements` | Core expressions and their uses |
+| `/zoat explore :catalogs` | Available catalog types and references |
+| `/zoat explore :skills` | Skill entries with example use cases |
+| `/zoat explore :agents` | Agent roles and example responsibilities |
+| `/zoat explore :rags` | Retrieval profiles and source relationships |
+| `/zoat explore :examples, for: :rails` | Examples tailored to Rails |
+| `explore :examples, from: :project_zoat` | Examples scoped to the declared project source |
+
+For each suggestion, show its purpose, a copyable example and relevant elements or catalog references. Identify examples taken from a catalog and examples generated for the request. Consult the catalog index and relevant entries when accessible. Report unavailable material and avoid claiming a catalog entry was read when it was not.
+
+### Example — Rails request routing
+
+```ruby
+intention "Understand Rails request routing"
+
+inquire :routes, :controllers
+
+understand :request_lifecycle
+
+assess :understanding, for: :sufficiency
+explain :request_lifecycle, as: :text
+```
+
+When displaying ZOAT examples, place one blank line before and after each standalone `understand` expression, including its continued arguments. Keep related expressions grouped and preserve block indentation. An example is a request for interpretation and does not establish execution. Ask separately to run an authorized action or enter a guided study session.
+
 ## Interactive help and vocabulary
 
 Help is read-only. It does not change the active intention, understanding, evidence or checkpoints, retrieve sources, invoke a reviewer or execute a tool. Topic names below are conversational conventions; availability depends on the guidance and host.
@@ -2530,6 +2571,7 @@ inquire :skill, :companion, :catalogs, :documentation,
 
 understand :architecture,
   including: [
+
     :layers, :vocabulary, :routing, :agents, :skills,
     :sources, :rags, :workflows, :constraints, :host_capabilities
   ]
