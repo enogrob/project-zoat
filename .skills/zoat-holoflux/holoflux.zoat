@@ -686,7 +686,7 @@ deep_understanding_contract do
     constitute :implicate_order, for: :subject
     preserve :initial_understanding, :provenance
     activate :holoflux, with: :deep_understanding
-    select :path, by: :canonical_path_selection, unless: :explicit_path
+    select :path, default: :complete, unless: :explicit_path
     investigate :selected_path
     assess :understanding, for: :sufficiency
     report :limitations, when: :insufficient
