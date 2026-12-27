@@ -280,6 +280,35 @@ catalog :project_sources do
       {name: "zoat-visual-infograph", path: ".skills/zoat-visual-infograph/SKILL.md"},
       {name: "zoat-visual-rich", path: ".skills/zoat-visual-rich/SKILL.md"},
       {name: "zoat-study", path: ".skills/zoat-visual-study/SKILL.md"},
-      {name: "zoat-visual-text", path: ".skills/zoat-visual-text/SKILL.md"}
+      {name: "zoat-visual-text", path: ".skills/zoat-visual-text/SKILL.md"},
+      {name: "zoat-blog-editor", path: ".skills/zoat-blog-editor/SKILL.md"}
     ]
+end
+
+# Editorial sources. A source declaration grants no repository access.
+catalog :editorial_sources do
+  source :blog_source,
+    type: :repository,
+    uri: "https://github.com/enogrob/blog-source",
+    ref: "main",
+    path: "_posts",
+    format: :markdown,
+    roles: [:knowledge, :editorial_history],
+    description: "Roberto Nogueira's blog posts and editorial history",
+    access: :inspected,
+    checked_on: "2026-12-27"
+
+  source :agency_editorial_roles,
+    type: :agent_repository,
+    uri: "https://github.com/msitarzewski/agency-agents",
+    ref: "4f675ffa9dea9397de3e02fc49ac8d2c4c74073e",
+    roles: [:reference],
+    description: "External role profiles informing editorial research and review",
+    example_agents: [
+      {name: "Research Synthesist", path: "research/research-synthesist.md"},
+      {name: "Technical Writer", path: "engineering/engineering-technical-writer.md"},
+      {name: "Content Creator", path: "marketing/marketing-content-creator.md"},
+      {name: "SEO Specialist", path: "marketing/marketing-seo-specialist.md"}
+    ],
+    checked_on: "2026-12-27"
 end

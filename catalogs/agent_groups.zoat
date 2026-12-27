@@ -44,4 +44,10 @@ agent_groups :zoat_agents do
     agent :agent_reviewer
     agent :tool_evaluator
   end
+
+  agent_group :blog_editorial do
+    agent :blog_researcher
+    agent :blog_editor
+    agent :blog_reviewer
+  end
 end

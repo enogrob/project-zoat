@@ -35,6 +35,7 @@ The host supplies any actual tool access, execution, permissions and persistence
 - [Core IOP ontology](docs/zoat-core-iop-ontology.md)
 - [Source ontology](docs/zoat-source-ontology.md)
 - [Catalog organization and alias resolution](docs/zoat-catalogs.md)
+- [Blog editor workflow](docs/zoat-blog-editor.md)
 - [Source catalog and browsing views](docs/zoat-source-catalog.md)
 - [RAG catalog](docs/zoat-rag-catalog.md)
 - [ZOAT and HOLOFLUX](#zoat-and-holoflux)

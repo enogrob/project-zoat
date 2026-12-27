@@ -46,10 +46,13 @@ The [source catalog](../catalogs/sources.zoat) declares `:project_zoat` for the 
 | `:zoat_visual_ebook` | Guided ebook reading |
 | `:zoat_visual_infograph` | Organic visual language |
 | `:zoat_visual_rich` | Portable rich visual components and decks |
+| `:zoat_blog_editor` | Blog discovery, drafting and review |
 | `:zoat_study` | Interactive adaptive study |
 | `:zoat_visual_text` | Semantic text components |
 
 Each skill entry points to a local ZOAT companion. Where a detailed reference is retained, read it alongside the companion for exact examples, mappings, and constraints. Asset and reference files remain in the skill directory.
+
+See the [Blog Editor guide](zoat-blog-editor.md) for the editorial skill, agent group and blog-history RAG.
 
 ## ZOAT Lang IOP
 
