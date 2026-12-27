@@ -340,6 +340,7 @@ ZOAT is experimental and its vocabulary may change. See [Scope and Status](#scop
 ## References
 
 - [ZOAT public repository](https://github.com/enogrob/project-zoat)
+- [ZOAT (programming language) — Wikipedia draft](https://en.wikipedia.org/wiki/Draft:ZOAT_(programming_language)) (submitted for review)
 - [Complete ZOAT Lang IOP Guide](docs/zoat-lang-iop-guide.md)
 - [Source catalog](docs/zoat-source-catalog.md)
 - [ZOAT Agent Catalog](docs/zoat-agent-catalog.md)
