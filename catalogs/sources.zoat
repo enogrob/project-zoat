@@ -341,4 +341,49 @@ catalog :editorial_sources do
     description: "Ruby 3.4 API reference for language and metaprogramming concepts",
     access: :landing_page_observed,
     checked_on: "2026-12-27"
+
+  source :stanford_encyclopedia,
+    type: :reference_encyclopedia,
+    uri: "https://plato.stanford.edu/",
+    archive: "https://plato.stanford.edu/archives/",
+    domains: [:philosophy, :epistemology, :consciousness],
+    roles: [:knowledge, :reference],
+    zoat_elements: [:inquire, :study, :read],
+    description: "Expert-authored, refereed philosophy entries. Cite a fixed archive edition when possible.",
+    access: :documentation_observed,
+    checked_on: "2026-12-27"
+
+  source :open_library,
+    type: :book_catalog,
+    uri: "https://openlibrary.org/",
+    api_docs: "https://openlibrary.org/developers",
+    domains: [:books, :bibliography],
+    roles: [:knowledge, :discovery],
+    zoat_elements: [:inquire, :search, :study],
+    description: "Book and edition discovery. Availability of readable full text varies by edition and access rights.",
+    access: :documentation_observed,
+    checked_on: "2026-12-27"
+
+  source :arxiv,
+    type: :research_repository,
+    uri: "https://arxiv.org/",
+    api_docs: "https://info.arxiv.org/help/api/index.html",
+    license_docs: "https://info.arxiv.org/help/license/index.html",
+    domains: [:computer_science, :ai, :mathematics, :physics],
+    roles: [:knowledge, :evidence],
+    zoat_elements: [:inquire, :search, :read, :study],
+    description: "Research preprints with versioned records and papers. Peer review is not guaranteed.",
+    access: :documentation_observed,
+    checked_on: "2026-12-27"
+
+  source :crossref,
+    type: :research_metadata,
+    uri: "https://www.crossref.org/",
+    api_docs: "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+    domains: [:bibliography, :research],
+    roles: [:reference, :discovery],
+    zoat_elements: [:inquire, :search, :verify],
+    description: "DOI and scholarly metadata discovery. Abstract rights and full-text access vary.",
+    access: :documentation_observed,
+    checked_on: "2026-12-27"
 end

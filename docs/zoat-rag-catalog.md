@@ -183,3 +183,24 @@ inquire :seven_hermetic_principles,
 ```
 
 Confirm the selected edition before reading. Preserve the ebook URL, chapter and section in references. Direct authorized reads can support retrieval in the current session without a vector index. Automated catalog work should use the [official catalogs](https://www.gutenberg.org/ebooks/offline_catalogs.html) and follow the [access policy](https://www.gutenberg.org/policy/robot_access.html).
+
+## Philosophy, books and research
+
+| Collection | Source | Purpose |
+| --- | --- | --- |
+| `:philosophy_knowledge` | `:stanford_encyclopedia` | Read philosophy entries with section and archive references |
+| `:book_discovery` | `:open_library` | Find works and editions |
+| `:research_papers` | `:arxiv` | Read accessible preprints and record versions |
+| `:reference_metadata` | `:crossref` | Verify DOI and bibliographic records |
+
+```ruby
+inquire :correspondence, agent: :reader, rag: :philosophy_knowledge
+
+search :hermetic_philosophy, rag: :book_discovery
+
+inquire :retrieval_augmented_generation, rag: :research_papers
+
+search :doi, rag: :reference_metadata
+```
+
+These are conversational requests. Resolve accessible records and report limits. Metadata discovery does not establish full-text access. Preserve citations and check source-specific terms. Selective document reads can serve retrieval in the current session without a persistent vector index.

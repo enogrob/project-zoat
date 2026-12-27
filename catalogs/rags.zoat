@@ -98,4 +98,44 @@ catalog :zoat_rags do
     require :authorized_access
     guidance "Discover titles through the catalog and read selected editions when accessible. Use official machine-readable catalogs or approved access methods for automation; respect Gutenberg's robot access policy. Check edition rights and report unavailable chapters. No persistent vector index is required for selective reading."
   end
+
+  rag :philosophy_knowledge do
+    kind :collection
+    profile :technical_documentation
+    source :stanford_encyclopedia
+    include :philosophy_entries
+    preserve :source_uri, :author, :archive_edition, :section
+    require :authorized_access
+    guidance "Read relevant entries and cite their authors, sections and fixed archive editions where available. Follow source terms."
+  end
+
+  rag :book_discovery do
+    kind :collection
+    source :open_library
+    include :works, :editions, :authors
+    capability :search, :retrieve_metadata
+    preserve :source_uri, :work_id, :edition_id, :author, :publication_date
+    require :authorized_access
+    guidance "Use catalog records for discovery. Confirm the edition and separately verify reading access and rights."
+  end
+
+  rag :research_papers do
+    kind :collection
+    profile :document_collection
+    source :arxiv
+    include :papers, :abstracts
+    preserve :source_uri, :arxiv_id, :version, :authors, :section
+    require :authorized_access
+    guidance "Read accessible papers selectively. Record the version and license; distinguish preprints from peer-reviewed publications. Follow API access guidance."
+  end
+
+  rag :reference_metadata do
+    kind :collection
+    source :crossref
+    include :works, :doi_records
+    capability :search, :retrieve_metadata
+    preserve :doi, :source_uri, :title, :authors, :publication_date
+    require :authorized_access
+    guidance "Verify bibliographic metadata with DOI records. Crossref is not a full-text library. Check abstract rights and resolve publisher access separately."
+  end
 end
