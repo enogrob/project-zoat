@@ -39,6 +39,7 @@ The host supplies any actual tool access, execution, permissions and persistence
 - [Source catalog and browsing views](docs/zoat-source-catalog.md)
 - [RAG catalog](docs/zoat-rag-catalog.md)
 - [ZOAT and HOLOFLUX](#zoat-and-holoflux)
+  - [Deep Understanding](#deep-understanding--v1120-candidate)
 - [Scope and Status](#scope-and-status)
 - [Research Directions](#research-directions)
 - [Origin and Authorship](#origin-and-authorship)
@@ -311,6 +312,52 @@ The two `show` requests expose the initial and subsequent understanding. Preserv
 This example illustrates the proposed method-style interface. The LLM interprets the notation; the methods are not a Ruby runtime API.
 
 See the [HOLOFLUX assistance](.skills/zoat-holoflux/holoflux-assistance.zoat) and [canonical contract](.skills/zoat-holoflux/holoflux.zoat).
+
+### Deep Understanding — v1.12.0 candidate
+
+Deep Understanding is the continuous reconstruction of the whole through active investigation of what remains unknown. With the HOLOFLUX skill loaded, the optional experimental profile investigates consequential unknowns, propagates evidence-supported corrections and preserves unresolved gaps. The canonical profile remains the default for ordinary HOLOFLUX requests.
+
+#### Declarative notation — recommended
+
+```ruby
+intention "Understand how Rails routes an HTTP request"
+
+deep_understand :request_routing
+
+explicate :understanding, as: :mermaid
+```
+
+The declarative operation implicitly constitutes an implicate order, activates HOLOFLUX with the deep understanding profile, selects a justified path and assesses sufficiency. Explication must disclose any remaining limitations.
+
+#### Implicate Order notation — explicit control
+
+```ruby
+intention "Understand how Rails routes an HTTP request"
+
+@rails_routing = implicate :request_routing
+
+@rails_routing.show
+
+@rails_routing.holoflux(with: :deep_understanding)
+@rails_routing.step(:complete)
+
+@rails_routing.show
+
+assess :understanding, for: :sufficiency
+
+explicate :understanding,
+  as: :mermaid,
+  when: :sufficient
+
+evaluate :understanding,
+  with: :evolution,
+  from: :previous,
+  to: :current
+```
+
+Both forms share the intended investigative semantics. The explicit form fixes the complete path and requests visible checkpoints and comparative evaluation; the declarative form does not automatically request comparative evaluation. All canonical inquiry identities and paths are preserved.
+
+These are LLM-interpreted semantic requests, not executable Ruby methods. Behavioral equivalence under matched conditions and improvements in understanding remain to be validated. See the [HOLOFLUX documentation](.skills/zoat-holoflux/holoflux.md) and [skill entry](.skills/zoat-holoflux/SKILL.md).
 
 ## Source ontology
 
