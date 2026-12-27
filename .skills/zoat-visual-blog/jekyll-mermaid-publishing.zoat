@@ -8,7 +8,7 @@
 intention "Package Mermaid Markdown for Jekyll without changing diagram meaning, geometry, or visual semantics"
 
 source :skill,
-  file: "skills/zoat-visual-blog/SKILL.md",
+  file: ".skills/zoat-visual-blog/skill-reference.md",
   status: :current_unversioned_source,
   topic: :jekyll_mermaid_publication
 
@@ -52,14 +52,12 @@ visual_refactor_dependency do
   when_requested :improve_appearance, :normalize_mermaid
   when_requested :apply_visual_standards, :make_diagrams_consistent
 
-  source :project_skills,
-    uri: "https://github.com/enogrob/project-skills",
-    ref: "main",
-    path: "skills"
+  source :project_zoat,
+    uri: "https://github.com/enogrob/project-zoat",
+    ref: "main", catalog: "catalogs/skills.zoat"
 
   apply_skill :zoat_visual_mermaid,
-    from: :project_skills,
-    path: "zoat-visual-mermaid/SKILL.md"
+    from: :project_zoat
 
   sequence :visual_refactor_before_jekyll_packaging
   qualify :source_and_apply_skill_lines,

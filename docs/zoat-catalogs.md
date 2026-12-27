@@ -32,6 +32,25 @@ apply_skill :lang_iop, from: :project_zoat
 
 Use a commit SHA for `ref` when reproducibility matters. An alias supplies a location and does not authorize scripts or tools. Hosts without catalog-aware interpretation can open the entry path directly and provide the full skill directory.
 
+## Project skill sources
+
+The [source catalog](../catalogs/sources.zoat) declares `:project_zoat` for the public repository. The [skill catalog](../catalogs/skills.zoat) maps these identifiers to their entry files.
+
+| Identifier | Purpose |
+| --- | --- |
+| `:zoat_lang_iop` | ZOAT language assistance |
+| `:zoat_holoflux` | Evidence-guided HOLOFLUX inquiry |
+| `:zoat_visual_mermaid` | Mermaid diagrams |
+| `:zoat_source_verification` | Source and execution evidence |
+| `:zoat_visual_blog` | Jekyll Mermaid publishing |
+| `:zoat_visual_ebook` | Guided ebook reading |
+| `:zoat_visual_infograph` | Organic visual language |
+| `:zoat_visual_rich` | Portable rich visual components and decks |
+| `:zoat_study` | Interactive adaptive study |
+| `:zoat_visual_text` | Semantic text components |
+
+Each skill entry points to a local ZOAT companion. Where a detailed reference is retained, read it alongside the companion for exact examples, mappings, and constraints. Asset and reference files remain in the skill directory.
+
 ## ZOAT Lang IOP
 
 The canonical identifier is `:zoat_lang_iop`. Its shorter alias is `:lang_iop`. Both resolve to `.skills/zoat-lang-iop/SKILL.md`.

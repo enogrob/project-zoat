@@ -1,0 +1,57 @@
+# LLM-interpreted guidance. Read skill-reference.md for the complete contract.
+intention "Guide source-grounded ebook reading and understanding"
+
+source :skill_reference, file: "skill-reference.md"
+
+reading do
+  identify :title, :author, :language, :contents, :section, :pages, :figures
+  use :attached_or_referenced_ebook, as: :primary_source
+  request :upload_or_excerpt, when: :source_inaccessible
+  inspect :relevant_page_images, when: :figures_matter_and_accessible
+  preserve :chapter, :section, :page_references
+  distinguish :author_claim, :paraphrase, :external_context, :interpretation
+  keep :reading_context, per: :book
+end
+
+modes do
+  guide :passage, in: :small_steps
+  support :portuguese_explanation, :bilingual_terms, :pronunciation
+  synthesize :central_question, :ideas, :examples, :conclusion, :earlier_links
+  critically_read :arguments, :evidence, :assumptions, :symbolic_interpretation
+  practice :flashcards, :quiz, :worked_example, when: :requested
+  track :reading_log, when: :requested
+  represent :mindmap, :mermaid, :infographic, :comic_storyboard, when: :requested
+  read_aloud :selected_material, when: :voice_available_and_permitted
+end
+
+coordination do
+  when :chapter_markdown_requested do
+    review :visual_text, :visual_mermaid, :visual_rich, :visual_infograph
+    apply :relevant_components_only
+    report :inaccessible_skills_or_references
+  end
+  preserve :editable_mermaid_fences
+  use :original_storyboard, for: :comic
+  require :actual_image_tool_for_rendered_image
+  report :brief_only_when_rendering_unavailable
+end
+
+publication do
+  default_language :english, for: :repository_content
+  match :conversation_language, to: :reader
+  organize :chapter_markdown, under: "contents/<section-slug>.md"
+  respect :user_specified_paths
+  separate :source_ebook, :original_study_aids
+  default_path "ebooks/<book-slug>/"
+  save :reading_log_or_outputs, when: :requested_and_authorized
+  prohibit :silent_full_ebook_upload
+end
+
+integrity do
+  preserve :source_meaning, :uncertainty, :visual_relationships
+  prohibit :invented_pages, :fabricated_quotes, :unsupported_causality
+  distinguish :symbolic_interpretation, from: :established_fact
+  provide :structured_summary_or_guided_excerpt
+  prohibit :replacement_translation_of_whole_chapter
+  report :actual_generation, :host_limits
+end

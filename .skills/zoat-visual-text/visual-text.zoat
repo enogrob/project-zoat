@@ -1,434 +1,102 @@
-# Full-fidelity candidate Ruby-shaped companion to
-# skills/zoat-visual-text/SKILL.md.
-#
-# This LLM-interpreted semantic representation is not HTML/CSS/JavaScript
-# execution, a rendered component, accessibility proof, an image-rights grant,
-# Jekyll publication, or evidence that a visual claim is true.
+# LLM-interpreted guidance. Read skill-reference.md for the complete vocabulary and examples.
+intention "Clarify prose with consistent semantic text components"
 
-intention "Make meaning visible in prose through the least forceful appropriate semantic component while preserving epistemic distinctions, reading flow, accessibility, and cross-media integrity"
-
-source :skill,
-  file: "skills/zoat-visual-text/SKILL.md",
-  status: :current_unversioned_source,
-  topic: :semantic_visual_text
-
+source :skill_reference, file: "skill-reference.md"
 identity do
-  role :canonical_semantic_visual_standard_for_text
-  reject_identity :decoration_system
-  require :meaning_visible_inside_prose
-  preserve :reading_flow
-  reject :generic_colored_box_as_substitute_for_distinction
-end
-
-core_contract do
-  prioritize :semantics, :meaning, :stable_vocabulary
-  require :cross_document_and_cross_media_consistency
-  require :progressive_enhancement
-  require :readability_without_css_or_javascript
-  preserve :epistemic_distinctions
-  reject :every_paragraph_as_callout
-  assign :semantics_to_source
-  assign :presentation_to_publication_layer
-  choose :least_visually_forceful_sufficient_component
-end
-
-scope_contract do
-  include :callout, :shoutout, :insight, :key_idea
-  include :context, :intent, :observation, :claim, :evidence
-  include :hypothesis, :unknown, :question, :contradiction
-  include :validation, :understanding, :projection, :action
-  include :warning, :note, :example, :definition, :reference
-  include :connection, :try_this, :takeaway, :quote
-  include :checkpoint, :glossary, :compact_comparison
-
-  use_text_when :meaning_remains_primarily_textual
-  use_diagram_when :meaning_depends_on_relations_flows_sequence
-  use_diagram_when :dependency_topology_architecture_state_or_chronology
-end
-
-mermaid_dependency do
-  when_meaning_is_primarily_relational do
-    source :project_skills,
-      uri: "https://github.com/enogrob/project-skills",
-      ref: "main",
-      path: "skills"
-
-    apply_skill :zoat_visual_mermaid,
-      from: :project_skills,
-      path: "zoat-visual-mermaid/SKILL.md"
-  end
-
-  qualify :source_and_apply_skill_lines,
-    as: :semantic_dependency_not_loading_or_execution_receipt
-end
-
-semantic_fidelity do
-  distinguish :evidence, :interesting_fact
-  distinguish :warning, :important_paragraph
-  distinguish :insight, :summary
-  distinguish :claim, :evidence
-  distinguish :question, :uncertainty
-  distinguish :takeaway, :understanding
-  require :component_label_to_match_actual_communicative_role
-  reject :component_selection_for_visual_attraction
+  prefer :ordinary_prose
+  use :small_stable_vocabulary
+  preserve :epistemic_distinctions, :reading_flow
+  separate :source_semantics, :publication_adapter
 end
 
 visual_grammar do
-  block_type :editorial_or_structural_role
+  component_type :editorial_or_structural_role
   color :semantic_or_epistemic_status
   emoji :concept_identity
-  emphasis :force_importance_or_state
-  grouping :context_perspective_or_section
-  require :meaning_without_color_border_or_emoji
-  reuse :same_component_for_same_role
-  reject :unique_component_per_concept
-end
+  emphasis :force_or_importance
+  grouping :context_or_perspective
 
-component_roles do
-  framing :context
-  orientation :intent
-  reported_or_measured_state :observation
-  assertion_requiring_support :claim
-  corroboration_or_measurement :evidence
-  provisional_explanation :hypothesis
-  unresolved_information :unknown
-  active_inquiry :open_question
-  incompatible_support_or_interpretation :contradiction
-  experiment_check_or_acceptance_step :validation
-  integrated_qualified_meaning :understanding
-  explicit_form_or_consequence :projection
-  actual_next_operation :action
-  accepted_state_after_defined_conditions :accepted_result
-
-  retained_concept :key_idea
-  compact_pattern_synthesis :insight
-  genuine_risk_or_failure_mode :warning
-  secondary_helpful_information :note
-  concrete_illustration :example
-  concise_term_meaning :definition
-  source_orientation :reference
-  meaningful_conceptual_relation :connection
-  exercise_or_practical_suggestion :try_this
-  concise_point_to_retain :takeaway
-  actual_quotation :quote
-  internal_navigation :related_concept
-
-  reject :hypothesis_as_accepted_understanding
-  reject :understanding_as_upgraded_summary
-  reject :warning_for_ordinary_advice
-  reject :paraphrase_as_quote
-  reject :success_style_for_merely_complete_section
-end
-
-semantic_palette do
-  role :context, fill: "#D9EAF7", stroke: "#7AA6C2"
-  role :observation, fill: "#DDF3E8", stroke: "#78AA91"
-  role :claim, fill: "#FFF1BF", stroke: "#C8A84E"
-  role :evidence, fill: "#E8DDF5", stroke: "#A68BC4"
-  role :hypothesis, fill: "#F8DFC4", stroke: "#C9986D"
-  role :uncertainty, fill: "#F6D6DD", stroke: "#BF7C89"
-  role :contradiction, fill: "#F4CFC8", stroke: "#B96B5D"
-  role :understanding, fill: "#DCEFD6", stroke: "#86A878"
-  role :projection, fill: "#ECEBE8", stroke: "#9C9992"
-  role :orchestration, fill: "#DDE3F4", stroke: "#8998C8"
-  use_color_for :role
-  reject :decorative_recoloring
-end
-
-concept_identity do
-  use :functional_emoji
-  apply_at_most 1, :per_component_heading
-  preserve :same_emoji_for_same_concept
-  preserve_exact :identifiers, :code, :commands, :urls
-  preserve_exact :requirement_ids, :data_values, :quotations
-  distinguish :project_identity, :semantic_concept, :status
-  distinguish :implicate, from: :explicate
-  distinguish :projection, :artifact, :checkpoint, :accepted_result
-  preserve :reusable_order_identity_mappings
-
-  canonical_identity_map do
-    identity :zoat_lang, symbol: "🟢"
-    identity :holoflux, symbol: "🔴"
-    identity :cosmic_cycles, symbol: "🌀"
-    identity :iop, symbol: "🎯"
-    identity :source, symbol: "📚"
-    identity :reference, symbol: "🔖"
-    identity :context_or_scope, symbol: "🌐"
-    identity :intention, symbol: "🎯"
-    identity :orientation, symbol: "🧭"
-    identity :observation, symbol: "👁️"
-    identity :inquiry, symbol: "🔎"
-    identity :implicate_or_enfolding, symbol: "📥"
-    identity :evidence, symbol: "🔬"
-    identity :understanding, symbol: "🧠"
-    identity :insight, symbol: "💡"
-    identity :relation_or_connection, symbol: "🔗"
-    identity :claim, symbol: "💬"
-    identity :hypothesis, symbol: "💭"
-    identity :structure, symbol: "🧩"
-    identity :realization_or_transformation, symbol: "⚡"
-    identity :explicate_or_unfolding, symbol: "📤"
-    identity :projection_or_explicit_form, symbol: "📐"
-    identity :artifact, symbol: "📄"
-    identity :judgment, symbol: "⚖️"
-    identity :unknown_or_question, symbol: "❓"
-    identity :action, symbol: "▶️"
-    identity :capability_or_tool, symbol: "⚙️"
-    identity :experiment, symbol: "🧪"
-    identity :checkpoint_or_preserved_state, symbol: "💾"
-    identity :continuity_or_revision, symbol: "🔄"
-    identity :package_or_delivery, symbol: "📦"
-    identity :declared, symbol: "📌"
-    identity :contradiction, symbol: "⛔"
-    identity :warning_or_limitation, symbol: "⚠️"
-    identity :failed, symbol: "❌"
-    identity :accepted_result_or_verified, symbol: "✅"
-
-    identity :implicated_order_or_mcw, symbol: "🌱"
-    identity :minimal_sufficient_understanding, symbol: "🗺️"
-    identity :intention_bearing_order, symbol: "📝"
-    identity :explanatory_potential, symbol: "🌿"
-    identity :explanation_or_learning_material, symbol: "📖"
-    identity :code_or_software_solution, symbol: "💻"
-    identity :quiz_or_assessment, symbol: "❔"
-    identity :relational_identity, symbol: "🧬"
-    identity :grounded_dependency_or_traceability, symbol: "🧷"
-
-    qualify :implicated_order_as_seed_not_file_solution_or_persistence_proof
-    qualify :minimal_sufficient_understanding_as_intention_relative_not_whole_seed
-    qualify :explanatory_potential_as_not_completed_output
-    qualify :code_as_unverified_without_tests
-    qualify :potential_unfolding, relation: "🌱 → 🌿", status: :unperformed
-  end
-  reject :verified_symbol_for_declared_unreviewed_or_unaccepted_state
-end
-
-emphasis_and_grouping do
-  emphasis :neutral, for: :ordinary_explanation
-  emphasis :accented, for: :relevant_semantic_distinction
-  emphasis :strong, for: :warning_contradiction_result_or_decision
-  emphasis :critical, only_for: :genuine_risk_invalid_state_or_severe_warning
-  distinguish :importance, from: :epistemic_status
-
-  group_only_when_shared :context, :perspective, :section, :process_stage
-  reject :decorative_nested_containers
-end
-
-epistemic_integrity do
-  distinguish :source, :evidence
-  distinguish :evidence, :claim
-  distinguish :claim, :understanding
-  distinguish :understanding, :projection
-  distinguish :projection, :artifact
-  distinguish :artifact, :checkpoint
-  distinguish :checkpoint, :accepted_result
-  distinguish :operational_success, :epistemic_validation
-  preserve :unknown, :contradiction, :qualification
-  reject :visual_prominence_as_truth_or_acceptance
-end
-
-density_and_composition do
-  use_component_only_when :it_changes_how_reader_interprets_or_acts
-  prefer :ordinary_prose, when: :clearer
-  avoid :adjacent_repetitive_callouts
-  preserve :narrative_flow_between_components
-  use :short_heading, :focused_body, :clear_takeaway
-  move :complex_relations, to: :mermaid
-  move :exact_comparison, to: :table
-end
-
-cross_media_contract do
-  preserve :semantic_role_across_markdown_html_css_jekyll_readme_ebook
-  reject :publication_specific_visual_hack_in_semantic_source
-  allow :surface_specific_presentation
-  require :plain_text_fallback
-  require :meaning_without_color
-end
-
-markdown_contract do
-  prefer :plain_blockquote_with_explicit_semantic_heading
-  use_native_alert_only_when :taxonomy_matches_role
-  reject :forcing_all_roles_into_limited_platform_alert_types
-end
-
-semantic_source_contract do
-  preserve :component_type, :semantic_status, :concept_identity
-  preserve :emphasis, :grouping, :source_or_evidence_relation
-  allow :semantic_html_data_attributes_or_classes
-  reject :presentation_class_as_semantic_source_of_truth
-end
-
-html_css_contract do
-  prefer :semantic_html
-  use_css_for :presentation
-  scope :component_styles
-  inherit :publication_typography
-  avoid :global_collisions, :inline_style_repetition
-  reject :css_inventing_meaning_absent_from_source
-end
-
-publication_contract do
-  jekyll do
-    prefer :reusable_include_or_scoped_component
-    preserve :semantic_source
-    avoid :copying_inline_styles_into_every_post
-  end
-
-  readme do
-    preserve :semantic_precision
-    accept :limited_platform_styling
-    reject :colored_alert_taxonomy_over_meaning
-  end
-
-  ebook do
-    preserve :reading_order, :semantic_heading, :text_fallback
-    account_for :limited_css_javascript_and_interactivity
+  palette do
+    context "#D9EAF7", stroke: "#7AA6C2"
+    observation "#DDF3E8", stroke: "#78AA91"
+    claim "#FFF1BF", stroke: "#C8A84E"
+    evidence "#E8DDF5", stroke: "#A68BC4"
+    hypothesis "#F8DFC4", stroke: "#C9986D"
+    uncertainty "#F6D6DD", stroke: "#BF7C89"
+    contradiction "#F4CFC8", stroke: "#B96B5D"
+    understanding "#DCEFD6", stroke: "#86A878"
+    projection "#ECEBE8", stroke: "#9C9992"
+    orchestration "#DDE3F4", stroke: "#8998C8"
   end
 end
 
-accessibility_contract do
-  require :meaning_without_color
-  require :semantic_heading_or_label
-  require :sufficient_contrast
-  require :logical_reading_order
-  require :keyboard_access_for_interactive_components
-  require :visible_focus
-  require :reduced_motion_respect
-  require :useful_alt_text_or_intentional_empty_alt
-  reject :emoji_as_only_semantic_carrier
-  reject :hover_as_only_access_path
+selection do
+  use :context, :for_framing
+  use :intent, :for_purpose
+  use :observation, :for_observed_state
+  use :claim, :for_assertion
+  use :evidence, :for_actual_support_or_challenge
+  use :hypothesis, :for_provisional_explanation
+  use :unknown, :for_unresolved_question
+  use :contradiction, :for_conflicting_support
+  use :validation, :for_verification_step
+  use :understanding, :for_integrated_synthesis
+  use :projection, :for_explicit_form
+  use :warning, :for_real_risk
+  use :example, :for_illustration
+  use :definition, :reference, :connection, :when_relevant
+  use :action, :try_this, :takeaway, :when_relevant
+  use :quote, only: :actual_quotation
 end
 
-refactor_contract do
-  read :surrounding_content
-  identify :communicative_role, :epistemic_status, :reader_need
-  preserve :source_meaning, :qualifications, :relationships
-  choose :minimum_sufficient_component
-  retain :ordinary_prose_where_clearer
-  convert :relations_to_mermaid, only_when: :diagram_improves_understanding
-  check :document_wide_consistency, :density, :accessibility
+authoring do
+  identify :communicative_role, :before_styling
+  prefer :least_forceful_component
+  keep :short_headings, :concise_bodies
+  limit :strong_callouts, to: :one_per_few_paragraphs
+  preserve :exact_identifiers, :code, :commands, :urls, :quotes
+  avoid :decorative_color, :unnecessary_nesting, :unsupported_evidence
+  distinguish :citation, :source, :evidence, :claim, :understanding
+  distinguish :operational_success, from: :epistemic_acceptance
 end
 
-component_selection do
-  if_content_is :framing, choose: :context
-  if_content_is :purpose, choose: :intent
-  if_content_is :measured_or_reported, choose: :observation
-  if_content_is :assertion, choose: :claim
-  if_content_is :support, choose: :evidence
-  if_content_is :provisional_mechanism, choose: :hypothesis
-  if_content_is :unresolved, choose: :unknown_or_question
-  if_content_is :conflict, choose: :contradiction
-  if_content_is :integrated_meaning, choose: :understanding_or_insight
-  if_content_is :risk, choose: :warning
-  if_content_is :operation, choose: :action_or_try_this
-  if_content_is :accepted_after_check, choose: :accepted_result
-end
-
-semantic_thumbnail_contract do
-  use_when :image_identity_clarifies_concept_character_model_figure_or_milestone
-  mode :inline_thumbnail
-  mode :visual_gallery
-  mode :symbolic_journey
-  preserve :image, :identifier, :name, :context, :interpretation
-  require :accessibility_without_css_color_or_javascript
-  prefer :prose, when: :thumbnail_adds_no_meaning
-  keep :mermaid_for_relationship_structure
-  reject :mermaid_as_thumbnail_gallery
-  require :owned_licensed_public_domain_verified_or_newly_created_art
-  reject :unbundled_or_unverified_art_as_available_asset
-end
-
-major_arcana_contract do
-  use_only_as :literary_metaphor
-  reject :technical_maturity_tier, :fortune_telling
-  preserve :rider_waite_smith_sequence
-  preserve :zero_and_one_through_twenty_one
-  preserve :strength_at_eight, :justice_at_eleven
-  preserve :return_twenty_one_to_zero_as_renewed_inquiry
-  highlight :the_fool, :the_hanged_man, :the_world, when: :developer_ai_journey
-  reject :requirement_for_twenty_two_large_illustrations
-  keep :engineering_analysis_primary
-end
-
-collapsible_journey_contract do
-  use_for :meaningful_ordered_collection_when_full_display_overwhelms
-  use :native_details_and_summary
-  require :descriptive_visible_summary
-  preserve :essential_claims_and_warnings_outside_collapsed_content
-  preserve :actual_image_number_title_alt_context_and_anchor
-  preserve :specified_sequence
-  reject :silent_numerical_reordering
-  reject :parallel_paths_as_consecutive_phases
-  allow :independent_expansion
-  reject :shared_name_for_exclusive_expansion_unless_requested
-  default :closed_for_supplemental_content
-  allow :open_for_documented_editorial_preview
-  require :no_image_fallback, :visible_focus, :responsive_layout
-  require :reduced_motion_friendly_styles, :outside_textual_summary_or_index
-
-  three_interwoven_paths do
-    path :osiris, meaning: :transformation,
-      cards: ["I", "IV", "VII", "X", "XIII", "XVI", "XIX"]
-    path :thoth_sopdet, meaning: :awakening,
-      cards: ["II", "V", "VIII", "XI", "XIV", "XVII", "XX"]
-    path :horus, meaning: :experience,
-      cards: ["III", "VI", "IX", "XII", "XV", "XVIII", "XXI"]
-    keep :the_fool_outside_paths_as_common_opening
-    keep :twenty_one_to_zero_as_return
-    qualify :paths, as: :editorial_interpretation
-    reject :universal_history_or_technology_maturity_claim
-  end
-
-  preserve :source_and_rights_attribution
-  reject :lookalike_svg_for_requested_authentic_card_art
-end
-
-quality_gate do
-  require :component_role_matches_content
-  require :epistemic_distinctions_preserved
+rendering do
+  provide :readable_markdown_fallback
+  adapt :semantic_components, to: [:html, :jekyll, :epub, :pdf]
+  use :semantic_html, :accessible_labels, :when_supported
+  preserve :contrast, :heading_hierarchy, :reading_order
   require :meaning_without_color_emoji_css_or_javascript
-  require :minimum_visual_force
-  require :accessible_heading_reading_order_and_interaction
-  require :consistent_palette_identity_and_terminology
-  require :ordinary_prose_where_visual_component_adds_no_value
-  reject :decoration_as_semantics
-  reject :unsupported_evidence_or_acceptance_styling
+  inspect :final_page, when: :renderer_available
 end
 
-host_boundary do
-  representing :component, does_not: :render_html_or_css
-  representing :thumbnail, does_not: :prove_image_exists_or_rights_are_clear
-  representing :accessibility_rule, does_not: :verify_accessibility
-  representing :publication, does_not: :build_jekyll_or_ebook
-  representing :accepted_result, does_not: :establish_acceptance
-  representing :skill_dependency, does_not: :load_or_apply_skill
-  require :actual_host_receipts, before: :render_build_publish_or_verification_claim
+refactor do
+  read :surrounding_section
+  classify :communicative_role
+  assess :need_for_visual_component
+  apply :minimal_semantic_format
+  check :source_fidelity, :accessibility, :density, :consistency
 end
 
-coverage_contract do
-  trace :purpose_core_principles_and_scope, status: :preserved
-  trace :semantic_fidelity_and_visual_grammar, status: :preserved
-  trace :semantic_and_editorial_components, status: :preserved
-  trace :palette_emoji_emphasis_and_grouping, status: :preserved
-  trace :epistemic_integrity_density_and_composition, status: :preserved
-  trace :cross_media_markdown_html_css_and_publication, status: :preserved
-  trace :accessibility_and_refactor_mode, status: :preserved
-  trace :selection_guidance_mermaid_relationship_and_consistency, status: :preserved
-  trace :quality_gate, status: :preserved
-  trace :semantic_thumbnails_and_major_arcana, status: :preserved
-  trace :collapsible_semantic_journey, status: :preserved
-  trace :host_realization_boundary, status: :qualified
-
-  remaining_partial_units 0
-  result :pass
-  qualify :pass,
-    as: :source_to_representation_semantic_coverage_not_render_accessibility_or_operational_equivalence
+semantic_thumbnails do
+  use :inline_thumbnail, :visual_gallery, :symbolic_journey, when: :meaningful
+  preserve :identifier, :name, :context, :interpretation, :alt_text
+  use :major_arcana, as: :literary_metaphor
+  preserve :rws_numbering, :strength_viii, :justice_xi
+  preserve :return_21_to_0
+  require :verified_art_rights
 end
 
-understand :semantic_visual_text
-assess :understanding, for: :source_coverage
-explicate :understanding, as: :contextual_zoat
-
-# All constructs are contextual, source-derived candidate vocabulary. This file
-# does not freeze ZOAT grammar, render a component, validate accessibility,
-# supply images, clear rights, build Jekyll, or prove acceptance.
+collapsible_journey do
+  use :native_details, :descriptive_summary
+  preserve :independent_expansion, :source_sequence
+  keep :essential_claims_and_navigation, outside: :collapsed_panels
+  default :closed
+  paths do
+    path :osiris, cards: [:I, :IV, :VII, :X, :XIII, :XVI, :XIX]
+    path :thoth_sopdet, cards: [:II, :V, :VIII, :XI, :XIV, :XVII, :XX]
+    path :horus, cards: [:III, :VI, :IX, :XII, :XV, :XVIII, :XXI]
+  end
+  preserve :zero_as_common_opening, :twenty_one_to_zero_return
+  qualify :paths, as: :editorial_interpretation
+  provide :accessible_fallback, :responsive_layout
+end
