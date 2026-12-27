@@ -1,5 +1,5 @@
 # HOLOFLUX — The Movement of the Whole
-# Canonical LLM-interpreted Ruby-shaped semantic contract v1.11.0 (candidate).
+# Canonical LLM-interpreted Ruby-shaped semantic contract v1.12.0 (candidate).
 # NOT executable Ruby, a scheduler, persistent memory, or proof of behavior.
 # Frozen HG-006/HG-007 trials and v1.6.0–v1.8.0 historical versions remain unchanged.
 #
@@ -84,12 +84,26 @@ holoflux "The Movement of the Whole" do
     check :inquiry_evolution do
       preserve :previous_understanding, :active_intention, :inquiry_identity
       examine :current_inquiry_question, against: :previous_understanding
+      # Optional profile: actively investigate consequential unknowns.
+      when :deep_understanding_requested do
+        identify :unknowns, from: :previous_understanding
+        prioritize :unknowns, by: [:materiality, :investigability]
+        formulate :specific_source_questions, for: :prioritized_unknowns
+        investigate :prioritized_unknowns, using: :accessible_source_evidence
+        classify :unknowns, as_one_of: [:resolved, :partially_resolved, :unresolved, :emergent]
+        record :unknown_transitions, with: [:question, :evidence, :status, :limitations]
+      end
       consult :relevant_source_evidence, when: :accessible_and_needed
       # Reconstruct one coherent whole, not a list of isolated findings.
       reconstruct :current_understanding,
         from: :previous_understanding,
         integrate: :supported_changes,
         retain: [:supported_claims, :qualifications, :unresolved_gaps]
+      when :deep_understanding_requested do
+        propagate :supported_corrections, across: :affected_relationships
+        reassess :remaining_and_emergent_unknowns, against: :current_understanding
+        preserve :unresolved_unknowns, :provenance, :uncertainty
+      end
       compare :previous_understanding, :current_understanding
       record :inquiry_transition,
         with: [:previous_understanding, :discovery, :supporting_evidence,
@@ -659,3 +673,29 @@ end
 # disagreed between call forms; C5 unsupported addition needs explanation review.
 # Keep v1.9.1 inquiry paths/inquiries 0–22 unchanged for comparison.
 # Cosmic Cycles unification and multiagent dispatch remain out of scope.
+
+
+# v1.12.0 — Experimental opt-in profile; not a new inquiry or path.
+deep_understanding_contract do
+  status :experimental_candidate
+  activate :deep_understanding, only_when: :explicitly_requested
+  interface "@order.holoflux(with: :deep_understanding)"
+  default :canonical
+  preserve :canonical_paths, :inquiries_zero_through_twenty_two
+  apply :active_unknowns, to: :each_selected_inquiry
+  reconstruct :whole, through: :evidence_supported_discovery
+  distinguish :unknown_resolution, from: :unsupported_inference
+  renew :inquiry, only_when: :material_investigable_gap
+  stop :renewal, when: :no_new_evidence_or_access_blocked
+  require :bounded_investigation
+  report :remaining_unknowns, :evidence_limits, :stop_reason
+  assess :sufficiency, relative_to: :active_intention
+  distinguish :understanding_quality, :evolution_quality, :execution_fidelity
+  prohibit :invented_progress, :invented_evidence, :guaranteed_improvement
+  comparison do
+    require :common_baseline, :matched_source_snapshot_and_access
+    require :same_path, :same_rubric, :independent_review
+    distinguish :observed_outcomes, from: :causal_attribution
+    require :actual_host_evidence, for: :execution_claims
+  end
+end
