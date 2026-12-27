@@ -199,7 +199,7 @@ catalog :zoat_agents do
     rag :zoat_knowledge
     source :zoat_project_docs
     skill :zoat_lang_iop
-    skill :zoat_visual_mermaid, when: :diagrams_needed
+    skill :zoat_visual_mermaid, visual_profile: :conversational, with: :emoticons, when: :diagrams_needed
     skill :zoat_visual_text, when: :textual_explanatory_components_needed
     skill :zoat_visual_rich, when: :portable_visual_components_needed
     skill :zoat_source_verification

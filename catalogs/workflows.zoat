@@ -109,7 +109,7 @@ catalog :zoat_workflows do
 
     phase :update do
       use_skill :zoat_lang_iop
-      use_skill :zoat_visual_mermaid, when: :diagrams_needed
+      use_skill :zoat_visual_mermaid, visual_profile: :conversational, with: :emoticons, when: :diagrams_needed
       use_skill :zoat_visual_text, when: :textual_explanatory_components_needed
       use_skill :zoat_visual_rich, when: :portable_visual_components_needed
       update :documentation, :diagrams, :examples, when: :authorized

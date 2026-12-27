@@ -169,6 +169,6 @@ The actual target remains required. Report inaccessible documentation, distingui
 
 ## Documentation maintenance
 
-The `:zoat_documentation_maintainer` compares actual documentation against `:zoat_knowledge` and relevant `:zoat_project_docs`. It follows `:zoat_lang_iop` and `:zoat_source_verification`. Use `:zoat_visual_mermaid` for diagrams, `:zoat_visual_text` for explanatory text components, and `:zoat_visual_rich` for portable visual components when appropriate to the medium.
+The `:zoat_documentation_maintainer` compares actual documentation against `:zoat_knowledge` and relevant `:zoat_project_docs`. It follows `:zoat_lang_iop` and `:zoat_source_verification`. Use `:zoat_visual_mermaid` with `visual_profile: :conversational, with: :emoticons` for diagrams, `:zoat_visual_text` for explanatory text components, and `:zoat_visual_rich` for portable visual components when appropriate to the medium.
 
 The [documentation update workflow](../catalogs/workflows.zoat) invites the discovery researcher and ZOAT reviewer. It preserves Core IOP semantics, requires authorization for writes and author approval before merging. Report unverified rendering or source access.
