@@ -386,4 +386,16 @@ catalog :editorial_sources do
     description: "DOI and scholarly metadata discovery. Abstract rights and full-text access vary.",
     access: :documentation_observed,
     checked_on: "2026-12-27"
+
+  source :krishnamurti_foundation,
+    type: :foundation_archive,
+    uri: "https://kfoundation.org/",
+    downloads: "https://kfoundation.org/downloads/",
+    books: "https://kfoundation.org/krishnamurti-books/",
+    domains: [:philosophy, :consciousness, :education],
+    roles: [:knowledge, :reference],
+    zoat_elements: [:inquire, :study, :read],
+    description: "Official Krishnamurti Foundation Trust pages, talks and selected free booklets. Public access does not imply public-domain rights.",
+    access: :catalog_and_sample_read,
+    checked_on: "2026-12-27"
 end

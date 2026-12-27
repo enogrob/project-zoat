@@ -204,3 +204,19 @@ search :doi, rag: :reference_metadata
 ```
 
 These are conversational requests. Resolve accessible records and report limits. Metadata discovery does not establish full-text access. Preserve citations and check source-specific terms. Selective document reads can serve retrieval in the current session without a persistent vector index.
+
+## Public Krishnamurti collection
+
+`:krishnamurti_public` references the official `:krishnamurti_foundation` source. It supports selective discovery and reading of accessible articles, talks and free booklets. The existing `:krishnamurti` collection continues to resolve to its private Drive binding.
+
+```ruby
+intention "Understand observation in Krishnamurti's teaching"
+
+inquire :observation,
+  rag: :krishnamurti_public,
+  agent: :reader
+
+apply_skill :zoat_study
+```
+
+For example, [Reading the Book of Oneself](https://kfoundation.org/wp-content/uploads/2024/11/Krishnamurti-%E2%80%93-Reading-the-Book-of-Oneself.pdf) is a Foundation booklet. Preserve title, source URL and page or section when available. Check publication rights before reuse. Selective reads can support the current session without a persistent vector index.

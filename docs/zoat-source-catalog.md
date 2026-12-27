@@ -312,3 +312,18 @@ For automated catalog discovery use the [official machine-readable catalogs](htt
 | [Crossref](https://www.crossref.org/) | DOI and citation metadata | Use the [REST API documentation](https://www.crossref.org/documentation/retrieve-metadata/rest-api/). Check rights for abstracts and separately resolve full text. |
 
 A public catalog record does not establish access to a book or paper. Use available authorized tools, follow source terms and report inaccessible material. No dedicated vector host is needed for selective reads.
+
+## Krishnamurti Foundation Trust
+
+`:krishnamurti_foundation` identifies the [official Foundation website](https://kfoundation.org/), its [book catalog](https://kfoundation.org/krishnamurti-books/) and [free downloads](https://kfoundation.org/downloads/). The Foundation provides selected free booklets and other materials. A book listing does not guarantee free full text.
+
+The public source is separate from `:krishnamurti_collection`, the private Drive-bound collection. Public access does not grant permission to republish or bulk-copy copyrighted material. Preserve attribution and source links.
+
+```ruby
+search :observation, from: :krishnamurti_foundation
+
+read :reading_the_book_of_oneself,
+  from: :krishnamurti_foundation
+```
+
+These are conversational requests. Check the selected document's availability and report access limits.
