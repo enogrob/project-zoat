@@ -49,9 +49,9 @@ flowchart TD
 
 The diagram expresses semantic obligations, not an implemented control loop. An unchanged understanding needs no artificial new revision; evidence, provenance, corrections, uncertainties, and history remain traceable.
 
-### Per-inquiry evolution check (candidate v1.11.0)
+### Cumulative reconstruction and per-inquiry evolution (v1.11.0)
 
-For each selected inquiry, compare the current understanding with the previous accessible checkpoint. Identify added relations, refined claims, corrected assumptions, unchanged claims and remaining gaps. Support material changes with source-specific evidence. Assess sufficiency for the current inquiry question before advancing. If a material gap is investigable, renew that same inquiry with a specific source question. Stop when no new evidence is available or access is blocked, and disclose unresolved gaps. A justified unchanged result can be sufficient. Final sufficiency remains relative to the overall intention.
+For each selected inquiry, start from the immediately preceding accumulated understanding, not merely the last formal checkpoint. Reconstruct one coherent whole by integrating supported changes and retaining supported conclusions, qualifications and unresolved gaps. Carry that result into the next selected inquiry. Record the previous understanding, discovery (or absence of discovery), supporting evidence, reconstructed understanding, remaining gaps and change status. Compare the reconstructed understanding with its preceding state. Identify added relations, refined claims, corrected assumptions, unchanged claims and remaining gaps. Support material changes with source-specific evidence. Assess sufficiency for the current inquiry question before advancing. If a material gap is investigable, renew that same inquiry with a specific source question. Stop when no new evidence is available or access is blocked, and disclose unresolved gaps. A justified unchanged result can be sufficient. Final sufficiency remains relative to the overall intention.
 
 This is LLM-interpreted guidance. It does not implement retrieval, durable storage, automatic execution or independent validation.
 
@@ -290,11 +290,11 @@ Use a specialized path only when justified by the intention and accessible evide
 The complete block-shaped candidate semantic source is embedded **below**, open by default. Its numbered instructions appear directly in the movement: 0 at Openmind, 1–19 inside `:complete`, and 20–22 at their shared destination. Each specialized path explicitly repeats the full nested inquiry, meaning, central question, and optional exploration block. Select **“HOLOFLUX ZOAT source — collapse / expand”** to hide or show the code without leaving this page. It retains `ruby` syntax highlighting where the Markdown renderer supports it.
 
 <details open>
-<summary><strong>HOLOFLUX ZOAT source — collapse / expand (v1.9.0 candidate)</strong></summary>
+<summary><strong>HOLOFLUX ZOAT source — collapse / expand (v1.11.0 candidate)</strong></summary>
 
 ```ruby
 # HOLOFLUX — The Movement of the Whole
-# Canonical LLM-interpreted Ruby-shaped semantic contract v1.9.0 (candidate).
+# Canonical LLM-interpreted Ruby-shaped semantic contract v1.11.0 (candidate).
 # NOT executable Ruby, a scheduler, persistent memory, or proof of behavior.
 # Frozen HG-006/HG-007 trials and v1.6.0–v1.8.0 historical versions remain unchanged.
 #
@@ -320,6 +320,25 @@ The complete block-shaped candidate semantic source is embedded **below**, open 
 # The 23 COSMOS numbers are documentary inquiry identities, not clock ticks,
 # runtime indexes or revision numbers. Repeated inquiry definitions must match.
 #
+intention "Investigate the active IOP intention through a justified HOLOFLUX path while evolving one evidence-qualified understanding without manufacturing progress"
+
+source :skill,
+  file: ".skills/zoat-holoflux/SKILL.md",
+  version: "1.9.1",
+  status: :experimental,
+  topic: :intent_guided_holoflux_investigation
+
+identity do
+  role :semantic_investigation_guidance
+  preserve :one_active_iop_intention, :one_evolving_understanding
+  distinguish :path_orientation, from: :runtime_route
+  distinguish :inquiry_identity, from: :clock_tick_or_revision_number
+  reject_identity :ruby_runtime
+  reject_identity :scheduler
+  reject_identity :persistent_memory
+  reject_identity :automatic_skill_resolver
+end
+
 holoflux "The Movement of the Whole" do
   # Every selected inquiry is a scoped meaning, central question, and two
   # optional exploration lenses. No inquiry guarantees a state change.
@@ -353,6 +372,42 @@ holoflux "The Movement of the Whole" do
       reconsider: :whole,
       integrate: :supported_changes,
       preserve: [:history, :evidence, :corrections]
+
+    # Cumulative reconstruction — per-inquiry evolution (v1.11.0).
+    # Apply to every selected inquiry, including the first and specialized paths.
+    # A numbered inquiry is a lens, not proof that understanding improved.
+    check :inquiry_evolution do
+      preserve :previous_understanding, :active_intention, :inquiry_identity
+      examine :current_inquiry_question, against: :previous_understanding
+      consult :relevant_source_evidence, when: :accessible_and_needed
+      # Reconstruct one coherent whole, not a list of isolated findings.
+      reconstruct :current_understanding,
+        from: :previous_understanding,
+        integrate: :supported_changes,
+        retain: [:supported_claims, :qualifications, :unresolved_gaps]
+      compare :previous_understanding, :current_understanding
+      record :inquiry_transition,
+        with: [:previous_understanding, :discovery, :supporting_evidence,
+               :current_understanding, :remaining_gaps, :change_status]
+      carry :current_understanding, to: :next_selected_inquiry
+      identify :added_relations, :refined_claims, :corrected_assumptions,
+               :remaining_gaps, :unchanged_claims
+      qualify :change, by: :claim_level_evidence
+      assess :stage_sufficiency, relative_to: :inquiry_question
+      renew :same_inquiry,
+        when: :material_investigable_gap,
+        with: :specific_source_question
+      stop :renewal, when: :no_new_evidence_or_access_blocked
+      advance :selected_path, when: :stage_sufficient
+      otherwise :report_unresolved_gap
+      preserve :evidence, :provenance, :corrections, :uncertainty
+      prohibit :forced_progress, :invented_evidence, :unbounded_retries
+    end
+    # Distinguish stage sufficiency from final sufficiency relative to intention.
+    # A supported unchanged result may be sufficient for a stage. If evidence
+    # is unavailable, mark the stage unresolved and qualify any later inference.
+    # A change of lens alone never establishes improvement. Explain what can
+    # now be understood or corrected compared with the previous checkpoint.
 
     # Openmind: first entry or renewed openness; never erase history.
     inquire 0, :openmind do
@@ -792,6 +847,113 @@ holoflux "The Movement of the Whole" do
     explicate :understanding, when: :sufficient
   end
 end
+
+
+conformance_trace do
+  require_when :conformance_diagnosis_comparison_audit_or_explicit_process_trace
+  require 0, :openmind
+  require :selected_path
+  require :path_selection_rationale
+  require :actual_inquiry_coverage
+  require 22, :coherence
+  require :sufficiency_assessment
+  require :stop_or_renewal_reason
+
+  report :semantic_checkpoints, :evidence, :coverage
+  reject :hidden_chain_of_thought_requirement
+  allow :implicit_openmind_presentation, when: :ordinary_response
+  classify :missing_required_openmind_entry,
+    as: :conformance_unverified_not_semantic_omission_proof
+end
+
+matched_scope_evidence do
+  date "2026-11-21"
+  observe :holoflux_activation, in_conditions: 6, of: 6
+  observe :holoflux_activation, in_controls: 0, of: 6
+  observe :same_substantive_conclusion_across_arms
+  qualify :finding,
+    as: :scoped_semantic_dispatch_under_tested_source_and_model_conditions
+  reject :universal_model_runtime_or_persistence_claim
+end
+
+
+host_boundary do
+  representing :path_selection, does_not: :execute_or_persist_path
+  representing :inquiry, does_not: :perform_external_action
+  representing :realization_inquiry, does_not: :create_or_verify_artifact
+  representing :checkpoint, does_not: :prove_durable_storage
+  representing :sufficiency, does_not: :establish_independent_acceptance
+  require :host_evidence, before: :source_access_execution_persistence_or_delivery_claim
+end
+
+coverage_contract do
+  trace :version_1_9_1_path_justification_guarded_renewal_and_conformance, status: :preserved
+  trace :explicit_inquiry_semantics, status: :preserved
+  trace :iop_authority_and_single_understanding, status: :preserved
+  trace :path_selection_and_conditional_destinations, status: :preserved
+  trace :openmind_and_inquiries_zero_through_twenty_two, status: :preserved
+  trace :complete_understanding_transformation_and_experience_paths, status: :preserved
+  trace :coherence_before_qualified_sufficiency, status: :preserved
+  trace :material_gap_required_for_renewal, status: :preserved
+  trace :historical_interface_and_runtime_boundaries, status: :preserved
+  trace :source_provenance_and_frozen_trials, status: :preserved
+  trace :host_realization_boundary, status: :qualified
+
+  remaining_partial_units 0
+  result :pass
+  qualify :pass,
+    as: :source_to_representation_semantic_coverage_not_runtime_or_operational_equivalence
+end
+
+assess :understanding, for: :source_coverage
+
+# The complete holoflux block above remains the source-derived semantic contract.
+# These additional contracts make its provenance, IOP-first entry, coverage, and
+# host limits explicit without changing the canonical inquiry definitions.
+
+
+# v1.10.0 — Candidate evolution evaluation (HOLOFLUX 003).
+# Separate comparative quality from evidence support. This is an interpretive
+# contract, not an executable evaluator or a validated metric of human understanding.
+# Neither evaluation form implies inquiry, state mutation, or automatic retrieval.
+#
+# Candidate direct ZOAT messages:
+#   understand :subject
+#   inquire :understanding, with: :holoflux
+#   evaluate :understanding, with: :evolution
+#   evaluate :understanding, with: :evolution, from: :previous, to: :current
+#
+# The implicit form may resolve :previous and :current only from accessible,
+# identifiable, provenance-bearing checkpoints. When no baseline is available,
+# evolution quality MUST be :indeterminate, even if the current claims are
+# independently :supported. Do not fabricate a baseline.
+
+evolution_evaluation_contract do
+  status :experimental_candidate
+  source_experiment :holoflux_003_dual_axis
+  compare :previous, :current, relative_to: :active_intention
+  allow_form :implicit, only_when: :checkpoints_accessible
+  allow_form :explicit, when: :from_and_to_supplied
+  require :same_evaluation_semantics_across_forms
+  prohibit :invented_baseline
+  qualify :evolution_quality, as_one_of: [:improved, :unchanged, :regressed, :indeterminate]
+  qualify :claim_support, as_one_of: [:supported, :mixed, :insufficient]
+  distinguish :support_of_current_claims, from: :quality_of_change
+  consider :evidence, :provenance, :contradictions, :corrections, :unknowns
+  require :claim_level_references, for: :support_judgments
+  preserve :previous_state, :current_state, :rejected_claims, :uncertainty
+  do_not :silently_modify_understanding
+  do_not :infer_improvement_from_extra_text_or_coherence_alone
+  do_not :equate_self_reported_noninterference_with_independent_proof
+end
+
+# Reported local Qwen3:4b pilot, 5 cases x implicit/explicit = 10 trials:
+# quality_match=9/10; support_match=6/10; both_match=5/10.
+# These are script-reported classification agreements, not independently reviewed
+# semantic explanations or general evidence of comprehension. C1 improvement
+# disagreed between call forms; C5 unsupported addition needs explanation review.
+# Keep v1.9.1 inquiry paths/inquiries 0–22 unchanged for comparison.
+# Cosmic Cycles unification and multiagent dispatch remain out of scope.
 ```
 
 </details>
@@ -917,3 +1079,8 @@ An evidence-supported current account does **not** imply improvement when its ba
 **HOLOFLUX 003 reported local pilot:** Qwen3:4b, five cases evaluated with both call forms (10 trials): quality agreement **9/10**, support agreement **6/10**, and both correct **5/10**. These figures are script-reported; explanations have not yet been independently scored. The explicit improvement case differed from its implicit counterpart, and the unsupported-addition case warrants detailed review. Self-reported `states_modified=false` is not proof of noninterference. These observations justify keeping the extension **experimental**, not claiming a validated understanding metric.
 
 **Separate future question:** Whether and how to consolidate `zoat-cosmic-cycles` into HOLOFLUX needs a semantic mapping and regression checks, especially for the distinct meanings of inquiries/responsibilities 20–22. No removal or implicit multiagent runtime is part of v1.10.0.
+
+
+### Cumulative reconstruction pilot (2026-12-27)
+
+Four conversational reports on Plato's Republic (Jowett, Books I–X) compared conventional inquiry, the existing HOLOFLUX guidance, and an explicit cumulative reconstruction extension. A non-blind, same-assistant qualitative review favored the extension (8.43/10 versus 7.43/10 for the earlier HOLOFLUX report and 7.86 and 8.00 for conventional reports). These are exploratory reviewer estimates, not independently validated measurements. The extension made the evolving understanding and its corrections more explicit; unequal effort and overlapping candidate guidance prevent causal attribution. The reconstruction rule is consolidated as a semantic design decision, not a claim of proven superiority.
