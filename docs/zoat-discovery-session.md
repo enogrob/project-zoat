@@ -1,0 +1,31 @@
+# ZOAT discovery sessions
+
+A discovery session interprets an intention and invites `:discovery_researcher` to find relevant assets and sources. The [agent catalog](../catalogs/agents.zoat) defines the role and the [workflow catalog](../catalogs/workflows.zoat) describes the session.
+
+## Start a session
+
+```ruby
+intention "Find resources to study observation"
+
+session :discovery do
+  invite :discovery_researcher
+  explore :skills, :agents, :rags, :sources, :workflows
+  discover :external_sources, when: :needed_and_authorized
+  recommend :resources, :next_steps
+end
+```
+
+This is conversational ZOAT notation. The invitation selects a role for the session. It does not start a separate agent process, install a skill or grant tool access.
+
+## How discovery works
+
+1. Read the [catalog index](../catalogs/index.zoat) and resolve relevant entries and aliases. Use available CLI lookup for exact matches when supported.
+2. Search across relevant catalogs. Follow external sources when requested or useful and authorized.
+3. Compare relevance, authority and observed accessibility. Record source links, versions and missing evidence.
+4. Recommend a short list and explain how the assets fit the intention. Wait for the user to select what to activate.
+
+A catalog match does not establish access to its content. Report ambiguous matches and unverified access. Use the current LLM session and available tools; no dedicated search server or vector database is required.
+
+## Example results
+
+For a study of observation, candidates might include `:zoat_study`, `:krishnamurti_public` and `:philosophy_knowledge`. Their relevance depends on the question and accessible sources. A recommendation does not automatically apply these assets.

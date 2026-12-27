@@ -51,6 +51,13 @@ skill_routing do
     preserve :ebook_id, :source_uri, :chapter, :edition
     report :unavailable_text, :access_limits
   end
+  on :discovery_session do
+    consult :discovery_guide, file: "../../docs/zoat-discovery-session.md", when: :accessible
+    consult :workflow_catalog, file: "../../catalogs/workflows.zoat", when: :accessible
+    invite :discovery_researcher, when: :discovery_session_requested
+    distinguish :catalog_lookup, :external_discovery, :asset_activation
+    prohibit :implicit_activation, :unapproved_installation
+  end
   on :source_views do
     list :skills, :books, :docs, :papers, :specs, :tools, :agents, :mcp_servers
     use :shared_source_options

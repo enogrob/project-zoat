@@ -156,3 +156,7 @@ agent_group :video_research, from: :zoat_agents
 ## Blog editorial group
 
 The `:blog_editorial` group selects `:blog_researcher`, `:blog_editor` and `:blog_reviewer`. Their guidance uses `:blog_history` where the host can retrieve the source. See the [Blog Editor guide](zoat-blog-editor.md) for provenance, visual skills and approval boundaries.
+
+## Discovery researcher
+
+The `:discovery_researcher` role searches relevant catalogs, resolves aliases, assesses candidates and recommends assets with references. Invite it in a [discovery session](zoat-discovery-session.md). External discovery depends on available authorized tools. Recommendations do not activate assets.
