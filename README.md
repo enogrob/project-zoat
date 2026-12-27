@@ -30,6 +30,7 @@ The host supplies any actual tool access, execution, permissions and persistence
 
 - [Getting Started](#getting-started)
 - [Overview](#overview)
+- [ZOAT encyclopedia-style overview](docs/zoat-overview.md)
 - [Architecture](#architecture)
 - [Core IOP ontology](docs/zoat-core-iop-ontology.md)
 - [Source ontology](docs/zoat-source-ontology.md)
@@ -106,6 +107,8 @@ For hosts without GitHub access, provide the complete
 `skills/zoat-lang-iop` directory, including the companion file.
 
 ## Overview
+
+For a concise, neutral introduction, see the [ZOAT overview](docs/zoat-overview.md).
 
 ZOAT centers intention in AI-native work. Through dialogue, inquiry can refine
 understanding as evidence, context and perspectives change. The resulting
