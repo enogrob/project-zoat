@@ -301,3 +301,14 @@ read :chapter_ii,
 This notation describes a request to the current host. Report access failures and preserve the book identifier, edition, chapter and link. Verify rights for the selected edition and the reader's jurisdiction.
 
 For automated catalog discovery use the [official machine-readable catalogs](https://www.gutenberg.org/ebooks/offline_catalogs.html). Follow the [robot access policy](https://www.gutenberg.org/policy/robot_access.html) for automated access. Avoid crawling the website. A catalog entry does not install a reader or grant network access.
+
+## Philosophy and research sources
+
+| Source | Use | Access guidance |
+| --- | --- | --- |
+| [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/) | Philosophy entries | Cite author, section and [fixed archive](https://plato.stanford.edu/archives/) when available. Follow source terms. |
+| [Open Library](https://openlibrary.org/) | Discover books and editions | [API documentation](https://openlibrary.org/developers) describes catalog access. Full-text availability varies. |
+| [arXiv](https://arxiv.org/) | Research papers and preprints | Preserve version and check [license](https://info.arxiv.org/help/license/index.html). Follow [API guidance](https://info.arxiv.org/help/api/index.html). |
+| [Crossref](https://www.crossref.org/) | DOI and citation metadata | Use the [REST API documentation](https://www.crossref.org/documentation/retrieve-metadata/rest-api/). Check rights for abstracts and separately resolve full text. |
+
+A public catalog record does not establish access to a book or paper. Use available authorized tools, follow source terms and report inaccessible material. No dedicated vector host is needed for selective reads.
