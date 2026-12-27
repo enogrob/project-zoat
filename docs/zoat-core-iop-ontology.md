@@ -154,7 +154,7 @@ Open questions include how to reference understanding across distinct intentions
 - [Source ontology](zoat-source-ontology.md) — source-specific dimensions and provenance.
 
 - [Interactive learning guide](zoat-lang-iop-guide.md) — examples and learning path.
-- [ZOAT Lang IOP skill](../skills/zoat-lang-iop/SKILL.md) and [companion guidance](../skills/zoat-lang-iop/iop-language-assistance.zoat) — conversational interpretation and help.
+- [ZOAT Lang IOP skill](../.skills/zoat-lang-iop/SKILL.md) and [companion guidance](../.skills/zoat-lang-iop/iop-language-assistance.zoat) — conversational interpretation and help.
 - [Project overview](../README.md) — architecture and host boundaries.
 - [Ontology, taxonomy and knowledge graphs — video](https://www.youtube.com/watch?v=DIRcJBbRRUo) — conceptual background; the application to ZOAT is a proposed design.
 

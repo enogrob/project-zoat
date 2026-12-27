@@ -4,7 +4,7 @@ Keep private configuration under `src/`. Git ignores local files here. The track
 
 ## Source bindings
 
-Public logical sources in [the catalog](../sources/catalog.zoat) identify the provider. Supply the location under the same identifier in `src/sources.zoat`. For `:calibre_drive` and `:krishnamurti_collection`, use `provider: :google_drive` and your authorized folder URL. The host must check access. If the location is missing, ask the user and offer private storage only when supported and authorized.
+Public logical sources in [the catalog](../catalogs/sources.zoat) identify the provider. Supply the location under the same identifier in `src/sources.zoat`. For `:calibre_drive` and `:krishnamurti_collection`, use `provider: :google_drive` and your authorized folder URL. The host must check access. If the location is missing, ask the user and offer private storage only when supported and authorized.
 
 You can request interactive configuration when the host supports it.
 

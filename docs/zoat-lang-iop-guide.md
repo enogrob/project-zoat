@@ -1,10 +1,12 @@
 # ZOAT Lang IOP — Interactive Learning Guide
 
+See the [catalog organization and resolution guide](zoat-catalogs.md).
+
 ![ZOAT Lang IOP interactive learning guide cover showing Core IOP, AI Domain and Host Realization](../images/zoat-lang-iop-guide-cover.webp)
 
 Learn ZOAT one conversation at a time, from your first intention to source-grounded agent collaboration and evidence-based evaluation. Work through the lessons in order or use the contents to revisit a topic.
 
-> **Learning contract** · The public [ZOAT Lang IOP skill](https://github.com/enogrob/project-zoat/blob/main/skills/zoat-lang-iop/SKILL.md) and its [companion guidance](https://github.com/enogrob/project-zoat/blob/main/skills/zoat-lang-iop/iop-language-assistance.zoat) are the starting point for this guide. Check the [project README](https://github.com/enogrob/project-zoat#quick-start--start-zoat-interactive-mode) for the current Quick Start. The guide is teaching material; report discrepancies with the living specification.
+> **Learning contract** · The public [ZOAT Lang IOP skill](https://github.com/enogrob/project-zoat/blob/main/.skills/zoat-lang-iop/SKILL.md) and its [companion guidance](https://github.com/enogrob/project-zoat/blob/main/.skills/zoat-lang-iop/iop-language-assistance.zoat) are the starting point for this guide. Check the [project README](https://github.com/enogrob/project-zoat#quick-start--start-zoat-interactive-mode) for the current Quick Start. The guide is teaching material; report discrepancies with the living specification.
 
 ## Contents
 
@@ -45,11 +47,10 @@ For a host that can read GitHub, request the public skill and enter the interact
 ```ruby
 source :project_zoat,
   uri: "https://github.com/enogrob/project-zoat",
-  ref: "main", path: "skills"
+  ref: "main", catalog: "catalogs/skills.zoat"
 
-apply_skill :"zoat-lang-iop",
-  from: :project_zoat,
-  path: "zoat-lang-iop/SKILL.md"
+apply_skill :zoat_lang_iop,
+  from: :project_zoat
 
 /zoat enter, silent: false
 ```
@@ -65,7 +66,7 @@ Mode: explanatory
 
 Use `/zoat enter, silent: true` for minimal unsolicited feedback. Ask `help :architecture` or start with `intention "Understand Core IOP"`.
 
-These are conversational conventions, not installed native commands. The host must read `SKILL.md` and its companion. If it cannot access GitHub, supply the complete `skills/zoat-lang-iop` directory when authorized. Ask what was actually read; a banner alone does not prove access or runtime activation.
+These are conversational conventions, not installed native commands. The host must read `SKILL.md` and its companion. If it cannot access GitHub, supply the complete `.skills/zoat-lang-iop` directory when authorized. Ask what was actually read; a banner alone does not prove access or runtime activation.
 
 <details>
 <summary>Alternative — host without skill support</summary>
@@ -637,11 +638,10 @@ A skill supplies reusable specialized guidance. Identify its source and path whe
 ```ruby
 source :project_zoat,
   uri: "https://github.com/enogrob/project-zoat",
-  ref: "main", path: "skills"
+  ref: "main", catalog: "catalogs/skills.zoat"
 
-apply_skill :"zoat-visual-mermaid",
+apply_skill :zoat_visual_mermaid,
   from: :project_zoat,
-  path: "zoat-visual-mermaid/SKILL.md",
   visual_profile: :conversational,
   with: :emoticons
 
@@ -1376,7 +1376,7 @@ explain :understanding, as: :mermaid
 
 The book is a placeholder. Provide the actual edition and file or an authorized library reference. If only the guide is accessible, state which claims it supports and leave the book unverified.
 
-For a conversational diagram, request the [ZOAT Visual Mermaid](../skills/zoat-visual-mermaid/SKILL.md) skill with `visual_profile: :conversational` and `with: :emoticons` when available.
+For a conversational diagram, request the [ZOAT Visual Mermaid](../.skills/zoat-visual-mermaid/SKILL.md) skill with `visual_profile: :conversational` and `with: :emoticons` when available.
 
 </details>
 
@@ -1426,11 +1426,10 @@ These candidate conventions refer to accessible conversation context. A source n
 ```ruby
 source :project_zoat,
   uri: "https://github.com/enogrob/project-zoat",
-  ref: "main", path: "skills"
+  ref: "main", catalog: "catalogs/skills.zoat"
 
-apply_skill :"zoat-visual-mermaid",
+apply_skill :zoat_visual_mermaid,
   from: :project_zoat,
-  path: "zoat-visual-mermaid/SKILL.md",
   visual_profile: :conversational,
   with: :emoticons
 
@@ -1540,7 +1539,7 @@ Do not assume universal constructors for every asset. Preserve source-defined co
 
 ### RAG and MCP scopes
 
-The [RAG catalog](zoat-rag-catalog.md) includes named collections. `:krishnamurti` resolves to `:krishnamurti_collection` and `:calibre` to `:calibre_drive`. Both declare Google Drive as their provider in the [source catalog](../sources/catalog.zoat). The host resolves the private location and checks connector access.
+The [RAG catalog](zoat-rag-catalog.md) includes named collections. `:krishnamurti` resolves to `:krishnamurti_collection` and `:calibre` to `:calibre_drive`. Both declare Google Drive as their provider in the [source catalog](../catalogs/sources.zoat). The host resolves the private location and checks connector access.
 
 ```ruby
 list :talks, rag: :krishnamurti
@@ -1933,7 +1932,7 @@ Define movement, collection, completion and restart criteria. Browser testing an
 <details>
 <summary>📖 7.3 Compose a learning experience</summary>
 
-Read the [language companion](../skills/zoat-lang-iop/iop-language-assistance.zoat) for AI asset guidance and the [learning path](#learning-path) for practice. Supply the source material for a study session.
+Read the [language companion](../.skills/zoat-lang-iop/iop-language-assistance.zoat) for AI asset guidance and the [learning path](#learning-path) for practice. Supply the source material for a study session.
 
 ```text
 Study this supplied passage with me. Ask one question per turn.
@@ -2389,9 +2388,9 @@ A review can be interpreted in the current conversation. Independent agent execu
 
 ### Help resources
 
-- [Help and language overview](../skills/zoat-lang-iop/iop-language-assistance.zoat) — topic routing, source context and read-only help.
-- [Interactive mode](../skills/zoat-lang-iop/iop-language-assistance.zoat) — see `interactive_entry` and `help_isolation`.
-- [ZOAT reviewer guidance](../skills/zoat-lang-iop/iop-language-assistance.zoat) — see `reviewer` for scope and checks.
+- [Help and language overview](../.skills/zoat-lang-iop/iop-language-assistance.zoat) — topic routing, source context and read-only help.
+- [Interactive mode](../.skills/zoat-lang-iop/iop-language-assistance.zoat) — see `interactive_entry` and `help_isolation`.
+- [ZOAT reviewer guidance](../.skills/zoat-lang-iop/iop-language-assistance.zoat) — see `reviewer` for scope and checks.
 - [Core IOP ontology](zoat-core-iop-ontology.md) — conceptual meanings and interpretation constraints.
 
 ## Continuous case study — Projects and tasks
@@ -2529,8 +2528,8 @@ Update the table from actual learner responses. Ask for a hint, a review or a di
 
 - [Core IOP ontology](zoat-core-iop-ontology.md) — conceptual relationships and interpretation constraints.
 
-- [Public ZOAT Lang IOP skill](https://github.com/enogrob/project-zoat/blob/main/skills/zoat-lang-iop/SKILL.md) — concise entry point and interactive banner.
-- [Public language guidance](https://github.com/enogrob/project-zoat/blob/main/skills/zoat-lang-iop/iop-language-assistance.zoat) — detailed semantics, source verification, formatting and help.
+- [Public ZOAT Lang IOP skill](https://github.com/enogrob/project-zoat/blob/main/.skills/zoat-lang-iop/SKILL.md) — concise entry point and interactive banner.
+- [Public language guidance](https://github.com/enogrob/project-zoat/blob/main/.skills/zoat-lang-iop/iop-language-assistance.zoat) — detailed semantics, source verification, formatting and help.
 - [Public Quick Start](https://github.com/enogrob/project-zoat#quick-start--start-zoat-interactive-mode) — current project-based invocation.
 
 

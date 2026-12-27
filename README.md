@@ -34,6 +34,7 @@ The host supplies any actual tool access, execution, permissions and persistence
 - [Architecture](#architecture)
 - [Core IOP ontology](docs/zoat-core-iop-ontology.md)
 - [Source ontology](docs/zoat-source-ontology.md)
+- [Catalog organization and alias resolution](docs/zoat-catalogs.md)
 - [Source catalog and browsing views](docs/zoat-source-catalog.md)
 - [RAG catalog](docs/zoat-rag-catalog.md)
 - [ZOAT and HOLOFLUX](#zoat-and-holoflux)
@@ -42,6 +43,20 @@ The host supplies any actual tool access, execution, permissions and persistence
 - [Origin and Authorship](#origin-and-authorship)
 - [License](#license)
 - [References](#references)
+
+## Catalog discovery
+
+The [catalog guide](docs/zoat-catalogs.md) explains resolution. The [catalog index](catalogs/index.zoat) lists sources, agents, agent groups, RAG profiles and skills. The [skill catalog](catalogs/skills.zoat) maps stable identifiers and aliases to files under `.skills/`.
+
+```ruby
+source :project_zoat,
+  uri: "https://github.com/enogrob/project-zoat",
+  ref: "main", catalog: "catalogs/skills.zoat"
+
+apply_skill :lang_iop, from: :project_zoat
+```
+
+Catalog-aware hosts can resolve the alias to `SKILL.md` and read its companion files. Other hosts can open the path listed in the catalog directly. The hidden directory is not an automatic skill installation location. Existing bootstraps using `path: "skills"` should select `catalog: "catalogs/skills.zoat"` and use a skill alias. The ZIP files under `.skills/` are historical distribution snapshots.
 
 ## Getting Started
 
@@ -55,9 +70,9 @@ The optional [ZOAT Lang IOP skill](#optional-zoat-lang-iop-skill) adds interacti
 
 ### Optional ZOAT Lang IOP skill
 
-For hosts that support skills, the public [ZOAT Lang IOP](skills/zoat-lang-iop/SKILL.md)
+For hosts that support skills, the public [ZOAT Lang IOP](.skills/zoat-lang-iop/SKILL.md)
 package provides an introduction, a compact architecture view, examples and
-interactive help. Supply the complete `skills/zoat-lang-iop` directory to the host.
+interactive help. Supply the complete `.skills/zoat-lang-iop` directory to the host.
 Ask “Teach me ZOAT from beginner level” or “Help me understand Core IOP.”
 The companion files must be accessible to the host. The skill is optional.
 
@@ -77,11 +92,10 @@ notation to request the skill and enter interactive mode.
 ```ruby
 source :project_zoat,
   uri: "https://github.com/enogrob/project-zoat",
-  ref: "main", path: "skills"
+  ref: "main", catalog: "catalogs/skills.zoat"
 
-apply_skill :"zoat-lang-iop",
-  from: :project_zoat,
-  path: "zoat-lang-iop/SKILL.md"
+apply_skill :zoat_lang_iop,
+  from: :project_zoat
 
 /zoat enter, silent: false
 ```
@@ -104,7 +118,7 @@ native slash commands or start a Ruby runtime. The host must be able to read
 the files and interpret the request.
 
 For hosts without GitHub access, provide the complete
-`skills/zoat-lang-iop` directory, including the companion file.
+`.skills/zoat-lang-iop` directory, including the companion file.
 
 ## Overview
 
@@ -172,7 +186,7 @@ flowchart TD
 
 ### Named RAG collections
 
-The [RAG catalog](rags/catalog.zoat) connects `:krishnamurti` to `:krishnamurti_collection` and `:calibre` to `:calibre_drive`. Both logical sources declare `provider: :google_drive` in the [source catalog](sources/catalog.zoat). Supply the folder URLs privately in `src/sources.zoat`.
+The [RAG catalog](catalogs/rags.zoat) connects `:krishnamurti` to `:krishnamurti_collection` and `:calibre` to `:calibre_drive`. Both logical sources declare `provider: :google_drive` in the [source catalog](catalogs/sources.zoat). Supply the folder URLs privately in `src/sources.zoat`.
 
 ```ruby
 list :talks, rag: :krishnamurti
@@ -201,11 +215,10 @@ See the [source catalog guide](docs/zoat-source-catalog.md#browse-source-views) 
 ```ruby
 source :project_zoat,
   uri: "https://github.com/enogrob/project-zoat",
-  ref: "main", path: "skills"
+  ref: "main", catalog: "catalogs/skills.zoat"
 
-apply_skill :"zoat-visual-mermaid",
+apply_skill :zoat_visual_mermaid,
   from: :project_zoat,
-  path: "zoat-visual-mermaid/SKILL.md",
   visual_profile: :conversational,
   with: :emoticons
 
@@ -252,7 +265,7 @@ For the detailed layers, tables, Study Mode, and worked examples, see:
 
 ![Intent-Guided Inquiry](images/context-zoat-holoflux-illustrated.webp)
 
-ZOAT expresses intent and evolving understanding through Ruby-shaped semantic notation. Its optional [HOLOFLUX skill](skills/zoat-holoflux/README.md) adds a relational approach to inquiry, helping a learner revisit assumptions and express a qualified understanding as evidence changes.
+ZOAT expresses intent and evolving understanding through Ruby-shaped semantic notation. Its optional [HOLOFLUX skill](.skills/zoat-holoflux/README.md) adds a relational approach to inquiry, helping a learner revisit assumptions and express a qualified understanding as evidence changes.
 
 HOLOFLUX in ZOAT is conversational guidance. The broader [HOLOFLUX project](https://github.com/enogrob/project-holoflux#zoat-and-holoflux) explores meaning across representations and includes an experimental Ruby runtime for bounded epistemic work. The ZOAT skill does not establish integration with that runtime.
 
@@ -263,11 +276,10 @@ Load the HOLOFLUX skill. It requests ZOAT Lang IOP first if needed.
 ```ruby
 source :project_zoat,
   uri: "https://github.com/enogrob/project-zoat",
-  ref: "main", path: "skills"
+  ref: "main", catalog: "catalogs/skills.zoat"
 
-apply_skill :"zoat-holoflux",
-  from: :project_zoat,
-  path: "zoat-holoflux/SKILL.md"
+apply_skill :zoat_holoflux,
+  from: :project_zoat
 ```
 
 ```ruby
@@ -297,7 +309,7 @@ The two `show` requests expose the initial and subsequent understanding. Preserv
 
 This example illustrates the proposed method-style interface. The LLM interprets the notation; the methods are not a Ruby runtime API.
 
-See the [HOLOFLUX assistance](skills/zoat-holoflux/holoflux-assistance.zoat) and [canonical contract](skills/zoat-holoflux/holoflux.zoat).
+See the [HOLOFLUX assistance](.skills/zoat-holoflux/holoflux-assistance.zoat) and [canonical contract](.skills/zoat-holoflux/holoflux.zoat).
 
 ## Source ontology
 

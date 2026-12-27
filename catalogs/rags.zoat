@@ -43,7 +43,7 @@ catalog :zoat_rags do
     source :calibre_drive
     include :ebooks
     require :source_binding, :authorized_access
-    guidance "Resolve the logical source in sources/catalog.zoat, then its host or private binding."
+    guidance "Resolve the logical source in catalogs/sources.zoat, then its host or private binding."
   end
 
   rag :krishnamurti do
@@ -53,6 +53,6 @@ catalog :zoat_rags do
     include :talks, :ebooks
     preserve :title, :date, :chapter, :source_uri
     require :source_binding, :authorized_access
-    guidance "Resolve the logical source in sources/catalog.zoat, then its host or private binding. Keep the Drive location private."
+    guidance "Resolve the logical source in catalogs/sources.zoat, then its host or private binding. Keep the Drive location private."
   end
 end

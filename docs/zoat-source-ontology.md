@@ -73,7 +73,7 @@ flowchart TD
   style U fill:#DCEFD6,stroke:#86A878,color:#3E342C
 ```
 
-A source declaration identifies a resource. An observation records what was actually seen or reported, with its scope. A particular passage or observation can support or challenge a claim. The diagrams follow the [ZOAT Visual Mermaid guidance](../skills/zoat-visual-mermaid/SKILL.md) with the conversational profile and shared symbols. Multiple inquiries can contribute to one evolving understanding for the active intention.
+A source declaration identifies a resource. An observation records what was actually seen or reported, with its scope. A particular passage or observation can support or challenge a claim. The diagrams follow the [ZOAT Visual Mermaid guidance](../.skills/zoat-visual-mermaid/SKILL.md) with the conversational profile and shared symbols. Multiple inquiries can contribute to one evolving understanding for the active intention.
 
 ## Local private collections
 
@@ -163,7 +163,7 @@ intention "Discover skills for ebook creation and publishing"
 
 source :skill_catalog,
   type: :catalog,
-  uri: "https://github.com/enogrob/project-zoat/blob/main/sources/catalog.zoat",
+  uri: "https://github.com/enogrob/project-zoat/blob/main/catalogs/sources.zoat",
   format: :zoat
 
 inquire :skills, from: :skill_catalog do
@@ -263,7 +263,7 @@ These scenarios are proposed checks. They have not been run as model conformance
 
 - [Core IOP ontology](zoat-core-iop-ontology.md) — intention, evidence and understanding.
 - [Source catalog guide](zoat-source-catalog.md) — curated discovery and verification guidance.
-- [Catalog entries](../sources/catalog.zoat) — agent skills and reference sources.
+- [Catalog entries](../catalogs/sources.zoat) — agent skills and reference sources.
 - [ZOAT Lang IOP guide](zoat-lang-iop-guide.md) — interactive learning examples.
 
 ### Private collection discovery and refresh
@@ -272,7 +272,7 @@ A collection identifier can select a local catalog entry that points to a Drive 
 
 ### Agent and source relationships
 
-The [ZOAT Agent Catalog](../agents/catalog.zoat) describes reusable roles and relevant source kinds. A selected profile can guide an inquiry over an authorized source. Its capabilities describe intended work and do not grant host permissions. See the [agent catalog guide](zoat-agent-catalog.md).
+The [ZOAT Agent Catalog](../catalogs/agents.zoat) describes reusable roles and relevant source kinds. A selected profile can guide an inquiry over an authorized source. Its capabilities describe intended work and do not grant host permissions. See the [agent catalog guide](zoat-agent-catalog.md).
 
 ### Retrieval bindings
 

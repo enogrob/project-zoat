@@ -1,0 +1,16 @@
+# Public skill locations. Resolve paths relative to the repository root.
+# Aliases identify guidance; application requires an explicit request and host access.
+
+catalog :zoat_skills do
+  skill :zoat_lang_iop,
+    aliases: [:lang_iop],
+    path: ".skills/zoat-lang-iop/SKILL.md"
+
+  skill :zoat_holoflux,
+    aliases: [:holoflux],
+    path: ".skills/zoat-holoflux/SKILL.md"
+
+  skill :zoat_visual_mermaid,
+    aliases: [:visual_mermaid],
+    path: ".skills/zoat-visual-mermaid/SKILL.md"
+end

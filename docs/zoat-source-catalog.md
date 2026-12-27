@@ -1,6 +1,8 @@
 # ZOAT Source Catalog
 
-The [catalog](../sources/catalog.zoat) lists discovery websites, specification material, repositories and broader reference resources. It is an optional reference for the ZOAT Lang IOP skill. It does not install skills or grant access to tools.
+See the [catalog organization and resolution guide](zoat-catalogs.md).
+
+The [catalog](../catalogs/sources.zoat) lists discovery websites, specification material, repositories and broader reference resources. It is an optional reference for the ZOAT Lang IOP skill. It does not install skills or grant access to tools.
 
 The [Source Ontology](zoat-source-ontology.md) describes the broader source model, including documents, websites, videos and datasets. The catalog includes agent-skill discovery resources and broader reference sources.
 
@@ -15,7 +17,7 @@ The [Source Ontology](zoat-source-ontology.md) describes the broader source mode
 
 ## Logical collection sources
 
-The [source catalog](../sources/catalog.zoat) declares `:calibre_drive` and `:krishnamurti_collection` with `provider: :google_drive`. Their corresponding RAGs are `:calibre` and `:krishnamurti`. Supply the private folder location using the same source identifier in `src/sources.zoat`. The host requests missing locations and checks authorized connector access. See the [RAG guide](zoat-rag-catalog.md).
+The [source catalog](../catalogs/sources.zoat) declares `:calibre_drive` and `:krishnamurti_collection` with `provider: :google_drive`. Their corresponding RAGs are `:calibre` and `:krishnamurti`. Supply the private folder location using the same source identifier in `src/sources.zoat`. The host requests missing locations and checks authorized connector access. See the [RAG guide](zoat-rag-catalog.md).
 
 ## Local sources
 
@@ -245,18 +247,18 @@ The catalog does not certify quality or safety. A source can be declared, access
 
 ## Contribute
 
-Add a `source` entry to [catalog.zoat](../sources/catalog.zoat) with an identifier, URI, type and description. For repositories, include a verified commit ref and relevant path. Include a sample skill path only after inspecting it. Record a repository license only when verified and note file-specific terms separately. Update the checked date and this guide when adding a source category.
+Add a `source` entry to [sources.zoat](../catalogs/sources.zoat) with an identifier, URI, type and description. For repositories, include a verified commit ref and relevant path. Include a sample skill path only after inspecting it. Record a repository license only when verified and note file-specific terms separately. Update the checked date and this guide when adding a source category.
 
 ## References
 
 - [Agent Skills specification](https://agentskills.io/specification) — skill directory and metadata format.
 - [Source ontology](zoat-source-ontology.md) — source dimensions and interpretation rules.
 - [Core IOP ontology](zoat-core-iop-ontology.md) — source, evidence and understanding relationships.
-- [ZOAT Lang IOP skill](../skills/zoat-lang-iop/SKILL.md) — optional conversational guidance.
+- [ZOAT Lang IOP skill](../.skills/zoat-lang-iop/SKILL.md) — optional conversational guidance.
 
 ## Agent profiles
 
-The [ZOAT Agent Catalog](../agents/catalog.zoat) provides built-in semantic profiles. Use `agents` to list built-in profiles and external agent sources separately. See the [agent catalog guide](zoat-agent-catalog.md) for selection and scope options.
+The [ZOAT Agent Catalog](../catalogs/agents.zoat) provides built-in semantic profiles. Use `agents` to list built-in profiles and external agent sources separately. See the [agent catalog guide](zoat-agent-catalog.md) for selection and scope options.
 
 ## Host tools and plugins
 

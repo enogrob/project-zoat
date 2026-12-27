@@ -48,7 +48,7 @@ end
 
 shared_visual_vocabulary do
   source :zoat_lang_iop,
-    path: "skills/zoat-lang-iop/iop-language-assistance.zoat",
+    path: ".skills/zoat-lang-iop/iop-language-assistance.zoat",
     section: :visual_identity_help
   align :mermaid, :visual_text, with: :shared_concept_symbols
   preserve :exact_identifiers, :evidence_status
