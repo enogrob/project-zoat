@@ -1,5 +1,5 @@
 # HOLOFLUX — The Movement of the Whole
-# Canonical LLM-interpreted Ruby-shaped semantic contract v1.10.0 (candidate).
+# Canonical LLM-interpreted Ruby-shaped semantic contract v1.11.0 (candidate).
 # NOT executable Ruby, a scheduler, persistent memory, or proof of behavior.
 # Frozen HG-006/HG-007 trials and v1.6.0–v1.8.0 historical versions remain unchanged.
 #
@@ -77,6 +77,33 @@ holoflux "The Movement of the Whole" do
       reconsider: :whole,
       integrate: :supported_changes,
       preserve: [:history, :evidence, :corrections]
+
+    # Candidate per-inquiry evolution check (v1.11.0).
+    # Apply to every selected inquiry, including the first and specialized paths.
+    # A numbered inquiry is a lens, not proof that understanding improved.
+    check :inquiry_evolution do
+      preserve :previous_understanding, :active_intention, :inquiry_identity
+      examine :current_inquiry_question, against: :previous_understanding
+      consult :relevant_source_evidence, when: :accessible_and_needed
+      compare :previous_understanding, :current_understanding
+      identify :added_relations, :refined_claims, :corrected_assumptions,
+               :remaining_gaps, :unchanged_claims
+      qualify :change, by: :claim_level_evidence
+      assess :stage_sufficiency, relative_to: :inquiry_question
+      renew :same_inquiry,
+        when: :material_investigable_gap,
+        with: :specific_source_question
+      stop :renewal, when: :no_new_evidence_or_access_blocked
+      advance :selected_path, when: :stage_sufficient
+      otherwise :report_unresolved_gap
+      preserve :evidence, :provenance, :corrections, :uncertainty
+      prohibit :forced_progress, :invented_evidence, :unbounded_retries
+    end
+    # Distinguish stage sufficiency from final sufficiency relative to intention.
+    # A supported unchanged result may be sufficient for a stage. If evidence
+    # is unavailable, mark the stage unresolved and qualify any later inference.
+    # A change of lens alone never establishes improvement. Explain what can
+    # now be understood or corrected compared with the previous checkpoint.
 
     # Openmind: first entry or renewed openness; never erase history.
     inquire 0, :openmind do
