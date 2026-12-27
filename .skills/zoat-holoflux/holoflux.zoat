@@ -680,6 +680,18 @@ deep_understanding_contract do
   status :experimental_candidate
   activate :deep_understanding, only_when: :explicitly_requested
   interface "@order.holoflux(with: :deep_understanding)"
+  interface "deep_understand :subject"
+  declarative_form do
+    require :active_intention, :accessible_holoflux_contract
+    constitute :implicate_order, for: :subject
+    preserve :initial_understanding, :provenance
+    activate :holoflux, with: :deep_understanding
+    select :path, by: :canonical_path_selection, unless: :explicit_path
+    investigate :selected_path
+    assess :understanding, for: :sufficiency
+    report :limitations, when: :insufficient
+    do_not :imply_comparative_evaluation_or_durable_checkpoints
+  end
   default :canonical
   preserve :canonical_paths, :inquiries_zero_through_twenty_two
   apply :active_unknowns, to: :each_selected_inquiry
