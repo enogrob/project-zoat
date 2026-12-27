@@ -160,3 +160,9 @@ The `:blog_editorial` group selects `:blog_researcher`, `:blog_editor` and `:blo
 ## Discovery researcher
 
 The `:discovery_researcher` role searches relevant catalogs, resolves aliases, assesses candidates and recommends assets with references. Invite it in a [discovery session](zoat-discovery-session.md). External discovery depends on available authorized tools. Recommendations do not activate assets.
+
+## ZOAT reviewer references
+
+The `:zoat_reviewer` uses `:zoat_knowledge` as its default reference for the core language and semantic contract. Consult `:zoat_project_docs` separately when project conventions matter. The `:zoat_lang_iop` reference supplies reviewer guidance.
+
+The actual target remains required. Report inaccessible documentation, distinguish semantic findings from observed parser checks, and suggest corrections without modifying the target unless requested.
