@@ -1,10 +1,21 @@
-# Experimental, LLM-interpreted companion to skills/zoat-lang-iop/SKILL.md.
+# Experimental, LLM-interpreted companion to .skills/zoat-lang-iop/SKILL.md.
 # Source snapshot version 0.1.65. Source blob 7891c155961679c402c35a548e2604892b199f08.
 # This file describes guidance. It installs no commands, grants no permissions,
 # and provides no runtime, persistent state, agent engine or verification receipt.
 # Historical wording and examples are linked in historical_reference_catalog.
 
 intention "Provide IOP-first ZOAT language assistance"
+
+# Catalog-aware skill discovery. Paths are relative to the repository root.
+catalog_resolution do
+  consult :catalog_index, file: "../../catalogs/index.zoat", when: :relevant_and_accessible
+  consult :skill_catalog, file: "../../catalogs/skills.zoat", when: :relevant_and_accessible
+  resolve :skill_identifier, through: :skill_catalog, including: :aliases
+  resolve :skill_path, relative_to: :repository_root
+  read :skill_instructions, :referenced_companions, when: :explicitly_requested_and_accessible
+  report :missing_entries, :ambiguous_aliases, :inaccessible_files
+  prohibit :implicit_execution, :permission_from_catalog
+end
 
 # Skill entry and topic routing
 skill_routing do
@@ -16,7 +27,7 @@ skill_routing do
     clarify :conceptual_guidance, :no_mandatory_runtime
   end
   on :sources do
-    consult :source_catalog, file: "../../sources/catalog.zoat", when: :accessible
+    consult :source_catalog, file: "../../catalogs/sources.zoat", when: :accessible
     consult :catalog_guide, file: "../../docs/zoat-source-catalog.md", when: :accessible
     support :action, :type, :role, :scope, :assess, :as
     default :list, :propose_changes
@@ -37,15 +48,15 @@ skill_routing do
     prohibit :publishing_private_identifiers
   end
   on :agents do
-    consult :agent_catalog, file: "../../agents/catalog.zoat", when: :accessible
-    consult :agent_groups, file: "../../agents/groups.zoat", when: :accessible
+    consult :agent_catalog, file: "../../catalogs/agents.zoat", when: :accessible
+    consult :agent_groups, file: "../../catalogs/agent_groups.zoat", when: :accessible
     consult :agent_guide, file: "../../docs/zoat-agent-catalog.md", when: :accessible
     use :agent_catalog_guidance
     distinguish :builtin_profiles, :external_sources, :private_profiles
     prohibit :implicit_tool_execution
   end
   on :rags, :rag_selection do
-    consult :rag_catalog, file: "../../rags/catalog.zoat", when: :accessible
+    consult :rag_catalog, file: "../../catalogs/rags.zoat", when: :accessible
     consult :rag_guide, file: "../../docs/zoat-rag-catalog.md", when: :accessible
     use :rag_catalog_guidance
     use :source_binding_resolution
@@ -151,7 +162,7 @@ end
 
 
 source :skill,
-  file: "skills/zoat-lang-iop/SKILL.md",
+  file: ".skills/zoat-lang-iop/SKILL.md",
   version: "0.1.65",
   blob_sha: "7891c155961679c402c35a548e2604892b199f08",
   status: :experimental
@@ -1087,7 +1098,7 @@ end
 
 # Read-only discovery of external skill sources.
 source_catalog_help do
-  reference :agent_skill_sources, file: "../../sources/catalog.zoat"
+  reference :agent_skill_sources, file: "../../catalogs/sources.zoat"
   reference :catalog_guide, file: "../../docs/zoat-source-catalog.md"
   on :sources do
     list :repositories, :directories, :specifications
@@ -1159,7 +1170,7 @@ unified_sources_interface do
 end
 
 reference_source_catalog do
-  reference :catalog, file: "../../sources/catalog.zoat"
+  reference :catalog, file: "../../catalogs/sources.zoat"
   distinguish :agent_skill_sources, :reference_sources
   support :knowledge, :evidence, :capability, :specification, :validation
   relate :source_roles, :suggested_zoat_elements
@@ -1362,9 +1373,9 @@ end
 
 # Built-in semantic profiles and external agent source browsing.
 agent_catalog_guidance do
-  reference :zoat_agents, file: "../../agents/catalog.zoat"
+  reference :zoat_agents, file: "../../catalogs/agents.zoat"
   reference :agent_catalog_guide, file: "../../docs/zoat-agent-catalog.md"
-  reference :agent_groups, file: "../../agents/groups.zoat"
+  reference :agent_groups, file: "../../catalogs/agent_groups.zoat"
   reference :private_agents, file: "src/agents.zoat", when: :explicitly_provided_and_accessible
   on :agents do
     list :builtin_profiles, :cataloged_external_sources, separately: true
@@ -1407,7 +1418,7 @@ end
 
 # Named RAG profiles and explicit inquiry selectors.
 rag_catalog_guidance do
-  reference :rag_catalog, file: "../../rags/catalog.zoat"
+  reference :rag_catalog, file: "../../catalogs/rags.zoat"
   reference :private_rags, file: "src/rags.zoat", when: :explicitly_provided_and_accessible
   reference :rag_guide, file: "../../docs/zoat-rag-catalog.md"
   on :rags do
@@ -1554,7 +1565,7 @@ end
 
 # Video transcript agent selection is separate from tool authorization.
 transcript_agent_guidance do
-  reference :transcript_researcher, file: "../../agents/catalog.zoat"
+  reference :transcript_researcher, file: "../../catalogs/agents.zoat"
   on :inquire, agent: :transcript_researcher do
     resolve :selected_video_source
     check :authorized_transcript_capability, using: :host_inventory

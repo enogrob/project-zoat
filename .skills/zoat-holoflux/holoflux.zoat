@@ -28,7 +28,7 @@
 intention "Investigate the active IOP intention through a justified HOLOFLUX path while evolving one evidence-qualified understanding without manufacturing progress"
 
 source :skill,
-  file: "skills/zoat-holoflux/SKILL.md",
+  file: ".skills/zoat-holoflux/SKILL.md",
   version: "1.9.1",
   status: :experimental,
   topic: :intent_guided_holoflux_investigation

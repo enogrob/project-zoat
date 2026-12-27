@@ -1,6 +1,6 @@
 # ZOAT Agent Catalog
 
-The [built-in catalog](../agents/catalog.zoat) contains reusable semantic profiles for working with ZOAT sources. Definitions use `do ... end` blocks and multiple symbol arguments. They describe intended contributions. The host supplies tools and enforces permissions.
+The [built-in catalog](../catalogs/agents.zoat) contains reusable semantic profiles for working with ZOAT sources. Definitions use `do ... end` blocks and multiple symbol arguments. They describe intended contributions. The host supplies tools and enforces permissions.
 
 ## Profiles
 
@@ -77,23 +77,22 @@ A local `src/agents.zoat` may provide additional profiles using the same declara
 
 ```text
 project-zoat/
-├── agents/
-│   ├── catalog.zoat       # Built-in profiles
-│   └── groups.zoat        # Reusable profile groups
-├── sources/
-│   └── catalog.zoat      # Public source references
-├── skills/
-│   └── zoat-lang-iop/    # Language interpretation guidance
+├── catalogs/
+│   ├── index.zoat
+│   ├── agents.zoat
+│   ├── agent_groups.zoat
+│   └── sources.zoat
+├── .skills/
+│   └── zoat-lang-iop/
 ├── docs/
-│   └── zoat-agent-catalog.md
 └── src/
-    ├── agents.zoat       # Optional private profiles, ignored
-    └── sources.zoat      # Optional private sources, ignored
+    ├── agents.zoat       (optional private profiles)
+    └── sources.zoat      (optional private sources)
 ```
 
 ## Agent groups
 
-[groups.zoat](../agents/groups.zoat) defines `:source_research`, `:technical_learning`, `:research_review`, `:visual_learning`, `:zoat_review`, `:capability_review` and `:video_research`. Members refer to profiles in the built-in catalog.
+[agent_groups.zoat](../catalogs/agent_groups.zoat) defines `:source_research`, `:technical_learning`, `:research_review`, `:visual_learning`, `:zoat_review`, `:capability_review` and `:video_research`. Members refer to profiles in the built-in catalog.
 
 ```ruby
 agents as: :groups

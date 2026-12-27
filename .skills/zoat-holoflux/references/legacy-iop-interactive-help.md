@@ -46,7 +46,7 @@ When asked how to express an intention, let the LLM form a readable Ruby-shaped 
 
 ## Complete interactive help index — use for `/zoat help`
 
-This is the **current IOP-first candidate language help**, aligned to the [legacy `zoat-lang` interactive help](../../zoat-lang/SKILL.md) where compatible, and the [HOLOFLUX canonical source](../../zoat-holoflux/holoflux.zoat). It is a Markdown help specification for an LLM, **not** an executable registry or complete formally accepted parser grammar.
+This is the **current IOP-first candidate language help**, aligned to the [legacy `zoat-lang` interactive help](../../zoat-lang/SKILL.md) where compatible, and the [HOLOFLUX canonical source](../holoflux.zoat). It is a Markdown help specification for an LLM, **not** an executable registry or complete formally accepted parser grammar.
 
 ### Interactive Help Layout — default three-section view
 

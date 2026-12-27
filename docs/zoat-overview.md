@@ -47,7 +47,7 @@ ZOAT remains experimental. Access to files, tools, memory and other resources de
 - [ZOAT Lang IOP Guide](zoat-lang-iop-guide.md)
 - [Core IOP ontology](zoat-core-iop-ontology.md)
 - [Source ontology](zoat-source-ontology.md)
-- [HOLOFLUX guidance](../skills/zoat-holoflux/README.md)
+- [HOLOFLUX guidance](../.skills/zoat-holoflux/README.md)
 - [ZOAT (programming language) — Wikipedia draft](https://en.wikipedia.org/wiki/Draft:ZOAT_(programming_language)) (submitted for review)
 
 ## Sources

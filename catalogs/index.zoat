@@ -1,0 +1,10 @@
+# ZOAT public catalog index · experimental semantic notation
+# Paths are relative to the repository root. A catalog grants no access.
+
+catalog_registry :project_zoat do
+  catalog :sources, path: "catalogs/sources.zoat"
+  catalog :agents, path: "catalogs/agents.zoat"
+  catalog :agent_groups, path: "catalogs/agent_groups.zoat"
+  catalog :rags, path: "catalogs/rags.zoat"
+  catalog :skills, path: "catalogs/skills.zoat"
+end
