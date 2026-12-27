@@ -11,6 +11,7 @@ The [public catalog index](../catalogs/index.zoat) lists the catalogs distribute
 | [Agent groups](../catalogs/agent_groups.zoat) | Named selections of agent profiles |
 | [RAGs](../catalogs/rags.zoat) | Retrieval profiles and collection definitions |
 | [Skills](../catalogs/skills.zoat) | Skill identifiers, aliases and entry paths |
+| [Sessions](../catalogs/sessions.zoat) | Conversational contexts, invited roles and boundaries |
 | [Workflows](../catalogs/workflows.zoat) | Coordinated phases, roles and approval boundaries |
 
 Private bindings remain under [src/](../src/README.md). They are supplied separately by the authorized host.
@@ -76,3 +77,5 @@ For domain-specific usage see the [source guide](zoat-source-catalog.md), [agent
 ## Discovery sessions
 
 Use the [discovery session](zoat-discovery-session.md) to search across catalogs by intention. The session can invite `:discovery_researcher` to compare candidates and report references. Exact alias lookup remains available through catalog reads or supported CLI tools.
+
+See the [session guide](zoat-sessions.md) for reusable conversational contexts and their relationship to skills and workflows.

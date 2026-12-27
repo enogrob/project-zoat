@@ -1,0 +1,59 @@
+# Reusable conversational sessions. Invitations describe roles in the current conversation.
+catalog :zoat_sessions do
+  session :discovery do
+    intention "Find and recommend assets and sources for a user intention"
+    agent :discovery_researcher, catalog: "catalogs/agents.zoat"
+    invite :discovery_researcher
+
+    phase :discovery do
+      read :catalog_index, when: :accessible
+      search :skills, :agents, :agent_groups, :rags, :sources, :workflows, :sessions
+      resolve :aliases, :catalog_paths
+      discover :external_sources, when: :requested_or_useful_and_authorized
+    end
+
+    phase :assessment do
+      assess :relevance, :authority, :availability
+      verify :provenance, :versions, :access, when: :accessible
+      report :unverified_candidates, :missing_access
+    end
+
+    phase :recommendation do
+      recommend :assets, :combinations, :next_steps
+      report :matches, :references, :limitations
+      wait_for :user_selection
+      prohibit :implicit_activation, :unapproved_installation
+    end
+
+    guidance "Interpret this session in the current conversation. Use catalog reads or available CLI lookup where supported. Inviting a role does not launch a process or grant access."
+  end
+
+  session :study do
+    intention "Develop demonstrated learner understanding"
+    use_skill :zoat_study, catalog: "catalogs/skills.zoat"
+    guidance "Follow the study skill's adaptive protocol. Ask one learning question at a time and wait for actual learner input before assessing or advancing."
+    use :accessible_sources, when: :relevant
+    report :learning_gaps, :unavailable_sources
+  end
+
+  session :editorial do
+    intention "Develop and review source-grounded editorial material"
+    invite :blog_researcher, :blog_editor, :blog_reviewer
+    use_skill :zoat_blog_editor, catalog: "catalogs/skills.zoat", when: :blog_post_requested
+    follow :blog_post_creation, catalog: "catalogs/workflows.zoat", when: :blog_post_requested
+    require :author_approval, before: :publish
+    require :host_authorization, before: :write
+    guidance "Use discovery for asset selection when needed. Preserve author decisions, references and publication boundaries."
+  end
+
+  session :review do
+    intention "Review a supplied asset or its evidence"
+    invite :source_reviewer, when: :evidence_review
+    invite :zoat_reviewer, when: :zoat_review
+    invite :skill_reviewer, when: :skill_review
+    inspect :requested_target, when: :accessible
+    assess :requested_criteria, :evidence
+    report :findings, :limitations, :references
+    prohibit :implicit_changes, :unverified_claims
+  end
+end
