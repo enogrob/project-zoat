@@ -18,6 +18,20 @@ ZOAT describes three architectural layers.
 
 These layers describe responsibilities. Their interpretation depends on the host and available context.
 
+The [catalog index](../catalogs/index.zoat) organizes the project's AI assets. Catalog entries describe resources and relationships. They do not establish access or execution.
+
+```mermaid
+flowchart TD
+    C[Core IOP]
+    D[AI domain]
+    K[Project catalogs]
+    H[Host capabilities]
+    D -->|uses concepts from| C
+    K -->|organize descriptions of| D
+    C -.->|may request| H
+    D -.->|may request| H
+```
+
 ## Example
 
 A conversational request might be expressed as follows.
