@@ -1,0 +1,8 @@
+{% assign rv_value = include.value | plus: 0 %}
+{% if rv_value < 0 %}{% assign rv_value = 0 %}{% endif %}
+{% if rv_value > 100 %}{% assign rv_value = 100 %}{% endif %}
+<div class="rv rv-progress" role="group" aria-label="{{ include.label | escape }}">
+  <div class="rv-progress__label"><strong>{{ include.label | escape }}</strong><span>{{ rv_value }}%</span></div>
+  <div class="rv-progress__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ rv_value }}" aria-label="{{ include.label | escape }}"><div class="rv-progress__fill" style="width:{{ rv_value }}%"></div></div>
+  {% if include.note %}<p class="rv-card__body">{{ include.note | escape }}</p>{% endif %}
+</div>

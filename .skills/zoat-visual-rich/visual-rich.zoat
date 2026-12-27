@@ -1,0 +1,280 @@
+# Full-fidelity candidate Ruby-shaped companion to
+# skills/zoat-visual-rich/SKILL.md version 1.4.0.
+#
+# This LLM-interpreted representation defines semantic visual-component and deck
+# guidance. It is not a Jekyll build, asset generator, renderer, JavaScript
+# runtime, rights grant, deployment receipt, or proof of accessibility.
+
+intention "Select, define, and publish the minimum portable visual component that clarifies technical meaning while preserving semantic identity, provenance, accessibility, and progressive enhancement"
+
+source :skill,
+  file: "skills/zoat-visual-rich/SKILL.md",
+  version: "1.4.0",
+  topic: :portable_visual_components_and_semantic_decks
+
+identity do
+  role :structured_visual_component_standard
+  own :semantic_deck_registry, :canonical_deck_identities
+  own :stable_card_ids, :semantic_zoat_definitions
+  own :manifests, :provenance, :verified_individual_assets
+  reject_identity :decorative_widget_collection
+  reject_identity :image_generator
+end
+
+goal_contract do
+  require :visual_form_to_clarify_technical_meaning
+  require :accessible, :responsive, :composable
+  require :ordinary_jekyll_generated_html_compatibility
+  reject :chatgpt_specific_rendering_dependency
+end
+
+deck_registry_contract do
+  registry :deck_cosmic_cycles, aliases: [:ai_cosmos, :cosmos]
+  registry :deck_egyptian
+  registry :deck_hermetic
+  registry :deck_krishnamurti
+  registry :deck_david_bohm
+
+  preserve :canonical_names, :stable_ids, :source_provenance
+  preserve :existing_asset_paths
+  define :deck_cosmic_cycles, cards: 23, numbering: "0-22"
+  preserve :coherence_at_22, :symbolic_return_to_0
+  reject :semantic_only_definition_as_image_existence
+  allow_selection :one_card, :one_principle, :subset, :whole_deck
+  reject :forcing_source_unit_count_onto_derived_subject
+  require :mapping_and_mismatch_reasoning_for_derived_deck
+end
+
+deck_derivation_contract do
+  when_intention_is :derive_or_edit_semantic_deck do
+    explicate :understanding, as: :zoat, kind: :deck
+    define :as, as: :representation_format
+    define :kind, as: :semantic_artifact_type
+    qualify :authoring_convention, status: :experimental
+    when_order_is_new do
+      require :zoat_cosmic_cycles_declaration,
+        as_specified_by: :zoat_lang_source
+    end
+    reject_claim :ruby_interpreter_parser_or_automatic_deployment
+
+    implicate do
+      inspect :source_deck, :selected_subject
+      examine :correspondences, :mismatches
+      preserve :evidence, :source_basis, :unknowns
+      reject :forced_source_deck_unit_count
+    end
+
+    allow :zoat_file
+    allow :namespaced_manifest
+    classify_units :original, :derived, :unresolved
+    reject :semantic_only_as_asset_existence
+  end
+
+  allow :focus_correspondence
+  allow_scope :one_unit, :multiple_units, :whole_deck
+  qualify :consciousness_mappings, as: :editorial_analogies
+  reject :consciousness_mapping_as_neuroscience_or_settled_theory
+end
+
+infograph_dependency do
+  when_task_requires :new_card_or_deck_images do
+    source :project_skills,
+      uri: "https://github.com/enogrob/project-skills",
+      ref: "main",
+      path: "skills"
+
+    apply_skill :zoat_visual_infograph,
+      from: :project_skills,
+      path: "zoat-visual-infograph/SKILL.md"
+
+    keep_ownership :zoat_visual_rich_for_semantics_registry_and_assets
+    keep_ownership :zoat_visual_infograph_for_new_composition_and_inspection
+    reject :collage_crop_as_separately_generated_card
+  end
+
+  qualify :source_and_apply_skill_lines,
+    as: :semantic_dependency_not_loading_or_execution_receipt
+end
+
+component_selection do
+  choose :semantic_text, for: :narrative_definition_warning
+  choose :mermaid, for: :relations_process_sequence_states
+  choose :responsive_cards, for: :multi_concept_summary_or_comparison
+  choose :semantic_thumbnail, for: :concept_recognition_beside_explanation
+  choose :accessible_view_switcher, for: :alternate_views_of_same_system
+  choose :data_table_first, for: :quantitative_comparison
+  add :chart, only_with: :named_units_origin_and_dates
+  choose :inline_svg_with_text_equivalent, for: :specialized_geometry
+  choose :optimized_webp_hero, only_when: :editorially_relevant
+  prefer :static_progressive_enhancement
+  reject :heavy_frameworks, :external_cdns, :fragile_plugins
+  reject :invented_measurements
+  reject :decorative_card_replacing_suitable_mermaid_or_text
+end
+
+visual_vocabulary do
+  prefer :neutral_light_base, :restrained_red_accent
+  preserve :clean_typographic_scale, :readable_borders
+  preserve :modest_width, :natural_component_geometry
+  inherit :blog_fonts
+  avoid :global_heading_overrides, :visual_noise, :unnecessary_badges
+  stack_or_wrap :at_narrow_widths
+  avoid :horizontal_scroll
+end
+
+semantic_thumbnail_contract do
+  require :image, :visible_title, :contextual_caption
+  allow :descriptive_link
+  preserve :original_namespace_for_identifier
+  select_only :concepts_that_clarify_reader_question
+  reject :entire_deck_or_card_per_section_as_default
+
+  prefer :supplied_individual_asset
+  reject :full_poster_as_legible_thumbnail
+  when_deriving_from_collection do
+    inspect :result
+    preserve :identity, :proportions, :meaningful_content
+  end
+  repeat_unreadable_embedded_text :in_visible_html
+  reject :hover_or_enlargement_as_only_explanation
+
+  accessibility do
+    provide :concise_alt_for_image_information
+    allow :empty_alt, only_when: :adjacent_text_fully_duplicates_image_meaning
+    require :accessible_destination_name_for_linked_image
+    preserve :caption_and_link_without_javascript
+    require :visible_keyboard_focus
+  end
+
+  layout do
+    use :scoped_styles, :responsive_images, :natural_aspect_ratio
+    verify :legibility_at_320px
+    reject :tiny_poster_or_large_hero_in_thumbnail_slot
+  end
+
+  distinguish :thumbnail_for_identity, from: :mermaid_for_relationships
+  use_both_only_when :each_answers_distinct_reader_question
+end
+
+bundled_asset_contract do
+  ten_movements do
+    read :thumbnail_catalog, :ten_movements_index
+    preserve :meaning, :question, :use_case, :limit, :source_link, :hash
+    copy_only :selected_assets_to_destination
+    distinguish :ten_movement_numbering, from: :cosmos_card_numbering
+  end
+
+  ai_cosmos do
+    preserve :twenty_three_exact_png_crops
+    read :cosmos_json_for_ids_titles_meanings_categories_paths_provenance_sizes_and_crops
+    qualify :original_resolution_crops
+    reject :generated_recreation_or_restored_high_resolution_art
+    preserve :original_card_title, :number
+    preserve :experience_understanding_transformation_as_collection_categories
+    reject :collection_categories_as_universal_component_categories
+    reject :collection_as_evidence_that_source_follows_same_model
+    use :catalog_meaning_as_visible_caption, when: :embedded_text_too_small
+  end
+
+  qualify :native_html_example_class, as: :pattern_not_installed_liquid_or_css
+  require :actual_published_asset_path
+end
+
+built_in_components do
+  component :visual_grid, purpose: :two_or_three_semantic_cards
+  component :visual_perspectives, purpose: :no_js_safe_alternate_views
+  component :visual_progress, purpose: :grounded_quantitative_status
+  component :visual_timeline, purpose: :ordered_descriptive_sequence
+  allow :inline_native_svg, with: :title_description_and_text_equivalent
+end
+
+publication_dependencies do
+  when_component_is :semantic_text do
+    source :project_skills,
+      uri: "https://github.com/enogrob/project-skills",
+      ref: "main",
+      path: "skills"
+    apply_skill :zoat_visual_text,
+      from: :project_skills,
+      path: "zoat-visual-text/SKILL.md"
+  end
+
+  when_component_is :mermaid do
+    source :project_skills,
+      uri: "https://github.com/enogrob/project-skills",
+      ref: "main",
+      path: "skills"
+    apply_skill :zoat_visual_mermaid,
+      from: :project_skills,
+      path: "zoat-visual-mermaid/SKILL.md"
+    apply_skill :zoat_visual_blog,
+      from: :project_skills,
+      path: "zoat-visual-blog/SKILL.md"
+  end
+
+  qualify :all_apply_skill_relations,
+    as: :semantic_dependencies_not_host_execution_receipts
+end
+
+authoring_workflow do
+  identify :reader_question, :meaning_to_clarify
+  choose :minimum_appropriate_component
+  write :explanation_first
+  reject :decorative_styling_as_only_explanation
+  insert :include_using_documented_recipe
+  verify :contrast, :reduced_motion, :keyboard_navigation, :mobile_layout
+  build :jekyll
+  inspect :generated_html, :links, :alt_text
+  verify :chart_values_against_cited_source
+end
+
+quality_gate do
+  require :named_purpose, :takeaway
+  require :meaning_without_javascript_or_color
+  require :readable_thumbnail_title_and_caption
+  require :appropriate_alt_text, :meaningful_link_destination
+  reject :embedded_card_text_as_only_explanation
+  reject :fabricated_numbers_percentages_timestamps_or_source_labels
+  require :legibility_at_320px_without_overflow
+  require :keyboard_access, :visible_focus, :aria_announcements
+  reject :global_css_collision, :external_runtime_dependency
+  reject :unsanitized_user_generated_raw_html
+  reject :conceptual_visual_as_proof_of_product_implementation
+end
+
+host_boundary do
+  representing :asset, does_not: :prove_file_exists
+  representing :include, does_not: :install_template
+  representing :build, does_not: :run_jekyll
+  representing :accessibility_check, does_not: :verify_accessibility
+  representing :rights_or_provenance, does_not: :clear_rights
+  representing :skill_dependency, does_not: :load_or_apply_skill
+  require :actual_host_receipts, before: :copy_build_render_publish_or_verification_claim
+end
+
+coverage_contract do
+  trace :goal_and_portability, status: :preserved
+  trace :canonical_deck_ownership_and_registry, status: :preserved
+  trace :experimental_deck_realization_contract, status: :preserved
+  trace :use_cases_relationships_and_selection_rules, status: :preserved
+  trace :visual_vocabulary, status: :preserved
+  trace :semantic_thumbnails_and_accessibility, status: :preserved
+  trace :bundled_ten_movements_and_cosmos_assets, status: :preserved
+  trace :built_in_components, status: :preserved
+  trace :authoring_workflow, status: :preserved
+  trace :quality_gate, status: :preserved
+  trace :host_realization_boundary, status: :qualified
+
+  remaining_partial_units 0
+  result :pass
+  qualify :pass,
+    as: :source_to_representation_semantic_coverage_not_build_accessibility_or_operational_equivalence
+end
+
+understand :portable_visual_components_and_semantic_decks
+assess :understanding, for: :source_coverage
+explicate :understanding, as: :contextual_zoat
+
+# All constructs are contextual, source-derived candidate vocabulary. This file
+# does not freeze ZOAT grammar, create card art, install components, build Jekyll,
+# validate accessibility, or prove publication.

@@ -1,0 +1,235 @@
+# Full-fidelity candidate Ruby-shaped companion to
+# skills/zoat-visual-infograph/SKILL.md version 0.5.6.
+#
+# This is an LLM-interpreted semantic visual-language contract. It is not an
+# image model, renderer, image file, rights clearance, review receipt, publishing
+# system, executable grammar, or permission grant.
+
+intention "Derive, brief, realize when authorized, and evaluate an original HOLOFLUX visual expression without copying a reference composition or overstating evidence"
+
+source :skill,
+  file: "skills/zoat-visual-infograph/SKILL.md",
+  version: "0.5.6",
+  status: :experimental,
+  topic: :transferable_visual_grammar
+
+identity do
+  mission :transferable_visual_language
+  learn :visual_grammar
+  preserve :visual_identity
+  reject_identity :template_collection
+  reject_identity :image_generation_engine
+  reject :reference_composition_as_template
+  distinguish :iop_paradigm, :zoat_semantic_representation, :holoflux_project
+end
+
+selective_reading_contract do
+  read :references_readme, for: :image_catalog_and_cosmic_cycles_inspiration
+  read :visual_language, for: :composition_color_output_and_review
+  read :archive_readme, only_for: :provenance_or_specific_regression
+  reject :archive_as_second_operating_procedure
+  reject :documentation_reorganization_as_quality_or_transfer_evidence
+end
+
+scope_contract do
+  define :one_active_scope
+  identify :intention, :audience, :source_backed_concepts
+  identify :relations, :editorial_role, :output_geometry
+  identify :independent_image_count
+  separate :subject_facts, :interpretation, :unknowns
+  distinguish :cover, from: :context_image
+
+  cover do
+    synthesize :whole_work
+    require :dominant_legible_title, :meaningful_subtitle
+  end
+
+  context_image do
+    represent :surrounding_section
+    require :gentler_title, :multiple_readable_explanation_blocks
+    require :explicit_concept_relationships
+  end
+end
+
+reference_contract do
+  select :one_primary_reference
+  select_at_most 2, :supporting_references
+  offer_between 2, 4, :alternatives, only_when: :user_choice_would_help
+  require :pixel_inspection_in_current_session
+  reject :filename_hash_or_old_note_as_current_visual_inspection
+  if_reference_cannot_be_viewed do
+    report "blocked: visual_reference_uninspected"
+    reject_claim :style_applied
+  end
+
+  derive :transferable_visual_cues
+  reject :reference_subject, :reference_title, :logo, :distinctive_composition
+end
+
+brief_contract do
+  choose_separately :background_field, :semantic_elements, :composition
+  record :allowed_subject_content, :selected_relationships
+  record :visible_organic_treatment, :palette, :hierarchy
+  record :forbidden_reference_content, :acceptance_criteria
+  use_references_for :style
+  never_use_references_for :new_subject_or_copied_layout
+end
+
+realization_contract do
+  realize_only_when :requested_and_host_capability_available
+  distinguish :visual_brief, from: :actual_generation
+  require :available_image_capability, for: :image_model_illustration
+  reject_silent_substitution :mermaid, :svg, :programmatic_rasterization
+
+  reference_transfer_preflight do
+    require :actual_selected_reference_files
+    require :current_pixel_inspection
+    require :same_files_passed_to_each_independent_generation_call
+    reject :written_style_description_as_pixel_input
+    reject :catalog_path_as_pixel_input
+    reject :previously_viewed_thumbnail_as_pixel_input
+    report :references_actually_passed, :style_only_roles
+    exclude :reference_subjects, :titles, :logos, :distinctive_composition
+  end
+
+  if_reference_files_cannot_be_delivered do
+    report "blocked: visual_reference_not_supplied"
+    reject_claim :reference_grounded_fidelity
+  end
+end
+
+inspection_contract do
+  inspect :actual_result
+  compare_at :reading_scale, :thumbnail_scale
+  evaluate :luminous_network_density
+  evaluate :integrated_color
+  evaluate :composition_independence
+  evaluate :editorial_hierarchy
+  record :specific_visible_evidence
+  record_status :pass, :partial, :fail, :not_evaluated
+  reject :tool_completion_as_acceptance
+  reject :attractiveness_as_acceptance
+  reject :generated_badge_as_acceptance
+end
+
+revision_contract do
+  identify :concrete_deviation
+  revise_only :failed_image_or_relation
+  preserve :accepted_siblings, :version_specific_feedback
+  when_scope_is_one_cover_revision do
+    stop
+    require :user_decision_on_exact_version,
+      before: :context_pages_or_pdf_assembly
+  end
+end
+
+visual_invariants do
+  require_visible :organic_meshes, :luminous_flows, :background_fields
+  preserve :text_readability
+  reject :decorative_particles_as_relational_fidelity
+
+  require_preflight :cover_or_context_for_each_series_image
+  check :text_coverage, :phone_scale_readability
+  check :logical_bridge_between_adjacent_panels
+  reject :cover_level_sparsity_for_explanatory_scenes
+
+  preserve :holoflux_organic_identity
+  invent :subject_specific_layout
+  vary :topology, :focal_placement, :scale, :reading_path
+  reject_default_repetition :central_orb, :ribbon_wave, :bubble_grid
+
+  allow :broad_luminous_spectrum, when: :requested
+  prevent :zoat_green_or_holoflux_red_from_dominating
+  allow :constrained_palette, when: :explicitly_justified
+
+  make_optional :red_core, :orbs, :portraits, :loops, :characters
+  when_human_character_is_included do
+    prefer :source_grounded_digital_illustration
+    integrate :organic_visual_language
+    avoid :repetition_without_local_semantic_need
+  end
+
+  reject_import :reference_titles, :people, :project_names
+  reject_import :logos, :diagrams, :distinctive_arrangements
+  reject_import :validation_badges
+
+  preserve :source_meaning
+  never_invent_through :arrows, :proximity, :color, :sequence, :grouping,
+    :causality, :certainty, :completeness
+
+  require :one_independent_image_per_visual_action
+  reject :montage_crop_as_independent_image_or_card
+end
+
+deck_dependency do
+  when_task_involves :semantic_deck do
+    source :project_skills,
+      uri: "https://github.com/enogrob/project-skills",
+      ref: "main",
+      path: "skills"
+
+    apply_skill :zoat_visual_rich,
+      from: :project_skills,
+      path: "zoat-visual-rich/SKILL.md"
+
+    inspect :selected_registry_and_manifest
+    preserve :canonical_deck_identity, :stable_card_ids, :provenance
+    keep_ownership :zoat_visual_rich_for_registry_and_assets
+    keep_ownership :zoat_visual_infograph_for_original_composition_and_review
+  end
+
+  qualify :source_and_apply_skill_lines,
+    as: :semantic_dependency_not_loading_or_execution_receipt
+end
+
+brand_rights_and_acceptance do
+  separate :brand_fidelity, :portrait_fidelity, :qr_decoding
+  separate :source_verification, :rendering, :review, :human_acceptance
+  include :zoatworks_signature, only_when: :explicitly_requested
+  preserve :unknown_rights, :unavailable_assets, :failures
+end
+
+evidence_boundary do
+  distinguish :represented_visual_contract, from: :generated_artifact
+  require :two_unrelated_successful_subjects
+  require :actual_inspected_results
+  before_claiming :broader_transfer
+  reject :general_reliability_from_document_reorganization
+  keep :human_acceptance_of_exact_version, separate_from: :technical_completion
+end
+
+host_boundary do
+  representing :generation_request, does_not: :generate_image
+  representing :reference_path, does_not: :supply_pixels
+  representing :inspection, does_not: :inspect_image
+  representing :rights, does_not: :clear_rights
+  representing :acceptance, does_not: :obtain_human_acceptance
+  require :actual_host_tool_receipts, before: :generation_render_or_delivery_claim
+end
+
+coverage_contract do
+  trace :mission_and_identity, status: :preserved
+  trace :selective_reading_and_provenance, status: :preserved
+  trace :six_stage_working_procedure, status: :preserved
+  trace :cover_and_context_separation, status: :preserved
+  trace :reference_selection_inspection_and_transfer, status: :preserved
+  trace :brief_realization_inspection_and_selective_revision, status: :preserved
+  trace :all_visual_invariants, status: :preserved
+  trace :deck_conditional_dependency, status: :preserved
+  trace :rights_brand_and_acceptance_separation, status: :preserved
+  trace :experimental_evidence_boundary, status: :qualified
+  trace :host_realization_boundary, status: :qualified
+
+  remaining_partial_units 0
+  result :pass
+  qualify :pass,
+    as: :source_to_representation_semantic_coverage_not_visual_quality_or_operational_equivalence
+end
+
+understand :transferable_visual_grammar
+assess :understanding, for: :source_coverage
+explicate :understanding, as: :contextual_zoat
+
+# All constructs are contextual, source-derived candidate vocabulary. The file
+# does not freeze ZOAT grammar, generate an image, inspect pixels, grant tool
+# access, verify a source, or prove broader visual-language transfer.

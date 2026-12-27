@@ -1,0 +1,192 @@
+{
+  "id": "deck-egyptian",
+  "title": "COSMOS Egyptian Sphinx",
+  "status": "semantic_only",
+  "units": [
+    {
+      "id": "deck-egyptian:0",
+      "number": 0,
+      "title": "The Neophyte",
+      "meaning": "Openness to the journey",
+      "path": "threshold",
+      "image": null
+    },
+    {
+      "id": "deck-egyptian:1",
+      "number": 1,
+      "title": "Atum",
+      "meaning": "Origin and emergence",
+      "path": "horus",
+      "image": null
+    },
+    {
+      "id": "deck-egyptian:2",
+      "number": 2,
+      "title": "Shu and Tefnut",
+      "meaning": "Differentiation and relation",
+      "path": "horus",
+      "image": null
+    },
+    {
+      "id": "deck-egyptian:3",
+      "number": 3,
+      "title": "Thoth",
+      "meaning": "Meaning and interpretation",
+      "path": "thoth_sopdet",
+      "image": null
+    },
+    {
+      "id": "deck-egyptian:4",
+      "number": 4,
+      "title": "Seshat",
+      "meaning": "Measure and structure",
+      "path": "thoth_sopdet",
+      "image": null
+    },
+    {
+      "id": "deck-egyptian:5",
+      "number": 5,
+      "title": "Khepri",
+      "meaning": "Transformation and becoming",
+      "path": "osiris",
+      "image": null
+    },
+    {
+      "id": "deck-egyptian:6",
+      "number": 6,
+      "title": "Isis",
+      "meaning": "Integration and care",
+      "path": "thoth_sopdet",
+      "image": null
+    },
+    {
+      "id": "deck-egyptian:7",
+      "number": 7,
+      "title": "Ma'at",
+      "meaning": "Truth and balance",
+      "path": "thoth_sopdet",
+      "image": null
+    },
+    {
+      "id": "deck-egyptian:8",
+      "number": 8,
+      "title": "Ptah",
+      "meaning": "Craft and realized form",
+      "path": "osiris",
+      "image": null
+    },
+    {
+      "id": "deck-egyptian:9",
+      "number": 9,
+      "title": "Ra",
+      "meaning": "Solar synthesis",
+      "path": "horus",
+      "image": null
+    },
+    {
+      "id": "deck-egyptian:10",
+      "number": 10,
+      "title": "Amun",
+      "meaning": "The hidden unmanifest",
+      "path": "osiris",
+      "image": null
+    },
+    {
+      "id": "deck-egyptian:11",
+      "number": 11,
+      "title": "Horus",
+      "meaning": "Vision and awakened attention",
+      "path": "horus",
+      "image": null
+    },
+    {
+      "id": "deck-egyptian:12",
+      "number": 12,
+      "title": "Nut and Geb",
+      "meaning": "Context above and below",
+      "path": "thoth_sopdet",
+      "image": null
+    },
+    {
+      "id": "deck-egyptian:13",
+      "number": 13,
+      "title": "Thoth of Understanding",
+      "meaning": "Symbolic intelligence",
+      "path": "thoth_sopdet",
+      "image": null
+    },
+    {
+      "id": "deck-egyptian:14",
+      "number": 14,
+      "title": "Seshat of Ordering",
+      "meaning": "Structuring knowledge",
+      "path": "thoth_sopdet",
+      "image": null
+    },
+    {
+      "id": "deck-egyptian:15",
+      "number": 15,
+      "title": "Set",
+      "meaning": "Disruption and challenge",
+      "path": "osiris",
+      "image": null
+    },
+    {
+      "id": "deck-egyptian:16",
+      "number": 16,
+      "title": "Isis and Nephthys",
+      "meaning": "Composition and fragmentation",
+      "path": "osiris",
+      "image": null
+    },
+    {
+      "id": "deck-egyptian:17",
+      "number": 17,
+      "title": "Ma'at of Discernment",
+      "meaning": "Truth-testing",
+      "path": "thoth_sopdet",
+      "image": null
+    },
+    {
+      "id": "deck-egyptian:18",
+      "number": 18,
+      "title": "Khnum",
+      "meaning": "Shaping possibility",
+      "path": "osiris",
+      "image": null
+    },
+    {
+      "id": "deck-egyptian:19",
+      "number": 19,
+      "title": "Osiris Renewed",
+      "meaning": "Integrated renewal",
+      "path": "osiris",
+      "image": null
+    },
+    {
+      "id": "deck-egyptian:20",
+      "number": 20,
+      "title": "Ptah and Sobek",
+      "meaning": "Realization",
+      "path": "horus",
+      "image": null
+    },
+    {
+      "id": "deck-egyptian:21",
+      "number": 21,
+      "title": "Ma'at and Thoth",
+      "meaning": "Judgment",
+      "path": "thoth_sopdet",
+      "image": null
+    },
+    {
+      "id": "deck-egyptian:22",
+      "number": 22,
+      "title": "The Returned Neophyte",
+      "meaning": "Coherence and new beginning",
+      "path": "threshold",
+      "image": null
+    }
+  ],
+  "artwork_note": "Approved illustration concept for 0: neophyte walking hand in hand with Anubis toward Anubis-headed Sphinx. No independently illustrated individual card assets are asserted."
+}

@@ -1,0 +1,246 @@
+{
+  "id": "deck-consciousness",
+  "title": "Consciousness — An Open Inquiry",
+  "based_on": "deck-cosmic-cycles",
+  "status": "semantic_only",
+  "count": 23,
+  "numbering": "0–22",
+  "return": {
+    "from": 22,
+    "to": 0
+  },
+  "correspondence": "editorial_analogy",
+  "source_status": "canonical COSMOS inspected; no primary consciousness corpus selected",
+  "cards": [
+    {
+      "id": "deck-consciousness:0",
+      "number": 0,
+      "title": "The unanswered question of subjective experience",
+      "source_arcana": 0,
+      "source_title": "The Unknown",
+      "category": "threshold",
+      "limit": "Do not presume a settled definition",
+      "image": null
+    },
+    {
+      "id": "deck-consciousness:1",
+      "number": 1,
+      "title": "Conditions associated with conscious states",
+      "source_arcana": 1,
+      "source_title": "Emergence",
+      "category": "experience",
+      "limit": "Correlation does not explain emergence",
+      "image": null
+    },
+    {
+      "id": "deck-consciousness:2",
+      "number": 2,
+      "title": "Consciousness versus attention, cognition and reporting",
+      "source_arcana": 2,
+      "source_title": "Distinction",
+      "category": "experience",
+      "limit": "Related concepts are not interchangeable",
+      "image": null
+    },
+    {
+      "id": "deck-consciousness:3",
+      "number": 3,
+      "title": "Communicating first-person experience",
+      "source_arcana": 3,
+      "source_title": "Language",
+      "category": "understanding",
+      "limit": "Descriptions are not direct access",
+      "image": null
+    },
+    {
+      "id": "deck-consciousness:4",
+      "number": 4,
+      "title": "Operational definitions and explanatory targets",
+      "source_arcana": 4,
+      "source_title": "Specification",
+      "category": "understanding",
+      "limit": "Operational proxies may omit experience",
+      "image": null
+    },
+    {
+      "id": "deck-consciousness:5",
+      "number": 5,
+      "title": "Competing theories of mind and experience",
+      "source_arcana": 5,
+      "source_title": "Possibility",
+      "category": "transformation",
+      "limit": "Possibility is not evidence",
+      "image": null
+    },
+    {
+      "id": "deck-consciousness:6",
+      "number": 6,
+      "title": "Ethical and scientific significance of the inquiry",
+      "source_arcana": 6,
+      "source_title": "Purpose",
+      "category": "transformation",
+      "limit": "Importance does not validate any theory",
+      "image": null
+    },
+    {
+      "id": "deck-consciousness:7",
+      "number": 7,
+      "title": "First-person and third-person perspectives",
+      "source_arcana": 7,
+      "source_title": "Alignment",
+      "category": "understanding",
+      "limit": "Agreement does not settle subjective experience",
+      "image": null
+    },
+    {
+      "id": "deck-consciousness:8",
+      "number": 8,
+      "title": "Experimental investigation of conscious states",
+      "source_arcana": 8,
+      "source_title": "Design",
+      "category": "transformation",
+      "limit": "Tests depend on selected proxies",
+      "image": null
+    },
+    {
+      "id": "deck-consciousness:9",
+      "number": 9,
+      "title": "Choosing a tractable research question",
+      "source_arcana": 9,
+      "source_title": "Direction",
+      "category": "experience",
+      "limit": "A focused study cannot settle all questions",
+      "image": null
+    },
+    {
+      "id": "deck-consciousness:10",
+      "number": 10,
+      "title": "Limits of theory and measurement",
+      "source_arcana": 10,
+      "source_title": "Uncertainty",
+      "category": "transformation",
+      "limit": "Do not fill unknowns with certainty",
+      "image": null
+    },
+    {
+      "id": "deck-consciousness:11",
+      "number": 11,
+      "title": "Perceived contents and awareness",
+      "source_arcana": 11,
+      "source_title": "Perception",
+      "category": "experience",
+      "limit": "Perception and consciousness are not identical",
+      "image": null
+    },
+    {
+      "id": "deck-consciousness:12",
+      "number": 12,
+      "title": "Embodiment, environment and social conditions",
+      "source_arcana": 12,
+      "source_title": "Context",
+      "category": "understanding",
+      "limit": "Context is not a complete causal account",
+      "image": null
+    },
+    {
+      "id": "deck-consciousness:13",
+      "number": 13,
+      "title": "Models used to interpret experience",
+      "source_arcana": 13,
+      "source_title": "Interpretation",
+      "category": "understanding",
+      "limit": "Coherence alone is not proof",
+      "image": null
+    },
+    {
+      "id": "deck-consciousness:14",
+      "number": 14,
+      "title": "Evidence about consciousness and its correlates",
+      "source_arcana": 14,
+      "source_title": "Knowledge",
+      "category": "understanding",
+      "limit": "Correlation alone is not explanation",
+      "image": null
+    },
+    {
+      "id": "deck-consciousness:15",
+      "number": 15,
+      "title": "Conflicts between claims and observations",
+      "source_arcana": 15,
+      "source_title": "Contradiction",
+      "category": "transformation",
+      "limit": "Disagreement is not automatic disproof",
+      "image": null
+    },
+    {
+      "id": "deck-consciousness:16",
+      "number": 16,
+      "title": "Revising assumptions about awareness",
+      "source_arcana": 16,
+      "source_title": "Reconstruction",
+      "category": "transformation",
+      "limit": "Revisions require scrutiny",
+      "image": null
+    },
+    {
+      "id": "deck-consciousness:17",
+      "number": 17,
+      "title": "Predictions and ways to falsify claims",
+      "source_arcana": 17,
+      "source_title": "Truth Testing",
+      "category": "understanding",
+      "limit": "No universal consciousness test is established",
+      "image": null
+    },
+    {
+      "id": "deck-consciousness:18",
+      "number": 18,
+      "title": "Comparing theories and findings",
+      "source_arcana": 18,
+      "source_title": "Synthesis",
+      "category": "transformation",
+      "limit": "Do not erase genuine disagreements",
+      "image": null
+    },
+    {
+      "id": "deck-consciousness:19",
+      "number": 19,
+      "title": "Bringing reports, behavior and measurements together",
+      "source_arcana": 19,
+      "source_title": "Integrated Understanding",
+      "category": "transformation",
+      "limit": "Integration may remain incomplete",
+      "image": null
+    },
+    {
+      "id": "deck-consciousness:20",
+      "number": 20,
+      "title": "Using qualified findings responsibly",
+      "source_arcana": 20,
+      "source_title": "Realization",
+      "category": "experience",
+      "limit": "Usefulness does not validate metaphysics",
+      "image": null
+    },
+    {
+      "id": "deck-consciousness:21",
+      "number": 21,
+      "title": "Judging evidence and ethical uncertainty",
+      "source_arcana": 21,
+      "source_title": "Discernment",
+      "category": "understanding",
+      "limit": "Neither assert nor deny experience solely by analogy",
+      "image": null
+    },
+    {
+      "id": "deck-consciousness:22",
+      "number": 22,
+      "title": "Returning to inquiry with examined assumptions",
+      "source_arcana": 22,
+      "source_title": "Coherence",
+      "category": "threshold",
+      "limit": "Coherence is not final certainty",
+      "image": null
+    }
+  ]
+}

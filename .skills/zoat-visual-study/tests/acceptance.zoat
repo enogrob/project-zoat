@@ -1,0 +1,35 @@
+# Manual behavioral scenarios; no test runner or passing result implied.
+validate :zoat_study do
+  scenario :first_lesson do
+    given :new_learner
+    expect :one_manageable_concept
+    expect :single_question
+    expect :actual_turn_boundary
+  end
+  scenario :incorrect_response do
+    given :incorrect_learner_response
+    expect :constructive_hint
+    reject :premature_advancement
+  end
+  scenario :direct_answer do
+    given :learner_requests_answer
+    expect :direct_explanation
+  end
+  scenario :missing_source do
+    given :inaccessible_ebook
+    expect :limitation_disclosure
+    reject :fabricated_source_content
+  end
+  scenario :missing_history do
+    given :unavailable_checkpoints
+    expect :indeterminate_evolution
+    reject :invented_progress
+  end
+  scenario :sufficient_response do
+    given :demonstrated_understanding
+    expect :evidence_based_feedback
+    expect :next_concept
+  end
+end
+# Record host, model, source access, actual turns and observed pass/fail.
+# Compare against equivalent natural-language instructions before claiming benefit.

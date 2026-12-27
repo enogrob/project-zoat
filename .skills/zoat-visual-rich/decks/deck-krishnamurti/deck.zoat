@@ -1,0 +1,157 @@
+# Krishnamurti — Freedom and the Movement of Inquiry
+
+# Original editorial mapping; illustrative ZOAT-shaped notation, NOT validated syntax or executable Ruby.
+# Editorial concept selections inspired by Krishnamurti; NOT attributed quotations, a fixed canon, his teaching in 22 steps, or historical Tarot doctrine.
+# Numbering borrows the 0–21 Major Arcana scaffold; card titles are conceptual labels, not claims of one-to-one Tarot equivalence.
+
+deck "Krishnamurti — Freedom and the Movement of Inquiry" do
+  id :deck_krishnamurti
+  inquiry "Can conditioning, including the wish to become free, be observed without turning inquiry into another method?"
+  approach :non_linear_via_negativa
+  correspondence :editorial_analogy
+  numbering :major_arcana_zero_to_twenty_one
+  promise_no :required_progress, :guaranteed_insight, :historical_tarot_doctrine
+
+  arcana 0, "Conditioning" do
+    concept "Conditioning"
+    question "What does conditioning reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 1, "The Known" do
+    concept "The Known"
+    question "What does the known reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 2, "Attention" do
+    concept "Attention"
+    question "What does attention reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 3, "Observation" do
+    concept "Observation"
+    question "What does observation reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 4, "The Observer" do
+    concept "The Observer"
+    question "What does the observer reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 5, "Thought" do
+    concept "Thought"
+    question "What does thought reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 6, "Memory" do
+    concept "Memory"
+    question "What does memory reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 7, "Psychological Time" do
+    concept "Psychological Time"
+    question "What does psychological time reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 8, "Fear" do
+    concept "Fear"
+    question "What does fear reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 9, "Desire" do
+    concept "Desire"
+    question "What does desire reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 10, "Pleasure" do
+    concept "Pleasure"
+    question "What does pleasure reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 11, "Image" do
+    concept "Image"
+    question "What does image reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 12, "Relationship" do
+    concept "Relationship"
+    question "What does relationship reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 13, "Comparison" do
+    concept "Comparison"
+    question "What does comparison reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 14, "Authority" do
+    concept "Authority"
+    question "What does authority reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 15, "Conflict" do
+    concept "Conflict"
+    question "What does conflict reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 16, "Choice" do
+    concept "Choice"
+    question "What does choice reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 17, "Listening" do
+    concept "Listening"
+    question "What does listening reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 18, "Meditation" do
+    concept "Meditation"
+    question "What does meditation reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 19, "Silence" do
+    concept "Silence"
+    question "What does silence reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 20, "Freedom" do
+    concept "Freedom"
+    question "What does freedom reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 21, "The Whole" do
+    concept "The Whole"
+    question "What does the whole reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  inquiry_movement :non_linear do
+    revisit :any_arcana
+    examine :relationships, :contradictions
+    preserve :sources, :interpretations, :limits
+  end
+
+  cycle from: 21, to: 0, event: 22 do
+    question "Has this account become another limiting image?"
+    renew :inquiry
+  end
+end

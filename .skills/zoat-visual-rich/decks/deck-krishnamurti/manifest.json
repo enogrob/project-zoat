@@ -1,0 +1,191 @@
+{
+  "id": "deck-krishnamurti",
+  "title": "Krishnamurti — Freedom and the Movement of Inquiry",
+  "status": "semantic_only",
+  "kind": "conceptual_major_arcana_analogy",
+  "units": [
+    {
+      "id": "deck-krishnamurti:0",
+      "number": 0,
+      "title": "Conditioning",
+      "question": "What does conditioning reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-krishnamurti:1",
+      "number": 1,
+      "title": "The Known",
+      "question": "What does the known reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-krishnamurti:2",
+      "number": 2,
+      "title": "Attention",
+      "question": "What does attention reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-krishnamurti:3",
+      "number": 3,
+      "title": "Observation",
+      "question": "What does observation reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-krishnamurti:4",
+      "number": 4,
+      "title": "The Observer",
+      "question": "What does the observer reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-krishnamurti:5",
+      "number": 5,
+      "title": "Thought",
+      "question": "What does thought reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-krishnamurti:6",
+      "number": 6,
+      "title": "Memory",
+      "question": "What does memory reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-krishnamurti:7",
+      "number": 7,
+      "title": "Psychological Time",
+      "question": "What does psychological time reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-krishnamurti:8",
+      "number": 8,
+      "title": "Fear",
+      "question": "What does fear reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-krishnamurti:9",
+      "number": 9,
+      "title": "Desire",
+      "question": "What does desire reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-krishnamurti:10",
+      "number": 10,
+      "title": "Pleasure",
+      "question": "What does pleasure reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-krishnamurti:11",
+      "number": 11,
+      "title": "Image",
+      "question": "What does image reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-krishnamurti:12",
+      "number": 12,
+      "title": "Relationship",
+      "question": "What does relationship reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-krishnamurti:13",
+      "number": 13,
+      "title": "Comparison",
+      "question": "What does comparison reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-krishnamurti:14",
+      "number": 14,
+      "title": "Authority",
+      "question": "What does authority reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-krishnamurti:15",
+      "number": 15,
+      "title": "Conflict",
+      "question": "What does conflict reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-krishnamurti:16",
+      "number": 16,
+      "title": "Choice",
+      "question": "What does choice reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-krishnamurti:17",
+      "number": 17,
+      "title": "Listening",
+      "question": "What does listening reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-krishnamurti:18",
+      "number": 18,
+      "title": "Meditation",
+      "question": "What does meditation reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-krishnamurti:19",
+      "number": 19,
+      "title": "Silence",
+      "question": "What does silence reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-krishnamurti:20",
+      "number": 20,
+      "title": "Freedom",
+      "question": "What does freedom reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-krishnamurti:21",
+      "number": 21,
+      "title": "The Whole",
+      "question": "What does the whole reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    }
+  ],
+  "return": {
+    "from": 21,
+    "to": 0,
+    "event": 22,
+    "additional_card": false
+  },
+  "disclaimer": "Editorial concept selections inspired by Krishnamurti; NOT attributed quotations, a fixed canon, his teaching in 22 steps, or historical Tarot doctrine."
+}

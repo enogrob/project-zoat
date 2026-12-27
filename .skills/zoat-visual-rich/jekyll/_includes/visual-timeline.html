@@ -1,0 +1,4 @@
+<section class="rv" aria-label="{{ include.title | default: 'Timeline' | escape }}">
+{% if include.title %}<h3 class="rv__heading">{{ include.title | escape }}</h3>{% endif %}
+<ol class="rv-timeline">{% for item in include.items %}<li><strong>{{ item.title | escape }}</strong><span>{{ item.description | escape }}</span></li>{% endfor %}</ol>
+</section>

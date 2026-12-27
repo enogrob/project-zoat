@@ -1,0 +1,35 @@
+# Editorial reading of the seven Kybalion principles (1908), not a universal ancient Hermetic canon.
+# Illustrative semantic notation: not implemented parser syntax or scientific validation.
+deck "Hermetic Seven" do
+  inquiry "What do these seven principles illuminate symbolically, and where do the analogies stop?"
+  source_basis :kybalion_1908
+  count 7
+  principle 1, "Mentalism" do
+    insight "Examine how mental models shape interpretation without equating thought with physical proof"
+  end
+  principle 2, "Correspondence" do
+    insight "Similar relations across domains may inspire inquiry but do not prove causation"
+    question "As above, so below — what corresponds, and where does the analogy fail?"
+  end
+  principle 3, "Vibration" do
+    insight "Study variation and movement without claiming every phenomenon has one explanation"
+  end
+  principle 4, "Polarity" do
+    insight "Explore continuities and differences without reducing all contrasts to one continuum"
+  end
+  principle 5, "Rhythm" do
+    insight "Recognize recurrence without claiming recurrence is unavoidable"
+  end
+  principle 6, "Cause and Effect" do
+    insight "Distinguish temporal sequence and analogy from demonstrated mechanisms"
+  end
+  principle 7, "Gender" do
+    insight "Read generative complementarity as metaphor, not as fixed binary sex or social roles"
+  end
+
+  relate :correspondence, to: [:mentalism, :polarity, :rhythm]
+  inquiry_movement :non_linear do
+    focus :any_principle
+    allow :single_card, :selected_units, :full_deck, :relational_infograph
+  end
+end

@@ -1,0 +1,22 @@
+# Add to the POST FRONT MATTER (under title/date), not to _config.yml:
+concepts:
+  - title: Intent
+    description: What the system seeks to explore.
+  - title: Meaning
+    description: How context and relations are expressed.
+  - title: Understanding
+    description: What can provisionally be concluded.
+perspectives:
+  - title: Semantic
+    description: Intent → Meaning → Understanding
+  - title: Epistemic
+    description: Claim → Evidence → Evaluation
+  - title: Operational
+    description: Intent → Capability → Execution
+timeline:
+  - title: Inquiry
+    description: Formulate an open question.
+  - title: Examination
+    description: Review context and provenance.
+  - title: Revision
+    description: Preserve uncertainty and refine understanding.

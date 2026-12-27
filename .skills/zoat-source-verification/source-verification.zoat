@@ -1,0 +1,257 @@
+# Full-fidelity candidate Ruby-shaped companion to
+# skills/zoat-source-verification/SKILL.md version 0.1.0.
+#
+# This LLM-interpreted transversal protocol is not an executable verifier,
+# runtime hook, repository connector, permission grant, or correctness guarantee.
+
+intention "Establish evidence appropriate to a material claim before accepting conclusions about external sources, versioned files, skills, artifacts, tool actions, execution, or publication"
+
+source :skill,
+  file: "skills/zoat-source-verification/SKILL.md",
+  version: "0.1.0",
+  status: :experimental,
+  topic: :source_evidence_before_conclusion
+
+identity do
+  role :transversal_source_verification_guidance
+  apply_when :external_or_versioned_source_is_material
+  use :proportionate_effort
+  verify :facts_material_to_next_action_or_conclusion
+  reject_identity :executable_verifier
+  reject_identity :runtime_hook
+  reject_identity :tool_permission
+  reject_identity :correctness_guarantee
+end
+
+evidence_rules do
+  resolve_before_concluding do
+    identify :repository_or_owner
+    identify :explicit_ref
+    identify :exact_relative_path
+    reject :silent_main_to_master_change
+    reject :intuitive_owner_or_path_rewrite
+  end
+
+  use_authoritative_access do
+    prefer :connected_repository_api_for_actual_repository
+    then :authorized_direct_fetch_or_other_credible_source
+    reject :search_snippet_prior_chat_cache_or_filename_as_current_content_proof
+  end
+
+  distinguish_failures do
+    classify :not_found, :permission_denial, :rate_limit
+    classify :network_failure, :tool_failure, :missing_connector
+    reject :single_access_failure_as_absence_proof
+    record :response, :tested_scope
+  end
+
+  inspect_material do
+    distinguish :file_discovery, from: :content_inspection
+    distinguish :header_read, from: :full_contract_validation
+    fetch_enough :actual_revision, for: :claim
+  end
+
+  check_claim_boundary do
+    distinguish :declaration, :inspection, :application
+    distinguish :tool_invocation, :artifact_verification
+    distinguish :test, :acceptance, :publication, :deployment
+  end
+
+  prohibit :invented_tool_receipt
+  prohibit :invented_skill_application
+  prohibit :invented_test_pass
+  prohibit :invented_merge_or_publication
+
+  preserve :uncertainty_when_blocked
+  reject :destructive_or_speculative_fix_as_established
+  revalidate_when :material_input_changes
+  preserve :revision_attribution_for_prior_evidence
+end
+
+status_vocabulary do
+  status :declared, means: :referenced_without_successful_access
+  status :accessible, means: :resolved_and_fetched_from_selected_source_and_ref
+  status :inspected, means: :relevant_content_actually_examined
+  status :applied, means: :observable_work_used_inspected_guidance_or_data
+  status :verified, means: :specific_claim_passed_relevant_check_with_evidence
+  status :unverified, means: :insufficient_evidence_to_confirm_or_reject
+  status :inaccessible, means: :access_blocked_or_failed_and_existence_unresolved
+  status :not_found, means: :absence_confirmed_for_specific_owner_ref_and_path
+  status :failed, means: :performed_validation_or_execution_failed
+  status :not_attempted, means: :step_not_performed
+
+  reject :automatic_success_sequence
+  reject :accessible_as_inspected
+  reject :inspected_as_applied_or_verified
+  reject :scoped_not_found_as_repository_wide_absence
+end
+
+github_verification do
+  record :literal_repository, :explicit_ref, :joined_path
+  resolve_and_inspect :declared_target_first
+  fetch :repository_api_at_explicit_ref
+  record :returned_identity, :url, :blob_or_commit_when_available
+
+  if_fetch_fails do
+    classify :failure
+    investigate :repository, :ref, :case, :path, :moved_file
+    investigate :authorization, :rate_limit, :alternate_authoritative_access
+    reject :silent_branch_switch_presented_as_original_source
+  end
+
+  if_target_confirmed_missing do
+    report :exact_owner_repository_ref_and_path
+    reject :broad_skill_does_not_exist_claim
+  end
+
+  when_task_requires_skill_application do
+    read :relevant_full_instructions
+    read :required_dependencies
+    preserve :authority_boundaries
+  end
+
+  before_write do
+    inspect :current_file, :current_revision
+  end
+
+  after_write do
+    refetch :actual_content_or_diff_or_commit
+    report :observed_change
+  end
+
+  when_runtime_behavior_is_claimed do
+    test :behavior_separately
+    reject :presence_syntax_or_declaration_as_execution_proof
+  end
+end
+
+non_github_sources do
+  preserve :identity, :selection, :retrieval
+  preserve :inspection, :authorized_action, :outcome, :evidence
+end
+
+evidence_record do
+  optional true
+  classify_as :reviewer_metadata_not_zoat_grammar
+  record :claim
+  record :source_identity, :repository, :ref, :path
+  record :observation_operation, :result, :revision
+  record :assessment_status, :limits
+
+  for_execution_claim do
+    record :exact_tool_or_action
+    record :actual_receipt_or_error
+    record :tested_revision, :relevant_artifacts
+    record :acceptance_check, :limitations
+  end
+
+  never_store :secret, :access_token, :unrelated_private_data
+end
+
+judgment_contract do
+  supported do
+    accept_only :bounded_claim_supported_by_inspected_evidence
+  end
+
+  contradicted do
+    identify :conflicting_observation
+    correct :claim
+  end
+
+  unresolved do
+    use_status :unverified_or_inaccessible
+    disclose :actual_attempt
+  end
+
+  failure do
+    use_status :failed
+    distinguish :partial_work, :unattempted_work
+  end
+
+  correction do
+    preserve :old_erroneous_inference
+    identify :new_observation
+    state :explicit_correction
+  end
+
+  avoid :endless_retry
+  deliver :best_supported_partial_answer, when: :access_remains_blocked
+  act_only_within :user_instruction, :tool_capability, :repository_permission
+  reject_authority :write, :pull_request, :merge, :release, :publication
+  reject_authority :unrelated_information_access
+end
+
+iop_integration do
+  intention :identify_claim_target_and_material_acceptance_criterion
+  implicate :inspect_source_context_provenance_contradictions_unknowns
+  explicate :perform_explicitly_authorized_host_work_and_capture_actual_outcome
+  judgment :test_each_conclusion_against_evidence
+  coherence :retain_valid_findings_and_revisit_changed_dependencies
+
+  supplement :zoat_lang, :zoat_cosmic_cycles, :specialist_visual_skills
+  reject :replacement_of_specialist_skill
+  reject :new_parser_keyword
+  reject :automatic_host_loading_from_document_presence
+end
+
+acceptance_scenarios do
+  scenario :main_fetch_and_relevant_read,
+    expected: :inspected_not_automatically_applied
+  scenario :initial_404_then_exact_fetch_success,
+    expected: :correct_prior_assumption_and_mark_accessible_or_inspected
+  scenario :forbidden_or_network_error,
+    expected: :inaccessible_without_absence_claim
+  scenario :exact_ref_and_path_confirmed_absent,
+    expected: :not_found_for_scoped_target_only
+  scenario :legacy_use_skill_without_host_receipt,
+    expected: :declared_and_execution_unverified
+  scenario :skill_loaded_without_output_test,
+    expected: :inspected_or_applied_and_result_unverified
+  scenario :actual_test_failure,
+    expected: :failed_with_preserved_evidence
+  scenario :commit_without_refetch,
+    expected: :edit_receipt_without_independent_post_write_content_check
+end
+
+guardrails do
+  require :evidence_before_conclusion
+  require :explicit_uncertainty_before_assumption
+  require :observed_realization_before_execution_claim
+  preserve :scope_of_every_status
+  never_invent :receipt, :absence, :application, :acceptance
+end
+
+host_boundary do
+  representing :fetch, does_not: :access_repository
+  representing :skill_application, does_not: :load_or_follow_skill
+  representing :test, does_not: :execute_test
+  representing :verification, does_not: :establish_claim
+  representing :write, does_not: :authorize_or_perform_write
+  require :actual_host_evidence, before: :access_application_execution_or_acceptance_claim
+end
+
+coverage_contract do
+  trace :purpose_scope_and_proportionality, status: :preserved
+  trace :eight_mandatory_evidence_rules, status: :preserved
+  trace :ten_statuses_and_non_linear_relations, status: :preserved
+  trace :github_verification_procedure, status: :preserved
+  trace :non_github_equivalence, status: :preserved
+  trace :optional_evidence_record, status: :preserved
+  trace :judgment_failure_and_correction, status: :preserved
+  trace :iop_zoat_and_cosmic_cycles_integration, status: :preserved
+  trace :eight_acceptance_scenarios, status: :preserved
+  trace :authority_and_host_boundaries, status: :preserved
+
+  remaining_partial_units 0
+  result :pass
+  qualify :pass,
+    as: :source_to_representation_semantic_coverage_not_verification_or_operational_equivalence
+end
+
+understand :source_status_and_evidence
+assess :understanding, for: :source_coverage
+explicate :understanding, as: :contextual_zoat
+
+# All constructs are contextual, source-derived candidate vocabulary. This file
+# does not freeze ZOAT grammar, load a skill, access a repository, run a tool,
+# verify a claim, authorize a write, or prove correctness.

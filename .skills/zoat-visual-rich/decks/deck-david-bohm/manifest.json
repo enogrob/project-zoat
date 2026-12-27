@@ -1,0 +1,191 @@
+{
+  "id": "deck-david-bohm",
+  "title": "David Bohm — Wholeness and the Implicate Order",
+  "status": "semantic_only",
+  "kind": "conceptual_major_arcana_analogy",
+  "units": [
+    {
+      "id": "deck-david-bohm:0",
+      "number": 0,
+      "title": "Wholeness",
+      "question": "What does wholeness reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-david-bohm:1",
+      "number": 1,
+      "title": "Fragmentation",
+      "question": "What does fragmentation reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-david-bohm:2",
+      "number": 2,
+      "title": "Implicate Order",
+      "question": "What does implicate order reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-david-bohm:3",
+      "number": 3,
+      "title": "Explicate Order",
+      "question": "What does explicate order reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-david-bohm:4",
+      "number": 4,
+      "title": "Enfoldment",
+      "question": "What does enfoldment reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-david-bohm:5",
+      "number": 5,
+      "title": "Unfoldment",
+      "question": "What does unfoldment reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-david-bohm:6",
+      "number": 6,
+      "title": "Holomovement",
+      "question": "What does holomovement reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-david-bohm:7",
+      "number": 7,
+      "title": "Process",
+      "question": "What does process reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-david-bohm:8",
+      "number": 8,
+      "title": "Undivided Flow",
+      "question": "What does undivided flow reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-david-bohm:9",
+      "number": 9,
+      "title": "Thought as System",
+      "question": "What does thought as system reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-david-bohm:10",
+      "number": 10,
+      "title": "Proprioception of Thought",
+      "question": "What does proprioception of thought reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-david-bohm:11",
+      "number": 11,
+      "title": "Soma-Significance",
+      "question": "What does soma-significance reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-david-bohm:12",
+      "number": 12,
+      "title": "Meaning",
+      "question": "What does meaning reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-david-bohm:13",
+      "number": 13,
+      "title": "Dialogue",
+      "question": "What does dialogue reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-david-bohm:14",
+      "number": 14,
+      "title": "Suspension",
+      "question": "What does suspension reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-david-bohm:15",
+      "number": 15,
+      "title": "Collective Assumptions",
+      "question": "What does collective assumptions reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-david-bohm:16",
+      "number": 16,
+      "title": "Coherence",
+      "question": "What does coherence reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-david-bohm:17",
+      "number": 17,
+      "title": "Incoherence",
+      "question": "What does incoherence reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-david-bohm:18",
+      "number": 18,
+      "title": "Measurement",
+      "question": "What does measurement reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-david-bohm:19",
+      "number": 19,
+      "title": "Abstraction",
+      "question": "What does abstraction reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-david-bohm:20",
+      "number": 20,
+      "title": "Creativity",
+      "question": "What does creativity reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    },
+    {
+      "id": "deck-david-bohm:21",
+      "number": 21,
+      "title": "Participatory Understanding",
+      "question": "What does participatory understanding reveal, and what remains uncertain in this reading?",
+      "image": null,
+      "source_status": "editorial_mapping_requires_source_review"
+    }
+  ],
+  "return": {
+    "from": 21,
+    "to": 0,
+    "event": 22,
+    "additional_card": false
+  },
+  "disclaimer": "Editorial concept selection inspired by Bohm's books and dialogues; not an authorized Bohm taxonomy, verbatim quotation, established 22 stages or historical Tarot doctrine."
+}

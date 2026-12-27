@@ -1,0 +1,7 @@
+{% assign rv_items = include.items %}
+<section class="rv" aria-label="{{ include.title | default: 'Visual summary' | escape }}">
+  {% if include.title %}<h3 class="rv__heading">{{ include.title | escape }}</h3>{% endif %}
+  <div class="rv-grid">
+    {% for item in rv_items %}<article class="rv-card"><h4 class="rv-card__title">{{ item.title | escape }}</h4><p class="rv-card__body">{{ item.description | escape }}</p></article>{% endfor %}
+  </div>
+</section>

@@ -1,0 +1,9 @@
+{% assign rv_id = include.id | default: 'perspectives' | slugify %}
+<section class="rv rv-perspective" data-rv-perspective data-rv-label="{{ include.title | default: 'Perspectives' | escape }}">
+  {% if include.title %}<h3 class="rv__heading">{{ include.title | escape }}</h3>{% endif %}
+  {% for item in include.items %}
+    <section class="rv-perspective__panel" data-rv-panel data-rv-title="{{ item.title | escape }}" id="rv-{{ rv_id }}-{{ forloop.index }}">
+      <h4>{{ item.title | escape }}</h4><p>{{ item.description | escape }}</p>
+    </section>
+  {% endfor %}
+</section>

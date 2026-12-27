@@ -1,0 +1,222 @@
+[
+  {
+    "number": "0",
+    "title": "The Fool",
+    "title_pt": "O Louco",
+    "theme": "Open Mind",
+    "meaning": "Curiosity and willingness to explore the unknown",
+    "image": "/assets/images/posts/developers-ai-journey/arcana/the-fool.webp",
+    "alt": "Illustration of Major Arcana 0 — The Fool",
+    "slug": "the-fool"
+  },
+  {
+    "number": "I",
+    "title": "The Magician",
+    "title_pt": "O Mago",
+    "theme": "AI-Assisted / Code Completion",
+    "meaning": "Discovering the capability to turn intent into code",
+    "image": "/assets/images/posts/developers-ai-journey/arcana/the-magician.webp",
+    "alt": "Illustration of Major Arcana I — The Magician",
+    "slug": "the-magician"
+  },
+  {
+    "number": "II",
+    "title": "The High Priestess",
+    "title_pt": "A Sacerdotisa",
+    "theme": "Prompts and Context",
+    "meaning": "Looking beneath answers; asking better questions",
+    "image": "/assets/images/posts/developers-ai-journey/arcana/the-high-priestess.webp",
+    "alt": "Illustration of Major Arcana II — The High Priestess",
+    "slug": "the-high-priestess"
+  },
+  {
+    "number": "III",
+    "title": "The Empress",
+    "title_pt": "A Imperatriz",
+    "theme": "Vibe Coding / Creation",
+    "meaning": "Rapid prototyping and creative exploration",
+    "image": "/assets/images/posts/developers-ai-journey/arcana/the-empress.webp",
+    "alt": "Illustration of Major Arcana III — The Empress",
+    "slug": "the-empress"
+  },
+  {
+    "number": "IV",
+    "title": "The Emperor",
+    "title_pt": "O Imperador",
+    "theme": "Structured Workflows",
+    "meaning": "Giving experimentation repeatable structure and constraints",
+    "image": "/assets/images/posts/developers-ai-journey/arcana/the-emperor.webp",
+    "alt": "Illustration of Major Arcana IV — The Emperor",
+    "slug": "the-emperor"
+  },
+  {
+    "number": "V",
+    "title": "The Hierophant",
+    "title_pt": "O Hierofante",
+    "theme": "Knowledge and Skills",
+    "meaning": "Encoding shared knowledge into reusable practice",
+    "image": "/assets/images/posts/developers-ai-journey/arcana/the-hierophant.webp",
+    "alt": "Illustration of Major Arcana V — The Hierophant",
+    "slug": "the-hierophant"
+  },
+  {
+    "number": "VI",
+    "title": "The Lovers",
+    "title_pt": "Os Enamorados",
+    "theme": "Human–AI Collaboration",
+    "meaning": "Choosing what to delegate and what to decide",
+    "image": "/assets/images/posts/developers-ai-journey/arcana/the-lovers.webp",
+    "alt": "Illustration of Major Arcana VI — The Lovers",
+    "slug": "the-lovers"
+  },
+  {
+    "number": "VII",
+    "title": "The Chariot",
+    "title_pt": "O Carro",
+    "theme": "Tools and MCP",
+    "meaning": "Connecting tools, APIs and repositories with direction",
+    "image": "/assets/images/posts/developers-ai-journey/arcana/the-chariot.webp",
+    "alt": "Illustration of Major Arcana VII — The Chariot",
+    "slug": "the-chariot"
+  },
+  {
+    "number": "VIII",
+    "title": "Strength",
+    "title_pt": "A Força",
+    "theme": "Controlled Autonomy",
+    "meaning": "Exercising restraint and oversight with agents",
+    "image": "/assets/images/posts/developers-ai-journey/arcana/strength.webp",
+    "alt": "Illustration of Major Arcana VIII — Strength",
+    "slug": "strength"
+  },
+  {
+    "number": "IX",
+    "title": "The Hermit",
+    "title_pt": "O Eremita",
+    "theme": "Reflection",
+    "meaning": "Questioning outputs and seeking real understanding",
+    "image": "/assets/images/posts/developers-ai-journey/arcana/the-hermit.webp",
+    "alt": "Illustration of Major Arcana IX — The Hermit",
+    "slug": "the-hermit"
+  },
+  {
+    "number": "X",
+    "title": "Wheel of Fortune",
+    "title_pt": "A Roda da Fortuna",
+    "theme": "Technology Change",
+    "meaning": "Adapting to shifting models and capabilities",
+    "image": "/assets/images/posts/developers-ai-journey/arcana/wheel-of-fortune.webp",
+    "alt": "Illustration of Major Arcana X — Wheel of Fortune",
+    "slug": "wheel-of-fortune"
+  },
+  {
+    "number": "XI",
+    "title": "Justice",
+    "title_pt": "A Justiça",
+    "theme": "Verification and Accountability",
+    "meaning": "Testing claims, risks, correctness and consequences",
+    "image": "/assets/images/posts/developers-ai-journey/arcana/justice.webp",
+    "alt": "Illustration of Major Arcana XI — Justice",
+    "slug": "justice"
+  },
+  {
+    "number": "XII",
+    "title": "The Hanged Man",
+    "title_pt": "O Enforcado",
+    "theme": "Perspective Shift",
+    "meaning": "Moving from code output to problem understanding",
+    "image": "/assets/images/posts/developers-ai-journey/arcana/the-hanged-man.webp",
+    "alt": "Illustration of Major Arcana XII — The Hanged Man",
+    "slug": "the-hanged-man"
+  },
+  {
+    "number": "XIII",
+    "title": "Death",
+    "title_pt": "A Morte",
+    "theme": "Letting Go",
+    "meaning": "Revising assumptions about what developer value means",
+    "image": "/assets/images/posts/developers-ai-journey/arcana/death.webp",
+    "alt": "Illustration of Major Arcana XIII — Death",
+    "slug": "death"
+  },
+  {
+    "number": "XIV",
+    "title": "Temperance",
+    "title_pt": "A Temperança",
+    "theme": "Integration",
+    "meaning": "Balancing craft, automation and judgment",
+    "image": "/assets/images/posts/developers-ai-journey/arcana/temperance.webp",
+    "alt": "Illustration of Major Arcana XIV — Temperance",
+    "slug": "temperance"
+  },
+  {
+    "number": "XV",
+    "title": "The Devil",
+    "title_pt": "O Diabo",
+    "theme": "Dependency Trap",
+    "meaning": "Recognizing overreliance and false productivity",
+    "image": "/assets/images/posts/developers-ai-journey/arcana/the-devil.webp",
+    "alt": "Illustration of Major Arcana XV — The Devil",
+    "slug": "the-devil"
+  },
+  {
+    "number": "XVI",
+    "title": "The Tower",
+    "title_pt": "A Torre",
+    "theme": "Failure and Reality",
+    "meaning": "Facing architectural limits and failed assumptions",
+    "image": "/assets/images/posts/developers-ai-journey/arcana/the-tower.webp",
+    "alt": "Illustration of Major Arcana XVI — The Tower",
+    "slug": "the-tower"
+  },
+  {
+    "number": "XVII",
+    "title": "The Star",
+    "title_pt": "A Estrela",
+    "theme": "Renewed Vision",
+    "meaning": "Imagining better engineering outcomes",
+    "image": "/assets/images/posts/developers-ai-journey/arcana/the-star.webp",
+    "alt": "Illustration of Major Arcana XVII — The Star",
+    "slug": "the-star"
+  },
+  {
+    "number": "XVIII",
+    "title": "The Moon",
+    "title_pt": "A Lua",
+    "theme": "Uncertainty",
+    "meaning": "Separating model output, claims, evidence and understanding",
+    "image": "/assets/images/posts/developers-ai-journey/arcana/the-moon.webp",
+    "alt": "Illustration of Major Arcana XVIII — The Moon",
+    "slug": "the-moon"
+  },
+  {
+    "number": "XIX",
+    "title": "The Sun",
+    "title_pt": "O Sol",
+    "theme": "Clarity",
+    "meaning": "Making intent, architecture and consequences more visible",
+    "image": "/assets/images/posts/developers-ai-journey/arcana/the-sun.webp",
+    "alt": "Illustration of Major Arcana XIX — The Sun",
+    "slug": "the-sun"
+  },
+  {
+    "number": "XX",
+    "title": "Judgement",
+    "title_pt": "O Julgamento",
+    "theme": "AI-Native Reorientation",
+    "meaning": "Rethinking software architecture around AI capabilities",
+    "image": "/assets/images/posts/developers-ai-journey/arcana/judgement.webp",
+    "alt": "Illustration of Major Arcana XX — Judgement",
+    "slug": "judgement"
+  },
+  {
+    "number": "XXI",
+    "title": "The World",
+    "title_pt": "O Mundo",
+    "theme": "Integrated Engineering",
+    "meaning": "Connecting the whole and returning to renewed inquiry",
+    "image": "/assets/images/posts/developers-ai-journey/arcana/the-world.webp",
+    "alt": "Illustration of Major Arcana XXI — The World",
+    "slug": "the-world"
+  }
+]

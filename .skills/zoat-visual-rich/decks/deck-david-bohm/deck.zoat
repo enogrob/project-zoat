@@ -1,0 +1,157 @@
+# David Bohm — Wholeness and the Implicate Order
+
+# Original editorial mapping; illustrative ZOAT-shaped notation, NOT validated syntax or executable Ruby.
+# Editorial concept selection inspired by Bohm's books and dialogues; not an authorized Bohm taxonomy, verbatim quotation, established 22 stages or historical Tarot doctrine.
+# Numbering borrows the 0–21 Major Arcana scaffold; card titles are conceptual labels, not claims of one-to-one Tarot equivalence.
+
+deck "David Bohm — Wholeness and the Implicate Order" do
+  id :deck_david_bohm
+  inquiry "How might fragmentation, meaning, dialogue and the implicate/explicate relationship be understood together without turning analogies into proofs?"
+  approach :relational_non_linear
+  correspondence :editorial_analogy
+  numbering :major_arcana_zero_to_twenty_one
+  promise_no :required_progress, :guaranteed_insight, :historical_tarot_doctrine
+
+  arcana 0, "Wholeness" do
+    concept "Wholeness"
+    question "What does wholeness reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 1, "Fragmentation" do
+    concept "Fragmentation"
+    question "What does fragmentation reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 2, "Implicate Order" do
+    concept "Implicate Order"
+    question "What does implicate order reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 3, "Explicate Order" do
+    concept "Explicate Order"
+    question "What does explicate order reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 4, "Enfoldment" do
+    concept "Enfoldment"
+    question "What does enfoldment reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 5, "Unfoldment" do
+    concept "Unfoldment"
+    question "What does unfoldment reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 6, "Holomovement" do
+    concept "Holomovement"
+    question "What does holomovement reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 7, "Process" do
+    concept "Process"
+    question "What does process reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 8, "Undivided Flow" do
+    concept "Undivided Flow"
+    question "What does undivided flow reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 9, "Thought as System" do
+    concept "Thought as System"
+    question "What does thought as system reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 10, "Proprioception of Thought" do
+    concept "Proprioception of Thought"
+    question "What does proprioception of thought reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 11, "Soma-Significance" do
+    concept "Soma-Significance"
+    question "What does soma-significance reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 12, "Meaning" do
+    concept "Meaning"
+    question "What does meaning reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 13, "Dialogue" do
+    concept "Dialogue"
+    question "What does dialogue reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 14, "Suspension" do
+    concept "Suspension"
+    question "What does suspension reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 15, "Collective Assumptions" do
+    concept "Collective Assumptions"
+    question "What does collective assumptions reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 16, "Coherence" do
+    concept "Coherence"
+    question "What does coherence reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 17, "Incoherence" do
+    concept "Incoherence"
+    question "What does incoherence reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 18, "Measurement" do
+    concept "Measurement"
+    question "What does measurement reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 19, "Abstraction" do
+    concept "Abstraction"
+    question "What does abstraction reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 20, "Creativity" do
+    concept "Creativity"
+    question "What does creativity reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  arcana 21, "Participatory Understanding" do
+    concept "Participatory Understanding"
+    question "What does participatory understanding reveal, and what remains uncertain in this reading?"
+    preserve :source_basis, :uncertainty
+  end
+
+  inquiry_movement :non_linear do
+    revisit :any_arcana
+    examine :relationships, :contradictions
+    preserve :sources, :interpretations, :limits
+  end
+
+  cycle from: 21, to: 0, event: 22 do
+    question "Has this account become another limiting image?"
+    renew :inquiry
+  end
+end

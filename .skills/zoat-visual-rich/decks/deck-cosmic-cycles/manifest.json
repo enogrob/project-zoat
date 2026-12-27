@@ -1,0 +1,251 @@
+{
+  "id": "deck-cosmic-cycles",
+  "title": "AI COSMOS — The 23 Archetypes of Intelligence",
+  "aliases": [
+    "ai-cosmos",
+    "cosmos"
+  ],
+  "status": "original_crops",
+  "count": 23,
+  "numbering": "0–22",
+  "return": {
+    "from": 22,
+    "to": 0,
+    "additional_card": false
+  },
+  "source_manifest": "../../references/cosmos.json",
+  "legacy_asset_dir": "../../assets/cosmos/",
+  "asset_origin": "23 original-resolution rectangular crops from author-supplied source; not independent recreations",
+  "cards": [
+    {
+      "id": "deck-cosmic-cycles:0",
+      "number": 0,
+      "title": "The Unknown",
+      "meaning": "Openness before certainty",
+      "category": "threshold",
+      "legacy_id": "cosmos:0",
+      "image": "../../assets/cosmos/00-the-unknown.png",
+      "image_derivation": "original_crop"
+    },
+    {
+      "id": "deck-cosmic-cycles:1",
+      "number": 1,
+      "title": "Emergence",
+      "meaning": "The origin of intention",
+      "category": "experience",
+      "legacy_id": "cosmos:1",
+      "image": "../../assets/cosmos/01-emergence.png",
+      "image_derivation": "original_crop"
+    },
+    {
+      "id": "deck-cosmic-cycles:2",
+      "number": 2,
+      "title": "Distinction",
+      "meaning": "Recognizing differences",
+      "category": "experience",
+      "legacy_id": "cosmos:2",
+      "image": "../../assets/cosmos/02-distinction.png",
+      "image_derivation": "original_crop"
+    },
+    {
+      "id": "deck-cosmic-cycles:3",
+      "number": 3,
+      "title": "Language",
+      "meaning": "Expressing meaning",
+      "category": "understanding",
+      "legacy_id": "cosmos:3",
+      "image": "../../assets/cosmos/03-language.png",
+      "image_derivation": "original_crop"
+    },
+    {
+      "id": "deck-cosmic-cycles:4",
+      "number": 4,
+      "title": "Specification",
+      "meaning": "Formalizing intention",
+      "category": "understanding",
+      "legacy_id": "cosmos:4",
+      "image": "../../assets/cosmos/04-specification.png",
+      "image_derivation": "original_crop"
+    },
+    {
+      "id": "deck-cosmic-cycles:5",
+      "number": 5,
+      "title": "Possibility",
+      "meaning": "Exploring alternatives",
+      "category": "transformation",
+      "legacy_id": "cosmos:5",
+      "image": "../../assets/cosmos/05-possibility.png",
+      "image_derivation": "original_crop"
+    },
+    {
+      "id": "deck-cosmic-cycles:6",
+      "number": 6,
+      "title": "Purpose",
+      "meaning": "Establishing value and direction",
+      "category": "transformation",
+      "legacy_id": "cosmos:6",
+      "image": "../../assets/cosmos/06-purpose.png",
+      "image_derivation": "original_crop"
+    },
+    {
+      "id": "deck-cosmic-cycles:7",
+      "number": 7,
+      "title": "Alignment",
+      "meaning": "Reconciling goals and conditions",
+      "category": "understanding",
+      "legacy_id": "cosmos:7",
+      "image": "../../assets/cosmos/07-alignment.png",
+      "image_derivation": "original_crop"
+    },
+    {
+      "id": "deck-cosmic-cycles:8",
+      "number": 8,
+      "title": "Design",
+      "meaning": "Shaping a realizable solution",
+      "category": "transformation",
+      "legacy_id": "cosmos:8",
+      "image": "../../assets/cosmos/08-design.png",
+      "image_derivation": "original_crop"
+    },
+    {
+      "id": "deck-cosmic-cycles:9",
+      "number": 9,
+      "title": "Direction",
+      "meaning": "Consolidating intention",
+      "category": "experience",
+      "legacy_id": "cosmos:9",
+      "image": "../../assets/cosmos/09-direction.png",
+      "image_derivation": "original_crop"
+    },
+    {
+      "id": "deck-cosmic-cycles:10",
+      "number": 10,
+      "title": "Uncertainty",
+      "meaning": "Recognizing knowledge limits",
+      "category": "transformation",
+      "legacy_id": "cosmos:10",
+      "image": "../../assets/cosmos/10-uncertainty.png",
+      "image_derivation": "original_crop"
+    },
+    {
+      "id": "deck-cosmic-cycles:11",
+      "number": 11,
+      "title": "Perception",
+      "meaning": "Observing signals",
+      "category": "experience",
+      "legacy_id": "cosmos:11",
+      "image": "../../assets/cosmos/11-perception.png",
+      "image_derivation": "original_crop"
+    },
+    {
+      "id": "deck-cosmic-cycles:12",
+      "number": 12,
+      "title": "Context",
+      "meaning": "Establishing relationships",
+      "category": "understanding",
+      "legacy_id": "cosmos:12",
+      "image": "../../assets/cosmos/12-context.png",
+      "image_derivation": "original_crop"
+    },
+    {
+      "id": "deck-cosmic-cycles:13",
+      "number": 13,
+      "title": "Interpretation",
+      "meaning": "Constructing meaning",
+      "category": "understanding",
+      "legacy_id": "cosmos:13",
+      "image": "../../assets/cosmos/13-interpretation.png",
+      "image_derivation": "original_crop"
+    },
+    {
+      "id": "deck-cosmic-cycles:14",
+      "number": 14,
+      "title": "Knowledge",
+      "meaning": "Organizing evidence",
+      "category": "understanding",
+      "legacy_id": "cosmos:14",
+      "image": "../../assets/cosmos/14-knowledge.png",
+      "image_derivation": "original_crop"
+    },
+    {
+      "id": "deck-cosmic-cycles:15",
+      "number": 15,
+      "title": "Contradiction",
+      "meaning": "Discovering inconsistency",
+      "category": "transformation",
+      "legacy_id": "cosmos:15",
+      "image": "../../assets/cosmos/15-contradiction.png",
+      "image_derivation": "original_crop"
+    },
+    {
+      "id": "deck-cosmic-cycles:16",
+      "number": 16,
+      "title": "Reconstruction",
+      "meaning": "Revising assumptions and structures",
+      "category": "transformation",
+      "legacy_id": "cosmos:16",
+      "image": "../../assets/cosmos/16-reconstruction.png",
+      "image_derivation": "original_crop"
+    },
+    {
+      "id": "deck-cosmic-cycles:17",
+      "number": 17,
+      "title": "Truth Testing",
+      "meaning": "Checking claims against evidence",
+      "category": "understanding",
+      "legacy_id": "cosmos:17",
+      "image": "../../assets/cosmos/17-truth-testing.png",
+      "image_derivation": "original_crop"
+    },
+    {
+      "id": "deck-cosmic-cycles:18",
+      "number": 18,
+      "title": "Synthesis",
+      "meaning": "Connecting separate insights",
+      "category": "transformation",
+      "legacy_id": "cosmos:18",
+      "image": "../../assets/cosmos/18-synthesis.png",
+      "image_derivation": "original_crop"
+    },
+    {
+      "id": "deck-cosmic-cycles:19",
+      "number": 19,
+      "title": "Integrated Understanding",
+      "meaning": "Integrating evidence and meaning",
+      "category": "transformation",
+      "legacy_id": "cosmos:19",
+      "image": "../../assets/cosmos/19-integrated-understanding.png",
+      "image_derivation": "original_crop"
+    },
+    {
+      "id": "deck-cosmic-cycles:20",
+      "number": 20,
+      "title": "Realization",
+      "meaning": "Transforming intention into observable action",
+      "category": "experience",
+      "legacy_id": "cosmos:20",
+      "image": "../../assets/cosmos/20-realization.png",
+      "image_derivation": "original_crop"
+    },
+    {
+      "id": "deck-cosmic-cycles:21",
+      "number": 21,
+      "title": "Discernment",
+      "meaning": "Evaluating truth, responsibility and value",
+      "category": "understanding",
+      "legacy_id": "cosmos:21",
+      "image": "../../assets/cosmos/21-discernment.png",
+      "image_derivation": "original_crop"
+    },
+    {
+      "id": "deck-cosmic-cycles:22",
+      "number": 22,
+      "title": "Coherence",
+      "meaning": "Integrating outcomes into renewed intention",
+      "category": "threshold",
+      "legacy_id": "cosmos:22",
+      "image": "../../assets/cosmos/22-coherence.png",
+      "image_derivation": "original_crop"
+    }
+  ]
+}

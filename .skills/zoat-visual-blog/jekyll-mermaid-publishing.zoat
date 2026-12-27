@@ -1,0 +1,141 @@
+# Full-fidelity candidate Ruby-shaped companion to
+# skills/zoat-visual-blog/SKILL.md.
+#
+# This is an LLM-interpreted semantic representation of a Jekyll publishing
+# adapter. It is not a renderer, file transformer, deployment receipt, runtime,
+# permission grant, or proof that a published page works.
+
+intention "Package Mermaid Markdown for Jekyll without changing diagram meaning, geometry, or visual semantics"
+
+source :skill,
+  file: "skills/zoat-visual-blog/SKILL.md",
+  status: :current_unversioned_source,
+  topic: :jekyll_mermaid_publication
+
+identity do
+  role :destination_adapter
+  destination :jekyll
+  reject_identity :mermaid_appearance_profile
+  reject_identity :diagram_refactorer
+  reject_identity :renderer
+  reject_identity :publisher
+end
+
+applicability do
+  apply_only_when :requested_destination_is_jekyll
+  reject_for :chatgpt_markdown, :github_markdown, :vscode_markdown
+  preserve_local_authoring_fence :mermaid
+  require_publication_fence :mermaid_bang
+
+  source_claim :mermaid_default_profile, value: :semantic
+  observe_conflict :zoat_visual_mermaid_current_default, value: :conversational
+  preserve :source_conflict_as_unresolved
+  defer_profile_selection_to :canonical_mermaid_skill_and_explicit_user_or_project_requirement
+end
+
+separation_contract do
+  preserve :diagram_body, exactly: true
+  preserve :closing_fence, :wrappers, :colors, :emoji
+  preserve :graph_topology, :natural_height, :node_labels, :classes
+  preserve :direction, :node_shapes, :edge_semantics
+
+  never :redesign_diagram
+  never :normalize_diagram_height
+  never :add_or_remove_colors
+  never :add_or_remove_emoji
+  never :change_direction
+  never :change_node_shapes
+  never :change_edge_semantics
+end
+
+visual_refactor_dependency do
+  when_requested :improve_appearance, :normalize_mermaid
+  when_requested :apply_visual_standards, :make_diagrams_consistent
+
+  source :project_skills,
+    uri: "https://github.com/enogrob/project-skills",
+    ref: "main",
+    path: "skills"
+
+  apply_skill :zoat_visual_mermaid,
+    from: :project_skills,
+    path: "zoat-visual-mermaid/SKILL.md"
+
+  sequence :visual_refactor_before_jekyll_packaging
+  qualify :source_and_apply_skill_lines,
+    as: :semantic_dependency_not_loading_or_execution_receipt
+end
+
+front_matter_contract do
+  when_mermaid_blocks_exist do
+    require :valid_yaml_front_matter
+    require :mermaid_enabled, value: true
+  end
+
+  never_invent :front_matter_validity
+  never_claim :front_matter_updated, without: :observed_file_change
+end
+
+conversion_contract do
+  find :plain_mermaid_opening_fences
+  change_only :opening_fence, from: :mermaid, to: :mermaid_bang
+  preserve :mermaid_body, exactly: true
+  preserve :closing_fence, exactly: true
+  preserve :wrappers, exactly: true
+  preserve :colors, :emoji, :topology
+  preserve :natural_height, :node_labels, :classes
+end
+
+reference_contract do
+  when_references_section_exists do
+    require :explicit_markdown_links
+    require :clickable_urls
+    preserve :readable_source_title, :readable_author
+  end
+end
+
+validation_contract do
+  inspect :publication_output
+  check :mermaid_front_matter_exists
+  check :no_plain_mermaid_opening_fence_remains
+  check :diagram_body_unchanged
+  check :wrappers_intact
+  check :reference_urls_clickable
+
+  distinguish :source_level_check, from: :rendered_page_check
+  require :actual_target_renderer_or_build_evidence,
+    before_claiming: :publication_success
+  reject :successful_text_transformation_as_rendering_proof
+end
+
+host_boundary do
+  representing :conversion, does_not: :modify_file
+  representing :validation, does_not: :run_jekyll
+  representing :reference_link, does_not: :verify_remote_destination
+  representing :dependency, does_not: :load_or_apply_skill
+  require :host_tool_receipt, before: :write_build_render_or_publish_claim
+end
+
+coverage_contract do
+  trace :default_publishing_behavior, status: :preserved
+  trace :critical_separation, status: :preserved
+  trace :purpose_and_fence_conversion, status: :preserved
+  trace :front_matter_requirement, status: :preserved
+  trace :ten_conversion_preservations, status: :preserved
+  trace :reference_link_rules, status: :preserved
+  trace :publication_validation, status: :preserved
+  trace :prohibited_redesign_actions, status: :preserved
+  trace :host_realization_boundary, status: :qualified
+
+  remaining_partial_units 0
+  result :pass
+  qualify :pass,
+    as: :source_to_representation_semantic_coverage_not_operational_equivalence
+end
+
+understand :jekyll_mermaid_publication
+assess :understanding, for: :source_coverage
+explicate :understanding, as: :contextual_zoat
+
+# Every block and relation name is contextual, source-derived candidate
+# vocabulary. This file does not freeze ZOAT grammar or perform publication.

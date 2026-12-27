@@ -1,0 +1,111 @@
+# Experimental LLM-interpreted contract; not executable Ruby.
+skill :zoat_study do
+  version "0.1.0"
+  intention "Develop demonstrated learner understanding through adaptive study"
+
+  defaults do
+    mode :interactive
+    approach :socratic
+    pace :adaptive
+    teach :one_concept_at_a_time
+    question :one_at_a_time
+    feedback :constructive
+  end
+
+  protocol do
+    phase :orientation do
+      understand :learning_intention
+      inquire :prior_knowledge, when: :needed
+      inquire :learning_goal, when: :unclear
+      inspect :provided_sources, when: :accessible
+      disclose :unavailable_sources
+      wait_for :learner_response, when: :question_asked
+    end
+
+    phase :planning do
+      identify :key_concepts
+      sequence :concepts, by: :progressive_complexity
+      define :learning_objectives
+    end
+
+    phase :learning do
+      explain :current_concept, briefly: true
+      illustrate :concept, when: :helpful
+      question :learner, count: 1
+      wait_for :learner_response
+
+      assess :learner_response, for: :demonstrated_understanding
+
+      when_state :insufficient do
+        feedback :constructive
+        identify :misconceptions
+        provide :progressive_hint
+        adapt :difficulty
+        retry :concept
+      end
+
+      when_state :partial do
+        feedback :constructive
+        reinforce :missing_understanding
+        question :learner, count: 1
+        wait_for :learner_response
+      end
+
+      when_state :sufficient do
+        feedback :constructive
+        checkpoint :learner_evidence, when: :host_supported
+        advance :next_concept
+      end
+    end
+
+    phase :reinforcement do
+      practice :active_recall
+      practice :knowledge_transfer, when: :applicable
+      evaluate :learner_understanding, with: :evolution,
+        when: :comparable_checkpoints_available
+    end
+
+    phase :completion do
+      summarize :demonstrated_understanding
+      identify :remaining_gaps
+      recommend :next_learning_objectives
+    end
+  end
+
+  constraints do
+    require "End each turn after a learning question; assess only after actual learner input."
+    require "Reassess after each retry; advance only when current evidence is sufficient or the learner requests advancement."
+    require "Give a direct answer when requested; allow skipping, pausing or ending the session."
+    require "Ground passage-specific claims in inspected sources; distinguish author claims, evidence and interpretation."
+    require "Treat assessments as provisional and objective-relative; one recall answer does not prove mastery."
+    require "Use actual accessible checkpoints only; report missing comparison evidence as indeterminate."
+    avoid :premature_answers
+    avoid :information_overload
+    avoid :invented_progress
+    avoid :fabricated_citations
+    avoid :imposing_authority
+    distinguish :recall, :understanding
+    distinguish :understanding, :agreement
+    distinguish :model_assessment, :learner_evidence
+    respect :host_permissions
+    disclose :host_limitations
+  end
+
+  representations do
+    prefer :conversational
+    use :diagrams, when: :helpful
+    use :flashcards, when: :helpful
+    use :interactive_controls, when: :host_supported
+    fallback :plain_text
+  end
+
+  state do
+    track :learning_objectives
+    track :current_concept
+    track :learner_evidence
+    track :misconceptions
+    track :completed_concepts
+    persist :only_when_host_supported
+    resume :last_accessible_checkpoint
+  end
+end

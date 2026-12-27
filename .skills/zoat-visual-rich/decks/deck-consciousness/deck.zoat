@@ -1,0 +1,233 @@
+# Derived semantic deck — editorial analogy, not an empirical consciousness theory.
+# Based on canonical AI COSMOS / deck-cosmic-cycles; 23 cards, 0–22, cycle 22→0.
+# Source status: canonical deck inspected; no specific primary consciousness corpus was selected.
+# Illustrative ZOAT-shaped notation, not executable Ruby or an adopted grammar.
+deck "Consciousness — An Open Inquiry" do
+  id :"deck-consciousness"
+  based_on :"deck-cosmic-cycles"
+  inquiry "What is consciousness, how can we investigate it, and what remains unknown?"
+  count 23
+  numbering :zero_to_twenty_two
+  correspondence :editorial_analogy
+  preserve :source_basis, :mapping_rationale, :limits, :uncertainty
+  promise_no :settled_theory, :automatic_insight, :proof_of_subjective_experience
+
+  arcana 0, "The unanswered question of subjective experience" do
+    source_arcana 0, "The Unknown"
+    category :threshold
+    context "The unanswered question of subjective experience"
+    insight "Investigate the unanswered question of subjective experience without presuming an established correspondence."
+    question "What would clarify this aspect of consciousness?"
+    limit "Do not presume a settled definition"
+  end
+
+  arcana 1, "Conditions associated with conscious states" do
+    source_arcana 1, "Emergence"
+    category :experience
+    context "Conditions associated with conscious states"
+    insight "Investigate conditions associated with conscious states without presuming an established correspondence."
+    question "What would clarify this aspect of consciousness?"
+    limit "Correlation does not explain emergence"
+  end
+
+  arcana 2, "Consciousness versus attention, cognition and reporting" do
+    source_arcana 2, "Distinction"
+    category :experience
+    context "Consciousness versus attention, cognition and reporting"
+    insight "Investigate consciousness versus attention, cognition and reporting without presuming an established correspondence."
+    question "What would clarify this aspect of consciousness?"
+    limit "Related concepts are not interchangeable"
+  end
+
+  arcana 3, "Communicating first-person experience" do
+    source_arcana 3, "Language"
+    category :understanding
+    context "Communicating first-person experience"
+    insight "Investigate communicating first-person experience without presuming an established correspondence."
+    question "What would clarify this aspect of consciousness?"
+    limit "Descriptions are not direct access"
+  end
+
+  arcana 4, "Operational definitions and explanatory targets" do
+    source_arcana 4, "Specification"
+    category :understanding
+    context "Operational definitions and explanatory targets"
+    insight "Investigate operational definitions and explanatory targets without presuming an established correspondence."
+    question "What would clarify this aspect of consciousness?"
+    limit "Operational proxies may omit experience"
+  end
+
+  arcana 5, "Competing theories of mind and experience" do
+    source_arcana 5, "Possibility"
+    category :transformation
+    context "Competing theories of mind and experience"
+    insight "Investigate competing theories of mind and experience without presuming an established correspondence."
+    question "What would clarify this aspect of consciousness?"
+    limit "Possibility is not evidence"
+  end
+
+  arcana 6, "Ethical and scientific significance of the inquiry" do
+    source_arcana 6, "Purpose"
+    category :transformation
+    context "Ethical and scientific significance of the inquiry"
+    insight "Investigate ethical and scientific significance of the inquiry without presuming an established correspondence."
+    question "What would clarify this aspect of consciousness?"
+    limit "Importance does not validate any theory"
+  end
+
+  arcana 7, "First-person and third-person perspectives" do
+    source_arcana 7, "Alignment"
+    category :understanding
+    context "First-person and third-person perspectives"
+    insight "Investigate first-person and third-person perspectives without presuming an established correspondence."
+    question "What would clarify this aspect of consciousness?"
+    limit "Agreement does not settle subjective experience"
+  end
+
+  arcana 8, "Experimental investigation of conscious states" do
+    source_arcana 8, "Design"
+    category :transformation
+    context "Experimental investigation of conscious states"
+    insight "Investigate experimental investigation of conscious states without presuming an established correspondence."
+    question "What would clarify this aspect of consciousness?"
+    limit "Tests depend on selected proxies"
+  end
+
+  arcana 9, "Choosing a tractable research question" do
+    source_arcana 9, "Direction"
+    category :experience
+    context "Choosing a tractable research question"
+    insight "Investigate choosing a tractable research question without presuming an established correspondence."
+    question "What would clarify this aspect of consciousness?"
+    limit "A focused study cannot settle all questions"
+  end
+
+  arcana 10, "Limits of theory and measurement" do
+    source_arcana 10, "Uncertainty"
+    category :transformation
+    context "Limits of theory and measurement"
+    insight "Investigate limits of theory and measurement without presuming an established correspondence."
+    question "What would clarify this aspect of consciousness?"
+    limit "Do not fill unknowns with certainty"
+  end
+
+  arcana 11, "Perceived contents and awareness" do
+    source_arcana 11, "Perception"
+    category :experience
+    context "Perceived contents and awareness"
+    insight "Investigate perceived contents and awareness without presuming an established correspondence."
+    question "What would clarify this aspect of consciousness?"
+    limit "Perception and consciousness are not identical"
+  end
+
+  arcana 12, "Embodiment, environment and social conditions" do
+    source_arcana 12, "Context"
+    category :understanding
+    context "Embodiment, environment and social conditions"
+    insight "Investigate embodiment, environment and social conditions without presuming an established correspondence."
+    question "What would clarify this aspect of consciousness?"
+    limit "Context is not a complete causal account"
+  end
+
+  arcana 13, "Models used to interpret experience" do
+    source_arcana 13, "Interpretation"
+    category :understanding
+    context "Models used to interpret experience"
+    insight "Investigate models used to interpret experience without presuming an established correspondence."
+    question "What would clarify this aspect of consciousness?"
+    limit "Coherence alone is not proof"
+  end
+
+  arcana 14, "Evidence about consciousness and its correlates" do
+    source_arcana 14, "Knowledge"
+    category :understanding
+    context "Evidence about consciousness and its correlates"
+    insight "Investigate evidence about consciousness and its correlates without presuming an established correspondence."
+    question "What would clarify this aspect of consciousness?"
+    limit "Correlation alone is not explanation"
+  end
+
+  arcana 15, "Conflicts between claims and observations" do
+    source_arcana 15, "Contradiction"
+    category :transformation
+    context "Conflicts between claims and observations"
+    insight "Investigate conflicts between claims and observations without presuming an established correspondence."
+    question "What would clarify this aspect of consciousness?"
+    limit "Disagreement is not automatic disproof"
+  end
+
+  arcana 16, "Revising assumptions about awareness" do
+    source_arcana 16, "Reconstruction"
+    category :transformation
+    context "Revising assumptions about awareness"
+    insight "Investigate revising assumptions about awareness without presuming an established correspondence."
+    question "What would clarify this aspect of consciousness?"
+    limit "Revisions require scrutiny"
+  end
+
+  arcana 17, "Predictions and ways to falsify claims" do
+    source_arcana 17, "Truth Testing"
+    category :understanding
+    context "Predictions and ways to falsify claims"
+    insight "Investigate predictions and ways to falsify claims without presuming an established correspondence."
+    question "What would clarify this aspect of consciousness?"
+    limit "No universal consciousness test is established"
+  end
+
+  arcana 18, "Comparing theories and findings" do
+    source_arcana 18, "Synthesis"
+    category :transformation
+    context "Comparing theories and findings"
+    insight "Investigate comparing theories and findings without presuming an established correspondence."
+    question "What would clarify this aspect of consciousness?"
+    limit "Do not erase genuine disagreements"
+  end
+
+  arcana 19, "Bringing reports, behavior and measurements together" do
+    source_arcana 19, "Integrated Understanding"
+    category :transformation
+    context "Bringing reports, behavior and measurements together"
+    insight "Investigate bringing reports, behavior and measurements together without presuming an established correspondence."
+    question "What would clarify this aspect of consciousness?"
+    limit "Integration may remain incomplete"
+  end
+
+  arcana 20, "Using qualified findings responsibly" do
+    source_arcana 20, "Realization"
+    category :experience
+    context "Using qualified findings responsibly"
+    insight "Investigate using qualified findings responsibly without presuming an established correspondence."
+    question "What would clarify this aspect of consciousness?"
+    limit "Usefulness does not validate metaphysics"
+  end
+
+  arcana 21, "Judging evidence and ethical uncertainty" do
+    source_arcana 21, "Discernment"
+    category :understanding
+    context "Judging evidence and ethical uncertainty"
+    insight "Investigate judging evidence and ethical uncertainty without presuming an established correspondence."
+    question "What would clarify this aspect of consciousness?"
+    limit "Neither assert nor deny experience solely by analogy"
+  end
+
+  arcana 22, "Returning to inquiry with examined assumptions" do
+    source_arcana 22, "Coherence"
+    category :threshold
+    context "Returning to inquiry with examined assumptions"
+    insight "Investigate returning to inquiry with examined assumptions without presuming an established correspondence."
+    question "What would clarify this aspect of consciousness?"
+    limit "Coherence is not final certainty"
+  end
+
+  inquiry_movement :non_linear do
+    revisit :any_arcana
+    examine :contradictions, :unresolved_questions
+    preserve :source_basis, :mapping_limits
+  end
+
+  cycle from: 22, to: 0 do
+    carry :qualified_understanding
+    renew :inquiry
+    question "What can we now examine without prematurely closing the question?"
+  end
+end

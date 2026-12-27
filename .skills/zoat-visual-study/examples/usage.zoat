@@ -1,0 +1,22 @@
+# Independent examples; submit one at a time.
+intention "Understand Ruby metaprogramming"
+apply_skill :zoat_study
+study :ruby_metaprogramming do
+  practice :code_prediction
+end
+
+# Ebook example
+intention "Understand the arguments in my ebook"
+apply_skill :zoat_study
+source :ebook, file: "my-book.pdf"
+study :ebook do
+  distinguish :author_claims, :outside_evidence
+end
+
+# English practice
+intention "Improve English for software engineering interviews"
+apply_skill :zoat_study
+study :english do
+  practice :conversation
+  focus :technical_interviews
+end

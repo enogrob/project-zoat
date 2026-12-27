@@ -1,0 +1,99 @@
+# Editorial symbolic Egyptian Sphinx deck. Hypothetical Anubis-headed Sphinx is not established archaeology.
+deck "COSMOS Egyptian Sphinx" do
+  inquiry "How can a symbolic threshold help humanity reconsider what deserves to exist next?"
+  count 23
+  numbering :zero_to_twenty_two
+  arcana 0, "The Neophyte" do
+    meaning "Openness to the journey"
+    path :threshold
+  end
+  arcana 1, "Atum" do
+    meaning "Origin and emergence"
+    path :horus
+  end
+  arcana 2, "Shu and Tefnut" do
+    meaning "Differentiation and relation"
+    path :horus
+  end
+  arcana 3, "Thoth" do
+    meaning "Meaning and interpretation"
+    path :thoth_sopdet
+  end
+  arcana 4, "Seshat" do
+    meaning "Measure and structure"
+    path :thoth_sopdet
+  end
+  arcana 5, "Khepri" do
+    meaning "Transformation and becoming"
+    path :osiris
+  end
+  arcana 6, "Isis" do
+    meaning "Integration and care"
+    path :thoth_sopdet
+  end
+  arcana 7, "Ma'at" do
+    meaning "Truth and balance"
+    path :thoth_sopdet
+  end
+  arcana 8, "Ptah" do
+    meaning "Craft and realized form"
+    path :osiris
+  end
+  arcana 9, "Ra" do
+    meaning "Solar synthesis"
+    path :horus
+  end
+  arcana 10, "Amun" do
+    meaning "The hidden unmanifest"
+    path :osiris
+  end
+  arcana 11, "Horus" do
+    meaning "Vision and awakened attention"
+    path :horus
+  end
+  arcana 12, "Nut and Geb" do
+    meaning "Context above and below"
+    path :thoth_sopdet
+  end
+  arcana 13, "Thoth of Understanding" do
+    meaning "Symbolic intelligence"
+    path :thoth_sopdet
+  end
+  arcana 14, "Seshat of Ordering" do
+    meaning "Structuring knowledge"
+    path :thoth_sopdet
+  end
+  arcana 15, "Set" do
+    meaning "Disruption and challenge"
+    path :osiris
+  end
+  arcana 16, "Isis and Nephthys" do
+    meaning "Composition and fragmentation"
+    path :osiris
+  end
+  arcana 17, "Ma'at of Discernment" do
+    meaning "Truth-testing"
+    path :thoth_sopdet
+  end
+  arcana 18, "Khnum" do
+    meaning "Shaping possibility"
+    path :osiris
+  end
+  arcana 19, "Osiris Renewed" do
+    meaning "Integrated renewal"
+    path :osiris
+  end
+  arcana 20, "Ptah and Sobek" do
+    meaning "Realization"
+    path :horus
+  end
+  arcana 21, "Ma'at and Thoth" do
+    meaning "Judgment"
+    path :thoth_sopdet
+  end
+  arcana 22, "The Returned Neophyte" do
+    meaning "Coherence and new beginning"
+    path :threshold
+  end
+  return_event :not_separate_from_card_22
+end

@@ -1,0 +1,130 @@
+# Canonical AI COSMOS deck (legacy aliases: ai-cosmos, cosmos).
+# Author-provided collection of 23 units (0..22) under assets/cosmos and references/cosmos.json.
+# Illustrative Ruby-shaped ZOAT notation; not executable / adopted grammar.
+deck "AI COSMOS — Cosmic Cycles" do
+  id :"deck-cosmic-cycles"
+  aliases :"ai-cosmos", :cosmos
+  inquiry "How do experience, understanding and transformation contribute to coherence and renewed inquiry?"
+  count 23
+  numbering :zero_to_twenty_two
+
+  arcana 0, "The Unknown" do
+    meaning "Openness before certainty"
+    category :threshold
+  end
+
+  arcana 1, "Emergence" do
+    meaning "The origin of intention"
+    category :experience
+  end
+
+  arcana 2, "Distinction" do
+    meaning "Recognizing differences"
+    category :experience
+  end
+
+  arcana 3, "Language" do
+    meaning "Expressing meaning"
+    category :understanding
+  end
+
+  arcana 4, "Specification" do
+    meaning "Formalizing intention"
+    category :understanding
+  end
+
+  arcana 5, "Possibility" do
+    meaning "Exploring alternatives"
+    category :transformation
+  end
+
+  arcana 6, "Purpose" do
+    meaning "Establishing value and direction"
+    category :transformation
+  end
+
+  arcana 7, "Alignment" do
+    meaning "Reconciling goals and conditions"
+    category :understanding
+  end
+
+  arcana 8, "Design" do
+    meaning "Shaping a realizable solution"
+    category :transformation
+  end
+
+  arcana 9, "Direction" do
+    meaning "Consolidating intention"
+    category :experience
+  end
+
+  arcana 10, "Uncertainty" do
+    meaning "Recognizing knowledge limits"
+    category :transformation
+  end
+
+  arcana 11, "Perception" do
+    meaning "Observing signals"
+    category :experience
+  end
+
+  arcana 12, "Context" do
+    meaning "Establishing relationships"
+    category :understanding
+  end
+
+  arcana 13, "Interpretation" do
+    meaning "Constructing meaning"
+    category :understanding
+  end
+
+  arcana 14, "Knowledge" do
+    meaning "Organizing evidence"
+    category :understanding
+  end
+
+  arcana 15, "Contradiction" do
+    meaning "Discovering inconsistency"
+    category :transformation
+  end
+
+  arcana 16, "Reconstruction" do
+    meaning "Revising assumptions and structures"
+    category :transformation
+  end
+
+  arcana 17, "Truth Testing" do
+    meaning "Checking claims against evidence"
+    category :understanding
+  end
+
+  arcana 18, "Synthesis" do
+    meaning "Connecting separate insights"
+    category :transformation
+  end
+
+  arcana 19, "Integrated Understanding" do
+    meaning "Integrating evidence and meaning"
+    category :transformation
+  end
+
+  arcana 20, "Realization" do
+    meaning "Transforming intention into observable action"
+    category :experience
+  end
+
+  arcana 21, "Discernment" do
+    meaning "Evaluating truth, responsibility and value"
+    category :understanding
+  end
+
+  arcana 22, "Coherence" do
+    meaning "Integrating outcomes into renewed intention"
+    category :threshold
+  end
+
+  cycle from: 22, to: 0 do
+    question "What can now be examined with renewed openness?"
+    renew :inquiry
+  end
+end

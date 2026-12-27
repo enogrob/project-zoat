@@ -1,0 +1,10 @@
+/* Semantic thumbnails; neutral and usable in light/dark Jekyll themes */
+.arcana-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:1rem;margin:1.4rem 0}
+.arcana-card{border:1px solid #bac9d5;border-radius:13px;padding:.85rem;background:#f6fafc;color:#203747}
+.arcana-card .arcana-media{aspect-ratio:3/5;max-width:160px;margin:0 auto .7rem;display:flex;align-items:center;justify-content:center;border-radius:9px;background:linear-gradient(150deg,#e6f1f7,#edf3ed);overflow:hidden}
+.arcana-card img{display:block;width:100%;height:100%;object-fit:contain}
+.arcana-card .arcana-num{font:600 2rem Georgia,serif;color:#b04745}
+.arcana-card .arcana-title{font-weight:700;margin:0 0 .35rem}
+.arcana-card .arcana-meaning{font-size:.84rem;line-height:1.45;margin:0}
+.arcana-card .arcana-theme{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:#516b78;margin:.1rem 0 .45rem}
+@media(max-width:550px){.arcana-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}.arcana-card{padding:.6rem}}
