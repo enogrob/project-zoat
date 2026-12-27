@@ -39,7 +39,7 @@ The host supplies any actual tool access, execution, permissions and persistence
 - [Source catalog and browsing views](docs/zoat-source-catalog.md)
 - [RAG catalog](docs/zoat-rag-catalog.md)
 - [ZOAT and HOLOFLUX](#zoat-and-holoflux)
-  - [Deep Understanding](#deep-understanding--v1120-candidate)
+  - [Deep Understanding](#deep-understanding)
 - [Scope and Status](#scope-and-status)
 - [Research Directions](#research-directions)
 - [Origin and Authorship](#origin-and-authorship)
@@ -313,7 +313,7 @@ This example illustrates the proposed method-style interface. The LLM interprets
 
 See the [HOLOFLUX assistance](.skills/zoat-holoflux/holoflux-assistance.zoat) and [canonical contract](.skills/zoat-holoflux/holoflux.zoat).
 
-### Deep Understanding — v1.12.0 candidate
+### Deep Understanding
 
 Deep Understanding is the continuous reconstruction of the whole through active investigation of what remains unknown. With the HOLOFLUX skill loaded, the optional experimental profile investigates consequential unknowns, propagates evidence-supported corrections and preserves unresolved gaps. The canonical profile remains the default for ordinary HOLOFLUX requests.
 
