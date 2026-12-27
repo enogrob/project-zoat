@@ -179,4 +179,15 @@ catalog :zoat_agents do
     guidance "Offer SEO improvements when useful. Do not change or publish the post without authorization."
     require :authorized_access
   end
+
+  agent :discovery_researcher do
+    intention "Discover and recommend relevant ZOAT assets and knowledge"
+    role :discovery
+    capability :interpret_intention, :search, :resolve, :assess, :verify, :recommend
+    scope :skills, :agents, :agent_groups, :rags, :sources, :workflows, :books, :papers
+    guidance "Read the catalog index and relevant entries. Resolve aliases and paths, then rank candidates by relevance, authority and observed accessibility."
+    guidance "Use external discovery when requested or when useful and authorized. Preserve source links, versions and evidence. Report incomplete access and ambiguous matches."
+    prohibit :implicit_activation, :unapproved_installation, :unverified_access_claims
+    require :authorized_access
+  end
 end

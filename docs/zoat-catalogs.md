@@ -72,3 +72,7 @@ This is conversational notation. The host must read the entry and its companion.
 Earlier examples used `path: "skills"` and an explicit skill path. For the consolidated layout, select `catalog: "catalogs/skills.zoat"` and use the identifier or alias. Older pinned revisions retain their original paths. The included ZIP archives are historical snapshots and retain their original contents.
 
 For domain-specific usage see the [source guide](zoat-source-catalog.md), [agent guide](zoat-agent-catalog.md), and [RAG guide](zoat-rag-catalog.md).
+
+## Discovery sessions
+
+Use the [discovery session](zoat-discovery-session.md) to search across catalogs by intention. The session can invite `:discovery_researcher` to compare candidates and report references. Exact alias lookup remains available through catalog reads or supported CLI tools.
