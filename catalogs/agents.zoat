@@ -117,6 +117,8 @@ catalog :zoat_agents do
   agent :zoat_reviewer do
     intention "Review supplied ZOAT expressions and artifacts"
     role :zoat_review
+    rag :zoat_knowledge
+    guidance "Consult the core language reference and semantic contract when accessible. Consult zoat_project_docs separately for project-specific conventions. Base findings on the actual target and report unavailable references."
     capability :inspect, :assess, :review
     source_type :zoat, :skill, :workflow, :agent
     reference :zoat_reviewer, from: :zoat_lang_iop, topic: :zoat_reviewer
