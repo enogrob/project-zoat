@@ -20,6 +20,20 @@ Search `_posts` by title, tags, headings and passages. Read relevant posts and r
 
 A host can begin with GitHub search and selective reads. A semantic index can support broader discovery across passages. Refresh it against observed revisions and report incomplete access. A RAG definition does not create or refresh an index.
 
+## Workflow catalog
+
+The [workflow catalog](../catalogs/workflows.zoat) defines `:blog_post_creation`. It coordinates the `:blog_editorial` group, `:blog_history` RAG and visual skills through discovery, planning, drafting, visuals, review and publication. The host supplies actual execution. Pause for author decisions and obtain approval before publishing.
+
+```ruby
+intention "Create a post about ZOAT and AI agents"
+
+workflow :blog_post_creation
+
+understand :editorial_direction
+
+explain :editorial_direction, as: :outline, with: :references
+```
+
 ## Editorial workflow
 
 1. Discover relevant history and primary sources. Separate observed patterns from inferred preferences.

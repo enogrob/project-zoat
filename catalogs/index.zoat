@@ -7,4 +7,5 @@ catalog_registry :project_zoat do
   catalog :agent_groups, path: "catalogs/agent_groups.zoat"
   catalog :rags, path: "catalogs/rags.zoat"
   catalog :skills, path: "catalogs/skills.zoat"
+  catalog :workflows, path: "catalogs/workflows.zoat"
 end

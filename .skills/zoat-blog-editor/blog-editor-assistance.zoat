@@ -13,6 +13,14 @@ editorial_roles do
   catalog "../../catalogs/agents.zoat"
   group :blog_editorial, catalog: "../../catalogs/agent_groups.zoat"
   rag :blog_history, catalog: "../../catalogs/rags.zoat"
+  workflow :blog_post_creation, catalog: "../../catalogs/workflows.zoat"
+end
+
+workflow_guidance do
+  reference :blog_post_creation, file: "../../catalogs/workflows.zoat"
+  follow :phase_order, when: :workflow_requested
+  preserve :author_decisions, :publication_approval
+  distinguish :workflow_description, from: :host_execution
 end
 
 discovery do

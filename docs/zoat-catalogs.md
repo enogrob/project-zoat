@@ -11,6 +11,7 @@ The [public catalog index](../catalogs/index.zoat) lists the catalogs distribute
 | [Agent groups](../catalogs/agent_groups.zoat) | Named selections of agent profiles |
 | [RAGs](../catalogs/rags.zoat) | Retrieval profiles and collection definitions |
 | [Skills](../catalogs/skills.zoat) | Skill identifiers, aliases and entry paths |
+| [Workflows](../catalogs/workflows.zoat) | Coordinated phases, roles and approval boundaries |
 
 Private bindings remain under [src/](../src/README.md). They are supplied separately by the authorized host.
 
