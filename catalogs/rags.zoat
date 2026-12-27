@@ -67,4 +67,24 @@ catalog :zoat_rags do
     require :source_binding, :authorized_access
     guidance "Use authorized GitHub search, repository listings and selective file reads in the current LLM environment. Read matching passages and linked posts; consult Git history when revisions matter. No separate vector index is required. Report incomplete access."
   end
+
+  rag :zoat_knowledge do
+    kind :collection
+    profile :technical_documentation
+    source :zoat_core_docs
+    include :language_reference, :semantic_contract, :architecture
+    preserve :source_uri, :section, :commit
+    require :source_binding, :authorized_access
+    guidance "Read core documentation at an observed commit. Consult zoat_project_docs separately for project-specific behavior. Report inaccessible sources."
+  end
+
+  rag :ruby_dsl_reference do
+    kind :collection
+    profile :technical_documentation
+    source :ruby_api
+    include :blocks, :symbols, :modules, :metaprogramming, :reflection
+    preserve :source_uri, :version, :section
+    require :source_binding, :authorized_access
+    guidance "Consult Ruby API documentation for precise method behavior. Use rails_guides separately for Rails DSL examples. Retrieval can use direct document reads."
+  end
 end

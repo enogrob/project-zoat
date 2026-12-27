@@ -311,4 +311,32 @@ catalog :editorial_sources do
       {name: "SEO Specialist", path: "marketing/marketing-seo-specialist.md"}
     ],
     checked_on: "2026-12-27"
+
+  source :zoat_core_docs,
+    type: :documentation,
+    uri: "https://github.com/ezoatworks/zoat",
+    ref: "main",
+    path: "docs",
+    format: :markdown,
+    roles: [:knowledge],
+    description: "Core ZOAT language, semantic contract and architecture documentation",
+    checked_on: "2026-12-27"
+
+  source :zoat_project_docs,
+    type: :documentation,
+    uri: "https://github.com/enogrob/project-zoat",
+    ref: "main",
+    path: "docs",
+    format: :markdown,
+    roles: [:knowledge],
+    description: "Project-specific ZOAT skills, catalogs and usage guides",
+    checked_on: "2026-12-27"
+
+  source :ruby_api,
+    type: :documentation,
+    uri: "https://docs.ruby-lang.org/en/3.4/",
+    roles: [:knowledge],
+    description: "Ruby 3.4 API reference for language and metaprogramming concepts",
+    access: :landing_page_observed,
+    checked_on: "2026-12-27"
 end

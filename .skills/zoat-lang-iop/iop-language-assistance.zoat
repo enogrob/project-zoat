@@ -22,6 +22,16 @@ skill_routing do
   treat :zoat, as: :experimental_conversational_notation
   respond :in_learner_language
   report :unread_sources, :unobserved_actions
+  on :ruby_dsl, :metaprogramming do
+    consult :ruby_dsl_guide, file: "../../docs/zoat-ruby-dsl-guide.md", when: :accessible
+    consult :ruby_reference, rag: :ruby_dsl_reference, when: :authorized_and_relevant
+    consult :zoat_contract, rag: :zoat_knowledge, when: :authorized_and_relevant
+    compare :ruby_runtime_semantics, :zoat_conversational_semantics
+    clarify :blocks, :symbols, :modules, :define_method, :method_missing, :instance_eval,
+      when: :relevant_to_question
+    prohibit :inferred_ruby_runtime, :unverified_implementation_claims
+    report :source_limits, :unverified_claims
+  end
   on :core_iop do
     consult :core_iop_ontology, file: "../../docs/zoat-core-iop-ontology.md", when: :relevant_and_accessible
     clarify :conceptual_guidance, :no_mandatory_runtime

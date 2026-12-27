@@ -20,6 +20,8 @@ Search `_posts` by title, tags, headings and passages. Read relevant posts and r
 
 For the current workflow, use the GitHub connector in the existing LLM session to search, list and read files. No separate server, embedding model or vector database is required. Search can miss passages, so inspect the repository tree and read candidate files when needed. Preserve the branch or commit and report incomplete access. A future semantic index would need separate configuration and synchronization.
 
+For ZOAT topics, consult `:zoat_knowledge` and the project documentation as needed. For Ruby DSL topics, consult `:ruby_dsl_reference` and relevant Rails guides. Use `:calibre` for relevant books when its private binding is accessible. Distinguish core behavior, project conventions and Ruby behavior, and retain source versions and section links. See the [Ruby DSL guide](zoat-ruby-dsl-guide.md).
+
 ## Workflow catalog
 
 The [workflow catalog](../catalogs/workflows.zoat) defines `:blog_post_creation`. It coordinates the `:blog_editorial` group, `:blog_history` RAG and visual skills through discovery, planning, drafting, visuals, review and publication. The host supplies actual execution. Pause for author decisions and obtain approval before publishing.

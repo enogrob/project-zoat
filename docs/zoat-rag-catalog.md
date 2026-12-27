@@ -162,3 +162,9 @@ The host may filter by title, author, tag or series when metadata is available. 
 ## Blog history
 
 The `:blog_history` collection describes retrieval from `:blog_source`, including post metadata, headings, passages and references. Preserve file paths and commit identities. Search and selective reads can serve as the initial host implementation. See the [Blog Editor guide](zoat-blog-editor.md) for an editorial discovery example.
+
+## ZOAT and Ruby knowledge
+
+`:zoat_knowledge` retrieves core documentation from `:zoat_core_docs`. Consult `:zoat_project_docs` directly for project conventions. `:ruby_dsl_reference` uses the versioned `:ruby_api` documentation. Use `:rails_guides` for Rails-specific examples. See the [Ruby DSL guide](zoat-ruby-dsl-guide.md).
+
+Authorized GitHub or documentation reads can provide session-based retrieval without a separate vector host. Preserve commit or documentation version and section. For books, use `:calibre` only when the library binding and access are available. A catalog entry alone does not grant access or create an index.
