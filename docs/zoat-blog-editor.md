@@ -75,3 +75,7 @@ explain :editorial_direction,
 ```
 
 This is a candidate conversational order. The host must read the skill and its companion and report any missing sources or capabilities. The author retains control of publication.
+
+## Animated context illustrations
+
+When movement clarifies a process or relationship, propose an animated context illustration using the [infographic motion guide](../.skills/zoat-visual-infograph/references/motion.md). Preserve the visual language, provide a static alternative and text description, and inspect playback when a renderer is available. A storyboard is a useful deliverable when rendering is unavailable. Publishing still requires author approval.

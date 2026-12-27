@@ -56,3 +56,7 @@ For characters, brands, print geometry or a series, use the matching sections of
 ## Evidence boundary
 
 This skill defines a visual contract; it does not independently generate, verify or publish an artifact. Two unrelated successful subjects and actual inspected results are required before claiming broader transfer; no general reliability result follows from reorganizing documentation. Preserve failures and unknowns. Human acceptance of the exact version remains separate from source access and technical completion.
+
+## Optional animated explanations
+
+For motion requests, read [the motion guide](references/motion.md). Keep the existing reference selection, visual grammar and review requirements. Plan and inspect the sequence as well as individual frames. Static infographics remain the default.
