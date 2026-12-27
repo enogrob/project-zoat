@@ -1430,8 +1430,8 @@ source :project_zoat,
   ref: "main", catalog: "catalogs/skills.zoat"
 
 apply_skill :zoat_visual_mermaid,
-  from: :project_zoat,
   visual_profile: :conversational,
+  with: :emoticons,
   with: :emoticons
 
 explain :understanding, as: :mermaid
@@ -2543,7 +2543,7 @@ explain :understanding,
   visual_profile: :conversational
 ```
 
-The host needs access to the referenced files. The `use_skill` expression requests the visual skill with the conversational profile and functional symbols where supported. These expressions request interpretation in context. The `view: :complete` selector is a proposed conversational convention for the views below. Its interpretation depends on the available guidance. Catalog entries do not grant access or execute agents.
+The host needs access to the referenced files. The `apply_skill` expression requests the visual skill with the conversational profile and functional symbols where supported. These expressions request interpretation in context. The `view: :complete` selector is a proposed conversational convention for the views below. Its interpretation depends on the available guidance. Catalog entries do not grant access or execute agents.
 
 ### Worked example — connected views
 
