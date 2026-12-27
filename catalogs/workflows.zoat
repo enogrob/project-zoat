@@ -96,4 +96,39 @@ catalog :zoat_workflows do
     use_session :discovery, catalog: "catalogs/sessions.zoat"
     guidance "Follow the discovery session and wait for user selection."
   end
+
+  workflow :zoat_documentation_update do
+    intention "Update ZOAT documentation and diagrams consistently"
+    agent :zoat_documentation_maintainer, catalog: "catalogs/agents.zoat"
+
+    phase :discovery do
+      use_session :discovery, catalog: "catalogs/sessions.zoat"
+      invite :discovery_researcher
+      identify :affected_documents, :source_revisions, :scope
+    end
+
+    phase :update do
+      use_skill :zoat_lang_iop
+      use_skill :zoat_visual_mermaid, when: :diagrams_needed
+      use_skill :zoat_visual_text, when: :textual_explanatory_components_needed
+      use_skill :zoat_visual_rich, when: :portable_visual_components_needed
+      update :documentation, :diagrams, :examples, when: :authorized
+      prepare :proposed_changes, when: :write_unavailable
+      preserve :core_iop, :existing_behavior
+    end
+
+    phase :review do
+      invite :zoat_reviewer
+      use_skill :zoat_source_verification
+      check :semantic_consistency, :references, :diagram_relationships
+      validate :mermaid_rendering, when: :authorized_tool_available
+      report :findings, :unverified_checks
+    end
+
+    phase :publication do
+      require :host_authorization, before: :write
+      require :author_approval, before: :merge
+      report :actual_changes, :publication_status
+    end
+  end
 end
