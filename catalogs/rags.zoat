@@ -65,6 +65,6 @@ catalog :zoat_rags do
     capability :list, :search, :retrieve
     preserve :source_uri, :file_path, :section, :commit
     require :source_binding, :authorized_access
-    guidance "Retrieve relevant passages and linked posts. Consult Git history only when the inquiry concerns revisions; report missing access."
+    guidance "Use authorized GitHub search, repository listings and selective file reads in the current LLM environment. Read matching passages and linked posts; consult Git history when revisions matter. No separate vector index is required. Report incomplete access."
   end
 end
