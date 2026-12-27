@@ -149,4 +149,25 @@ catalog :zoat_rags do
     require :authorized_access
     guidance "Search official Foundation pages and read accessible selected material. Check rights and cite the original page or document. Keep the private krishnamurti collection separate. Report unavailable full text."
   end
+
+  rag :youtube_videos do
+    kind :collection
+    source :youtube
+    include :videos, :channels, :playlists
+    capability :search, :retrieve_metadata
+    preserve :source_uri, :video_id, :channel, :title, :published_at
+    require :authorized_access
+    guidance "Use available public search or an authorized YouTube search tool. Record links and metadata. A search result does not establish transcript or video access."
+  end
+
+  rag :youtube_transcripts do
+    kind :collection
+    profile :document_collection
+    source :youtube
+    format :text, :html
+    include :available_captions, :authorized_transcripts
+    preserve :source_uri, :video_id, :channel, :language, :timestamp, :caption_type
+    require :authorized_access
+    guidance "Retrieve only accessible authorized transcripts. Identify automatic captions and missing segments when known. Cite video timestamps. Transcript text does not establish visual content."
+  end
 end
