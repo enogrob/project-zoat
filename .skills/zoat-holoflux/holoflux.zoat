@@ -78,14 +78,23 @@ holoflux "The Movement of the Whole" do
       integrate: :supported_changes,
       preserve: [:history, :evidence, :corrections]
 
-    # Candidate per-inquiry evolution check (v1.11.0).
+    # Cumulative reconstruction — per-inquiry evolution (v1.11.0).
     # Apply to every selected inquiry, including the first and specialized paths.
     # A numbered inquiry is a lens, not proof that understanding improved.
     check :inquiry_evolution do
       preserve :previous_understanding, :active_intention, :inquiry_identity
       examine :current_inquiry_question, against: :previous_understanding
       consult :relevant_source_evidence, when: :accessible_and_needed
+      # Reconstruct one coherent whole, not a list of isolated findings.
+      reconstruct :current_understanding,
+        from: :previous_understanding,
+        integrate: :supported_changes,
+        retain: [:supported_claims, :qualifications, :unresolved_gaps]
       compare :previous_understanding, :current_understanding
+      record :inquiry_transition,
+        with: [:previous_understanding, :discovery, :supporting_evidence,
+               :current_understanding, :remaining_gaps, :change_status]
+      carry :current_understanding, to: :next_selected_inquiry
       identify :added_relations, :refined_claims, :corrected_assumptions,
                :remaining_gaps, :unchanged_claims
       qualify :change, by: :claim_level_evidence
