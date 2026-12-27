@@ -680,6 +680,18 @@ deep_understanding_contract do
   status :experimental_candidate
   activate :deep_understanding, only_when: :explicitly_requested
   interface "@order.holoflux(with: :deep_understanding)"
+  interface "deep_understand :subject"
+  declarative_form do
+    require :active_intention, :accessible_holoflux_contract
+    constitute :implicate_order, for: :subject
+    preserve :initial_understanding, :provenance
+    activate :holoflux, with: :deep_understanding
+    select :path, by: :canonical_path_selection, unless: :explicit_path
+    investigate :selected_path
+    assess :understanding, for: :sufficiency
+    report :limitations, when: :insufficient
+    do_not :imply_comparative_evaluation_or_durable_checkpoints
+  end
   default :canonical
   preserve :canonical_paths, :inquiries_zero_through_twenty_two
   apply :active_unknowns, to: :each_selected_inquiry
@@ -1775,8 +1787,22 @@ Four conversational reports on Plato's Republic (Jowett, Books I–X) compared c
 
 Deep Understanding is not the accumulation of knowledge, but the continuous reconstruction of the whole through the active investigation of what remains unknown. This optional profile investigates consequential unknowns at each selected inquiry, records evidence and unresolved gaps, and propagates supported corrections. It preserves all 23 inquiry identities and canonical paths. Improvement is a hypothesis, not a validated result.
 
+### Declarative notation — recommended
+
 ```ruby
-intention "Deeply understand how Rails routes an HTTP request"
+intention "Understand how Rails routes an HTTP request"
+
+deep_understand :request_routing
+
+explicate :understanding, as: :mermaid
+```
+
+The operation implicitly constitutes an implicate order, activates HOLOFLUX with the deep understanding profile, selects a justified path unless explicitly supplied, and assesses sufficiency. Explication must respect that assessment and disclose limitations.
+
+### Implicate Order notation — explicit control
+
+```ruby
+intention "Understand how Rails routes an HTTP request"
 @rails_routing = implicate :request_routing
 @rails_routing.show
 @rails_routing.holoflux(with: :deep_understanding)
@@ -1788,3 +1814,5 @@ evaluate :understanding, with: :evolution, from: :previous, to: :current
 ```
 
 This is an LLM-interpreted interface, not executable Ruby. Compare canonical and deep profiles with identical baselines, source snapshots/access, paths and rubrics, and independent review. Report execution fidelity separately. Comparative testing remains pending.
+
+Both forms share the investigative semantics. The explicit form fixes the complete path and requests visible checkpoints and comparative evaluation; the declarative form does not imply those additional requests. For matched experiments specify the same path and evaluation conditions. Semantic equivalence under matched conditions remains to be tested.
