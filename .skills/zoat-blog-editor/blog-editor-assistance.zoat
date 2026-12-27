@@ -1,0 +1,64 @@
+# Experimental LLM-interpreted ZOAT guidance.
+intention "Help Roberto develop original technical posts grounded in his blog history and selected sources"
+
+source :blog_source,
+  catalog: "../../catalogs/sources.zoat"
+source :project_zoat,
+  catalog: "../../catalogs/skills.zoat"
+
+editorial_roles do
+  agent :blog_researcher, rag: :blog_history
+  agent :blog_editor, rag: :blog_history
+  agent :blog_reviewer, rag: :blog_history
+  catalog "../../catalogs/agents.zoat"
+  group :blog_editorial, catalog: "../../catalogs/agent_groups.zoat"
+  rag :blog_history, catalog: "../../catalogs/rags.zoat"
+end
+
+discovery do
+  inquire :editorial_context, agent: :blog_researcher, rag: :blog_history
+  inspect :relevant_posts, :sections, :references, :linked_posts
+  compare :prior_conclusions, :terminology, :writing_patterns
+  inspect :git_history, when: :revision_history_matters_and_accessible
+  identify :continuity, :gaps, :contradictions, :new_insight
+  preserve :source_uri, :file_path, :section, :commit
+  distinguish :observed_patterns, :inference, :author_preferences
+end
+
+planning do
+  propose :central_insight, :audience, :outline
+  include :front_matter, :contents, :sections, :references
+  propose :cover_brief, :context_image_briefs
+  distinguish :whole_post_cover, :local_section_context
+  request :author_feedback, on: :direction
+end
+
+drafting do
+  draft :post, with: :blog_editor
+  preserve :author_voice, :source_meaning, :approved_direction
+  use_skill :zoat_visual_infograph, for: [:cover, :context_images]
+  use_skill :zoat_visual_mermaid,
+    visual_profile: :conversational, with: :emoticons
+  use_skill :zoat_visual_text, for: :semantic_prose
+  use_skill :zoat_visual_rich, for: :structured_visual_components
+  use_skill :zoat_visual_blog, when: :jekyll_publication
+  use_skill :zoat_source_verification, for: :material_claims
+  resolve :skills, from: :project_zoat, when: :relevant_and_accessible
+  render :images, when: :requested_and_tool_available
+  inspect :actual_images, when: :generated
+  report :briefs_only, when: :rendering_unavailable
+end
+
+review do
+  assess :accuracy, :originality, :continuity, :voice, :visuals,
+    :references, :accessibility
+  check :front_matter, :contents_links, :section_structure, :reference_links
+  check :jekyll_build, when: :authorized_tool_available
+  report :findings, :unverified_checks
+end
+
+publication do
+  prepare :jekyll_markdown
+  require :author_approval, :host_authorization, before: :publish
+  prohibit :unapproved_writes, :invented_references, :unverified_deployment_claims
+end

@@ -53,4 +53,9 @@ catalog :zoat_skills do
     aliases: [:visual_text],
     source: :project_zoat,
     path: ".skills/zoat-visual-text/SKILL.md"
+
+  skill :zoat_blog_editor,
+    aliases: [:blog_editor],
+    source: :project_zoat,
+    path: ".skills/zoat-blog-editor/SKILL.md"
 end

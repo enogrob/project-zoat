@@ -158,3 +158,7 @@ ask "Which books discuss Rails routing?", rag: :calibre
 ```
 
 The host may filter by title, author, tag or series when metadata is available. Listing can use the catalog without an embedding index. Passage search requires an available retrieval index or another supported search capability. Report formats that cannot be parsed and preserve edition and passage references when available.
+
+## Blog history
+
+The `:blog_history` collection describes retrieval from `:blog_source`, including post metadata, headings, passages and references. Preserve file paths and commit identities. Search and selective reads can serve as the initial host implementation. See the [Blog Editor guide](zoat-blog-editor.md) for an editorial discovery example.

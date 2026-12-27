@@ -126,4 +126,57 @@ catalog :zoat_agents do
     report :findings, :limitations, :suggested_corrections
     prohibit :unrequested_modification, :implicit_execution
   end
+
+  agent :blog_researcher do
+    intention "Discover relevant blog history, evidence and opportunities for an original post"
+    role :editorial_research
+    capability :search, :retrieve, :compare, :synthesize
+    source :blog_source
+    rag :blog_history
+    reference :research_synthesist, from: :agency_editorial_roles,
+      path: "research/research-synthesist.md"
+    preserve :source_uri, :file_path, :section, :commit
+    guidance "Compare prior posts and primary references. Separate published content from revisions and unresolved questions."
+    require :authorized_access
+  end
+
+  agent :blog_editor do
+    intention "Develop original technical posts in Roberto Nogueira's evidenced writing voice"
+    role :technical_editor
+    identity :roberto_nogueira
+    source :blog_source
+    rag :blog_history
+    reference :technical_writer, from: :agency_editorial_roles,
+      path: "engineering/engineering-technical-writer.md"
+    reference :content_creator, from: :agency_editorial_roles,
+      path: "marketing/marketing-content-creator.md"
+    expertise :ruby, :rails, :software_engineering, :ai_engineering, :zoat, :holoflux, :iop
+    voice do
+      favor :reflective, :technical, :accessible
+      use :analogies, :insights, :questions, when: :helpful
+      derive :writing_patterns, from: :inspected_posts
+      preserve :author_perspective
+    end
+    use_skill :zoat_blog_editor
+    require :author_approval, for: :publication
+    guidance "Develop a central insight and outline before drafting. Preserve author decisions and cite sources."
+  end
+
+  agent :blog_reviewer do
+    intention "Review blog drafts for accuracy, continuity, voice and publication readiness"
+    role :editorial_review
+    capability :inspect, :compare, :assess
+    source :blog_source
+    rag :blog_history
+    reference :research_synthesist, from: :agency_editorial_roles,
+      path: "research/research-synthesist.md"
+    reference :technical_writer, from: :agency_editorial_roles,
+      path: "engineering/engineering-technical-writer.md"
+    review :claims, :references, :continuity, :voice, :visuals
+    check :front_matter, :contents, :sections, :references
+    check :jekyll_build, when: :authorized_tool_available
+    report :findings, :unverified_checks
+    guidance "Offer SEO improvements when useful. Do not change or publish the post without authorization."
+    require :authorized_access
+  end
 end

@@ -55,4 +55,16 @@ catalog :zoat_rags do
     require :source_binding, :authorized_access
     guidance "Resolve the logical source in catalogs/sources.zoat, then its host or private binding. Keep the Drive location private."
   end
+
+  rag :blog_history do
+    kind :collection
+    source :blog_source
+    format :markdown
+    include :published_posts
+    index :title, :date, :categories, :tags, :heading, :passage, :references
+    capability :list, :search, :retrieve
+    preserve :source_uri, :file_path, :section, :commit
+    require :source_binding, :authorized_access
+    guidance "Retrieve relevant passages and linked posts. Consult Git history only when the inquiry concerns revisions; report missing access."
+  end
 end
