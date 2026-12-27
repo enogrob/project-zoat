@@ -327,3 +327,16 @@ read :reading_the_book_of_oneself,
 ```
 
 These are conversational requests. Check the selected document's availability and report access limits.
+
+## YouTube
+
+`:youtube` identifies the public video platform for video, channel and playlist discovery. Search can use available web search or an authorized tool such as vidIQ. Tool availability, credits and permissions vary. Request authorization before paid calls.
+
+```ruby
+search :krishnamurti_observation, from: :youtube
+
+inquire :observation, agent: :transcript_researcher,
+  rag: :youtube_transcripts
+```
+
+The second request needs a selected video and accessible transcript. The [YouTube API](https://developers.google.com/youtube/v3/docs/captions/download) has authorization requirements for caption downloads. Report unavailable captions and distinguish transcript evidence from visual observations.

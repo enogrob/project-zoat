@@ -398,4 +398,15 @@ catalog :editorial_sources do
     description: "Official Krishnamurti Foundation Trust pages, talks and selected free booklets. Public access does not imply public-domain rights.",
     access: :catalog_and_sample_read,
     checked_on: "2026-12-27"
+
+  source :youtube,
+    type: :video_platform,
+    uri: "https://www.youtube.com/",
+    api_docs: "https://developers.google.com/youtube/v3",
+    domains: [:video, :education, :research],
+    roles: [:discovery, :knowledge],
+    zoat_elements: [:search, :inquire, :read, :study],
+    description: "Discover videos, channels and playlists. Transcript and audiovisual access depend on available authorized tools.",
+    access: :documentation_observed,
+    checked_on: "2026-12-27"
 end

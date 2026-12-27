@@ -220,3 +220,20 @@ apply_skill :zoat_study
 ```
 
 For example, [Reading the Book of Oneself](https://kfoundation.org/wp-content/uploads/2024/11/Krishnamurti-%E2%80%93-Reading-the-Book-of-Oneself.pdf) is a Foundation booklet. Preserve title, source URL and page or section when available. Check publication rights before reuse. Selective reads can support the current session without a persistent vector index.
+
+## YouTube discovery and transcripts
+
+`:youtube_videos` describes discovery of video, channel and playlist metadata. `:youtube_transcripts` describes retrieval of accessible caption or transcript passages. Use `:discovery_researcher` to select relevant videos and `:transcript_researcher` to inspect available transcripts.
+
+```ruby
+session :discovery do
+  invite :discovery_researcher
+  search :krishnamurti_observation, rag: :youtube_videos
+end
+
+inquire :observation, agent: :transcript_researcher,
+  rag: :youtube_transcripts,
+  video_id: "VIDEO_ID"
+```
+
+Replace `VIDEO_ID` with a selected video ID before reading. Preserve timestamps, language and caption provenance when available. Report missing transcripts. These definitions require no persistent vector index; tool access and paid calls remain subject to authorization.
