@@ -2583,3 +2583,7 @@ To use a tool, request the task separately and check access and cost first. For 
 Crafted (c) 2026 by Zoatworks - **Turning Complexity into Understanding**
 
 Licensed under the [Apache License 2.0](../LICENSE), unless otherwise indicated.
+
+## Ruby DSL and metaprogramming
+
+For questions about Ruby-shaped syntax, consult the [Ruby DSL guide](zoat-ruby-dsl-guide.md). The language skill can use `:zoat_knowledge` and `:ruby_dsl_reference` when relevant. ZOAT remains conversational notation and does not require a Ruby runtime.

@@ -23,7 +23,17 @@ catalog :zoat_workflows do
       use :user_provided_posts, when: :github_unavailable_and_material_provided
       inquire :editorial_context,
         agent: :blog_researcher, rag: :blog_history
+      inquire :zoat_concepts, agent: :blog_researcher, rag: :zoat_knowledge,
+        when: :zoat_related_topic
+      inquire :ruby_dsl_concepts, agent: :blog_researcher, rag: :ruby_dsl_reference,
+        when: :ruby_dsl_relevant
+      inquire :rails_examples, agent: :blog_researcher, from: :rails_guides,
+        when: :rails_relevant
+      inquire :book_context, agent: :blog_researcher, rag: :calibre,
+        when: :relevant_books_accessible
       identify :related_posts, :gaps, :insights
+      distinguish :core_contract, :project_conventions, :ruby_behavior
+      preserve :reference_locations, :versions
       preserve :source_uri, :file_path, :section, :commit
       inspect :git_history, when: :revision_history_matters_and_accessible
     end

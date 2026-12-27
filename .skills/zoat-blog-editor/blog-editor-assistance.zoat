@@ -31,6 +31,16 @@ discovery do
   retrieve :blog_history, using: :github_search_and_file_reads
   guidance "No separate vector database or service is required for GitHub-based discovery."
   inquire :editorial_context, agent: :blog_researcher, rag: :blog_history
+  inquire :zoat_concepts, agent: :blog_researcher, rag: :zoat_knowledge,
+    when: :zoat_related_topic
+  inquire :ruby_dsl_concepts, agent: :blog_researcher, rag: :ruby_dsl_reference,
+    when: :ruby_dsl_relevant
+  inquire :project_conventions, agent: :blog_researcher, from: :zoat_project_docs,
+    when: :project_specific_topic
+  inquire :book_context, agent: :blog_researcher, rag: :calibre,
+    when: :relevant_books_accessible
+  distinguish :core_contract, :project_conventions, :ruby_behavior
+  preserve :reference_locations, :versions
   inspect :relevant_posts, :sections, :references, :linked_posts
   compare :prior_conclusions, :terminology, :writing_patterns
   inspect :git_history, when: :revision_history_matters_and_accessible
