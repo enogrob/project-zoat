@@ -99,6 +99,32 @@ skill_routing do
   end
 end
 
+# Consider resource discovery when interpreting a goal, including a natural-language prompt.
+intention_resource_discovery do
+  interpret :explicit_intention, :natural_language_goal, when: :expressed
+  assess :resource_needs, for: [:relevance, :sufficiency]
+
+  inquire :resources,
+    agent: :discovery_researcher,
+    when: :additional_resources_are_useful
+
+  consult :catalog_index, file: "../../catalogs/index.zoat",
+    when: :accessible_and_relevant
+  consult :discovery_session, file: "../../catalogs/sessions.zoat",
+    when: :discovery_is_useful
+  assess :resources, for: [:relevance, :authority, :availability],
+    when: :resources_discovered
+  use :recommended_resources, when: :relevant_and_authorized
+
+  preserve :user_intention, :constraints, :active_context
+  prefer :provided_resources, :existing_evidence, when: :sufficient
+  skip :additional_discovery, when: :direct_request_or_sufficient_context
+  respect :explicit_discovery_request, :explicit_discovery_limits
+  distinguish :catalog_lookup, :external_discovery, :asset_activation
+  report :material_resource_choices, :access_limits, when: :relevant
+  prohibit :implicit_installation, :unapproved_external_actions
+end
+
 # Entry presentation and maintenance guidance
 # If skill loading and /zoat enter occur together, show only the interactive
 # banner, followed by the Zoatworks attribution. For skill loading alone or explicit help, show the ZOAT Lang heading
