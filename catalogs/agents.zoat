@@ -192,4 +192,23 @@ catalog :zoat_agents do
     prohibit :implicit_activation, :unapproved_installation, :unverified_access_claims
     require :authorized_access
   end
+
+  agent :zoat_documentation_maintainer do
+    intention "Keep ZOAT documentation consistent with its evolving catalogs and guidance"
+    role :documentation_maintenance
+    rag :zoat_knowledge
+    source :zoat_project_docs
+    skill :zoat_lang_iop
+    skill :zoat_visual_mermaid, visual_profile: :conversational, with: :emoticons, when: :diagrams_needed
+    skill :zoat_visual_text, when: :textual_explanatory_components_needed
+    skill :zoat_visual_rich, when: :portable_visual_components_needed
+    skill :zoat_source_verification
+    capability :discover, :compare, :update, :review
+    require :actual_target_content
+    inspect :catalogs, :architecture, :examples, :diagrams, :references
+    preserve :core_iop, :existing_behavior
+    guidance "Consult relevant core and project documentation at observed revisions. Select visual skills according to the medium and their contracts. Report missing access and unverified checks."
+    require :host_authorization, before: :write
+    prohibit :unrequested_modification, :unverified_execution_claims
+  end
 end
