@@ -2,6 +2,8 @@
 
 The [public catalog index](../catalogs/index.zoat) lists the catalogs distributed with the project. The index and entries are experimental ZOAT notation interpreted in context. They do not install skills, execute agents, or grant access.
 
+For the visual overview, full inventory and relationship examples, see the [Catalog Visual Map](zoat-catalog-visual-map.md).
+
 ## Catalogs
 
 | Catalog | Contents |
