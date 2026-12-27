@@ -686,7 +686,7 @@ deep_understanding_contract do
     constitute :implicate_order, for: :subject
     preserve :initial_understanding, :provenance
     activate :holoflux, with: :deep_understanding
-    select :path, by: :canonical_path_selection, unless: :explicit_path
+    select :path, default: :complete, unless: :explicit_path
     investigate :selected_path
     assess :understanding, for: :sufficiency
     report :limitations, when: :insufficient
@@ -1797,7 +1797,7 @@ deep_understand :request_routing
 explicate :understanding, as: :mermaid
 ```
 
-The operation implicitly constitutes an implicate order, activates HOLOFLUX with the deep understanding profile, selects a justified path unless explicitly supplied, and assesses sufficiency. Explication must respect that assessment and disclose limitations.
+The operation implicitly constitutes an implicate order, activates HOLOFLUX with the deep understanding profile, defaults to the `:complete` path (23 inquiries) unless explicitly overridden with `path:`, and assesses sufficiency. Explication must respect that assessment and disclose limitations.
 
 ### Implicate Order notation — explicit control
 
@@ -1815,4 +1815,4 @@ evaluate :understanding, with: :evolution, from: :previous, to: :current
 
 This is an LLM-interpreted interface, not executable Ruby. Compare canonical and deep profiles with identical baselines, source snapshots/access, paths and rubrics, and independent review. Report execution fidelity separately. Comparative testing remains pending.
 
-Both forms share the investigative semantics. The explicit form fixes the complete path and requests visible checkpoints and comparative evaluation; the declarative form does not imply those additional requests. For matched experiments specify the same path and evaluation conditions. Semantic equivalence under matched conditions remains to be tested.
+Both forms share the investigative semantics. Both examples use the complete path by default or explicit selection. The explicit form requests visible checkpoints and comparative evaluation; the declarative form does not imply those additional requests. For matched experiments specify the same path and evaluation conditions. Semantic equivalence under matched conditions remains to be tested.
