@@ -2,11 +2,13 @@
 name: zoat-holoflux
 description: Interpret an active IOP intention through evidence-guided HOLOFLUX inquiry.
 metadata:
-  version: "1.10.2"
+  version: "1.12.0"
   status: "experimental"
 ---
 
-Read [holoflux-assistance.zoat](holoflux-assistance.zoat) first, then apply the unchanged [holoflux.zoat](holoflux.zoat) contract.
+Read [holoflux-assistance.zoat](holoflux-assistance.zoat) first, then apply the canonical [holoflux.zoat](holoflux.zoat) contract.
+For experimental deep understanding, explicitly request `@order.holoflux(with: :deep_understanding)`. The canonical profile remains the default; comparative validation is pending.
+
 For an optional visual comparison of accessible understanding checkpoints, request:
 
 ```ruby
