@@ -27,6 +27,7 @@ Learn ZOAT one conversation at a time, from your first intention to source-groun
 - [Level 7 — Applied projects](#level-7--applied-projects)
 - [Continuous case study](#continuous-case-study--projects-and-tasks)
 - [Interactive help and vocabulary](#interactive-help-and-vocabulary)
+- [Visualizing a skill's complete architecture](#visualizing-a-skills-complete-architecture)
 - [Learning checkpoints](#learning-checkpoints)
 - [References](#references)
 
@@ -2504,6 +2505,151 @@ assess :understanding, for: :sufficiency
 </details>
 
 [Learning map](#learning-map) · [Interactive help](#interactive-help-and-vocabulary)
+
+
+
+## Visualizing a skill's complete architecture
+
+Use this worked example to explore how ZOAT describes its own language skill. The request combines the language guidance with the Mermaid visualization skill and asks for a source-grounded architectural map.
+
+```ruby
+source :project_zoat,
+  uri: "https://github.com/enogrob/project-zoat",
+  ref: "main", catalog: "catalogs/skills.zoat"
+
+apply_skill :zoat_lang_iop, from: :project_zoat
+
+apply_skill :zoat_visual_mermaid,
+  from: :project_zoat,
+  visual_profile: :conversational
+
+intention "Visualize the complete architecture of zoat_lang_iop"
+
+inquire :skill, :companion, :catalogs, :documentation,
+  from: :project_zoat
+
+understand :architecture,
+  including: [
+    :layers, :vocabulary, :routing, :agents, :skills,
+    :sources, :rags, :workflows, :constraints, :host_capabilities
+  ]
+
+assess :understanding,
+  for: [:accuracy, :completeness, :consistency]
+
+explain :understanding,
+  as: :mermaid,
+  view: :complete,
+  visual_profile: :conversational
+```
+
+The host needs access to the referenced files. These expressions request interpretation in context. The `view: :complete` selector is a proposed conversational convention for the views below. Its interpretation depends on the available guidance. Catalog entries do not grant access or execute agents.
+
+### Worked example — connected views
+
+<details>
+<summary>Architecture and skill structure</summary>
+
+```mermaid
+flowchart TD
+  A(["User intention"]) --> B(["Core IOP"])
+  C(["AI assets"]) -->|Use concepts from| B
+  B -.->|Request capabilities from| D(["Host realization"])
+  D -->|Supply observed results to| B
+  B --> E(["Inquiry, understanding, assessment, explanation"])
+```
+
+```mermaid
+flowchart TD
+  C(["Skill catalog"]) -->|Resolves alias lang_iop| S(["zoat_lang_iop"])
+  S --> M(["SKILL.md"])
+  M -->|References| G(["iop-language-assistance.zoat"])
+  G --> R(["Topic routing and semantic guidance"])
+```
+
+</details>
+
+<details>
+<summary>Topic routing and catalog relationships</summary>
+
+```mermaid
+flowchart TD
+  R(["User request"]) --> T(["Identify topic"])
+  T -->|Language| L(["Core IOP guidance"])
+  T -->|Resources| S(["Source catalog"])
+  T -->|Roles| A(["Agent catalog"])
+  T -->|Retrieval| G(["RAG catalog"])
+  T -->|Processes| W(["Workflows and sessions"])
+  L --> O(["Contextual response"])
+  S --> O
+  A --> O
+  G --> O
+  W --> O
+```
+
+```mermaid
+flowchart TD
+  I(["Catalog index"]) --> S(["Skills"])
+  I --> A(["Agents"])
+  I --> G(["Agent groups"])
+  I --> R(["RAG profiles"])
+  I --> C(["Sources"])
+  I --> W(["Workflows"])
+  I --> T(["Sessions"])
+  G -->|Groups| A
+  W -->|May reference| S
+  W -->|May use| R
+  R -.->|Requires source binding| C
+  T -->|May invite| A
+```
+
+</details>
+
+<details>
+<summary>Evidence, realization and interpretation boundaries</summary>
+
+```mermaid
+flowchart TD
+  I(["Intention"]) --> D(["Discover resources"])
+  D --> C(["Check access"])
+  C -->|Accessible| Q(["Conduct inquiry"])
+  C -->|Unavailable| L(["Disclose limitations"])
+  Q --> E(["Collect evidence"])
+  E --> A(["Assess sufficiency"])
+  A -->|More needed| Q
+  A -->|Sufficient| X(["Explain or realize"])
+  L --> X
+```
+
+```mermaid
+flowchart TD
+  N(["ZOAT notation"]) -->|Describes| I(["Intention"])
+  N -->|Guides| S(["Resource selection"])
+  N -->|Requests| A(["Actions"])
+  S --> C(["Catalog entries"])
+  A --> H(["Host capabilities"])
+  H --> P(["Permission checks"])
+  P -->|When authorized| E(["Execution"])
+  E --> O(["Observed results"])
+```
+
+</details>
+
+### Reuse with another skill
+
+Replace the source and skill identifier with the target skill. Keep the inquiry scoped to its instructions, companions and relevant dependencies. Ask the host to identify unread sources and distinguish declared capabilities from observed execution.
+
+```ruby
+intention "Visualize the architecture of the selected skill"
+
+inquire :skill, :companions, :dependencies
+
+understand :architecture
+
+assess :understanding, for: [:accuracy, :completeness]
+
+explain :understanding, as: :mermaid, view: :complete
+```
 
 ## Learning checkpoints
 
