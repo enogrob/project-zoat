@@ -2547,7 +2547,7 @@ The host needs access to the referenced files. The `apply_skill` expression requ
 
 ### Worked example — connected views
 
-Each diagram requests a 13px font, 200px label wrapping width, 8px padding, 36px node spacing and 44px rank spacing. Nodes size naturally to their labels. Renderer support may vary.
+Each diagram requests a 13px font, 200px label wrapping width, 8px padding, 36px node spacing and 44px rank spacing. Nodes size naturally to their labels. Semantic colors follow the guide’s existing palette. Blue indicates context, teal guidance, green understanding, yellow governance, purple evidence and orange host capabilities. Renderer support may vary.
 
 <details>
 <summary>Architecture and skill structure</summary>
@@ -2560,6 +2560,14 @@ flowchart TD
   B -.->|Request capabilities from| D(["⚙️ Host realization"])
   D -->|Supply observed results to| B
   B --> E(["🔎 Inquiry · 🧠 Understanding · ⚖️ Assessment · 📖 Explanation"])
+  classDef context fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  classDef understanding fill:#DDEDC0,stroke:#607C2E,color:#3E342C
+  classDef guidance fill:#CDEEE4,stroke:#317C6B,color:#3E342C
+  classDef host fill:#FFDDBD,stroke:#9D5D27,color:#3E342C
+  class A context
+  class B,E understanding
+  class C guidance
+  class D host
 ```
 
 ```mermaid
@@ -2569,6 +2577,12 @@ flowchart TD
   S --> M(["📄 SKILL.md"])
   M -->|References| G(["📄 iop-language-assistance.zoat"])
   G --> R(["🧭 Topic routing and semantic guidance"])
+  classDef context fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  classDef guidance fill:#CDEEE4,stroke:#317C6B,color:#3E342C
+  classDef understanding fill:#DDEDC0,stroke:#607C2E,color:#3E342C
+  class C,M context
+  class S,G guidance
+  class R understanding
 ```
 
 </details>
@@ -2590,6 +2604,14 @@ flowchart TD
   A --> O
   G --> O
   W --> O
+  classDef context fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  classDef guidance fill:#CDEEE4,stroke:#317C6B,color:#3E342C
+  classDef understanding fill:#DDEDC0,stroke:#607C2E,color:#3E342C
+  classDef evidence fill:#E3D1F2,stroke:#8050A1,color:#3E342C
+  class R,S context
+  class T,A,W guidance
+  class L,O understanding
+  class G evidence
 ```
 
 ```mermaid
@@ -2607,6 +2629,12 @@ flowchart TD
   W -->|May use| R
   R -.->|Requires source binding| C
   T -->|May invite| A
+  classDef context fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  classDef guidance fill:#CDEEE4,stroke:#317C6B,color:#3E342C
+  classDef evidence fill:#E3D1F2,stroke:#8050A1,color:#3E342C
+  class I,C context
+  class S,A,G,W,T guidance
+  class R evidence
 ```
 
 </details>
@@ -2626,6 +2654,16 @@ flowchart TD
   A -->|More needed| Q
   A -->|Sufficient| X(["📖 Explain or realize"])
   L --> X
+  classDef context fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  classDef guidance fill:#CDEEE4,stroke:#317C6B,color:#3E342C
+  classDef governance fill:#FFE4A8,stroke:#936600,color:#3E342C
+  classDef evidence fill:#E3D1F2,stroke:#8050A1,color:#3E342C
+  classDef understanding fill:#DDEDC0,stroke:#607C2E,color:#3E342C
+  class I context
+  class D,Q guidance
+  class C,L,A governance
+  class E evidence
+  class X understanding
 ```
 
 ```mermaid
@@ -2639,6 +2677,16 @@ flowchart TD
   H --> P(["⚖️ Permission checks"])
   P -->|When authorized| E(["▶️ Execution"])
   E --> O(["🔬 Observed results"])
+  classDef context fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  classDef guidance fill:#CDEEE4,stroke:#317C6B,color:#3E342C
+  classDef host fill:#FFDDBD,stroke:#9D5D27,color:#3E342C
+  classDef governance fill:#FFE4A8,stroke:#936600,color:#3E342C
+  classDef evidence fill:#E3D1F2,stroke:#8050A1,color:#3E342C
+  class N,I,C context
+  class S,A guidance
+  class H,E host
+  class P governance
+  class O evidence
 ```
 
 </details>
