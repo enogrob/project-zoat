@@ -79,3 +79,25 @@ For domain-specific usage see the [source guide](zoat-source-catalog.md), [agent
 Use the [discovery session](zoat-discovery-session.md) to search across catalogs by intention. The session can invite `:discovery_researcher` to compare candidates and report references. Exact alias lookup remains available through catalog reads or supported CLI tools.
 
 See the [session guide](zoat-sessions.md) for reusable conversational contexts and their relationship to skills and workflows.
+
+## Catalog relationships
+
+```mermaid
+flowchart TD
+    I[Catalog index]
+    I --> A[Agents]
+    I --> S[Skills]
+    I --> R[RAGs]
+    I --> K[Sources]
+    I --> E[Sessions]
+    I --> W[Workflows]
+    I --> G[Agent groups]
+    A -->|may consult| R
+    R -->|references| K
+    E -->|may invite| A
+    W -->|may use| E
+    W -->|may request| S
+    G -->|groups| A
+```
+
+Index arrows identify catalog entries. Other arrows show possible relationships between descriptions. The [session guide](zoat-sessions.md) explains how sessions select roles and guidance. Host access and execution remain separate.
