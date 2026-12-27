@@ -19,6 +19,9 @@ catalog :zoat_workflows do
     end
 
     phase :discovery do
+      invite :discovery_researcher
+      follow :discovery_session, for: :asset_and_source_discovery
+      preserve :blog_researcher, :editorial_context
       retrieve :blog_history, using: :github_search_and_file_reads
       use :user_provided_posts, when: :github_unavailable_and_material_provided
       inquire :editorial_context,

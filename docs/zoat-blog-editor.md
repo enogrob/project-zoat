@@ -79,3 +79,7 @@ This is a candidate conversational order. The host must read the skill and its c
 ## Animated context illustrations
 
 When movement clarifies a process or relationship, propose an animated context illustration using the [infographic motion guide](../.skills/zoat-visual-infograph/references/motion.md). Preserve the visual language, provide a static alternative and text description, and inspect playback when a renderer is available. A storyboard is a useful deliverable when rendering is unavailable. Publishing still requires author approval.
+
+## Invite the discovery researcher
+
+During blog discovery, invite `:discovery_researcher` using the [discovery session](zoat-discovery-session.md) to find relevant skills, agents, RAGs, sources and workflows. The blog researcher continues to examine the author's post history and editorial context. Assess external sources when relevant and authorized, and preserve references and access limitations. Recommendations await the author's selection before asset activation.
