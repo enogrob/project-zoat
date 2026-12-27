@@ -20,7 +20,7 @@ catalog :zoat_workflows do
 
     phase :discovery do
       invite :discovery_researcher
-      follow :discovery_session, for: :asset_and_source_discovery
+      use_session :discovery, catalog: "catalogs/sessions.zoat"
       preserve :blog_researcher, :editorial_context
       retrieve :blog_history, using: :github_search_and_file_reads
       use :user_provided_posts, when: :github_unavailable_and_material_provided
@@ -90,33 +90,10 @@ catalog :zoat_workflows do
     prohibit :unapproved_publication, :invented_references, :unverified_execution_claims
   end
 
+  # Compatibility entry for earlier references to discovery_session.
   workflow :discovery_session do
     intention "Find and recommend assets and sources for a user intention"
-    agent :discovery_researcher, catalog: "catalogs/agents.zoat"
-    session :discovery do
-      invite :discovery_researcher
-    end
-
-    phase :discovery do
-      read :catalog_index, when: :accessible
-      search :skills, :agents, :agent_groups, :rags, :sources, :workflows
-      resolve :aliases, :catalog_paths
-      discover :external_sources, when: :requested_or_useful_and_authorized
-    end
-
-    phase :assessment do
-      assess :relevance, :authority, :availability
-      verify :provenance, :versions, :access, when: :accessible
-      report :unverified_candidates, :missing_access
-    end
-
-    phase :recommendation do
-      recommend :assets, :combinations, :next_steps
-      report :matches, :references, :limitations
-      wait_for :user_selection
-      prohibit :implicit_activation, :unapproved_installation
-    end
-
-    guidance "Interpret this session in the current conversation. Use catalog reads or available CLI lookup where supported. Inviting a role does not launch a process or grant access."
+    use_session :discovery, catalog: "catalogs/sessions.zoat"
+    guidance "Follow the discovery session and wait for user selection."
   end
 end

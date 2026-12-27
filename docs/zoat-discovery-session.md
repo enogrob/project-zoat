@@ -1,6 +1,6 @@
 # ZOAT discovery sessions
 
-A discovery session interprets an intention and invites `:discovery_researcher` to find relevant assets and sources. The [agent catalog](../catalogs/agents.zoat) defines the role and the [workflow catalog](../catalogs/workflows.zoat) describes the session.
+A discovery session interprets an intention and invites `:discovery_researcher` to find relevant assets and sources. The [agent catalog](../catalogs/agents.zoat) defines the role and the [session catalog](../catalogs/sessions.zoat) defines the session. The [workflow catalog](../catalogs/workflows.zoat) retains `:discovery_session` as a compatibility reference.
 
 ## Start a session
 
@@ -29,3 +29,5 @@ A catalog match does not establish access to its content. Report ambiguous match
 ## Example results
 
 For a study of observation, candidates might include `:zoat_study`, `:krishnamurti_public` and `:philosophy_knowledge`. Their relevance depends on the question and accessible sources. A recommendation does not automatically apply these assets.
+
+See [ZOAT sessions](zoat-sessions.md) for the session catalog and compatibility guidance.

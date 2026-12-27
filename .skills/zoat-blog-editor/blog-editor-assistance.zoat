@@ -29,8 +29,7 @@ end
 
 discovery do
   invite :discovery_researcher, catalog: "../../catalogs/agents.zoat"
-  follow :discovery_session, catalog: "../../catalogs/workflows.zoat",
-    for: :asset_and_source_discovery
+  use_session :discovery, catalog: "../../catalogs/sessions.zoat"
   preserve :blog_researcher, :editorial_context
   retrieve :blog_history, using: :github_search_and_file_reads
   guidance "No separate vector database or service is required for GitHub-based discovery."
