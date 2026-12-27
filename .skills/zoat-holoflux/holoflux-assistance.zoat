@@ -37,6 +37,7 @@ interface_guidance do
   declarative_deep_understanding_form "deep_understand :subject"
   route :declarative_deep_understanding_form, to: :deep_understanding_contract
   recommend :declarative_deep_understanding_form, for: :ordinary_use
+  default_path :complete, for: :declarative_deep_understanding_form, unless: :explicit_path
   route :deep_understanding_form, to: :deep_understanding_contract
   default :canonical
   reject :automatic_legacy_aliases, :runtime_dispatch_claims
