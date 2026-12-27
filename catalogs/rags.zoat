@@ -87,4 +87,15 @@ catalog :zoat_rags do
     require :source_binding, :authorized_access
     guidance "Consult Ruby API documentation for precise method behavior. Use rails_guides separately for Rails DSL examples. Retrieval can use direct document reads."
   end
+
+  rag :gutenberg do
+    kind :collection
+    profile :document_collection
+    source :project_gutenberg
+    format :html, :epub, :text
+    include :ebooks
+    preserve :source_uri, :ebook_id, :edition, :chapter, :section
+    require :authorized_access
+    guidance "Discover titles through the catalog and read selected editions when accessible. Use official machine-readable catalogs or approved access methods for automation; respect Gutenberg's robot access policy. Check edition rights and report unavailable chapters. No persistent vector index is required for selective reading."
+  end
 end

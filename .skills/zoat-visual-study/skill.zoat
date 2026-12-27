@@ -18,6 +18,9 @@ skill :zoat_study do
       inquire :prior_knowledge, when: :needed
       inquire :learning_goal, when: :unclear
       inspect :provided_sources, when: :accessible
+      resolve :project_gutenberg, when: :ebook_requested_from_gutenberg
+      select :ebook_edition, :chapter, when: :accessible
+      preserve :source_uri, :ebook_id, :chapter, when: :gutenberg_used
       disclose :unavailable_sources
       wait_for :learner_response, when: :question_asked
     end
