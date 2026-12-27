@@ -35,6 +35,7 @@ interface_guidance do
   named_order_form "inquire @order, using: :holoflux"
   reject :automatic_legacy_aliases, :runtime_dispatch_claims
   preserve :active_intention, :one_evolving_understanding
+  route :mermaid_evolution_form, to: :visual_evolution_guidance
   report :conformance_checkpoints, when: :explicit_trace_requested
 end
 
@@ -45,6 +46,8 @@ holoflux_help do
     describe :complete, :understanding, :transformation, :experience
     explain :coherence, :sufficiency, :conditional_renewal
     provide :direct_form, :named_order_form, :evolution_evaluation
+    explain :visual_evolution, when: :requested
+    provide :mermaid_evolution_form, when: :requested
   end
   route :help_holoflux, to: :holoflux
   preserve :base_help_dispatch, :active_intention, :evidence_history
