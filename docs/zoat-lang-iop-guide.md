@@ -1430,8 +1430,8 @@ source :project_zoat,
   ref: "main", catalog: "catalogs/skills.zoat"
 
 apply_skill :zoat_visual_mermaid,
+  from: :project_zoat,
   visual_profile: :conversational,
-  with: :emoticons,
   with: :emoticons
 
 explain :understanding, as: :mermaid
@@ -2520,8 +2520,8 @@ source :project_zoat,
 apply_skill :zoat_lang_iop, from: :project_zoat
 
 apply_skill :zoat_visual_mermaid,
-  from: :project_zoat,
-  visual_profile: :conversational
+  visual_profile: :conversational,
+  with: :emoticons
 
 intention "Visualize the complete architecture of zoat_lang_iop"
 
