@@ -2555,20 +2555,20 @@ Each diagram requests a 13px font, 200px label wrapping width, 8px padding, 36px
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "13px"}, "flowchart": {"wrappingWidth": 200, "padding": 8, "nodeSpacing": 36, "rankSpacing": 44}}}%%
 flowchart TD
-  A(["User intention"]) --> B(["Core IOP"])
-  C(["AI assets"]) -->|Use concepts from| B
-  B -.->|Request capabilities from| D(["Host realization"])
+  A(["🎯 User intention"]) --> B(["🎯 Core IOP"])
+  C(["🧩 AI assets"]) -->|Use concepts from| B
+  B -.->|Request capabilities from| D(["⚙️ Host realization"])
   D -->|Supply observed results to| B
-  B --> E(["Inquiry, understanding, assessment, explanation"])
+  B --> E(["🔎 Inquiry · 🧠 Understanding · ⚖️ Assessment · 📖 Explanation"])
 ```
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "13px"}, "flowchart": {"wrappingWidth": 200, "padding": 8, "nodeSpacing": 36, "rankSpacing": 44}}}%%
 flowchart TD
-  C(["Skill catalog"]) -->|Resolves alias lang_iop| S(["zoat_lang_iop"])
-  S --> M(["SKILL.md"])
-  M -->|References| G(["iop-language-assistance.zoat"])
-  G --> R(["Topic routing and semantic guidance"])
+  C(["📚 Skill catalog"]) -->|Resolves alias lang_iop| S(["🧭 zoat_lang_iop"])
+  S --> M(["📄 SKILL.md"])
+  M -->|References| G(["📄 iop-language-assistance.zoat"])
+  G --> R(["🧭 Topic routing and semantic guidance"])
 ```
 
 </details>
@@ -2579,13 +2579,13 @@ flowchart TD
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "13px"}, "flowchart": {"wrappingWidth": 200, "padding": 8, "nodeSpacing": 36, "rankSpacing": 44}}}%%
 flowchart TD
-  R(["User request"]) --> T(["Identify topic"])
-  T -->|Language| L(["Core IOP guidance"])
-  T -->|Resources| S(["Source catalog"])
-  T -->|Roles| A(["Agent catalog"])
-  T -->|Retrieval| G(["RAG catalog"])
-  T -->|Processes| W(["Workflows and sessions"])
-  L --> O(["Contextual response"])
+  R(["🎯 User request"]) --> T(["🧭 Identify topic"])
+  T -->|Language| L(["🎯 Core IOP guidance"])
+  T -->|Resources| S(["📚 Source catalog"])
+  T -->|Roles| A(["🤖 Agent catalog"])
+  T -->|Retrieval| G(["📚 RAG catalog"])
+  T -->|Processes| W(["🔄 Workflows and sessions"])
+  L --> O(["📖 Contextual response"])
   S --> O
   A --> O
   G --> O
@@ -2595,13 +2595,13 @@ flowchart TD
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "13px"}, "flowchart": {"wrappingWidth": 200, "padding": 8, "nodeSpacing": 36, "rankSpacing": 44}}}%%
 flowchart TD
-  I(["Catalog index"]) --> S(["Skills"])
-  I --> A(["Agents"])
-  I --> G(["Agent groups"])
-  I --> R(["RAG profiles"])
-  I --> C(["Sources"])
-  I --> W(["Workflows"])
-  I --> T(["Sessions"])
+  I(["📚 Catalog index"]) --> S(["🧭 Skills"])
+  I --> A(["🤖 Agents"])
+  I --> G(["🤖 Agent groups"])
+  I --> R(["📚 RAG profiles"])
+  I --> C(["📚 Sources"])
+  I --> W(["🔄 Workflows"])
+  I --> T(["🔄 Sessions"])
   G -->|Groups| A
   W -->|May reference| S
   W -->|May use| R
@@ -2617,28 +2617,28 @@ flowchart TD
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "13px"}, "flowchart": {"wrappingWidth": 200, "padding": 8, "nodeSpacing": 36, "rankSpacing": 44}}}%%
 flowchart TD
-  I(["Intention"]) --> D(["Discover resources"])
-  D --> C(["Check access"])
-  C -->|Accessible| Q(["Conduct inquiry"])
-  C -->|Unavailable| L(["Disclose limitations"])
-  Q --> E(["Collect evidence"])
-  E --> A(["Assess sufficiency"])
+  I(["🎯 Intention"]) --> D(["🔎 Discover resources"])
+  D --> C(["⚙️ Check access"])
+  C -->|Accessible| Q(["🔎 Conduct inquiry"])
+  C -->|Unavailable| L(["⚠️ Disclose limitations"])
+  Q --> E(["🔬 Collect evidence"])
+  E --> A(["⚖️ Assess sufficiency"])
   A -->|More needed| Q
-  A -->|Sufficient| X(["Explain or realize"])
+  A -->|Sufficient| X(["📖 Explain or realize"])
   L --> X
 ```
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "13px"}, "flowchart": {"wrappingWidth": 200, "padding": 8, "nodeSpacing": 36, "rankSpacing": 44}}}%%
 flowchart TD
-  N(["ZOAT notation"]) -->|Describes| I(["Intention"])
-  N -->|Guides| S(["Resource selection"])
-  N -->|Requests| A(["Actions"])
-  S --> C(["Catalog entries"])
-  A --> H(["Host capabilities"])
-  H --> P(["Permission checks"])
-  P -->|When authorized| E(["Execution"])
-  E --> O(["Observed results"])
+  N(["🟢 ZOAT notation"]) -->|Describes| I(["🎯 Intention"])
+  N -->|Guides| S(["🔎 Resource selection"])
+  N -->|Requests| A(["▶️ Actions"])
+  S --> C(["📚 Catalog entries"])
+  A --> H(["⚙️ Host capabilities"])
+  H --> P(["⚖️ Permission checks"])
+  P -->|When authorized| E(["▶️ Execution"])
+  E --> O(["🔬 Observed results"])
 ```
 
 </details>
