@@ -2,7 +2,7 @@
 
 > **Conceptual foundation — working research document (November 10, 2026).**  
 > [Canonical semantic source](holoflux.zoat) · [Interpretation skill](SKILL.md)  
-> HOLOFLUX v1.10.0 is an experimental LLM-interpreted, Ruby-shaped ZOAT semantic contract, not executable Ruby or a scheduler. This document is explanatory. Where descriptions differ, `holoflux.zoat` takes precedence.
+> HOLOFLUX v1.11.0 is an experimental LLM-interpreted, Ruby-shaped ZOAT semantic contract, not executable Ruby or a scheduler. This document is explanatory. Where descriptions differ, `holoflux.zoat` takes precedence.
 
 ## 1. Intention and evolving understanding
 
@@ -48,6 +48,12 @@ flowchart TD
 ```
 
 The diagram expresses semantic obligations, not an implemented control loop. An unchanged understanding needs no artificial new revision; evidence, provenance, corrections, uncertainties, and history remain traceable.
+
+### Per-inquiry evolution check (candidate v1.11.0)
+
+For each selected inquiry, compare the current understanding with the previous accessible checkpoint. Identify added relations, refined claims, corrected assumptions, unchanged claims and remaining gaps. Support material changes with source-specific evidence. Assess sufficiency for the current inquiry question before advancing. If a material gap is investigable, renew that same inquiry with a specific source question. Stop when no new evidence is available or access is blocked, and disclose unresolved gaps. A justified unchanged result can be sufficient. Final sufficiency remains relative to the overall intention.
+
+This is LLM-interpreted guidance. It does not implement retrieval, durable storage, automatic execution or independent validation.
 
 ## 2. Inquiry, insight, understanding, and realization
 
