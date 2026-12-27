@@ -327,7 +327,7 @@ deep_understand :request_routing
 explicate :understanding, as: :mermaid
 ```
 
-The declarative operation implicitly constitutes an implicate order, activates HOLOFLUX with the deep understanding profile, selects a justified path and assesses sufficiency. Explication must disclose any remaining limitations.
+The declarative operation implicitly constitutes an implicate order, activates HOLOFLUX with the deep understanding profile, defaults to the `:complete` path (23 inquiries) and assesses sufficiency. An explicit `path:` option can override this default; ordinary HOLOFLUX retains canonical path selection. Explication must disclose any remaining limitations.
 
 #### Implicate Order notation — explicit control
 
@@ -355,7 +355,7 @@ evaluate :understanding,
   to: :current
 ```
 
-Both forms share the intended investigative semantics. The explicit form fixes the complete path and requests visible checkpoints and comparative evaluation; the declarative form does not automatically request comparative evaluation. All canonical inquiry identities and paths are preserved.
+Both forms share the intended investigative semantics. Both examples use the complete path. The explicit form requests visible checkpoints and comparative evaluation; the declarative form does not automatically request comparative evaluation. All canonical inquiry identities and paths are preserved.
 
 These are LLM-interpreted semantic requests, not executable Ruby methods. Behavioral equivalence under matched conditions and improvements in understanding remain to be validated. See the [HOLOFLUX documentation](.skills/zoat-holoflux/holoflux.md) and [skill entry](.skills/zoat-holoflux/SKILL.md).
 
