@@ -34,6 +34,9 @@ interface_guidance do
   end
   named_order_form "inquire @order, using: :holoflux"
   deep_understanding_form "@order.holoflux(with: :deep_understanding)"
+  declarative_deep_understanding_form "deep_understand :subject"
+  route :declarative_deep_understanding_form, to: :deep_understanding_contract
+  recommend :declarative_deep_understanding_form, for: :ordinary_use
   route :deep_understanding_form, to: :deep_understanding_contract
   default :canonical
   reject :automatic_legacy_aliases, :runtime_dispatch_claims
@@ -50,7 +53,7 @@ holoflux_help do
     explain :coherence, :sufficiency, :conditional_renewal
     provide :direct_form, :named_order_form, :evolution_evaluation
     explain :deep_understanding, as: :experimental_opt_in_profile
-    provide :deep_understanding_form, when: :requested
+    provide :declarative_deep_understanding_form, :deep_understanding_form, when: :requested
     explain :visual_evolution, when: :requested
     provide :mermaid_evolution_form, when: :requested
   end
