@@ -641,9 +641,9 @@ source :project_zoat,
   uri: "https://github.com/enogrob/project-zoat",
   ref: "main", catalog: "catalogs/skills.zoat"
 
-apply_skill :zoat_visual_mermaid,
-  from: :project_zoat,
+use_skill :zoat_visual_mermaid,
   visual_profile: :conversational,
+  emoticons: true,
   with: :emoticons
 
 intention "Explain Rails request routing"
@@ -2543,7 +2543,7 @@ explain :understanding,
   visual_profile: :conversational
 ```
 
-The host needs access to the referenced files. These expressions request interpretation in context. The `view: :complete` selector is a proposed conversational convention for the views below. Its interpretation depends on the available guidance. Catalog entries do not grant access or execute agents.
+The host needs access to the referenced files. The `use_skill` expression requests the visual skill with the conversational profile and functional symbols where supported. These expressions request interpretation in context. The `view: :complete` selector is a proposed conversational convention for the views below. Its interpretation depends on the available guidance. Catalog entries do not grant access or execute agents.
 
 ### Worked example — connected views
 
