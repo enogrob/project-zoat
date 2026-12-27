@@ -57,3 +57,16 @@ boundary do
   require :host_tool_receipt, for: :generation_claim
   consult :history, only_for: [:provenance, :specific_regression]
 end
+
+# Optional motion guidance. Static behavior remains the default.
+motion do
+  consult :motion_guide, file: "references/motion.md", when: :animation_requested_or_helpful
+  distinguish :cover, :context_explanation
+  storyboard :initial_state, :transition, :result, when: :animation_requested
+  preserve :visual_language, :semantic_accuracy, :readability
+  use :animation_capability, when: :rendering_requested_and_available
+  provide :static_alternative, :text_description, when: :animation_requested
+  inspect :actual_frames, :playback, when: :rendered_result_accessible
+  report :unverified_motion, when: :playback_unavailable
+  prohibit :rapid_flashing, :unrequested_animation, :unverified_render_claims
+end

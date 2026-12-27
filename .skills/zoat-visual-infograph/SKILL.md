@@ -11,4 +11,4 @@ metadata:
 
 # zoat-visual-infograph
 
-Read [visual-infograph.zoat](visual-infograph.zoat) as the ZOAT behavioral guidance. Read [the original detailed reference](skill-reference.md) in full to preserve its requirements, examples, vocabulary, mappings and acceptance criteria. The companion summarizes its structure; the reference retains the detailed contract. Follow relevant linked resources when accessible. Report missing dependencies. This skill requires host capabilities for any actual tool action.
+Read [visual-infograph.zoat](visual-infograph.zoat) as the ZOAT behavioral guidance. Read [the original detailed reference](skill-reference.md) in full to preserve its requirements, examples, vocabulary, mappings and acceptance criteria. The companion summarizes its structure; the reference retains the detailed contract. For optional animated explanations, consult [the motion guide](references/motion.md). Follow relevant linked resources when accessible. Report missing dependencies. This skill requires host capabilities for any actual tool action.

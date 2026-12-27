@@ -20,3 +20,11 @@ study :english do
   practice :conversation
   focus :technical_interviews
 end
+
+# Optional visual explanation
+intention "Understand how retrieval supplies context"
+apply_skill :zoat_study
+study :retrieval do
+  use :animated_context, when: :helpful
+  provide :static_alternative, :text_description
+end

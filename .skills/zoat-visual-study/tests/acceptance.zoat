@@ -30,6 +30,14 @@ validate :zoat_study do
     expect :evidence_based_feedback
     expect :next_concept
   end
+  scenario :optional_animation do
+    given :motion_helps_explain_concept
+    expect :infographic_guidance
+    expect :static_alternative
+    expect :single_question
+    expect :actual_turn_boundary
+    reject :assessment_without_response
+  end
 end
 # Record host, model, source access, actual turns and observed pass/fail.
 # Compare against equivalent natural-language instructions before claiming benefit.

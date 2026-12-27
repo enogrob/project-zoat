@@ -61,6 +61,11 @@ drafting do
   draft :post, with: :blog_editor
   preserve :author_voice, :source_meaning, :approved_direction
   use_skill :zoat_visual_infograph, for: [:cover, :context_images]
+  propose :animated_context, when: :motion_improves_explanation
+  provide :static_alternative, :text_description, when: :animation_requested
+  render :animation, when: :requested_and_tool_available
+  inspect :actual_frames, :playback, when: :rendered_result_accessible
+  report :unverified_motion, when: :playback_unavailable
   use_skill :zoat_visual_mermaid,
     visual_profile: :conversational, with: :emoticons
   use_skill :zoat_visual_text, for: :semantic_prose
