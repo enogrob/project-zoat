@@ -56,6 +56,48 @@ holoflux_help do
   end
 end
 
+# Optional presentation of evidence-qualified understanding evolution.
+# This view is requested explicitly and leaves the canonical inquiry contract unchanged.
+visual_evolution_guidance do
+  on "explain :understanding, as: :mermaid, view: :evolution" do
+    resolve :previous, :current, from: :accessible_identifiable_checkpoints
+    preserve :active_intention, :inquiry_coverage, :evidence, :corrections, :uncertainty
+
+    when :both_checkpoints_available do
+      explain :previous_understanding, :current_understanding, as: :mermaid
+      compare :relationships, :claims, :constraints
+      identify :added, :changed, :removed, :unchanged
+      cite :supporting_evidence, for: :each_material_change
+      retain :stable_node_ids, :consistent_colors, :comparable_layout
+      mark :uncertain_or_disputed_claims
+    end
+
+    when :baseline_unavailable do
+      show :current_understanding, as: :mermaid
+      report :missing_baseline
+      qualify :evolution_quality, as: :indeterminate
+    end
+
+    when :no_supported_change do
+      retain :previous_diagram
+      report :unchanged, :reason
+    end
+
+    distinguish :visual_change, from: :evidence_supported_understanding_change
+    prohibit :invented_changes, :automatic_improvement_claims
+    prohibit :implicit_inquiry_execution, :state_mutation, :durable_storage_claims
+  end
+
+  on :explicit_interactive_inquiry_request do
+    present :current_inquiry, :supported_change, :remaining_gaps
+    wait :user_confirmation, before: :next_inquiry
+    preserve :one_evolving_understanding, :accessible_checkpoints
+  end
+
+  default :ordinary_explanation
+  scope :presentation_only
+end
+
 integration_boundary do
   source :base_iop, from: "../zoat-lang-iop/SKILL.md"
   source :base_assistance, from: "../zoat-lang-iop/iop-language-assistance.zoat"
