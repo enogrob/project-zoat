@@ -168,3 +168,18 @@ The `:blog_history` collection describes retrieval from `:blog_source`, includin
 `:zoat_knowledge` retrieves core documentation from `:zoat_core_docs`. Consult `:zoat_project_docs` directly for project conventions. `:ruby_dsl_reference` uses the versioned `:ruby_api` documentation. Use `:rails_guides` for Rails-specific examples. See the [Ruby DSL guide](zoat-ruby-dsl-guide.md).
 
 Authorized GitHub or documentation reads can provide session-based retrieval without a separate vector host. Preserve commit or documentation version and section. For books, use `:calibre` only when the library binding and access are available. A catalog entry alone does not grant access or create an index.
+
+## Project Gutenberg
+
+The `:gutenberg` collection uses `:project_gutenberg` for public ebook discovery and selective chapter retrieval.
+
+```ruby
+search :kybalion, rag: :gutenberg
+
+inquire :seven_hermetic_principles,
+  agent: :reader,
+  rag: :gutenberg,
+  ebook_id: 14209
+```
+
+Confirm the selected edition before reading. Preserve the ebook URL, chapter and section in references. Direct authorized reads can support retrieval in the current session without a vector index. Automated catalog work should use the [official catalogs](https://www.gutenberg.org/ebooks/offline_catalogs.html) and follow the [access policy](https://www.gutenberg.org/policy/robot_access.html).

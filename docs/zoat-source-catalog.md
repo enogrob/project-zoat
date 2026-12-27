@@ -283,3 +283,21 @@ tools :vidiq, as: :table, with: :capabilities
 ```
 
 Provider filtering and inventory depend on the host. Report missing inventory explicitly.
+
+## Project Gutenberg
+
+The built-in `:project_gutenberg` source identifies the [public catalog](https://www.gutenberg.org/). Search by title, author or subject, verify the edition and open the selected HTML, EPUB or text when accessible. For example, [The Kybalion, ebook 14209](https://www.gutenberg.org/ebooks/14209) has an [online reading edition](https://www.gutenberg.org/cache/epub/14209/pg14209-images.html).
+
+```ruby
+sources :project_gutenberg
+
+search :kybalion, from: :project_gutenberg
+
+read :chapter_ii,
+  from: :project_gutenberg,
+  ebook_id: 14209
+```
+
+This notation describes a request to the current host. Report access failures and preserve the book identifier, edition, chapter and link. Verify rights for the selected edition and the reader's jurisdiction.
+
+For automated catalog discovery use the [official machine-readable catalogs](https://www.gutenberg.org/ebooks/offline_catalogs.html). Follow the [robot access policy](https://www.gutenberg.org/policy/robot_access.html) for automated access. Avoid crawling the website. A catalog entry does not install a reader or grant network access.

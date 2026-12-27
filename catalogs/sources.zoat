@@ -143,14 +143,16 @@ catalog :reference_sources do
     checked_on: "2026-12-26"
 
   source :project_gutenberg,
-    domains: [:literature, :books],
+    domains: [:books, :literature, :philosophy, :science, :history],
     type: :book_catalog,
     uri: "https://www.gutenberg.org/",
+    catalog_metadata: "https://www.gutenberg.org/ebooks/offline_catalogs.html",
+    access_policy: "https://www.gutenberg.org/policy/robot_access.html",
     roles: [:knowledge],
-    zoat_elements: [:inquire, :study, :implicate],
-    description: "Catalog of ebooks; check rights for each edition",
-    access: :landing_page_observed,
-    checked_on: "2026-12-26"
+    zoat_elements: [:inquire, :study, :search, :read],
+    description: "Public ebook catalog with online reading, EPUB and text editions; verify rights for each edition and jurisdiction.",
+    access: :catalog_and_sample_read,
+    checked_on: "2026-12-27"
 
   source :openalex,
     domains: [:research],

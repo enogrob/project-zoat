@@ -43,6 +43,14 @@ skill_routing do
     default :list, :propose_changes
     prohibit :implicit_skill_application
   end
+  on :project_gutenberg, :gutenberg do
+    consult :source_catalog, file: "../../catalogs/sources.zoat", when: :accessible
+    consult :rag_catalog, file: "../../catalogs/rags.zoat", when: :accessible
+    consult :gutenberg_guide, file: "../../docs/zoat-source-catalog.md", when: :accessible
+    distinguish :catalog_discovery, :edition_reading, :automated_retrieval
+    preserve :ebook_id, :source_uri, :chapter, :edition
+    report :unavailable_text, :access_limits
+  end
   on :source_views do
     list :skills, :books, :docs, :papers, :specs, :tools, :agents, :mcp_servers
     use :shared_source_options
