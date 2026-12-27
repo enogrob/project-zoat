@@ -2547,10 +2547,13 @@ The host needs access to the referenced files. The `apply_skill` expression requ
 
 ### Worked example — connected views
 
+Each diagram requests a 13px font, 200px label wrapping width, 8px padding, 36px node spacing and 44px rank spacing. Nodes size naturally to their labels. Renderer support may vary.
+
 <details>
 <summary>Architecture and skill structure</summary>
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "13px"}, "flowchart": {"wrappingWidth": 200, "padding": 8, "nodeSpacing": 36, "rankSpacing": 44}}}%%
 flowchart TD
   A(["User intention"]) --> B(["Core IOP"])
   C(["AI assets"]) -->|Use concepts from| B
@@ -2560,6 +2563,7 @@ flowchart TD
 ```
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "13px"}, "flowchart": {"wrappingWidth": 200, "padding": 8, "nodeSpacing": 36, "rankSpacing": 44}}}%%
 flowchart TD
   C(["Skill catalog"]) -->|Resolves alias lang_iop| S(["zoat_lang_iop"])
   S --> M(["SKILL.md"])
@@ -2573,6 +2577,7 @@ flowchart TD
 <summary>Topic routing and catalog relationships</summary>
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "13px"}, "flowchart": {"wrappingWidth": 200, "padding": 8, "nodeSpacing": 36, "rankSpacing": 44}}}%%
 flowchart TD
   R(["User request"]) --> T(["Identify topic"])
   T -->|Language| L(["Core IOP guidance"])
@@ -2588,6 +2593,7 @@ flowchart TD
 ```
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "13px"}, "flowchart": {"wrappingWidth": 200, "padding": 8, "nodeSpacing": 36, "rankSpacing": 44}}}%%
 flowchart TD
   I(["Catalog index"]) --> S(["Skills"])
   I --> A(["Agents"])
@@ -2609,6 +2615,7 @@ flowchart TD
 <summary>Evidence, realization and interpretation boundaries</summary>
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "13px"}, "flowchart": {"wrappingWidth": 200, "padding": 8, "nodeSpacing": 36, "rankSpacing": 44}}}%%
 flowchart TD
   I(["Intention"]) --> D(["Discover resources"])
   D --> C(["Check access"])
@@ -2622,6 +2629,7 @@ flowchart TD
 ```
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "13px"}, "flowchart": {"wrappingWidth": 200, "padding": 8, "nodeSpacing": 36, "rankSpacing": 44}}}%%
 flowchart TD
   N(["ZOAT notation"]) -->|Describes| I(["Intention"])
   N -->|Guides| S(["Resource selection"])
