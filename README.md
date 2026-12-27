@@ -46,7 +46,7 @@ The host supplies any actual tool access, execution, permissions and persistence
 
 ## Catalog discovery
 
-The [catalog guide](docs/zoat-catalogs.md) explains resolution. The [catalog index](catalogs/index.zoat) lists sources, agents, agent groups, RAG profiles and skills. The [skill catalog](catalogs/skills.zoat) maps stable identifiers and aliases to files under `.skills/`.
+The [catalog guide](docs/zoat-catalogs.md) explains resolution and lists the available skills. The [source catalog](catalogs/sources.zoat) identifies this repository as `:project_zoat`. The [catalog index](catalogs/index.zoat) lists sources, agents, agent groups, RAG profiles and skills. The [skill catalog](catalogs/skills.zoat) maps stable identifiers and aliases to files under `.skills/`.
 
 ```ruby
 source :project_zoat,

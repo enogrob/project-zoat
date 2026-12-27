@@ -1,16 +1,56 @@
 # Public skill locations. Resolve paths relative to the repository root.
 # Aliases identify guidance; application requires an explicit request and host access.
 
+# Paths are relative to this repository when used locally.
+# The source identifies the public distribution; aliases do not grant access.
 catalog :zoat_skills do
   skill :zoat_lang_iop,
     aliases: [:lang_iop],
+    source: :project_zoat,
     path: ".skills/zoat-lang-iop/SKILL.md"
 
   skill :zoat_holoflux,
     aliases: [:holoflux],
+    source: :project_zoat,
     path: ".skills/zoat-holoflux/SKILL.md"
 
   skill :zoat_visual_mermaid,
     aliases: [:visual_mermaid],
+    source: :project_zoat,
     path: ".skills/zoat-visual-mermaid/SKILL.md"
+
+  skill :zoat_source_verification,
+    aliases: [:source_verification],
+    source: :project_zoat,
+    path: ".skills/zoat-source-verification/SKILL.md"
+
+  skill :zoat_visual_blog,
+    aliases: [:visual_blog],
+    source: :project_zoat,
+    path: ".skills/zoat-visual-blog/SKILL.md"
+
+  skill :zoat_visual_ebook,
+    aliases: [:visual_ebook],
+    source: :project_zoat,
+    path: ".skills/zoat-visual-ebook/SKILL.md"
+
+  skill :zoat_visual_infograph,
+    aliases: [:visual_infograph],
+    source: :project_zoat,
+    path: ".skills/zoat-visual-infograph/SKILL.md"
+
+  skill :zoat_visual_rich,
+    aliases: [:visual_rich],
+    source: :project_zoat,
+    path: ".skills/zoat-visual-rich/SKILL.md"
+
+  skill :zoat_study,
+    aliases: [:study],
+    source: :project_zoat,
+    path: ".skills/zoat-visual-study/SKILL.md"
+
+  skill :zoat_visual_text,
+    aliases: [:visual_text],
+    source: :project_zoat,
+    path: ".skills/zoat-visual-text/SKILL.md"
 end

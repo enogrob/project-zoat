@@ -258,3 +258,28 @@ catalog :collection_sources do
     format: :html,
     binding: :required
 end
+
+# Public distribution of this project's skills. Paths are repository-relative.
+catalog :project_sources do
+  source :project_zoat,
+    type: :skill_repository,
+    uri: "https://github.com/enogrob/project-zoat",
+    ref: "main",
+    path: ".skills",
+    roles: [:skill, :reference],
+    description: "Public ZOAT skills and their companion guidance",
+    access: :inspected,
+    checked_on: "2026-12-27",
+    example_skills: [
+      {name: "zoat-lang-iop", path: ".skills/zoat-lang-iop/SKILL.md"},
+      {name: "zoat-holoflux", path: ".skills/zoat-holoflux/SKILL.md"},
+      {name: "zoat-visual-mermaid", path: ".skills/zoat-visual-mermaid/SKILL.md"},
+      {name: "zoat-source-verification", path: ".skills/zoat-source-verification/SKILL.md"},
+      {name: "zoat-visual-blog", path: ".skills/zoat-visual-blog/SKILL.md"},
+      {name: "zoat-visual-ebook", path: ".skills/zoat-visual-ebook/SKILL.md"},
+      {name: "zoat-visual-infograph", path: ".skills/zoat-visual-infograph/SKILL.md"},
+      {name: "zoat-visual-rich", path: ".skills/zoat-visual-rich/SKILL.md"},
+      {name: "zoat-study", path: ".skills/zoat-visual-study/SKILL.md"},
+      {name: "zoat-visual-text", path: ".skills/zoat-visual-text/SKILL.md"}
+    ]
+end

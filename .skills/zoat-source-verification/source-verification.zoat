@@ -7,7 +7,7 @@
 intention "Establish evidence appropriate to a material claim before accepting conclusions about external sources, versioned files, skills, artifacts, tool actions, execution, or publication"
 
 source :skill,
-  file: "skills/zoat-source-verification/SKILL.md",
+  file: ".skills/zoat-source-verification/skill-reference.md",
   version: "0.1.0",
   status: :experimental,
   topic: :source_evidence_before_conclusion
