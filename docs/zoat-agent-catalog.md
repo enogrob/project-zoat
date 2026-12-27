@@ -1,5 +1,7 @@
 # ZOAT Agent Catalog
 
+See the [catalog organization and resolution guide](zoat-catalogs.md).
+
 The [built-in catalog](../catalogs/agents.zoat) contains reusable semantic profiles for working with ZOAT sources. Definitions use `do ... end` blocks and multiple symbol arguments. They describe intended contributions. The host supplies tools and enforces permissions.
 
 ## Profiles

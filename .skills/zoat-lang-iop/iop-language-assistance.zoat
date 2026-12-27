@@ -1106,7 +1106,9 @@ source_catalog_help do
     provide :copyable_source_declaration, :relevant_zoat_example
   end
   on :skills do
-    list :cataloged_skill_candidates
+    consult :project_skills, file: "../../catalogs/skills.zoat", when: :accessible
+    list :project_skill_aliases, :cataloged_skill_candidates
+    distinguish :project_skills, :external_skill_sources
     include :repository, :ref, :skill_path, :license_status
     provide :copyable_zoat_example, when: :candidate_path_known
     distinguish :cataloged, :inspected, :applied

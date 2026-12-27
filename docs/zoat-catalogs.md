@@ -1,0 +1,51 @@
+# ZOAT Catalogs
+
+The [public catalog index](../catalogs/index.zoat) lists the catalogs distributed with the project. The index and entries are experimental ZOAT notation interpreted in context. They do not install skills, execute agents, or grant access.
+
+## Catalogs
+
+| Catalog | Contents |
+| --- | --- |
+| [Sources](../catalogs/sources.zoat) | Resource identities, locations and provenance |
+| [Agents](../catalogs/agents.zoat) | Reusable agent role profiles |
+| [Agent groups](../catalogs/agent_groups.zoat) | Named selections of agent profiles |
+| [RAGs](../catalogs/rags.zoat) | Retrieval profiles and collection definitions |
+| [Skills](../catalogs/skills.zoat) | Skill identifiers, aliases and entry paths |
+
+Private bindings remain under [src/](../src/README.md). They are supplied separately by the authorized host.
+
+## Resolve a skill
+
+```ruby
+source :project_zoat,
+  uri: "https://github.com/enogrob/project-zoat",
+  ref: "main", catalog: "catalogs/skills.zoat"
+
+apply_skill :lang_iop, from: :project_zoat
+```
+
+1. Read the catalog at the selected repository revision.
+2. Match the identifier or alias to one skill entry. Report missing or ambiguous matches.
+3. Resolve its `path` relative to the repository root at the same revision.
+4. Read `SKILL.md` and the companion files it references. Report inaccessible files.
+5. Apply the guidance only when requested and permitted by the host.
+
+Use a commit SHA for `ref` when reproducibility matters. An alias supplies a location and does not authorize scripts or tools. Hosts without catalog-aware interpretation can open the entry path directly and provide the full skill directory.
+
+## ZOAT Lang IOP
+
+The canonical identifier is `:zoat_lang_iop`. Its shorter alias is `:lang_iop`. Both resolve to `.skills/zoat-lang-iop/SKILL.md`.
+
+```ruby
+apply_skill :zoat_lang_iop, from: :project_zoat
+
+/zoat enter, silent: false
+```
+
+This is conversational notation. The host must read the entry and its companion. The hidden folder does not provide automatic skill discovery in every host.
+
+## Migration
+
+Earlier examples used `path: "skills"` and an explicit skill path. For the consolidated layout, select `catalog: "catalogs/skills.zoat"` and use the identifier or alias. Older pinned revisions retain their original paths. The included ZIP archives are historical snapshots and retain their original contents.
+
+For domain-specific usage see the [source guide](zoat-source-catalog.md), [agent guide](zoat-agent-catalog.md), and [RAG guide](zoat-rag-catalog.md).

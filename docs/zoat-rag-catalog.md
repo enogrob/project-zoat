@@ -1,5 +1,7 @@
 # ZOAT RAG Catalog
 
+See the [catalog organization and resolution guide](zoat-catalogs.md).
+
 A named RAG definition describes retrieval-augmented generation over a source collection. A source identifies material, an agent describes a specialized role, and a RAG definition describes retrieval for a collection. The host provides authentication, indexing and retrieval. These expressions are experimental semantic guidance.
 
 ## Browse

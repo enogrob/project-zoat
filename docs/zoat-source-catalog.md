@@ -1,5 +1,7 @@
 # ZOAT Source Catalog
 
+See the [catalog organization and resolution guide](zoat-catalogs.md).
+
 The [catalog](../catalogs/sources.zoat) lists discovery websites, specification material, repositories and broader reference resources. It is an optional reference for the ZOAT Lang IOP skill. It does not install skills or grant access to tools.
 
 The [Source Ontology](zoat-source-ontology.md) describes the broader source model, including documents, websites, videos and datasets. The catalog includes agent-skill discovery resources and broader reference sources.
@@ -245,7 +247,7 @@ The catalog does not certify quality or safety. A source can be declared, access
 
 ## Contribute
 
-Add a `source` entry to [catalog.zoat](../catalogs/sources.zoat) with an identifier, URI, type and description. For repositories, include a verified commit ref and relevant path. Include a sample skill path only after inspecting it. Record a repository license only when verified and note file-specific terms separately. Update the checked date and this guide when adding a source category.
+Add a `source` entry to [sources.zoat](../catalogs/sources.zoat) with an identifier, URI, type and description. For repositories, include a verified commit ref and relevant path. Include a sample skill path only after inspecting it. Record a repository license only when verified and note file-specific terms separately. Update the checked date and this guide when adding a source category.
 
 ## References
 

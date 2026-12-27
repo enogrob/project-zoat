@@ -1,5 +1,7 @@
 # ZOAT Lang IOP — Interactive Learning Guide
 
+See the [catalog organization and resolution guide](zoat-catalogs.md).
+
 ![ZOAT Lang IOP interactive learning guide cover showing Core IOP, AI Domain and Host Realization](../images/zoat-lang-iop-guide-cover.webp)
 
 Learn ZOAT one conversation at a time, from your first intention to source-grounded agent collaboration and evidence-based evaluation. Work through the lessons in order or use the contents to revisit a topic.

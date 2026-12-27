@@ -34,6 +34,7 @@ The host supplies any actual tool access, execution, permissions and persistence
 - [Architecture](#architecture)
 - [Core IOP ontology](docs/zoat-core-iop-ontology.md)
 - [Source ontology](docs/zoat-source-ontology.md)
+- [Catalog organization and alias resolution](docs/zoat-catalogs.md)
 - [Source catalog and browsing views](docs/zoat-source-catalog.md)
 - [RAG catalog](docs/zoat-rag-catalog.md)
 - [ZOAT and HOLOFLUX](#zoat-and-holoflux)
@@ -45,7 +46,7 @@ The host supplies any actual tool access, execution, permissions and persistence
 
 ## Catalog discovery
 
-The [catalog index](catalogs/index.zoat) lists sources, agents, agent groups, RAG profiles and skills. The [skill catalog](catalogs/skills.zoat) maps stable identifiers and aliases to files under `.skills/`.
+The [catalog guide](docs/zoat-catalogs.md) explains resolution. The [catalog index](catalogs/index.zoat) lists sources, agents, agent groups, RAG profiles and skills. The [skill catalog](catalogs/skills.zoat) maps stable identifiers and aliases to files under `.skills/`.
 
 ```ruby
 source :project_zoat,
