@@ -1,0 +1,63 @@
+# Experimental semantic workflows. A host supplies execution and permissions.
+catalog :zoat_workflows do
+  workflow :blog_post_creation do
+    intention "Create an original, coherent and source-grounded blog post"
+
+    source :blog_source
+    rag :blog_history
+    group :blog_editorial
+    skill :zoat_blog_editor
+
+    phase :discovery do
+      inquire :editorial_context,
+        agent: :blog_researcher, rag: :blog_history
+      identify :related_posts, :gaps, :insights
+      preserve :source_uri, :file_path, :section, :commit
+      inspect :git_history, when: :revision_history_matters_and_accessible
+    end
+
+    phase :planning do
+      propose :central_insight, :outline
+      include :contents, :sections, :references
+      propose :cover_brief, :context_image_briefs
+      request :author_feedback, on: :direction
+    end
+
+    phase :drafting do
+      draft :markdown, agent: :blog_editor
+      preserve :author_voice, :source_meaning, :agreed_direction
+      include :front_matter, :contents, :sections, :references
+      link :relevant_previous_posts
+    end
+
+    phase :visuals do
+      use_skill :zoat_visual_infograph, for: [:cover, :context_images]
+      use_skill :zoat_visual_mermaid,
+        visual_profile: :conversational, with: :emoticons
+      use_skill :zoat_visual_text, when: :semantic_prose_helps
+      use_skill :zoat_visual_rich, when: :structured_visuals_help
+      use_skill :zoat_visual_blog, when: :jekyll_publication
+      render :images, when: :requested_and_tool_available
+      inspect :generated_images, when: :available
+      report :briefs_only, when: :rendering_unavailable
+    end
+
+    phase :review do
+      use_skill :zoat_source_verification
+      review :accuracy, :references, :continuity, :voice, :visuals,
+        agent: :blog_reviewer
+      check :front_matter, :contents_links, :sections, :reference_links
+      validate :jekyll_build, when: :authorized_tool_available
+      report :findings, :unverified_checks
+    end
+
+    phase :publication do
+      prepare :jekyll_markdown
+      require :author_approval, :host_authorization, before: :publish
+      report :actual_write, :build, :deployment_status
+    end
+
+    guidance "Follow the phases in order. Return to planning or drafting when review finds material issues. Pause for author decisions and before publication. Report missing capabilities."
+    prohibit :unapproved_publication, :invented_references, :unverified_execution_claims
+  end
+end
