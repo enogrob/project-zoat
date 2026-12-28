@@ -1871,3 +1871,39 @@ session_lifecycle_regression do
   end
   guidance "These are conversational regression expectations. Evaluate actual outputs when testing; the scenario does not run tests or prove persistence."
 end
+
+
+github_memory_binding_guidance do
+  reference :session_guide, file: "../../docs/zoat-sessions.md"
+  resolve :explicit_private_memory_binding, for: :session_identifier
+  require :authorized_repository, :branch, :exact_path, :host_github_tools
+  prohibit :publishing_private_binding, :inventing_repository, :implicit_write_authority
+
+  on :start do
+    read :bound_checkpoint, when: :authorized_binding_available
+    validate :session_identity, :version, :evidence, when: :read_succeeded
+    restore :checkpoint, when: :validated
+    report :access_failure_or_missing_checkpoint, when: :read_unsuccessful
+    fallback :supplied_checkpoint_or_fresh_context
+  end
+
+  on :end do
+    output :complete_portable_checkpoint
+    when :new_checkpoint_and_write_authorized do
+      read :current_file_revision
+      create_or_update :bound_checkpoint, using: :current_sha_when_existing
+      verify :saved_content, using: :read_back, when: :write_succeeded
+      report :write_receipt, :verification_status
+    end
+    on :conflict do
+      report :conflict
+      reread :current_file
+      prohibit :blind_overwrite
+    end
+    on :write_or_verification_failure do
+      preserve :portable_checkpoint
+      report :failure
+    end
+  end
+  prohibit :duplicate_save_on_repeated_end, :claiming_unobserved_persistence
+end
