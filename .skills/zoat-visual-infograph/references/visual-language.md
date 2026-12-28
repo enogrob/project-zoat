@@ -81,6 +81,8 @@ For each new image, design the arrangement from its own content. Explore suitabl
 
 **Covers:** represent the **whole subject of the work** through a concise visual synthesis of its central theme and major relationships. Make the main title large, prominent and immediately legible; give the subtitle clear emphasis beneath it. Use concise wording, a strong focal hierarchy and a bright, breathable editorial field. Do not try to reproduce the entire body text on the cover.
 
+**Cover title alignment and color:** Cover titles are horizontally centered by default. Short titles may be left-aligned when the composition benefits; long titles remain centered. Apply a smooth color spectrum to the title letters, starting with black on the left and placing yellow near the middle. Preserve contrast and inspect the rendered title alignment and gradient; revise deviations.
+
 **Context images:** represent the **specific section or passage where the image appears**, rather than summarizing the whole work again. Use a softer, less dominant title than the cover and include more explanatory text: short supporting statements, labels or annotations that make the local concepts and relationships understandable. Use the amount of text the explanation needs, arranged in clear blocks with readable type and enough spacing; do not shrink type to fit or turn the image into a wall of prose. Do not reproduce the cover as a second title panel.
 
 When a request does not specify cover or context, infer it from the intended placement if known; otherwise ask only if the distinction materially changes the output. The title/subtitle wording must stay faithful to the supplied source or user-approved text.

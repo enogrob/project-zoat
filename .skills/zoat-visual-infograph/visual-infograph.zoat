@@ -31,6 +31,13 @@ brief do
   use :broad_spectrum, when: :requested
   use :red_core_or_characters, when: :subject_justifies
   distinguish :cover_title_and_subtitle, from: :context_explanation
+  center :cover_title_horizontally, by_default: true
+  allow :left_aligned_short_title, when: :composition_benefits
+  center :long_cover_title
+  apply :smooth_color_spectrum, to: :title_letters
+  start :title_gradient, with: :black, at: :left
+  place :yellow, near: :gradient_center
+  preserve :text_contrast, :readability
 end
 
 realize do
@@ -46,6 +53,8 @@ review do
   inspect :actual_result, at: [:reading_scale, :thumbnail_scale]
   compare :network_density, :integrated_color, :composition_independence
   assess :editorial_hierarchy, :readability, :source_fidelity
+  inspect :cover_title_alignment, :title_gradient, when: :cover
+  revise :title, when: :cover_alignment_or_gradient_deviates
   record :visible_evidence, status: [:pass, :partial, :fail, :not_evaluated]
   revise :failed_scope_only
   preserve :accepted_siblings, :version_specific_feedback

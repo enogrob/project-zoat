@@ -40,6 +40,7 @@ This reorganization preserves the current purpose. It does not establish improve
 - Use a luminous broad spectrum when requested; a local green ZOAT accent or optional red HOLOFLUX core must not take over the whole palette. A constrained palette remains valid when explicitly justified.
 - Keep the red core, orbs, portraits, loops and characters optional. Choose their presence and placement from the subject's meaning.
 - When a human character is included, prefer a source-grounded digital illustration integrated with the organic visual language, especially on covers. Use it in context images only when the local passage warrants it; avoid repeating the figure by default.
+- Cover titles are horizontally centered by default. Short titles may be left-aligned when the composition benefits; long titles remain centered. Apply a smooth color spectrum to the title letters, starting with black on the left and placing yellow near the middle. Preserve contrast and inspect the rendered title alignment and gradient; revise deviations.
 - Apply the cover/context text hierarchy in the visual guide: covers use a prominent title and subtitle to express the whole work; context images use a gentler title and more explanatory text about the local passage, with readability preserved.
 - Do not import reference titles, people, project names, logos, diagrams, distinctive arrangements or validation badges into unrelated content.
 - Preserve source meaning: arrows, proximity, color, sequence and grouping must not invent causality, certainty or completeness.
