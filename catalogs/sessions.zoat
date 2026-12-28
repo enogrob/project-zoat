@@ -8,15 +8,21 @@ catalog :zoat_sessions do
     end
 
     on :end do
-      consolidate :understanding, :decisions, :evidence
-      record :unknowns, :next_steps
-      record :conversation_title, :conversation_uri, when: :provided_or_host_exposed
-      checkpoint :session_memory, for: :current_session, default: :portable
-      save :session_memory, when: :destination_authorized_and_available
+      return :existing_checkpoint, when: :session_ended_and_checkpoint_available
+
+      when :checkpoint_missing do
+        consolidate :understanding, :decisions, :evidence
+        record :unknowns, :next_steps
+        record :conversation_title, :conversation_uri, when: :provided_or_host_exposed
+        checkpoint :session_memory, for: :current_session, default: :portable
+      end
+
+      save :session_memory, when: :new_checkpoint_created_and_destination_authorized_and_available
+      close :session, when: :checkpoint_created
       report :checkpoint_status
     end
 
-    guidance "Resolve memory by session identity and accessible binding. If no checkpoint is available, report the gap and start fresh or request the checkpoint. Never infer storage or private chat access. Record conversation title and URI only when provided or exposed by the host; omit unavailable values."
+    guidance "Resolve memory by session identity and accessible binding. If no checkpoint is available, report the gap and start fresh or request the checkpoint. Never infer storage or private chat access. Record conversation title and URI only when provided or exposed by the host; omit unavailable values. Repeated end requests return the existing checkpoint without creating a duplicate. If an ended session lacks a checkpoint, attempt to generate one from accessible context and report any gaps. If generation fails, report the failure and do not mark an active session closed unless explicitly requested."
   end
 
   session :discovery do
