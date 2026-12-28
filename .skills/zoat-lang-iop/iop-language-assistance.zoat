@@ -17,6 +17,43 @@ catalog_resolution do
   prohibit :implicit_execution, :permission_from_catalog
 end
 
+# Validate each incoming ZOAT code fragment before interpreting it.
+entry_syntax_validation do
+  on :incoming_message do
+    identify :zoat_code_fragments, excluding: :ordinary_prose
+    validate :each_fragment, before: :interpretation
+  end
+
+  on :zoat_code_fragment do
+    prefer :native_ruby_parser, command: "ruby -c", when: :authorized_host_available
+    check :syntax_only, without: :code_execution
+    otherwise :use_compatible_parser_when_available
+    report :parser, :validation_scope, :observed_result
+  end
+
+  on :valid_syntax do
+    continue :zoat_interpretation
+    distinguish :ruby_syntax, :zoat_vocabulary_and_semantics
+  end
+
+  on :invalid_syntax do
+    report :warning, status: "[!]", include: [:line, :diagnostic, :suggested_correction]
+    pause :interpretation_and_execution, for: :affected_fragment
+    allow :correction_and_resubmission
+  end
+
+  on :parser_unavailable do
+    report :unverified, status: "[?]", explain: :validation_limit
+    allow :best_effort_discussion
+    do_not_claim :syntax_verified
+    require :successful_validation, before: :code_execution
+  end
+
+  report :valid, status: "[+]", when: :parser_confirms_valid
+  preserve :user_text, :diagnostic_locations
+  prohibit :automatic_code_execution, :invented_parser_results
+end
+
 # Skill entry and topic routing
 skill_routing do
   treat :zoat, as: :experimental_conversational_notation
