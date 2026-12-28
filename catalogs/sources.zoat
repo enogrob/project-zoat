@@ -41,6 +41,31 @@ catalog :agent_skill_sources do
     example_path: "skills/engineering/domain-modeling/SKILL.md",
     checked_on: "2026-12-26"
 
+  source :rails_agent_skills,
+    domains: [:rails, :software_engineering, :testing, :security],
+    uri: "https://github.com/igmarin/rails-agent-skills",
+    type: :skill_repository,
+    description: "Rails baseline and focused migration and security review skills",
+    ref: "1215158fe49968bf404edec3ff436644ba833ff6",
+    path: "skills",
+    repository_license: "MIT",
+    example_skills: [
+      {name: "rails-baseline", path: "skills/rails-baseline/SKILL.md"},
+      {name: "review-migration", path: "skills/review-migration/SKILL.md"},
+      {name: "security-check", path: "skills/security-check/SKILL.md"}
+    ],
+    checked_on: "2026-12-28"
+
+  source :rails_conventions,
+    domains: [:rails, :software_engineering],
+    uri: "https://github.com/ethos-link/rails-conventions",
+    type: :skill_repository,
+    description: "Version-aware Rails conventions and codebase review guidance",
+    ref: "e576b270ffa714626706c6b2e198eb464f391cdf",
+    example_skill: "rails-conventions",
+    example_path: "SKILL.md",
+    checked_on: "2026-12-28"
+
   source :anthropic_skills,
     domains: [:documents, :development],
     uri: "https://github.com/anthropics/skills",
