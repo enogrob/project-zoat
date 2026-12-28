@@ -70,6 +70,10 @@ The optional [ZOAT Lang IOP skill](#optional-zoat-lang-iop-skill) adds interacti
 | --- | --- |
 | Public introduction and hands-on learning path | [ZOAT — The Language of Intent in the Age of AI](https://enogrob.github.io/artificial-intelligence/software-engineering/ruby/ai-native/2026/12/21/zoat-beyond-context-engineering.html) |
 
+### ChatGPT plugin
+
+The [ZOAT ChatGPT plugin](https://chatgpt.com/settings/plugins-settings/plugins_6b32b54c1b648191b8228bb17287510ea) provides a ChatGPT entry point for ZOAT guidance from the GitHub project catalog. Open the link in ChatGPT to view the plugin settings if you have access. The current plugin is private to its owner, so other readers may need an accessible release or can use the GitHub bootstrap below.
+
 ### Optional ZOAT Lang IOP skill
 
 For hosts that support skills, the public [ZOAT Lang IOP](.skills/zoat-lang-iop/SKILL.md)
