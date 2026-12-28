@@ -116,3 +116,14 @@ At `:start`, resolve the binding, read the exact path and branch, and restore th
 At `:end`, output the complete portable checkpoint. If the binding authorizes writing, read the current file revision, then create the file if confirmed absent or update it using its current SHA. On a conflict, report it and reread before deciding how to proceed. Verify the resulting content with a read and report the saved revision. If writing or verification fails, preserve the portable output and report the failure. Repeated ends return the existing checkpoint and do not write again unless state changed and a new save is authorized.
 
 Use Git history for versions of the checkpoint file. Keep secrets out of checkpoint contents. Test by ending a session, confirming the write and read-back, and starting a new chat with the same binding. A successful read in the new chat establishes retrieval for that test.
+
+
+## Binding resolution and cross-chat verification
+
+A checkpoint in GitHub and the information needed to locate it are separate. A new chat may have neither the binding nor access to the prior conversation. The session name alone cannot identify a private repository.
+
+At start, prefer an explicitly supplied binding. Otherwise consult an authorized host registry if one is actually available. A registry is an optional host capability, not a service installed by ZOAT. Do not publish private mappings in the public project. If resolution fails, report `binding_unavailable` and request the binding or a portable checkpoint. Do not report a GitHub restore based on conversation context alone.
+
+For a resolved binding, read the exact repository, branch and path. Validate the checkpoint identity and report the observed version and file revision before restoring its contents. Distinguish access failure from an absent file. Report whether the read happened during start or was a later explicit request.
+
+To test, save and verify a checkpoint, then start a new chat with the binding or with an authorized registry available. Request session start without supplying checkpoint content. Pass only if the start response is backed by an actual GitHub read and restores the saved intention and decisions. A successful later manual read confirms access and content, and leaves automatic startup unverified.
