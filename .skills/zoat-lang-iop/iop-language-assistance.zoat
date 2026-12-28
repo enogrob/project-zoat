@@ -128,6 +128,30 @@ intention_resource_discovery do
   prohibit :implicit_installation, :unapproved_external_actions
 end
 
+# Resolve explicitly requested optional skills before interpreting their guidance.
+skill_resolution do
+  on :explicit_skill_request, :requested_capability do
+    resolve :skill_identifier, through: :skill_catalog, including: :aliases
+    check :skill_loaded, using: :available_session_evidence
+    load :resolved_skill, when: :not_already_loaded_and_accessible
+    read :required_companions, :declared_dependencies, before: :apply_guidance
+    apply :resolved_skill, when: :dependencies_available
+    report :missing_or_ambiguous_dependency, when: :unresolved
+  end
+
+  on :holoflux, when: :explicitly_requested do
+    resolve :zoat_holoflux
+    require :holoflux_assistance, :holoflux_semantic_contract, before: :inquiry
+    preserve :active_intention, :evidence, :uncertainty
+  end
+
+  prevent :recursive_dependency_loading
+  preserve :base_iop_independence
+  distinguish :declared, :accessible, :read, :applied, :executed
+  prohibit :implicit_external_actions, :invented_skill_access
+  report :host_limitations, when: :loading_unavailable
+end
+
 # Entry presentation and maintenance guidance
 # If skill loading and /zoat enter occur together, show only the interactive
 # banner, followed by the Zoatworks attribution. For skill loading alone or explicit help, show the ZOAT Lang heading

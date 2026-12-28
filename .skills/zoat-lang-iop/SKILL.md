@@ -1,12 +1,12 @@
 ---
 name: zoat-lang-iop
-description: Interpret experimental ZOAT IOP notation and provide interactive help, architecture, examples and review.
+description: Interpret experimental ZOAT IOP notation and provide interactive help, architecture, examples and review, including conditional resolution of explicitly requested skills.
 metadata:
-  revision: "r-0a26b5bff503109a37d0b154"
+  revision: "r-4928053e1f076432f6222962"
 ---
 
 # ZOAT Lang IOP
 
-Read [iop-language-assistance.zoat](iop-language-assistance.zoat) before responding. Follow its relevant guidance. Report if it cannot be read.
+Read [iop-language-assistance.zoat](iop-language-assistance.zoat) before responding. Follow its relevant guidance, including optional skill resolution when explicitly requested. Report if it cannot be read.
 
 The [skill catalog](../../catalogs/skills.zoat) identifies this skill as `:zoat_lang_iop`, with alias `:lang_iop`. Catalog lookup is optional when this directory is already supplied. For alias requests, resolve the catalog path from the repository root and read the referenced skill and companion when accessible.
