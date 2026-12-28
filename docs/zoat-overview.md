@@ -38,9 +38,10 @@ A conversational request might be expressed as follows.
 
 ```ruby
 intention "Understand Rails request routing"
-
 inquire :routing, :controllers
+
 understand :request_lifecycle
+
 assess :understanding, for: :sufficiency
 explain :understanding, as: :mermaid
 ```
