@@ -2,6 +2,8 @@
 catalog :zoat_sessions do
   session_template :discovery do
     on :start do
+      resolve :memory_binding, for: :current_session, when: :explicitly_configured
+      retrieve :session_memory, via: :bound_provider, when: :authorized_binding_available
       recall :session_memory, for: :current_session
       assess :previous_understanding, for: [:scope, :freshness, :evidence], when: :checkpoint_available
       invite :discovery_researcher
@@ -17,7 +19,8 @@ catalog :zoat_sessions do
         checkpoint :session_memory, for: :current_session, default: :portable
       end
 
-      save :session_memory, when: :new_checkpoint_created_and_destination_authorized_and_available
+      save :session_memory, via: :bound_provider, when: :new_checkpoint_created_and_destination_authorized_and_available
+      verify :saved_checkpoint, when: :write_succeeded
       close :session, when: :checkpoint_created
       report :checkpoint_status
     end
