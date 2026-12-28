@@ -91,6 +91,8 @@ These are host-dependent conversational requests. No command installs a connecto
 | [agent skills spec](https://agentskills.io/specification) | specification | Agent Skills directory and SKILL.md format |
 | [official skills](https://www.officialskills.sh/) | directory | Vendor and community skill discovery |
 | [matt pocock skills](https://github.com/mattpocock/skills) | skill repository | Engineering practices and domain modeling |
+| [Rails agent skills](https://github.com/igmarin/rails-agent-skills) | skill repository | Rails baseline, migration and security reviews |
+| [Rails conventions](https://github.com/ethos-link/rails-conventions) | skill repository | Version-aware Rails conventions |
 | [anthropic skills](https://github.com/anthropics/skills) | skill repository | Claude skill implementation examples |
 | [openai skills](https://github.com/openai/skills) | legacy skill repository | Deprecated; prefer openai/plugins for current Codex examples |
 | [openai plugins](https://github.com/openai/plugins) | plugin repository | Codex plugin and skill examples |
@@ -99,7 +101,7 @@ These are host-dependent conversational requests. No command installs a connecto
 | [trail of bits](https://github.com/trailofbits/skills) | plugin repository | Security review and audit preparation |
 | [agency agents](https://github.com/msitarzewski/agency-agents) | agent repository | Specialized agent profiles; review format before adapting to skills |
 
-The directory sites help discover candidates. Prefer the original repository for instructions, licensing and revision checks. The catalog records pinned repository commits observed on 2026-12-26. The listed example skills are a selection, not complete inventories.
+The directory sites help discover candidates. Prefer the original repository for instructions, licensing and revision checks. The catalog records pinned repository commits and per-entry review dates. The listed example skills are a selection, not complete inventories.
 
 `openai/skills` is deprecated in favor of `openai/plugins`. The former VoltAgent URL redirects to `VoltAgent/claude-code-skills`. Agency Agents contains agent profiles, which may require adaptation to the Agent Skills format.
 
@@ -134,6 +136,49 @@ skills :domain_modeling
 ```
 
 `sources` lists locations and their scope. `skills` lists cataloged skill candidates with repository, path, revision and verification status. Additional candidates require discovery in the source repository. Neither request applies a skill automatically. The host must be able to read the catalog to report its current contents.
+
+### Example — discover Rails skills with Exa
+
+Start with the existing catalog and use web search to discover additional candidates. Exa is an optional host-provided search capability; the host must have an authorized connection and check any applicable usage costs. A catalog entry does not connect or invoke Exa.
+
+```ruby
+intention "Discover new Rails development skills"
+
+sources domain: :software_engineering
+
+inquire :rails_skills,
+  using: :exa,
+  exclude: :cataloged_skills
+
+assess :candidates,
+  for: [:relevance, :license, :provenance]
+
+sources action: :curate,
+  changes: :propose
+```
+
+This is proposed conversational notation. The host resolves the search provider and inspects original repositories before proposing entries. Verify each `SKILL.md` path at a pinned commit, inspect its license and dependencies, and record the review scope. Search results can be stale or incomplete. Listing or proposing a skill does not activate it.
+
+Inspect the registered Rails sources or request an inquiry into one skill.
+
+```ruby
+sources :rails_agent_skills
+
+sources :rails_conventions
+
+intention "Understand Rails migration review"
+
+inquire :review_migration,
+  from: :rails_agent_skills
+
+understand :review_migration
+
+assess :understanding, for: :sufficiency
+
+explain :understanding, as: :summary
+```
+
+These examples describe intent and inquiry. Applying a skill or writing catalog changes requires an explicit request and host support.
 
 ### Example — investigate a skill
 
