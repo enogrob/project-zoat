@@ -31,3 +31,8 @@ A catalog match does not establish access to its content. Report ambiguous match
 For a study of observation, candidates might include `:zoat_study`, `:krishnamurti_public` and `:philosophy_knowledge`. Their relevance depends on the question and accessible sources. A recommendation does not automatically apply these assets.
 
 See [ZOAT sessions](zoat-sessions.md) for the session catalog and compatibility guidance.
+
+
+## Session continuity
+
+The discovery session uses the `discovery` lifecycle template in [the session catalog](../catalogs/sessions.zoat). Start recalls and assesses accessible session memory. End consolidates understanding and produces a portable checkpoint, saving it only to an authorized destination when storage is available. See [session lifecycle examples](zoat-sessions.md#discovery-lifecycle-template) for named sessions and resuming in another chat.
