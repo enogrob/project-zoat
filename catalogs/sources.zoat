@@ -460,7 +460,7 @@ catalog :ebook_sources do
     uri: "https://github.com/enogrob/project-zoat",
     ref: "main",
     path: ".ebooks/ebook05.epub",
-    format: :epub,
+    format: :pdf,
     roles: [:knowledge],
     description: "The Book of Macrobiotics - Michio Kushi",
     checked_on: "2026-12-27"
@@ -470,7 +470,7 @@ catalog :ebook_sources do
     uri: "https://github.com/enogrob/project-zoat",
     ref: "main",
     path: ".ebooks/ebook06.epub",
-    format: :epub,
+    format: :pdf,
     roles: [:knowledge],
     description: "Game of Life - Florence Scovel Shinn",
     checked_on: "2026-12-27"
@@ -480,7 +480,7 @@ catalog :ebook_sources do
     uri: "https://github.com/enogrob/project-zoat",
     ref: "main",
     path: ".ebooks/ebook07.epub",
-    format: :epub,
+    format: :pdf,
     roles: [:knowledge],
     description: "Book of Wisdom - Harry Joseph",
     checked_on: "2026-12-27"
