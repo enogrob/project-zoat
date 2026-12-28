@@ -412,7 +412,7 @@ catalog :editorial_sources do
 end
 
 catalog :ebook_sources do
-  source :sophies_worrld,
+  source :sophies_world,
     type: :ebook,
     uri: "https://github.com/enogrob/project-zoat",
     ref: "main",
