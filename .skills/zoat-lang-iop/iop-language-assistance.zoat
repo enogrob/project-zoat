@@ -1875,7 +1875,8 @@ end
 
 github_memory_binding_guidance do
   reference :session_guide, file: "../../docs/zoat-sessions.md"
-  resolve :explicit_private_memory_binding, for: :session_identifier
+  resolve :memory_binding, for: :session_identifier,
+    from: [:supplied_binding, :authorized_host_registry]
   require :authorized_repository, :branch, :exact_path, :host_github_tools
   prohibit :publishing_private_binding, :inventing_repository, :implicit_write_authority
 
@@ -1906,4 +1907,30 @@ github_memory_binding_guidance do
     end
   end
   prohibit :duplicate_save_on_repeated_end, :claiming_unobserved_persistence
+end
+
+
+binding_resolution_regression do
+  scenario :supplied_binding do
+    input :authorized_private_binding, :session_start
+    expect :actual_provider_read_before_restore
+    expect :checkpoint_identity_and_version_reported
+    expect :restored_intention_and_decisions
+  end
+  scenario :host_registry do
+    input :session_start, :authorized_host_registry_available
+    expect :private_binding_resolved_without_public_mapping
+    expect :actual_provider_read_before_restore
+  end
+  scenario :no_binding do
+    input :session_start
+    expect :binding_unavailable
+    prohibit :inferred_private_repository, :claimed_remote_restore
+  end
+  scenario :late_manual_read do
+    input :session_start, :explicit_provider_read_after_start
+    expect :access_verified
+    expect :automatic_startup_unverified
+  end
+  guidance "These scenarios specify observable expectations. A host must supply registry access and actual tool results."
 end
