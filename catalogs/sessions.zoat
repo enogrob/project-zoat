@@ -1,9 +1,27 @@
 # Reusable conversational sessions. Invitations describe roles in the current conversation.
 catalog :zoat_sessions do
+  session_template :discovery do
+    on :start do
+      recall :session_memory, for: :current_session
+      assess :previous_understanding, for: [:scope, :freshness, :evidence], when: :checkpoint_available
+      invite :discovery_researcher
+    end
+
+    on :end do
+      consolidate :understanding, :decisions, :evidence
+      record :unknowns, :next_steps
+      checkpoint :session_memory, for: :current_session, default: :portable
+      save :session_memory, when: :destination_authorized_and_available
+      report :checkpoint_status
+    end
+
+    guidance "Resolve memory by session identity and accessible binding. If no checkpoint is available, report the gap and start fresh or request the checkpoint. Never infer storage or private chat access."
+  end
+
   session :discovery do
+    use_template :discovery
     intention "Find and recommend assets and sources for a user intention"
     agent :discovery_researcher, catalog: "catalogs/agents.zoat"
-    invite :discovery_researcher
 
     phase :discovery do
       read :catalog_index, when: :accessible
