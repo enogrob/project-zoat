@@ -29,6 +29,7 @@ Learn ZOAT one conversation at a time, from your first intention to source-groun
 - [Interactive help and vocabulary](#interactive-help-and-vocabulary)
 - [Explore examples and catalogs](#explore-examples-and-catalogs)
 - [Visualizing a skill's complete architecture](#visualizing-a-skills-complete-architecture)
+- [Discovery sessions and memory](#discovery-sessions-and-memory)
 - [Learning checkpoints](#learning-checkpoints)
 - [References](#references)
 
@@ -2748,6 +2749,91 @@ assess :understanding, for: [:accuracy, :completeness]
 
 explain :understanding, as: :mermaid, view: :complete
 ```
+
+## Discovery sessions and memory
+
+A discovery session can span several conversations. Give it a stable name, use the discovery template, and export a checkpoint when ending. The [session catalog](../catalogs/sessions.zoat) defines the template and its hooks. The [session guide](zoat-sessions.md) describes the lifecycle and [discovery guide](zoat-discovery-session.md) describes the research phases.
+
+### Start and inspect
+
+```ruby
+session :zoat_architecture, from: :discovery do
+  intention "Understand ZOAT architecture"
+end
+
+session :zoat_architecture, on: :start
+```
+
+The start hook looks for an accessible checkpoint associated with the session. When one is available, it checks scope, freshness and evidence before continuing. Without one, it starts from available context and reports the missing checkpoint.
+
+```ruby
+session :zoat_architecture, on: :status
+```
+
+Status reports the current state without changing it. The session name identifies the discovery and can be reused in another chat.
+
+### Include conversation metadata
+
+You can supply a title and URL when you know them.
+
+```ruby
+conversation do
+  title "ZOAT Architecture Discovery"
+  title_source :inferred
+  uri "https://chatgpt.com/c/CHAT_ID"
+end
+```
+
+Replace `CHAT_ID` with the actual conversation ID. An inferred title is a suggested label; use the actual title when supplied or exposed by the host. Omit unknown values or mark them unavailable. A private chat URL is a reference and does not grant access to the chat or its checkpoint.
+
+### End and export
+
+```ruby
+session :zoat_architecture, on: :end
+```
+
+The end hook consolidates understanding, decisions and evidence, records unknowns and next steps, and produces a portable checkpoint before closing. It includes available conversation metadata. A representative checkpoint follows.
+
+```ruby
+checkpoint :zoat_architecture do
+  version 1
+  session :discovery
+  status :ended
+
+  intention "Understand ZOAT architecture"
+
+  conversation do
+    title "ZOAT Architecture Discovery"
+    title_source :inferred
+    uri :unavailable
+  end
+
+  understanding :core_iop, :ai_domain, :host_realization
+  decision :preserve_session_context
+  source :session_catalog,
+    uri: "https://github.com/enogrob/project-zoat/blob/main/catalogs/sessions.zoat"
+  unknown :automatic_retrieval
+  next_step :explore_architecture
+end
+```
+
+The checkpoint is an illustrative export. A real checkpoint should record the findings and evidence actually available. Generating it in chat does not save it to GitHub. External storage requires an authorized destination and a supported write.
+
+### Resume in another chat
+
+Copy the checkpoint into the new conversation, or provide an authorized accessible location containing it. Then request
+
+```ruby
+session :zoat_architecture, on: :start
+```
+
+The start hook can restore the supplied or retrieved checkpoint and reassess its evidence. A session name or chat URL alone does not guarantee cross-chat recall.
+
+### Repeated end requests
+
+The end hook should return an existing accessible checkpoint on repeated requests. If the session was marked ended without a checkpoint, attempt to generate one from accessible context and report any gaps. If generation fails, report the failure and keep an active session open unless the user explicitly requests closure without a checkpoint. Status remains read-only.
+
+These expressions are experimental conversational guidance. Their behavior depends on the model and available host capabilities. They do not register commands or guarantee durable storage.
 
 ## Learning checkpoints
 
