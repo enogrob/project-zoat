@@ -419,7 +419,7 @@ catalog :ebook_sources do
     path: ".ebooks/ebook01.pdf",
     format: :pdf,
     roles: [:knowledge],
-    description: "Project-specific ZOAT ebooks",
+    description: "Sophie's World - Jostein Gaarder",
     checked_on: "2026-12-27"
     uri: ""
 
@@ -430,7 +430,7 @@ catalog :ebook_sources do
     path: ".ebooks/ebook02.pdf",
     format: :pdf,
     roles: [:knowledge],
-    description: "Project-specific ZOAT ebooks",
+    description: "The Awakening of Intelligence - J. Krishnamurti",
     checked_on: "2026-12-27"
     uri: ""
 
@@ -441,18 +441,18 @@ catalog :ebook_sources do
     path: ".ebooks/ebook03.pdf",
     format: :pdf,
     roles: [:knowledge],
-    description: "Project-specific ZOAT ebooks",
+    description: "The Kybalion - Three Initiates",
     checked_on: "2026-12-27"
     uri: ""
 
-  source :constructing_the_niverse,
+  source :constructing_the_universe,
     type: :ebook,
     uri: "https://github.com/enogrob/project-zoat",
     ref: "main",
     path: ".ebooks/ebook04.pdf",
     format: :pdf,
     roles: [:knowledge],
-    description: "Project-specific ZOAT ebooks",
+    description: "A Beginner's Guide To Constructing The Universe - Michael Scheider",
     checked_on: "2026-12-27"
     uri: ""
 end
