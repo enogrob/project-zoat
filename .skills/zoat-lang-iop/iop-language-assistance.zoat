@@ -153,17 +153,27 @@ skill_resolution do
   on :deep_understand do
     interpret :subject, as: :active_iop_intention
     resolve :zoat_holoflux, through: :skill_catalog
-    require :holoflux_skill, :holoflux_assistance, :holoflux_semantic_contract, before: :inquiry
+    check :skill_loaded, using: :available_session_evidence
+    load :zoat_holoflux, when: :not_already_loaded_and_accessible
+    read :holoflux_skill, :holoflux_assistance, :holoflux_semantic_contract,
+      before: :inquiry
+    apply :zoat_holoflux, when: :dependencies_available, before: :inquiry
     interpret "deep_understand :subject", as: "understand :subject, with: :holoflux"
     preserve :source_bindings, :active_intention, :evidence, :uncertainty
     report :missing_skill_or_dependencies, when: :inaccessible
     prohibit :claim_applied_without_reading, :invented_source_evidence, :implicit_external_actions
   end
 
-  on :holoflux, when: :explicitly_requested_or_deep_understand do
-    resolve :zoat_holoflux
-    require :holoflux_assistance, :holoflux_semantic_contract, before: :inquiry
+  on :holoflux, when: :explicitly_requested do
+    resolve :zoat_holoflux, through: :skill_catalog
+    check :skill_loaded, using: :available_session_evidence
+    load :zoat_holoflux, when: :not_already_loaded_and_accessible
+    read :holoflux_skill, :holoflux_assistance, :holoflux_semantic_contract,
+      before: :inquiry
+    apply :zoat_holoflux, when: :dependencies_available, before: :inquiry
     preserve :active_intention, :evidence, :uncertainty
+    report :missing_skill_or_dependencies, when: :inaccessible
+    prohibit :claim_applied_without_reading, :implicit_external_actions
   end
 
   prevent :recursive_dependency_loading
