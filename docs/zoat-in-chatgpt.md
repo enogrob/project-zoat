@@ -111,3 +111,9 @@ The illustration follows the [ZOAT architecture](https://github.com/enogrob/proj
 Explore the [ZOAT repository](https://github.com/enogrob/project-zoat), the [Lang IOP Guide](https://github.com/enogrob/project-zoat/blob/main/docs/zoat-lang-iop-guide.md), and the [ChatGPT plugin](https://chatgpt.com/plugins/plugins_6b32b54c1b6481918228bb17287510ea).
 
 *Crafted by Zoatworks — Turning Complexity into Understanding*
+
+## Roberto Nogueira’s blog
+
+Read more at [enogrob — Roberto Nogueira’s blog](https://enogrob.github.io/).
+
+Software and Telecommunications Engineer · [enogrob@gmail.com](mailto:enogrob@gmail.com)
