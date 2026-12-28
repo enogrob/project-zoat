@@ -41,3 +41,30 @@ flowchart TD
 ```
 
 The session can recommend assets for a workflow such as blog creation. Selecting an asset does not establish tool access, execution or publication approval.
+
+
+## Discovery lifecycle template
+
+The catalog declares `session_template :discovery` with start and end hooks. The existing `session :discovery` uses it. The template describes conversational behavior and does not install a runtime.
+
+A named session can use the template in the following proposed conversational form.
+
+```ruby
+session :zoat_architecture, from: :discovery do
+  intention "Understand ZOAT architecture"
+end
+
+session :zoat_architecture, on: :start
+```
+
+At start, `recall :session_memory` looks for a checkpoint bound to the named session in accessible context or an explicitly authorized storage location. Assess its scope, evidence and freshness before continuing. If none is accessible, report that and start fresh or request the checkpoint. A private chat URL is a reference and does not grant access to its contents.
+
+```ruby
+session :zoat_architecture, on: :end
+```
+
+The end hook consolidates understanding, decisions and evidence, records unknowns and next steps, and produces a portable checkpoint. Save it only when the user has authorized the destination and a suitable storage capability is available. Report whether it was saved or only produced in the conversation. Keep private session data out of the public project.
+
+A checkpoint should include the session identity, intention, consolidated understanding, decisions, evidence references, unknowns and next steps. Record its version and location when available. To resume in a new chat, supply the checkpoint or an authorized accessible location and request the named session start. The session name alone does not guarantee cross-chat retrieval.
+
+The template and lifecycle expressions are experimental conversational conventions. They do not establish automatic persistence, registered commands or a verified cross-chat integration.
