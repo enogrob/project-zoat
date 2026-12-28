@@ -94,3 +94,25 @@ The values above are placeholders. Replace them with the actual title and URL if
 The discovery end hook should be idempotent. Generate a portable checkpoint before closing an active session. If an ended session already has an accessible checkpoint, return it without creating or saving another copy. If it has no checkpoint, attempt to reconstruct one from available context and report missing evidence. If generation fails, report the failure and leave an active session open unless the user explicitly requests closure without a checkpoint.
 
 `:status` remains read-only. A checkpoint generated in chat is not a confirmed external save. Saving requires an authorized destination and an available storage capability. The catalog expresses conversational guidance and cannot enforce these guarantees as a runtime.
+
+
+## Optional GitHub-backed memory
+
+A private GitHub repository can hold session checkpoints. Configure a binding in private storage and provide it to each conversation, or make it available through an authorized host. A session name alone cannot discover a private binding.
+
+```ruby
+memory_binding :zoat_architecture do
+  provider :github
+  repository "OWNER/PRIVATE_REPOSITORY"
+  branch "main"
+  path "sessions/zoat_architecture.zoat"
+end
+```
+
+Replace the placeholders with an existing repository you authorize for checkpoint reads and writes. Keep the binding private. The notation is a request for the host to use its GitHub tools, and does not install a connector or grant access.
+
+At `:start`, resolve the binding, read the exact path and branch, and restore the checkpoint after checking its identity and evidence. If the file is absent or inaccessible, report the distinction and use a supplied checkpoint or start fresh. Never assume a failed read means the file is absent.
+
+At `:end`, output the complete portable checkpoint. If the binding authorizes writing, read the current file revision, then create the file if confirmed absent or update it using its current SHA. On a conflict, report it and reread before deciding how to proceed. Verify the resulting content with a read and report the saved revision. If writing or verification fails, preserve the portable output and report the failure. Repeated ends return the existing checkpoint and do not write again unless state changed and a new save is authorized.
+
+Use Git history for versions of the checkpoint file. Keep secrets out of checkpoint contents. Test by ending a session, confirming the write and read-back, and starting a new chat with the same binding. A successful read in the new chat establishes retrieval for that test.
