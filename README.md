@@ -29,6 +29,7 @@ The host supplies any actual tool access, execution, permissions and persistence
 ## Contents
 
 - [Getting Started](#getting-started)
+- [ZOAT in ChatGPT — announcement and DSL](docs/zoat-in-chatgpt.md)
 - [Overview](#overview)
 - [ZOAT encyclopedia-style overview](docs/zoat-overview.md)
 - [Architecture](#architecture)
