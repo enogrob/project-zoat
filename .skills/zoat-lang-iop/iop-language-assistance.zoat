@@ -1595,7 +1595,19 @@ source_binding_resolution do
   on :bound_source do
     select :authorized_host_connector, by: :provider
     check :access_to_bound_location
-    report :missing_connector, :permission_denied, :ambiguous_binding
+    on :required_access_unavailable do
+      check :alternative_authorized_access
+      notify :user,
+        with: [:provider, :required_capability, :reason, :connection_options],
+        when: :no_suitable_alternative
+      recommend :provider_connection,
+        when: :connector_missing_and_provider_known
+      offer :local_file_or_upload, when: :applicable
+      distinguish :missing_connector, :permission_denied, :unverified_access
+      report :access_limitations
+      prohibit :implicit_installation, :automatic_authentication
+    end
+    report :ambiguous_binding, when: :applicable
     request :listing_or_retrieval, when: :authorized_and_available
   end
   preserve :source_identity, :provider, :location_scope, :provenance
