@@ -2,7 +2,7 @@
 name: zoat-lang-iop
 description: Interpret experimental ZOAT IOP notation and provide interactive help, architecture, examples and review, including conditional resolution of explicitly requested skills.
 metadata:
-  revision: "r-3125b76353f4b8c0a617c0b0"
+  revision: "r-19c4a2bb59c698deb9ba0731"
 ---
 
 # ZOAT Lang IOP
@@ -14,3 +14,5 @@ The [skill catalog](../../catalogs/skills.zoat) identifies this skill as `:zoat_
 For `session` lifecycle requests, consult [the session catalog](../../catalogs/sessions.zoat) and follow the companion's session lifecycle guidance. Preserve available session state. On `:end`, output the complete portable checkpoint before reporting closure. On repeated `:end`, return the existing checkpoint or reconstruct it from accessible context if missing. Never claim a persistent save without a successful authorized write.
 
 For an explicitly configured GitHub memory binding, follow the companion's GitHub memory guidance and [session guide](../../docs/zoat-sessions.md). Use authorized tools, verify writes by reading back, and retain portable output on failure.
+
+At session start resolve a supplied binding or an authorized host registry entry. If neither is available, report the missing binding. Claim a remote restore only after an observed read of the bound checkpoint; distinguish a later manual read from startup retrieval.
