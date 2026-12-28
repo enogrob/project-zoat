@@ -38,3 +38,5 @@ See [ZOAT sessions](zoat-sessions.md) for the session catalog and compatibility 
 The discovery session uses the `discovery` lifecycle template in [the session catalog](../catalogs/sessions.zoat). Start recalls and assesses accessible session memory. End consolidates understanding and produces a portable checkpoint, saving it only to an authorized destination when storage is available. See [session lifecycle examples](zoat-sessions.md#discovery-lifecycle-template) for named sessions and resuming in another chat.
 
 When ending discovery, the checkpoint can also retain the chat title and URL if known. These references are optional and do not enable automatic chat retrieval. See [conversation metadata](zoat-sessions.md#conversation-metadata).
+
+Repeated end requests return an existing accessible checkpoint. If the session ended without one, the hook should attempt to create it from available context and report gaps. See [end behavior](zoat-sessions.md#ending-a-session-repeatedly).
