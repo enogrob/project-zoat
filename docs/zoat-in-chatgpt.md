@@ -104,7 +104,9 @@ The [RAG catalog](https://github.com/enogrob/project-zoat/blob/main/catalogs/rag
 
 ZOAT offers a way to make the purpose of an AI conversation explicit and to refine understanding through inquiry. HOLOFLUX supplies guidance for examining evidence and unknowns. The host remains responsible for actual capabilities and authorization.
 
-![The ZOAT Spectrum: Core IOP, AI Domain and Host Realization](../images/zoat-chatgpt-conclusion.png)
+![ZOAT in ChatGPT: architecture of Core IOP, AI Domain, Host Realization and ZOAT Interactive](../images/zoat-chatgpt-conclusion.png)
+
+The illustration follows the [ZOAT architecture](https://github.com/enogrob/project-zoat#architecture). Agents may use skills, consult sources and use RAG profiles. RAG profiles reference logical sources. Core IOP and the AI domain request capabilities from the external host, which controls access. Interactive help and optional review support the representation. The connections are conceptual.
 
 Explore the [ZOAT repository](https://github.com/enogrob/project-zoat), the [Lang IOP Guide](https://github.com/enogrob/project-zoat/blob/main/docs/zoat-lang-iop-guide.md), and the [ChatGPT plugin](https://chatgpt.com/plugins/plugins_6b32b54c1b6481918228bb17287510ea).
 
