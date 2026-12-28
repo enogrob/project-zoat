@@ -10,12 +10,13 @@ catalog :zoat_sessions do
     on :end do
       consolidate :understanding, :decisions, :evidence
       record :unknowns, :next_steps
+      record :conversation_title, :conversation_uri, when: :provided_or_host_exposed
       checkpoint :session_memory, for: :current_session, default: :portable
       save :session_memory, when: :destination_authorized_and_available
       report :checkpoint_status
     end
 
-    guidance "Resolve memory by session identity and accessible binding. If no checkpoint is available, report the gap and start fresh or request the checkpoint. Never infer storage or private chat access."
+    guidance "Resolve memory by session identity and accessible binding. If no checkpoint is available, report the gap and start fresh or request the checkpoint. Never infer storage or private chat access. Record conversation title and URI only when provided or exposed by the host; omit unavailable values."
   end
 
   session :discovery do
