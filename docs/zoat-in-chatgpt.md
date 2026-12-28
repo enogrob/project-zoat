@@ -114,6 +114,15 @@ Explore the [ZOAT repository](https://github.com/enogrob/project-zoat), the [Lan
 
 ## Roberto Nogueira’s blog
 
-Read more at [enogrob — Roberto Nogueira’s blog](https://enogrob.github.io/).
-
-Software and Telecommunications Engineer · [enogrob@gmail.com](mailto:enogrob@gmail.com)
+<table>
+  <tr>
+    <td width="100">
+      <a href="https://enogrob.github.io/about/"><img src="https://enogrob.github.io/assets/images/enogrob.png" width="90" alt="Roberto Nogueira"></a>
+    </td>
+    <td>
+      <strong><a href="https://enogrob.github.io/">enogrob — Roberto Nogueira’s blog</a></strong><br>
+      Software and Telecommunications Engineer<br>
+      <a href="mailto:enogrob@gmail.com">enogrob@gmail.com</a>
+    </td>
+  </tr>
+</table>
