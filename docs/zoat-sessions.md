@@ -68,3 +68,22 @@ The end hook consolidates understanding, decisions and evidence, records unknown
 A checkpoint should include the session identity, intention, consolidated understanding, decisions, evidence references, unknowns and next steps. Record its version and location when available. To resume in a new chat, supply the checkpoint or an authorized accessible location and request the named session start. The session name alone does not guarantee cross-chat retrieval.
 
 The template and lifecycle expressions are experimental conversational conventions. They do not establish automatic persistence, registered commands or a verified cross-chat integration.
+
+
+## Conversation metadata
+
+A checkpoint may include the originating chat title and URL as optional provenance. These are separate from the ZOAT session identifier. Capture them only when supplied by the user or reliably exposed by the host. Omit unavailable fields; never invent a title or chat ID. A URL does not grant access to the conversation or store its checkpoint.
+
+```ruby
+checkpoint :zoat_architecture do
+  version 1
+  session :discovery
+
+  conversation do
+    title "ZOAT Architecture Discovery"
+    uri "https://chatgpt.com/c/CHAT_ID"
+  end
+end
+```
+
+The values above are placeholders. Replace them with the actual title and URL if available. When a session spans chats, retain each known conversation reference with its checkpoint version. Keep this metadata private when appropriate. Restoring the checkpoint still requires the checkpoint content or an authorized storage location.
