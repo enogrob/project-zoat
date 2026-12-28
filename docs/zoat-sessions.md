@@ -87,3 +87,10 @@ end
 ```
 
 The values above are placeholders. Replace them with the actual title and URL if available. When a session spans chats, retain each known conversation reference with its checkpoint version. Keep this metadata private when appropriate. Restoring the checkpoint still requires the checkpoint content or an authorized storage location.
+
+
+## Ending a session repeatedly
+
+The discovery end hook should be idempotent. Generate a portable checkpoint before closing an active session. If an ended session already has an accessible checkpoint, return it without creating or saving another copy. If it has no checkpoint, attempt to reconstruct one from available context and report missing evidence. If generation fails, report the failure and leave an active session open unless the user explicitly requests closure without a checkpoint.
+
+`:status` remains read-only. A checkpoint generated in chat is not a confirmed external save. Saving requires an authorized destination and an available storage capability. The catalog expresses conversational guidance and cannot enforce these guarantees as a runtime.
