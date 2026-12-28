@@ -1,10 +1,11 @@
 # Experimental LLM-interpreted contract; not executable Ruby.
 skill :zoat_study do
-  version "0.1.0"
+  version "0.2.0"
   intention "Develop demonstrated learner understanding through adaptive study"
 
   defaults do
     mode :interactive
+    presentation :visual_learning
     approach :socratic
     pace :adaptive
     teach :one_concept_at_a_time
@@ -32,8 +33,9 @@ skill :zoat_study do
     end
 
     phase :learning do
+      illustrate :current_concept, when: :visual_learning_selected
       explain :current_concept, briefly: true
-      illustrate :concept, when: :helpful
+      illustrate :concept, when: :helpful_and_not_already_shown
       question :learner, count: 1
       wait_for :learner_response
 
@@ -62,6 +64,7 @@ skill :zoat_study do
     end
 
     phase :reinforcement do
+      practice :interactive_flashcards, when: :requested_or_helpful
       practice :active_recall
       practice :knowledge_transfer, when: :applicable
       evaluate :learner_understanding, with: :evolution,
@@ -94,10 +97,27 @@ skill :zoat_study do
     disclose :host_limitations
   end
 
+  interactive_flashcards do
+    show :card_front, without: :answer
+    wait_for :learner_attempt_or_reveal_request
+    reveal :card_back, including: :brief_explanation
+    illustrate :answer, when: :helpful
+    provide :constructive_feedback, when: :attempt_received
+    adapt :review_order, using: :observed_learner_difficulty
+    wait_for :learner_next_or_stop
+  end
+
+  study_mode_boundary do
+    use :local_interactive_study_flow
+    treat :study_mode_request, as: :learning_preferences
+    report :native_mode_state, as: :indeterminate, when: :host_state_unavailable
+    prohibit :claiming_native_activation_without_host_confirmation
+  end
+
   representations do
     prefer :conversational
     use :diagrams, when: :helpful
-    use :flashcards, when: :helpful
+    use :interactive_flashcards, when: :requested_or_helpful
     use_skill :zoat_visual_infograph, when: :motion_improves_understanding
     request :animated_context, when: :motion_improves_understanding
     provide :static_alternative, :text_description, when: :animation_requested

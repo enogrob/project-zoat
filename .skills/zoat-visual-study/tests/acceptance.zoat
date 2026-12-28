@@ -38,6 +38,25 @@ validate :zoat_study do
     expect :actual_turn_boundary
     reject :assessment_without_response
   end
+  scenario :visual_before_question do
+    given :visual_learning_selected
+    expect :visual_concept_explanation
+    expect :single_question_after_explanation
+    expect :actual_turn_boundary
+  end
+  scenario :interactive_flashcard do
+    given :flashcards_requested
+    expect :front_without_answer
+    expect :learner_attempt_or_reveal_request
+    expect :back_with_explanation
+    reject :premature_answer_reveal
+  end
+  scenario :native_mode_unavailable do
+    given :no_host_activation_signal
+    expect :indeterminate_native_mode_state
+    expect :local_interactive_study_flow
+    reject :claim_of_native_activation
+  end
 end
 # Record host, model, source access, actual turns and observed pass/fail.
 # Compare against equivalent natural-language instructions before claiming benefit.

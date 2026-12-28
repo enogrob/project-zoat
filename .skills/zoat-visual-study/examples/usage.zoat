@@ -28,3 +28,11 @@ study :retrieval do
   use :animated_context, when: :helpful
   provide :static_alternative, :text_description
 end
+
+# Visual learning with interactive flashcards
+intention "Understand Rails request routing"
+apply_skill :zoat_study
+study :request_routing do
+  use :visual_learning
+  practice :interactive_flashcards
+end
