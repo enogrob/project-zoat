@@ -410,3 +410,49 @@ catalog :editorial_sources do
     access: :documentation_observed,
     checked_on: "2026-12-27"
 end
+
+catalog :ebook_sources do
+  source :sophies_worrld,
+    type: :ebook,
+    uri: "https://github.com/enogrob/project-zoat",
+    ref: "main",
+    path: ".ebooks/ebook01.pdf",
+    format: :pdf,
+    roles: [:knowledge],
+    description: "Project-specific ZOAT ebooks",
+    checked_on: "2026-12-27"
+    uri: ""
+
+  source :awakening_of_intelligence,
+    type: :ebook,
+    uri: "https://github.com/enogrob/project-zoat",
+    ref: "main",
+    path: ".ebooks/ebook02.pdf",
+    format: :pdf,
+    roles: [:knowledge],
+    description: "Project-specific ZOAT ebooks",
+    checked_on: "2026-12-27"
+    uri: ""
+
+  source :the_kybalion,
+    type: :ebook,
+    uri: "https://github.com/enogrob/project-zoat",
+    ref: "main",
+    path: ".ebooks/ebook03.pdf",
+    format: :pdf,
+    roles: [:knowledge],
+    description: "Project-specific ZOAT ebooks",
+    checked_on: "2026-12-27"
+    uri: ""
+
+  source :constructing_the_niverse,
+    type: :ebook,
+    uri: "https://github.com/enogrob/project-zoat",
+    ref: "main",
+    path: ".ebooks/ebook04.pdf",
+    format: :pdf,
+    roles: [:knowledge],
+    description: "Project-specific ZOAT ebooks",
+    checked_on: "2026-12-27"
+    uri: ""
+end
