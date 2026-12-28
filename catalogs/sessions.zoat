@@ -2,8 +2,10 @@
 catalog :zoat_sessions do
   session_template :discovery do
     on :start do
-      resolve :memory_binding, for: :current_session, when: :explicitly_configured
+      resolve :memory_binding, for: :current_session, from: [:supplied_binding, :authorized_host_registry]
       retrieve :session_memory, via: :bound_provider, when: :authorized_binding_available
+      report :binding_unavailable, when: :binding_not_resolved
+      restore :session_memory, when: :checkpoint_retrieved_and_validated
       recall :session_memory, for: :current_session
       assess :previous_understanding, for: [:scope, :freshness, :evidence], when: :checkpoint_available
       invite :discovery_researcher
