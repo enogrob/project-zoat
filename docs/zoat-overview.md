@@ -22,14 +22,24 @@ The [catalog index](../catalogs/index.zoat) organizes the project's AI assets. C
 
 ```mermaid
 flowchart TD
-    C[Core IOP]
-    D[AI domain]
-    K[Project catalogs]
-    H[Host capabilities]
+    C(["🎯 Core IOP"])
+    D(["🧩 AI domain"])
+    K(["📚 Project catalogs"])
+    H(["⚙️ Host capabilities"])
     D -->|uses concepts from| C
     K -->|organize descriptions of| D
     C -.->|may request| H
     D -.->|may request| H
+
+    classDef core fill:#DCEFD6,stroke:#86A878,color:#253B20
+    classDef domain fill:#D9EAF7,stroke:#7AA6C2,color:#233746
+    classDef catalog fill:#ECEBE8,stroke:#9C9992,color:#343434
+    classDef host fill:#DDE3F4,stroke:#8998C8,color:#28314E
+
+    class C core
+    class D domain
+    class K catalog
+    class H host
 ```
 
 ## Example
