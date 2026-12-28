@@ -72,7 +72,7 @@ The optional [ZOAT Lang IOP skill](#optional-zoat-lang-iop-skill) adds interacti
 
 ### ChatGPT plugin
 
-The [ZOAT ChatGPT plugin](https://chatgpt.com/plugins/plugins_6b32b54c1b6481918228bb17287510ea) provides a ChatGPT entry point for ZOAT guidance from the GitHub project catalog. Open the plugin page in ChatGPT to access it if available to your account. You can also use the GitHub bootstrap below.
+The 🟢 [ZOAT ChatGPT plugin](https://chatgpt.com/plugins/plugins_6b32b54c1b6481918228bb17287510ea) provides a ChatGPT entry point for ZOAT guidance from the GitHub project catalog. Open the plugin page in ChatGPT to access it if available to your account. You can also use the GitHub bootstrap below.
 
 ### Optional ZOAT Lang IOP skill
 
