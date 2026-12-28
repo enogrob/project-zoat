@@ -455,4 +455,34 @@ catalog :ebook_sources do
     description: "A Beginner's Guide To Constructing The Universe - Michael Scheider",
     checked_on: "2026-12-27"
     uri: ""
+  source :the_book_of_macrobiotics,
+    type: :ebook,
+    uri: "https://github.com/enogrob/project-zoat",
+    ref: "main",
+    path: ".ebooks/ebook05.epub",
+    format: :epub,
+    roles: [:knowledge],
+    description: "The Book of Macrobiotics - Michio Kushi",
+    checked_on: "2026-12-27"
+    uri: ""
+  source :game_of_life,
+    type: :ebook,
+    uri: "https://github.com/enogrob/project-zoat",
+    ref: "main",
+    path: ".ebooks/ebook06.epub",
+    format: :epub,
+    roles: [:knowledge],
+    description: "Game of Life - Florence Scovel Shinn",
+    checked_on: "2026-12-27"
+    uri: ""
+  source :book_of_wisdom,
+    type: :ebook,
+    uri: "https://github.com/enogrob/project-zoat",
+    ref: "main",
+    path: ".ebooks/ebook07.epub",
+    format: :epub,
+    roles: [:knowledge],
+    description: "Book of Wisdom - Harry Joseph",
+    checked_on: "2026-12-27"
+    uri: ""
 end

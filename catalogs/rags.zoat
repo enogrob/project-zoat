@@ -37,6 +37,15 @@ catalog :zoat_rags do
     require :source_binding, :authorized_access
     guidance "Use available Calibre metadata or observed file metadata. Parse supported formats and report unavailable text."
   end
+  rag :ebooks_library do
+    kind :collection
+    format :pdf, :epub
+    include :ebooks
+    index :title, :authors, :tags, :series, :identifiers, :passage
+    capability :list, :search, :retrieve
+    preserve :source_uri, :edition, :chapter, :page_reference
+    require :source_binding, :authorized_access
+  end
   rag :calibre do
     kind :collection
     profile :calibre_library
