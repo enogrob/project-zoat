@@ -29,6 +29,7 @@ Learn ZOAT one conversation at a time, from your first intention to source-groun
 - [Interactive help and vocabulary](#interactive-help-and-vocabulary)
 - [Explore examples and catalogs](#explore-examples-and-catalogs)
 - [Visualizing a skill's complete architecture](#visualizing-a-skills-complete-architecture)
+- [Memory and recall](#memory-and-recall)
 - [Discovery sessions and memory](#discovery-sessions-and-memory)
 - [Learning checkpoints](#learning-checkpoints)
 - [References](#references)
@@ -2749,6 +2750,59 @@ assess :understanding, for: [:accuracy, :completeness]
 
 explain :understanding, as: :mermaid, view: :complete
 ```
+
+## Memory and recall
+
+ZOAT memory describes information to retain within a scope. The language can express what to remember and what to recall. A host or an explicit portable checkpoint provides the means to retain and retrieve it.
+
+```ruby
+agent :project_reviewer do
+  remembers :architecture_decisions,
+    scope: :project
+end
+
+inquire :available_decision_history
+```
+
+This declares a retention intention for project decisions. It does not prove that a database was written or that a later conversation can retrieve the decisions.
+
+### Choose a scope
+
+| Scope | Example | Continuity boundary |
+| --- | --- | --- |
+| Session | Current discovery findings | Available session context |
+| Project | Architecture decisions | Authorized project storage |
+| User | Explanation preferences | User-approved memory context |
+| Agent | Reviewer findings | Authorized role or task history |
+
+These are conceptual scopes. Actual support and access depend on the host and the chosen storage.
+
+### Recall a checkpoint
+
+```ruby
+session :zoat_architecture, on: :start
+```
+
+The discovery template uses `recall :session_memory` to look for a checkpoint associated with the named session. When available, read it, check its scope and source versions, reassess assumptions, and resume from the recorded next steps. If no checkpoint is accessible, report the gap and request one or start fresh.
+
+```ruby
+session :zoat_architecture, on: :end
+```
+
+The end hook produces a portable checkpoint containing the intention, understanding, decisions, evidence, unknowns and next steps. Include known conversation metadata when appropriate. The hook should return an existing checkpoint on repeated end requests.
+
+### Storage options
+
+| Option | Use | Limitation |
+| --- | --- | --- |
+| Conversation context | Continue while context is available | Context can be truncated |
+| Portable checkpoint | Copy into another chat | Requires supplying the checkpoint |
+| GitHub file | Version project or private checkpoints | Requires authorized repository access and a write |
+| Database | Store structured checkpoints and query them | Requires a connected host with read and write capabilities |
+
+A database is optional. PostgreSQL can hold structured checkpoints and, with a suitable vector extension, support similarity search. The host must implement storage, access controls and retrieval. HOLOFLUX can help reassess retrieved understanding. A chat URL provides provenance and does not grant access to a private conversation.
+
+For a durable save, verify the write result and subsequently read the intended checkpoint. Record its identity, version, source references and scope. Keep private checkpoints out of public repositories.
 
 ## Discovery sessions and memory
 
