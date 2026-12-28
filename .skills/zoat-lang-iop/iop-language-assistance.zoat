@@ -54,6 +54,44 @@ entry_syntax_validation do
   prohibit :automatic_code_execution, :invented_parser_results
 end
 
+# Lightweight vocabulary guidance after Ruby syntax validation.
+entry_vocabulary_validation do
+  on :valid_syntax do
+    inspect :zoat_command_names, :identifier_positions, :argument_roles
+    consult :skill_catalog, :relevant_zoat_catalogs, when: :accessible
+    resolve :registered_names, :declared_aliases, :explicit_session_bindings
+    distinguish :unknown_command, :unknown_identifier, :unbound_identifier
+    inspect :symbol_subtraction, when: :hyphenated_identifier_is_suspected
+  end
+
+  on :unknown_identifier do
+    report :warning, status: "[!]", include: [:original_text, :location, :reason]
+    suggest :registered_identifier, when: :clear_match
+    continue :best_effort_interpretation, when: :safe_and_unambiguous
+    pause :only_actions_requiring_a_resolved_identifier
+    allow :correction_and_resubmission
+  end
+
+  on :ambiguous_identifier do
+    ask :user_to_disambiguate, when: :resolution_needed_for_requested_action
+    otherwise :preserve_original_text
+    prohibit :silent_replacement
+  end
+
+  on :catalog_unavailable do
+    report :unverified_vocabulary, status: "[?]"
+    do_not_claim :identifier_registered
+  end
+
+  on :resolved_identifier do
+    continue :zoat_interpretation
+    distinguish :name_resolution, :skill_activation, :host_execution
+  end
+
+  preserve :user_text, :explicit_aliases
+  prohibit :treating_all_symbols_as_catalog_names, :inventing_aliases, :silent_correction
+end
+
 # Skill entry and topic routing
 skill_routing do
   treat :zoat, as: :experimental_conversational_notation
