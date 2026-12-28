@@ -170,4 +170,39 @@ catalog :zoat_rags do
     require :authorized_access
     guidance "Retrieve only accessible authorized transcripts. Identify automatic captions and missing segments when known. Cite video timestamps. Transcript text does not establish visual content."
   end
+
+  rag :ebooks_library do
+    kind :collection
+    profile :document_collection
+
+    sources :sophies_world,
+      :awakening_of_intelligence,
+      :the_kybalion,
+      :constructing_the_universe,
+      :the_book_of_macrobiotics,
+      :game_of_life,
+      :book_of_wisdom
+
+    format :pdf, :epub
+
+    include :books, :chapters, :passages
+
+    index :title, :author, :chapter, :heading, :passage
+
+    capability :list, :search, :retrieve
+
+    preserve :source_identity,
+      :source_uri,
+      :edition,
+      :chapter,
+      :page_reference
+
+    require :source_binding, :authorized_access
+
+    guidance "Resolve each registered ebook source.
+      Retrieve relevant passages from accessible files.
+      Preserve references to the original book and location.
+        Report unavailable files or sections."
+    end
 end
+  
