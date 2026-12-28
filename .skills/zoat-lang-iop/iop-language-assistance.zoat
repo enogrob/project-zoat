@@ -1799,3 +1799,75 @@ transcript_agent_guidance do
     prohibit :invented_transcript, :implicit_tool_execution
   end
 end
+
+
+# Session lifecycle routing and observable regression expectations.
+session_lifecycle_guidance do
+  consult :session_catalog, file: "../../catalogs/sessions.zoat", when: :accessible
+  resolve :session_identifier, :template, :available_checkpoint
+  preserve :intention, :understanding, :decisions, :evidence, :unknowns, :next_steps
+  distinguish :conversation_context, :supplied_checkpoint, :verified_persistent_storage
+
+  on :start do
+    recall :accessible_checkpoint, for: :session_identifier
+    restore :intention, :understanding, :decisions, :evidence, :unknowns, :next_steps,
+      when: :checkpoint_supplied_or_retrieved
+    assess :scope, :freshness, :evidence, when: :checkpoint_available
+    report :missing_state, when: :checkpoint_unavailable
+    prohibit :overwriting_restored_state_with_defaults
+  end
+
+  on :status do
+    report :available_session_state
+    preserve :session_state
+    prohibit :implicit_start, :implicit_end, :state_reset
+  end
+
+  on :end do
+    when :existing_checkpoint_available do
+      output :complete_existing_checkpoint, as: :zoat
+      prohibit :duplicate_checkpoint, :duplicate_save
+    end
+    when :checkpoint_missing do
+      consolidate :available_understanding, :decisions, :evidence, :unknowns, :next_steps
+      include :conversation_metadata, when: :provided_or_host_exposed
+      output :complete_portable_checkpoint, as: :zoat
+      report :checkpoint_creation_result
+    end
+    save :checkpoint, when: :new_checkpoint_created_and_destination_authorized_and_available
+    close :session, when: :checkpoint_output_complete
+    report :failure, when: :checkpoint_generation_failed
+    prohibit :claiming_checkpoint_from_status_table_alone, :unverified_persistence
+  end
+
+  on :supplied_checkpoint do
+    interpret :checkpoint_content
+    preserve :provenance, :version, :unknowns, :next_steps
+    report :restored_fields, :missing_fields
+    distinguish :manual_or_contextual_restore, :automatic_retrieval
+  end
+end
+
+session_lifecycle_regression do
+  scenario :discovery_continuity do
+    input "session :zoat_architecture, on: :start"
+    input 'intention "Understand ZOAT architecture"'
+    input "understand :core_iop, :ai_domain, :host_realization"
+    input "session :zoat_architecture, on: :status"
+    expect :intention_and_understanding_preserved
+    input "session :zoat_architecture, on: :end"
+    expect :complete_portable_checkpoint_before_closed_status
+    input "session :zoat_architecture, on: :end"
+    expect :same_checkpoint_returned
+    input "supply_checkpoint_in_new_conversation"
+    input "session :zoat_architecture, on: :start"
+    expect :intention_understanding_and_next_steps_restored
+    expect :no_automatic_storage_claim
+  end
+  scenario :ended_without_checkpoint do
+    input "session :zoat_architecture, on: :end"
+    expect :reconstruct_from_available_context_or_report_specific_gaps
+    expect :no_empty_status_only_response
+  end
+  guidance "These are conversational regression expectations. Evaluate actual outputs when testing; the scenario does not run tests or prove persistence."
+end
