@@ -21,6 +21,7 @@ These layers describe responsibilities. Their interpretation depends on the host
 The [catalog index](../catalogs/index.zoat) organizes the project's AI assets. Catalog entries describe resources and relationships. They do not establish access or execution.
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"nodeSpacing":36,"rankSpacing":44,"padding":8,"wrappingWidth":200}}}%%
 flowchart TD
     C(["🎯 Core IOP"])
     D(["🧩 AI domain"])
