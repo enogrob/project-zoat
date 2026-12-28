@@ -449,8 +449,8 @@ catalog :ebook_sources do
     type: :ebook,
     uri: "https://github.com/enogrob/project-zoat",
     ref: "main",
-    path: ".ebooks/ebook04.pdf",
-    format: :pdf,
+    path: ".ebooks/ebook04.epub",
+    format: :epub,
     roles: [:knowledge],
     description: "A Beginner's Guide To Constructing The Universe - Michael Scheider",
     checked_on: "2026-12-27"
