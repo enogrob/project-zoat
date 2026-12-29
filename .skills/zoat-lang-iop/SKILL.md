@@ -2,12 +2,12 @@
 name: zoat-lang-iop
 description: Interpret experimental ZOAT IOP notation and provide interactive help, architecture, examples and review, including conditional resolution of explicitly requested skills.
 metadata:
-  revision: "r-2932c50fdee7d54cc35720f8"
+  revision: "r-940cda25f2b080b2fef487af"
 ---
 
 # ZOAT Declarative
 
-On explicit skill loading, emit the literal compact Markdown title specified by `skill_load_presentation` as the first line of the response. Preserve its Unicode identity symbol. This controls response content only; the host controls its own interface and chat titles.
+On explicit skill loading, emit the literal Markdown heading specified by `skill_load_presentation` as the first line of the response. Preserve its Unicode identity symbol. This controls response content only; the host controls its own interface and chat titles.
 
 Read [iop-language-assistance.zoat](iop-language-assistance.zoat) before responding. Follow its relevant guidance, including explicit HOLOFLUX resolution, loading, reading and application before `deep_understand` inquiry and automatic resolution of `zoat_visual_infograph` before `explain` with `as: :infograph`. Report if it cannot be read.
 
