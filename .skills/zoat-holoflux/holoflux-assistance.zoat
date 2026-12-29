@@ -146,3 +146,11 @@ deep_holomovement_presentation do
   distinguish :ordinary_holoflux, from: :deep_understanding
   prohibit :invented_cycles, :guaranteed_improvement
 end
+
+deep_passage_trace_presentation do
+  refer :holomovement, in: :deep_understanding_contract
+  show :reported_passage_count, :passage_summaries, :stop_reason
+  summarize :supported_changes, :evidence_references, :gain, :sufficiency
+  distinguish :reported_trace, from: :host_verified_execution
+  prohibit :invented_passage_records, :hidden_reasoning_disclosure
+end
