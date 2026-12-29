@@ -6,6 +6,15 @@ compatibility do
   reject :unrelated_behavior_changes
 end
 
+defaults do
+  visual_profile :conversational
+  with :emoticons
+  font 13, unit: :px
+  apply :defaults, unless: :explicit_override
+  enforce :font_size, in: :mermaid_initialization_when_supported
+  report :font_size_unverified, when: :renderer_ignores_or_cannot_apply_initialization
+end
+
 identity do
   profile :conversational
   preserve :domain_meaning, :native_notation, :exact_identifiers
@@ -39,9 +48,10 @@ layout do
   prefer :top_down, for: :conceptual_flowcharts
   allow :left_to_right, when: :readability_or_domain_requires
   prefer :concise_labels, :natural_node_dimensions
-  suggest :base_theme, font_size: "13px", min_node_width: 0,
+  apply :base_theme, font_size: "13px", min_node_width: 0,
     wrapping_width: 200, padding: 8, node_spacing: 36, rank_spacing: 44
-  apply :local_init, per: :mermaid_block, when: :renderer_supports
+  require :local_init, per: :mermaid_block, when: :renderer_supports
+  preserve :default_font_size, unless: :explicit_override
   reject :equal_dimensions, :dummy_nodes, :artificial_breaks
   adjust :settings, when: :observed_readability_problem
 end
@@ -158,7 +168,7 @@ diagram_family do
 end
 
 review do
-  inspect :mermaid_source, for: [:syntax, :labels, :relationships, :profile]
+  inspect :mermaid_source, for: [:syntax, :labels, :relationships, :profile, :symbols, :font_size]
   check :eligible_visible_labels, for: :functional_symbols
   require :all_eligible_labels_have_symbols, before: :delivery
   revise :affected_labels, when: :required_symbols_missing
