@@ -1,6 +1,11 @@
 # LLM-interpreted guidance for technical editorial documents.
 intention "Produce source-grounded technical documents with legible illustrations"
 
+output do
+  default :pdf
+  honor :explicit_format
+end
+
 profile do
   default :monochrome
   allow :color
@@ -13,12 +18,17 @@ end
 plan do
   identify :audience, :purpose, :source_material, :page_geometry
   distinguish :facts, :examples, :assumptions, :unknowns
-  organize :sections, :diagrams, :explanations
+  organize :one_concept_per_page, :diagrams, :explanations
+  derive :shared_visual_vocabulary, from: :concept_relationships
+  preserve :shape_meaning, :color_mapping, :line_style, across: :pages
   use :layout_guide, file: "layout-guide.md"
 end
 
 compose do
   establish :running_header, :section_title, :page_number
+  place :central_explanatory_infographic, per: :concept
+  connect :figure_labels, :page_text, :source_evidence
+  reuse :visual_symbols, across: :pages
   place :labeled_diagram, :line_illustration, when: :useful
   arrange :explanation_columns, :procedure, when: :appropriate
   preserve :reading_order, :accessible_labels
@@ -27,13 +37,14 @@ end
 
 realize do
   use :available_document_renderer, when: :rendering_requested
-  render :requested_format, when: :capabilities_available
+  render :requested_or_default_pdf, when: :capabilities_available
   disclose :brief_only, when: :rendering_unavailable
 end
 
 review do
   inspect :rendered_pages, at: :reading_scale
   verify :source_fidelity, :labels, :contrast, :pagination
+  verify :visual_vocabulary_consistency, :figure_text_alignment, across: :pages
   revise :failed_sections
   report :unverified_checks, when: :inspection_unavailable
 end

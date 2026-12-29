@@ -6,7 +6,7 @@ description: >-
   illustrated technical notes, reference sheets, study guides and printable PDFs.
   Default to black and white; optionally use restrained pastel illustration colors.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # ZOAT Visual Technical
@@ -16,8 +16,10 @@ Read [technical.zoat](technical.zoat) for behavioral guidance and
 criteria. Use the caller's source material and intended audience.
 
 Default to `visual_profile: :monochrome`. Accept `visual_profile: :color`
-for restrained pastel illustrations with black text and rules. Honor explicit
-output formats and report rendering limitations. The host supplies tools and
+for restrained pastel illustrations with black text and rules. Default technical documents to PDF unless the caller specifies another format.
+Use one concept per page, with a central explanatory infographic and connected
+visual vocabulary across the series. Honor explicit output formats and report
+rendering limitations. The host supplies tools and
 permissions; the notation is conversational.
 
 When explicitly applied, identify the mode as ZOAT Visual Technical and state
