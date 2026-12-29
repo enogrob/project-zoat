@@ -22,3 +22,7 @@ explain :understanding,
 See `visual_evolution_guidance` in the assistance companion. This presentation view does not initiate inquiry or store checkpoints. For interactive inquiry, explicitly request one inquiry at a time and wait for confirmation.
 
 Report inaccessible dependencies. See [holoflux.md](holoflux.md) for documentation.
+
+## Experimental Holomovement
+
+Request `holomovement :subject` to opt into complete folding and unfolding cycles. After each cycle, compare evidence-qualified understanding with the previous checkpoint. Continue only while the intention remains insufficiently addressed, relevant gain is supported, and an investigable gap remains. Stop on sufficiency, insignificant or indeterminate gain, blocked access, or the cycle limit (default three). The canonical contract defines the profile. Deep Understanding remains available independently. This is interpretive guidance and does not guarantee runtime execution or improvement.
