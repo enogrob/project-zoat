@@ -1,9 +1,9 @@
-# LLM-interpreted guidance for technical editorial documents.
-intention "Produce source-grounded technical documents with legible illustrations"
+# LLM-interpreted guidance for illustrated technical field guides.
+intention "Explain concepts through a coherent series of illustrated pages"
 
 output do
-  default :pdf
-  honor :explicit_format
+  default :pdf, :a4_portrait
+  honor :explicit_format, :language
 end
 
 profile do
@@ -16,35 +16,36 @@ profile do
 end
 
 plan do
-  identify :audience, :purpose, :source_material, :page_geometry
+  inspect :reference_pages, when: :accessible
+  identify :audience, :purpose, :source_material
   distinguish :facts, :examples, :assumptions, :unknowns
-  organize :one_concept_per_page, :diagrams, :explanations
-  derive :shared_visual_vocabulary, from: :concept_relationships
-  preserve :shape_meaning, :color_mapping, :line_style, across: :pages
+  sequence :concepts, into: :one_concept_per_page
+  define :shared_visual_vocabulary, from: :concept_relationships
+  preserve :symbol_meanings, :line_style, :palette, across: :pages
   use :layout_guide, file: "layout-guide.md"
 end
 
 compose do
-  establish :running_header, :section_title, :page_number
-  place :central_explanatory_infographic, per: :concept
+  establish :running_header, :serif_title, :fine_rules, :page_number
+  explain :page_concept, with: :central_illustration
   connect :figure_labels, :page_text, :source_evidence
-  reuse :visual_symbols, across: :pages
-  place :labeled_diagram, :line_illustration, when: :useful
-  arrange :explanation_columns, :procedure, when: :appropriate
+  vary :figure_composition, by: :concept
+  arrange :two_column_explanation, :numbered_protocol, when: :appropriate
   preserve :reading_order, :accessible_labels
-  avoid :clipping, :crowding, :decorative_arrows
+  avoid :decorative_arrows, :clipping, :crowding
 end
 
 realize do
-  use :available_document_renderer, when: :rendering_requested
   render :requested_or_default_pdf, when: :capabilities_available
+  allow :vector_drawing, :svg, :original_illustration, as: :available_methods
   disclose :brief_only, when: :rendering_unavailable
 end
 
 review do
   inspect :rendered_pages, at: :reading_scale
   verify :source_fidelity, :labels, :contrast, :pagination
-  verify :visual_vocabulary_consistency, :figure_text_alignment, across: :pages
+  compare :symbol_meanings, :typography, :line_style, :palette, across: :pages
+  verify :figure_text_alignment, :concept_sequence
   revise :failed_sections
   report :unverified_checks, when: :inspection_unavailable
 end
