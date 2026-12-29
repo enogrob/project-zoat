@@ -2,9 +2,11 @@
 name: zoat-holoflux
 description: Interpret an active IOP intention through evidence-guided HOLOFLUX inquiry.
 metadata:
-  version: "1.12.0"
+  version: "1.12.1"
   status: "experimental"
 ---
+
+On explicit skill loading, including a load without ZOAT Declarative already present, emit the first Markdown heading exactly as `# 🔴 HOLOFLUX`. Never prefix the title with ZOAT. Follow the entry metadata format in the assistance companion and show the heading only once. This is conversational presentation guidance, not a host loading receipt.
 
 Read [holoflux-assistance.zoat](holoflux-assistance.zoat) first, then apply the canonical [holoflux.zoat](holoflux.zoat) contract.
 For experimental deep understanding, request `deep_understand :subject` (declarative) or `@order.holoflux(with: :deep_understanding)` (explicit control). The declarative operation defaults to `:complete` (23 inquiries); override with `path: :understanding` or another canonical path. Ordinary HOLOFLUX retains canonical path selection. Comparative validation is pending.
