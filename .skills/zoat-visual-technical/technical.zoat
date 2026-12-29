@@ -1,0 +1,39 @@
+# LLM-interpreted guidance for technical editorial documents.
+intention "Produce source-grounded technical documents with legible illustrations"
+
+profile do
+  default :monochrome
+  allow :color
+  use :black_text, :white_background, :fine_rules
+  use :grayscale_line_art, when: :monochrome
+  use :pastel_illustration_accents, when: :color
+  preserve :contrast, :print_readability
+end
+
+plan do
+  identify :audience, :purpose, :source_material, :page_geometry
+  distinguish :facts, :examples, :assumptions, :unknowns
+  organize :sections, :diagrams, :explanations
+  use :layout_guide, file: "layout-guide.md"
+end
+
+compose do
+  establish :running_header, :section_title, :page_number
+  place :labeled_diagram, :line_illustration, when: :useful
+  arrange :explanation_columns, :procedure, when: :appropriate
+  preserve :reading_order, :accessible_labels
+  avoid :clipping, :crowding, :decorative_arrows
+end
+
+realize do
+  use :available_document_renderer, when: :rendering_requested
+  render :requested_format, when: :capabilities_available
+  disclose :brief_only, when: :rendering_unavailable
+end
+
+review do
+  inspect :rendered_pages, at: :reading_scale
+  verify :source_fidelity, :labels, :contrast, :pagination
+  revise :failed_sections
+  report :unverified_checks, when: :inspection_unavailable
+end
