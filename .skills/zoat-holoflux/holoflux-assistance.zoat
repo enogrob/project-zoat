@@ -7,6 +7,8 @@ skill_entry do
   on :explicit_skill_load do
     emit_literal "# 🔴 HOLOFLUX", as: :first_markdown_heading
     preserve_literal :first_line, "# 🔴 HOLOFLUX"
+    second_line "LLM-Native · Ruby-Powered · Intent-Driven"
+    third_line "IOP-First · Grounded in HOLOFLUX"
     format :entry_metadata, as: :bold_label_colon_value_per_line
     prohibit :metadata_tables, :component_status_tables, :blank_lines_between_properties
     render :entry_metadata, with: :markdown_bold_labels, line_breaks: :single
