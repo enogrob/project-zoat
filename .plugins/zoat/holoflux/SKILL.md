@@ -1,5 +1,5 @@
 ---
-name: zoat-holoflux
+name: holoflux
 description: Interpret an active IOP intention through evidence-guided HOLOFLUX inquiry.
 ---
 

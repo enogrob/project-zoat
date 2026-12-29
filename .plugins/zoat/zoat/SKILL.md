@@ -1,5 +1,5 @@
 ---
-name: zoat-lang-iop
+name: zoat
 description: Interpret ZOAT IOP notation and provide evidence-grounded interactive language assistance.
 ---
 
