@@ -8,7 +8,10 @@ skill_entry do
     emit_literal "# 🔴 HOLOFLUX", as: :first_markdown_heading
     preserve_literal :first_line, "# 🔴 HOLOFLUX"
     format :entry_metadata, as: :bold_label_colon_value_per_line
-    prohibit :metadata_tables, :blank_lines_between_properties
+    prohibit :metadata_tables, :component_status_tables, :blank_lines_between_properties
+    render :entry_metadata, with: :markdown_bold_labels, line_breaks: :single
+    example "**Skill version:** 1.12.2"
+    include :revision, :content_version, only_when: :observed_and_relevant
     show "Crafted (c) 2026 by Zoatworks - **Turning Complexity into Understanding**", once: true
   end
   omit_banner :ordinary_inquiry
