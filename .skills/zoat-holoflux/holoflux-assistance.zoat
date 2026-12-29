@@ -131,9 +131,9 @@ integration_boundary do
   prohibit :claim_loaded_without_access
 end
 
-# Presentation guidance for the opt-in canonical Holomovement profile.
-holomovement_guidance do
-  refer :holomovement_contract, in: :canonical_contract
+# Holomovement is internal to the optional Deep Understanding profile.
+deep_holomovement_guidance do
+  refer :deep_understanding_contract, in: :canonical_contract
   explain :folding, :unfolding, :marginal_gain, :stop_reason
   distinguish :proposed_cycle, from: :observed_execution
   prohibit :guaranteed_improvement, :unbounded_repetition
