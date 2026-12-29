@@ -23,6 +23,6 @@ See `visual_evolution_guidance` in the assistance companion. This presentation v
 
 Report inaccessible dependencies. See [holoflux.md](holoflux.md) for documentation.
 
-## Experimental Holomovement
+## Deep Understanding and Holomovement
 
-Request `holomovement :subject` to opt into complete folding and unfolding cycles. After each cycle, compare evidence-qualified understanding with the previous checkpoint. Continue only while the intention remains insufficiently addressed, relevant gain is supported, and an investigable gap remains. Stop on sufficiency, insignificant or indeterminate gain, blocked access, or the cycle limit (default three). The canonical contract defines the profile. Deep Understanding remains available independently. This is interpretive guidance and does not guarantee runtime execution or improvement.
+Deep Understanding is an optional HOLOFLUX profile. It incorporates Holomovement internally: complete folding and unfolding cycles, with evidence-qualified marginal gain assessed after each pass. Stop at sufficiency, insignificant or indeterminate gain, blocked access, or the resource limit (default three cycles). Ordinary HOLOFLUX remains unchanged. Request `deep_understand :subject` or `@order.holoflux(with: :deep_understanding)`. No separate Holomovement activation is needed. This is interpretive guidance, not a guarantee of execution or improvement.
