@@ -5,7 +5,7 @@
 # Skill entry and reference guidance.
 skill_entry do
   on :explicit_skill_load do
-    show "ZOAT HOLOFLUX", once: true
+    show "**🔴 HOLOFLUX**", once: true
     show "Crafted (c) 2026 by Zoatworks - **Turning Complexity into Understanding**", once: true
   end
   omit_banner :ordinary_inquiry
