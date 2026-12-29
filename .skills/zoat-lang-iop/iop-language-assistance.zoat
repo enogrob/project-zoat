@@ -356,6 +356,8 @@ skill_load_presentation do
     preserve_literal :third_line, "IOP-First · Grounded in HOLOFLUX"
     show :skill_revision, from: :skill_metadata
     show :content_version, from: :current_content
+    distinguish :current_content_version, :historical_source_snapshot_version
+    prohibit :historical_version_as_current, :legacy_zoat_lang_title
     format :metadata, as: :compact_bold_labels_with_colons
     order :metadata, as: [:skill, :state, :source, :content_version, :revision, :runtime, :persistence]
     separate :attribution, from: :metadata, by: :single_blank_line
@@ -397,7 +399,7 @@ end
 
 
 content :zoat_lang_iop,
-  version: "0.1.72"
+  version: "0.1.73"
 
 versioning do
   on :skill_or_companion_content_change do
@@ -410,6 +412,7 @@ versioning do
 end
 
 source :skill,
+  role: :historical_provenance,
   file: ".skills/zoat-lang-iop/SKILL.md",
   version: "0.1.65",
   blob_sha: "7891c155961679c402c35a548e2604892b199f08",
