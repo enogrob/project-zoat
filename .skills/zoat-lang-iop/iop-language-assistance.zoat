@@ -1,19 +1,23 @@
 # Experimental, LLM-interpreted companion to .skills/zoat-lang-iop/SKILL.md.
 # Source snapshot version 0.1.65. Source blob 7891c155961679c402c35a548e2604892b199f08.
-# Amendment source version 0.1.66, skill blob d1849034532de7e0329627c83cfb57045955d5b6.
+# Amendment source version 0.1.67, skill blob 3891231a68f38b8a80dd350fa3f5405d3ce8954a.
 # This file describes guidance. It installs no commands, grants no permissions,
 # and provides no runtime, persistent state, agent engine or verification receipt.
 # Historical wording and examples are linked in historical_reference_catalog.
 
 intention "Provide IOP-first ZOAT language assistance"
 
-# Content amendment for version 0.1.66. Original source snapshot retained above.
+# Content amendment for version 0.1.67. Original source snapshot retained above.
 conditional_access_assessment do
-  example "assess :access do\n  rags :zoat_knowledge, :blog_history, :ruby_dsl_reference\nend\n\nreport :assessment, when: :any_not_accessible"
-  scope :declared_resources_once
+  example "assess :access, rags(:zoat_knowledge, :blog_history, :ruby_dsl_reference)\n\nreport :assessment, when: :any_not_accessible"
+  scope :declared_resources_once, using: :positional_rags_selector
+  accept :optional_of_keyword
   assess :access, using: :observed_host_evidence
   distinguish :accessible, :denied, :unbound, :unverified
   require :authorized_capabilities, for: :access_checks
+  distinguish :source_access, :document_retrieval
+  request :retrieval_smoke_test, when: :retrieval_verification_requested
+  preserve :retrieved_source_provenance
   resolve :assessment, to: :immediately_preceding_assessment
   report :assessment, when: :any_not_accessible
   include :inaccessible_resources, :unverified_resources, :reasons
