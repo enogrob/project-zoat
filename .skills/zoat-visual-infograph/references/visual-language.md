@@ -37,6 +37,14 @@ Keep a brief with:
 
 These are reviewer fields, not new ZOAT commands. Keep source-check metadata and evaluation outside the artwork.
 
+### Reference use for every image
+
+Apply this guidance to both explicit ZOAT scripts and ordinary natural-language image requests. For each independent image, consult the bundled reference catalog, select one primary image and up to two supporting images suited to the subject, and inspect their actual pixels. Record the chosen paths and the visual features each contributes. Supply those same images to the image generator when reference inputs are supported. If inspection or delivery is unavailable, state the limitation and do not claim reference-grounded fidelity.
+
+Describe the visible relationships as well as the palette. Observe how fine meshes connect meaningful regions, how luminous flows guide the reading path, and how text blocks are grouped and spaced. Adapt those techniques to the current source content. Use original concise labels and explanations, with a clear title and readable hierarchy. Do not copy reference wording, logos, people or distinctive layouts.
+
+Include a human figure only when requested or when the subject clearly warrants one. When appropriate, use an authorized source for the person and inspect relevant style references for digital illustration, lighting and integration with the mesh. Preserve source-grounded traits and avoid importing a reference portrait as a new subject.
+
 ## Three visual layers
 
 Choose each layer independently; visual identity does not require identical arrangements.
