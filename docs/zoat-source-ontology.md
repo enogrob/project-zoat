@@ -283,11 +283,17 @@ A RAG definition binds a source collection to a retrieval profile. The source re
 A logical source names the provider and expected content. A private binding supplies the location. The host checks its connector and access before listing or retrieving content.
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "13px"}, "flowchart": {"nodeSpacing": 36, "rankSpacing": 44, "padding": 8}}}%%
 flowchart TD
-  R[Named RAG] --> S[Logical source]
-  S --> B[Private location binding]
-  B -.-> H[Authorized host connector]
-  H -.-> D[Drive folder]
+  R(["🧩 Named RAG"]) -->|references| S(["📚 Logical source"])
+  S -->|resolves location via| B(["📌 Private location binding"])
+  B -.->|requests access through| H(["⚙️ Authorized host connector"])
+  H -.->|checks access to| D(["🌐 Drive folder"])
+  style R fill:#FFF1BF,stroke:#C8A84E,color:#3E342C
+  style S fill:#D9EAF7,stroke:#7AA6C2,color:#3E342C
+  style B fill:#ECEBE8,stroke:#9C9992,color:#3E342C
+  style H fill:#D9EAF7,stroke:#7AA6C2,color:#3E342C
+  style D fill:#DDF3E8,stroke:#78AA91,color:#3E342C
 ```
 
 | RAG | Logical source | Provider |
