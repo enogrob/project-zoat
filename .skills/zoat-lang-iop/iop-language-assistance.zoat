@@ -260,7 +260,7 @@ end
 
 # Entry presentation and maintenance guidance
 # If skill loading and /zoat enter occur together, show only the interactive
-# banner, followed by the Zoatworks attribution. For skill loading alone or explicit help, show the ZOAT Lang heading
+# banner, followed by the Zoatworks attribution. For skill loading alone or explicit help, show the ZOAT Declarative title
 # with the declared skill revision and current content version.
 # Preserve literal identity symbols in rendered Markdown unless explicitly
 # requested otherwise or higher-priority instructions require omission.
@@ -338,11 +338,13 @@ end
 
 skill_load_presentation do
   on :explicit_apply_skill_zoat_lang_iop do
-    first_line "🟢 ZOAT Lang / declarative language"
-    emit_literal "# 🟢 ZOAT Lang / declarative language", as: :first_markdown_heading
+    first_line "🟢 ZOAT Declarative"
+    emit_literal "**🟢 ZOAT Declarative**", as: :first_bold_line
     attribution "Crafted (c) 2026 by Zoatworks - **Turning Complexity into Understanding**"
     show :skill_revision, from: :skill_metadata
     show :content_version, from: :current_content
+    format :metadata, as: :compact_bold_labels_with_colons
+    prohibit :metadata_tables, :blank_lines_between_properties
     show :source_snapshot_version, from: :source_provenance, when: :requested
     render :markdown_heading, preserve: :green_circle
     precede :acknowledgment, :command_suggestions
@@ -359,7 +361,7 @@ end
 identity_header do
   on :explicit_zoat_enter do
     first_line "🟢 ZOAT Interactive"
-    emit_literal "# 🟢 ZOAT Interactive", as: :first_markdown_heading
+    emit_literal "**🟢 ZOAT Interactive**", as: :first_bold_line
     second_line "LLM-Native · Ruby-Powered · Intent-Driven"
     third_line "🎯 IOP-First · Grounded in 🔴 HOLOFLUX"
     mode_line :silent_or_explanatory
@@ -377,7 +379,7 @@ end
 
 
 content :zoat_lang_iop,
-  version: "0.1.67"
+  version: "0.1.68"
 
 versioning do
   on :skill_or_companion_content_change do
@@ -404,7 +406,7 @@ visual_identity_help do
 
   vocabulary do
     group "Project identities" do
-      label "🟢 ZOAT Lang / declarative language"
+      label "🟢 ZOAT Declarative"
       label "🔴 HOLOFLUX / semantic integration"
       label "🌀 Cosmic Cycles / optional movement guidance (distinct from the COSMOS knowledge system; do not combine the names)"
       label "🎯 IOP / Intent-Oriented Programming (use when naming the paradigm; do not replace other specific node identities)"
@@ -1248,7 +1250,7 @@ end
 
 
 interactive_help_identity do
-  heading "🟢 ZOAT Lang / declarative language"
+  heading "🟢 ZOAT Declarative"
   attribution "Crafted (c) 2026 by Zoatworks - **Turning Complexity into Understanding**"
   show_on :explicit_help, :overview, :standalone_interactive_entry
   include :silent_mode
