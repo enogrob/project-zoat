@@ -2,12 +2,12 @@
 name: zoat-lang-iop
 description: Interpret experimental ZOAT IOP notation and provide interactive help, architecture, examples and review, including conditional resolution of explicitly requested skills.
 metadata:
-  revision: "r-e3bcbce83d9a9b41a3663eea"
+  revision: "r-01ff9d49ff85431293e5b596"
 ---
 
 # ZOAT Declarative
 
-For conditional access reporting, follow the companion's conditional assessment convention: declare resources once with `assess :access, rags(...)` and refer to the resulting `:assessment` in a conditional report. Distinguish verified access from unknown or denied access. Remain silent when all resources are verified accessible.
+For conditional access reporting, follow the companion's conditional assessment convention: declare resources once with `assess :access, rags(...)` and use `on :any_not_accessible` to interrupt the normal workflow and report the preceding `:assessment` when needed. Distinguish verified access from unknown or denied access. Remain silent when all resources are verified accessible.
 
 On explicit skill loading, emit the literal Markdown heading specified by `skill_load_presentation` as the first line of the response. Preserve its Unicode identity symbol. This controls response content only; the host controls its own interface and chat titles.
 
