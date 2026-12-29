@@ -544,7 +544,7 @@ holoflux "The Movement of the Whole" do
       qualify :gain, as_one_of: [:relevant, :insignificant, :regressed, :indeterminate]
       record :supported_changes, :evidence_references, :remaining_unknowns, :gain
       suggest :further_inquiry, when: :material_investigable_gap
-      prohibit :automatic_complete_cycle_repetition, :invented_gain
+      prohibit :unbounded_complete_cycle_repetition, :invented_gain
       signal :proposed_intent_change, when: :evidence_challenges_intention
       require :user_authorization, for: :changed_objectives_or_permissions
     end
@@ -694,7 +694,23 @@ end
 # v1.12.0 — Experimental opt-in profile; not a new inquiry or path.
 deep_understanding_contract do
   apply :evidence_revision_guidance
-  prohibit :automatic_complete_cycle_repetition
+  # Holomovement is included when Deep Understanding is requested.
+  # Ordinary HOLOFLUX retains its existing single selected passage.
+  holomovement do
+    status :experimental_candidate
+    activate :within_deep_understanding
+    default :maximum_complete_passages, to: 2
+    preserve :starting_understanding, :evidence, :provenance, :corrections, :uncertainty
+    perform :first_complete_passage, through: [:folding, :unfolding]
+    assess :sufficiency, relative_to: :active_intention
+    permit :one_additional_complete_passage,
+      when: :supported_relevant_gain_and_insufficient_and_material_investigable_gap
+    stop :complete_passages, when: :sufficient_or_no_relevant_gain_or_access_blocked_or_limit
+    compare :previous_checkpoint, :current_checkpoint, when: :checkpoints_available
+    mark :gain, as: :indeterminate, when: :baseline_unavailable
+    record :supported_changes, :evidence_references, :remaining_unknowns, :stop_reason
+    prohibit :invented_gain, :unbounded_repetition, :automatic_external_actions
+  end
   status :experimental_candidate
   activate :deep_understanding, only_when: :explicitly_requested
   interface "@order.holoflux(with: :deep_understanding)"
