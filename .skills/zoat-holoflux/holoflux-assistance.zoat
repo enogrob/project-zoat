@@ -137,5 +137,12 @@ evidence_revision_presentation do
   summarize :supported_changes, :evidence_references, :remaining_unknowns, :gain
   report :proposed_intent_change, when: :applicable
   distinguish :semantic_summary, from: :verified_execution
-  prohibit :automatic_complete_cycle_repetition, :guaranteed_improvement
+  prohibit :unbounded_complete_cycle_repetition, :guaranteed_improvement
+end
+
+deep_holomovement_presentation do
+  refer :holomovement, in: :deep_understanding_contract
+  explain :maximum_two_passages, :evidence_qualified_gain, :stop_reason
+  distinguish :ordinary_holoflux, from: :deep_understanding
+  prohibit :invented_cycles, :guaranteed_improvement
 end
