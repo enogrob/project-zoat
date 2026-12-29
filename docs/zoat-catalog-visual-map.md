@@ -30,6 +30,7 @@ The diagrams show declared references, not running agents. A catalog entry can c
 ### Agent groups
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "13px"}, "flowchart": {"nodeSpacing": 36, "rankSpacing": 44, "padding": 8}}}%%
 flowchart LR
   G(["🧩 visual_learning"]) -->|includes| R(["🧠 reader"])
   G -->|includes| A(["🧠 analyst"])
