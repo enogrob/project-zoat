@@ -232,6 +232,11 @@ skill_resolution do
     load :zoat_holoflux, when: :not_already_loaded_and_accessible
     read :holoflux_skill, :holoflux_assistance, :holoflux_semantic_contract,
       before: :inquiry
+    emit_literal "# 🔴 HOLOFLUX", as: :first_markdown_heading,
+      once: true, when: :skill_entry_is_presented
+    format :entry_metadata, as: :bold_label_colon_value_per_line,
+      when: :skill_entry_is_presented
+    prohibit :metadata_tables, :blank_lines_between_properties, :legacy_zoat_holoflux_title
     apply :zoat_holoflux, when: :dependencies_available, before: :inquiry
     interpret "deep_understand :subject", as: "understand :subject, with: :holoflux"
     preserve :source_bindings, :active_intention, :evidence, :uncertainty
@@ -245,6 +250,11 @@ skill_resolution do
     load :zoat_holoflux, when: :not_already_loaded_and_accessible
     read :holoflux_skill, :holoflux_assistance, :holoflux_semantic_contract,
       before: :inquiry
+    emit_literal "# 🔴 HOLOFLUX", as: :first_markdown_heading,
+      once: true, when: :skill_entry_is_presented
+    format :entry_metadata, as: :bold_label_colon_value_per_line,
+      when: :skill_entry_is_presented
+    prohibit :metadata_tables, :blank_lines_between_properties, :legacy_zoat_holoflux_title
     apply :zoat_holoflux, when: :dependencies_available, before: :inquiry
     preserve :active_intention, :evidence, :uncertainty
     report :missing_skill_or_dependencies, when: :inaccessible
@@ -379,7 +389,7 @@ end
 
 
 content :zoat_lang_iop,
-  version: "0.1.69"
+  version: "0.1.70"
 
 versioning do
   on :skill_or_companion_content_change do
