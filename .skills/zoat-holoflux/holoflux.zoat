@@ -533,6 +533,22 @@ holoflux "The Movement of the Whole" do
       end
     end
 
+    # Evidence-guided revision within the selected passage.
+    evidence_revision_guidance do
+      preserve :starting_understanding, :active_intention, :provenance
+      distinguish :observations, :historical_knowledge, :inferences, :unknowns
+      identify :contradicted_premises, :affected_relationships, when: :supported
+      revise :affected_relationships, using: :supported_evidence
+      reassess :understanding, relative_to: :active_intention
+      compare :starting_understanding, :current_understanding
+      qualify :gain, as_one_of: [:relevant, :insignificant, :regressed, :indeterminate]
+      record :supported_changes, :evidence_references, :remaining_unknowns, :gain
+      suggest :further_inquiry, when: :material_investigable_gap
+      prohibit :automatic_complete_cycle_repetition, :invented_gain
+      signal :proposed_intent_change, when: :evidence_challenges_intention
+      require :user_authorization, for: :changed_objectives_or_permissions
+    end
+
     # SUFFICIENCY — explicit evidence-relative qualification, not a binary
     # shortcut. Unsupported claims, consequential unresolved contradictions
     # or missing required evidence prohibit a :sufficient verdict.
@@ -677,28 +693,8 @@ end
 
 # v1.12.0 — Experimental opt-in profile; not a new inquiry or path.
 deep_understanding_contract do
-  # Holomovement is internal to Deep Understanding.
-  # Each pass completes folding and unfolding before evaluating marginal gain.
-  holomovement do
-    select :path, as: :complete
-    default :maximum_cycles, to: 3
-    accept :maximum_cycles, when: :explicit_positive_limit
-    preserve :baseline, :evidence, :provenance, :corrections, :uncertainty
-    cycle do
-      investigate :folding, using: :current_understanding
-      investigate :unfolding, using: :integrated_understanding
-      assess :coherence, :sufficiency, relative_to: :active_intention
-      compare :previous_checkpoint, :current_checkpoint
-      qualify :marginal_gain, by: :claim_level_evidence
-      record :supported_changes, :unchanged_claims, :remaining_gaps
-      stop :cycles, when: :sufficient
-      stop :cycles, when: :gain_insignificant_or_indeterminate
-      stop :cycles, when: :resource_limit_or_access_blocked
-      renew :complete_cycle, when: :relevant_gain_and_insufficient_and_investigable_gap
-    end
-    report :limitations, :stop_reason, when: :insufficient
-    prohibit :invented_progress, :unbounded_cycles
-  end
+  apply :evidence_revision_guidance
+  prohibit :automatic_complete_cycle_repetition
   status :experimental_candidate
   activate :deep_understanding, only_when: :explicitly_requested
   interface "@order.holoflux(with: :deep_understanding)"
