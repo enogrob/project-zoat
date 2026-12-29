@@ -23,6 +23,8 @@ See `visual_evolution_guidance` in the assistance companion. This presentation v
 
 Report inaccessible dependencies. See [holoflux.md](holoflux.md) for documentation.
 
-## Deep Understanding and Holomovement
+## Evidence-guided revision
 
-Deep Understanding is an optional HOLOFLUX profile. It incorporates Holomovement internally: complete folding and unfolding cycles, with evidence-qualified marginal gain assessed after each pass. Stop at sufficiency, insignificant or indeterminate gain, blocked access, or the resource limit (default three cycles). Ordinary HOLOFLUX remains unchanged. Request `deep_understand :subject` or `@order.holoflux(with: :deep_understanding)`. No separate Holomovement activation is needed. This is interpretive guidance, not a guarantee of execution or improvement.
+HOLOFLUX compares the understanding before and after the selected passage. Distinguish observations, historical knowledge, inferences and unknowns. Revise relationships affected by supported contradictions, then reassess sufficiency against the intention. Record relevant changes, evidence references, remaining unknowns and the gain assessment. Report a proposed intention change to the user when it would alter objectives or permissions.
+
+Deep Understanding uses the same guidance. Automatic repetition of complete folding and unfolding cycles is deferred. A material investigable gap may justify targeted inquiry under the existing bounded renewal rules. This guidance is interpretive and does not guarantee runtime execution or improvement.
