@@ -1,28 +1,26 @@
 ---
 name: zoat-visual-technical
 description: >-
-  Create and review technical field-guide documents with clear editorial hierarchy,
-  labeled diagrams, fine line illustrations and compact explanations. Use for
-  illustrated technical notes, reference sheets, study guides and printable PDFs.
-  Default to black and white; optionally use restrained pastel illustration colors.
+  Create illustrated technical field guides with one concept per page and a
+  coherent visual language. Use for explanatory infographics, illustrated study
+  guides and printable technical PDFs.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # ZOAT Visual Technical
 
-Read [technical.zoat](technical.zoat) for behavioral guidance and
-[layout-guide.md](layout-guide.md) for the design contract, examples and review
-criteria. Use the caller's source material and intended audience.
+Read [technical.zoat](technical.zoat) and [layout-guide.md](layout-guide.md).
+Use the supplied reference to identify visual conventions when accessible.
+Inspect actual pages before claiming a visual match.
 
-Default to `visual_profile: :monochrome`. Accept `visual_profile: :color`
-for restrained pastel illustrations with black text and rules. Default technical documents to PDF unless the caller specifies another format.
-Use one concept per page, with a central explanatory infographic and connected
-visual vocabulary across the series. Honor explicit output formats and report
-rendering limitations. The host supplies tools and
-permissions; the notation is conversational.
+Default to PDF, A4 portrait and `visual_profile: :monochrome`. Accept
+`visual_profile: :color` for restrained pastel accents. Honor explicit format
+and language requests. Give each concept an explanatory central illustration,
+supporting prose and an optional numbered practice protocol. Maintain shared
+visual vocabulary across the series while varying the figure to fit the concept.
 
-When explicitly applied, identify the mode as ZOAT Visual Technical and state
-the selected profile. Attribute project guidance as follows.
+Render and inspect each page when tools permit. Disclose unavailable rendering
+or inspection. The notation is interpreted by the host and supplies no renderer.
 
 Crafted (c) 2026 by Zoatworks - **Turning Complexity into Understanding**
