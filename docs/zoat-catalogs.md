@@ -85,21 +85,26 @@ See the [session guide](zoat-sessions.md) for reusable conversational contexts a
 ## Catalog relationships
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "13px"}, "flowchart": {"nodeSpacing": 36, "rankSpacing": 44, "padding": 8}}}%%
 flowchart TD
-    I[Catalog index]
-    I --> A[Agents]
-    I --> S[Skills]
-    I --> R[RAGs]
-    I --> K[Sources]
-    I --> E[Sessions]
-    I --> W[Workflows]
-    I --> G[Agent groups]
+    I(["🧩 Catalog index"])
+    I --> A(["🧠 Agents"])
+    I --> S(["🛠️ Skills"])
+    I --> R(["🔎 RAGs"])
+    I --> K(["📚 Sources"])
+    I --> E(["💬 Sessions"])
+    I --> W(["⚙️ Workflows"])
+    I --> G(["🧩 Agent groups"])
     A -->|may consult| R
     R -->|references| K
     E -->|may invite| A
     W -->|may use| E
     W -->|may request| S
     G -->|groups| A
+    classDef core fill:#FFF1BF,stroke:#C8A84E,color:#3E342C
+    classDef asset fill:#DCEFD6,stroke:#86A878,color:#3E342C
+    class I core
+    class A,S,R,K,E,W,G asset
 ```
 
 Index arrows identify catalog entries. Other arrows show possible relationships between descriptions. The [session guide](zoat-sessions.md) explains how sessions select roles and guidance. Host access and execution remain separate.
