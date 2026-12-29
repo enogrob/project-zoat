@@ -354,10 +354,12 @@ skill_load_presentation do
     third_line "IOP-First · Grounded in HOLOFLUX"
     preserve_literal :second_line, "LLM-Native · Ruby-Powered · Intent-Driven"
     preserve_literal :third_line, "IOP-First · Grounded in HOLOFLUX"
-    attribution "Crafted (c) 2026 by Zoatworks - **Turning Complexity into Understanding**"
     show :skill_revision, from: :skill_metadata
     show :content_version, from: :current_content
     format :metadata, as: :compact_bold_labels_with_colons
+    order :metadata, as: [:skill, :state, :source, :content_version, :revision, :runtime, :persistence]
+    separate :attribution, from: :metadata, by: :single_blank_line
+    attribution "Crafted (c) 2026 by Zoatworks - **Turning Complexity into Understanding**"
     prohibit :metadata_tables, :blank_lines_between_properties
     show :source_snapshot_version, from: :source_provenance, when: :requested
     render :markdown_heading, preserve: :green_circle
@@ -379,6 +381,8 @@ identity_header do
     second_line "LLM-Native · Ruby-Powered · Intent-Driven"
     third_line "🎯 IOP-First · Grounded in 🔴 HOLOFLUX"
     mode_line :silent_or_explanatory
+    order :metadata, as: [:mode, :skill, :state, :source, :content_version, :revision, :runtime, :persistence]
+    separate :attribution, from: :metadata, by: :single_blank_line
     attribution "Crafted (c) 2026 by Zoatworks - **Turning Complexity into Understanding**"
     render :markdown_text, outside: :code_block
     preserve_literal :first_line, "🟢 ZOAT Interactive"
@@ -393,7 +397,7 @@ end
 
 
 content :zoat_lang_iop,
-  version: "0.1.71"
+  version: "0.1.72"
 
 versioning do
   on :skill_or_companion_content_change do
