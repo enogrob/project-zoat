@@ -1,16 +1,18 @@
 # Experimental, LLM-interpreted companion to .skills/zoat-lang-iop/SKILL.md.
 # Source snapshot version 0.1.65. Source blob 7891c155961679c402c35a548e2604892b199f08.
-# Amendment source version 0.1.69, skill blob 95f7668e0e3b45cd4ff29cb442a197ee7333dfcc.
+# Amendment source version 0.1.70, skill blob 43262b056f56b360a024954ab40d637dc8a34f12.
 # This file describes guidance. It installs no commands, grants no permissions,
 # and provides no runtime, persistent state, agent engine or verification receipt.
 # Historical wording and examples are linked in historical_reference_catalog.
 
 intention "Provide IOP-first ZOAT language assistance"
 
-# Content amendment for version 0.1.69. Original source snapshot retained above.
+# Content amendment for version 0.1.70. Original source snapshot retained above.
 conditional_access_assessment do
-  example "assess :access, rags(:zoat_knowledge, :blog_history, :ruby_dsl_reference)\n\non :any_failure do\n  interrupt :workflow\n  report :assessment\nend"
-  scope :declared_resources_once, using: :positional_rags_selector
+  example "assess :access, rags :zoat_knowledge, :blog_history, :ruby_dsl_reference\n\non :any_failure do\n  interrupt :workflow\n  report :assessment\nend"
+  scope :declared_resources_once, using: :conversational_rags_shorthand
+  distinguish :zoat_shorthand, :ruby_syntax
+  provide :parenthesized_rags_form_for_ruby_validation
   accept :optional_of_keyword
   assess :access, using: :observed_host_evidence
   distinguish :accessible, :denied, :unbound, :unverified
