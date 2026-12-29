@@ -7,6 +7,8 @@ metadata:
 
 # ZOAT Declarative
 
+For RAG-dependent understanding, follow the companion's source binding resolution and conditional access assessment. Reuse an unambiguous binding, verify authorized access with observed host evidence, and use the first relevant query to verify retrieval when available. Distinguish access failure, retrieval failure, and insufficient evidence. Avoid duplicate probe queries. If required binding or access cannot be established, report the limitation and stop the dependent step. Evaluate evidence sufficiency against the original intention in the Understand Loop. This guidance does not grant access or establish a runtime.
+
 For conditional access reporting, follow the companion's conditional assessment convention: declare resources once using the requested shorthand `assess :access, rags :name` and use `on :any_failure` to interrupt the normal workflow and report the preceding `:assessment` when needed. Distinguish verified access from unknown or denied access. Remain silent when all resources are verified accessible. Treat the shorthand as conversational notation; use parentheses for Ruby-shaped validation.
 
 On explicit skill loading, emit the literal Markdown heading specified by `skill_load_presentation` as the first line of the response. Preserve its Unicode identity symbol. This controls response content only; the host controls its own interface and chat titles.
