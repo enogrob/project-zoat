@@ -261,7 +261,7 @@ end
 # Entry presentation and maintenance guidance
 # If skill loading and /zoat enter occur together, show only the interactive
 # banner, followed by the Zoatworks attribution. For skill loading alone or explicit help, show the ZOAT Lang heading
-# with the declared skill revision and companion source snapshot version.
+# with the declared skill revision and current content version.
 # Preserve literal identity symbols in rendered Markdown unless explicitly
 # requested otherwise or higher-priority instructions require omission.
 # Use silent mode by default; silent: false selects explanatory mode.
@@ -269,7 +269,9 @@ end
 # For a skill or companion edit, compute the metadata revision as r- followed
 # by 12 hex characters of the Git blob SHA of SKILL.md with its revision
 # replaced by <auto>, then 12 hex characters of the companion Git blob SHA.
-# Commit both files together and preserve the source snapshot version.
+# Increment the current content patch version on every meaningful skill or companion edit.
+# Preserve the original source snapshot version and blob for provenance.
+# Recompute the skill revision after updating the companion, then commit both files.
 # Format generated examples with one blank line between related phases.
 # Source verification is guidance, not permission or proof of execution.
 
@@ -340,7 +342,8 @@ skill_load_presentation do
     emit_literal "# 🟢 ZOAT Lang / declarative language", as: :first_markdown_heading
     attribution "Crafted (c) 2026 by Zoatworks - **Turning Complexity into Understanding**"
     show :skill_revision, from: :skill_metadata
-    show :content_version, from: :companion_source_snapshot
+    show :content_version, from: :current_content
+    show :source_snapshot_version, from: :source_provenance, when: :requested
     render :markdown_heading, preserve: :green_circle
     precede :acknowledgment, :command_suggestions
   end
@@ -372,6 +375,19 @@ identity_header do
   reject :header_as_loading_runtime_or_version_receipt
 end
 
+
+content :zoat_lang_iop,
+  version: "0.1.66"
+
+versioning do
+  on :skill_or_companion_content_change do
+    increment :content_patch_version
+    preserve :source_snapshot_version, :source_blob_sha
+    recompute :skill_revision, after: :companion_update
+    verify :content_version, :skill_revision, against: :updated_files
+  end
+  reject :version_bump_for_unchanged_content
+end
 
 source :skill,
   file: ".skills/zoat-lang-iop/SKILL.md",
