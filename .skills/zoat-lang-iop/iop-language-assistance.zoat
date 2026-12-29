@@ -383,6 +383,8 @@ identity_header do
     second_line "LLM-Native · Ruby-Powered · Intent-Driven"
     third_line "🎯 IOP-First · Grounded in 🔴 HOLOFLUX"
     mode_line :silent_or_explanatory
+    format :metadata, as: :compact_bold_labels_with_colons
+    prohibit :metadata_tables, :property_status_tables, :blank_lines_between_properties
     order :metadata, as: [:mode, :skill, :state, :source, :content_version, :revision, :runtime, :persistence]
     separate :attribution, from: :metadata, by: :single_blank_line
     attribution "Crafted (c) 2026 by Zoatworks - **Turning Complexity into Understanding**"
@@ -399,7 +401,7 @@ end
 
 
 content :zoat_lang_iop,
-  version: "0.1.73"
+  version: "0.1.74"
 
 versioning do
   on :skill_or_companion_content_change do
