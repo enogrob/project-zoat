@@ -30,3 +30,7 @@ HOLOFLUX compares the understanding before and after the selected passage. Disti
 ## Experimental Holomovement within Deep Understanding
 
 The ordinary HOLOFLUX profile remains unchanged. When Deep Understanding is requested, its experimental Holomovement guidance permits one additional complete folding and unfolding passage, for a maximum of two. Continue only with supported relevant gain, insufficient understanding and a material investigable gap. Stop on sufficiency, insignificant or indeterminate gain, blocked access or the limit. Report the stop reason and evidence-qualified changes. This is interpretive guidance, not proof of execution or improvement. No separate Holomovement activation is required.
+
+## Deep Understanding passage trace
+
+After Deep Understanding, show a concise trace of the passages reported as completed. Include the passage number, supported changes and evidence references, gain, sufficiency, and the reason to continue or stop. State the reported total and stop reason. Distinguish the semantic summary from host-verified execution; mark execution unverified without receipts. Do not invent a second passage or expose private reasoning.
