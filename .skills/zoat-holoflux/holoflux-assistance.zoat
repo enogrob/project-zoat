@@ -5,7 +5,8 @@
 # Skill entry and reference guidance.
 skill_entry do
   on :explicit_skill_load do
-    show "**🔴 HOLOFLUX**", once: true
+    emit_literal "# 🔴 HOLOFLUX", as: :first_markdown_heading
+    preserve_literal :first_line, "# 🔴 HOLOFLUX"
     show "Crafted (c) 2026 by Zoatworks - **Turning Complexity into Understanding**", once: true
   end
   omit_banner :ordinary_inquiry
