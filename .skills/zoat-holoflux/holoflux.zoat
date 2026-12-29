@@ -718,6 +718,11 @@ holomovement_contract do
   activate :holomovement, only_when: :explicitly_requested
   interface "holomovement :subject"
   interface "@order.holoflux(with: :holomovement)"
+  interface "@order.holoflux(with: [:holomovement, :deep_understanding])"
+  combine :deep_understanding, only_when: :explicitly_requested
+  apply :deep_understanding, within: :each_cycle, when: :combined
+  preserve :independent_profile_activation
+  distinguish :step_control, from: :holomovement_profile
   preserve :ordinary_holoflux, :deep_understanding
   require :active_intention, :accessible_holoflux_contract
   select :path, as: :complete
