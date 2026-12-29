@@ -350,6 +350,10 @@ skill_load_presentation do
   on :explicit_apply_skill_zoat_lang_iop do
     first_line "🟢 ZOAT Declarative"
     emit_literal "# 🟢 ZOAT Declarative", as: :first_markdown_heading
+    second_line "LLM-Native · Ruby-Powered · Intent-Driven"
+    third_line "IOP-First · Grounded in HOLOFLUX"
+    preserve_literal :second_line, "LLM-Native · Ruby-Powered · Intent-Driven"
+    preserve_literal :third_line, "IOP-First · Grounded in HOLOFLUX"
     attribution "Crafted (c) 2026 by Zoatworks - **Turning Complexity into Understanding**"
     show :skill_revision, from: :skill_metadata
     show :content_version, from: :current_content
@@ -389,7 +393,7 @@ end
 
 
 content :zoat_lang_iop,
-  version: "0.1.70"
+  version: "0.1.71"
 
 versioning do
   on :skill_or_companion_content_change do
