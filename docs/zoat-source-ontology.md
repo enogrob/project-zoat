@@ -56,6 +56,7 @@ Kinds are examples, not a closed vocabulary. A research paper can be a PDF at a 
 ## Relationships
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "13px"}, "flowchart": {"nodeSpacing": 36, "rankSpacing": 44, "padding": 8}}}%%
 flowchart TD
   I(["🎯 Intention"]) -->|guides| Q(["🔎 Inquiry"])
   Q -->|consults when accessible| S(["📚 Source"])
