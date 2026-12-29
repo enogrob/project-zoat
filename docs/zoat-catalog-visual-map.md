@@ -47,6 +47,7 @@ Each group and its members are listed under agent groups.
 ### RAG and sources
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "13px"}, "flowchart": {"nodeSpacing": 36, "rankSpacing": 44, "padding": 8}}}%%
 flowchart LR
   R(["🔎 krishnamurti"]) -->|uses profile| P(["🔎 html_collection"])
   R -->|references| S(["📚 krishnamurti_collection"])
