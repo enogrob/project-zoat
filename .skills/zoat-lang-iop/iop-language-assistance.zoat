@@ -1,10 +1,27 @@
 # Experimental, LLM-interpreted companion to .skills/zoat-lang-iop/SKILL.md.
 # Source snapshot version 0.1.65. Source blob 7891c155961679c402c35a548e2604892b199f08.
+# Amendment source version 0.1.66, skill blob d1849034532de7e0329627c83cfb57045955d5b6.
 # This file describes guidance. It installs no commands, grants no permissions,
 # and provides no runtime, persistent state, agent engine or verification receipt.
 # Historical wording and examples are linked in historical_reference_catalog.
 
 intention "Provide IOP-first ZOAT language assistance"
+
+# Content amendment for version 0.1.66. Original source snapshot retained above.
+conditional_access_assessment do
+  example "assess :access do\n  rags :zoat_knowledge, :blog_history, :ruby_dsl_reference\nend\n\nreport :assessment, when: :any_not_accessible"
+  scope :declared_resources_once
+  assess :access, using: :observed_host_evidence
+  distinguish :accessible, :denied, :unbound, :unverified
+  require :authorized_capabilities, for: :access_checks
+  resolve :assessment, to: :immediately_preceding_assessment
+  report :assessment, when: :any_not_accessible
+  include :inaccessible_resources, :unverified_resources, :reasons
+  remain_silent :report, when: :all_verified_accessible
+  prohibit :invented_access, :implicit_monitoring, :runtime_claims
+  clarify :ambiguous_assessment_reference
+  guidance "A catalog entry or binding does not prove access. Report missing evidence as unverified, and distinguish it from denial. This is conversational guidance."
+end
 
 # Catalog-aware skill discovery. Paths are relative to the repository root.
 catalog_resolution do
