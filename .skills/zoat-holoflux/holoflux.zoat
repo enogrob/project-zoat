@@ -677,6 +677,28 @@ end
 
 # v1.12.0 — Experimental opt-in profile; not a new inquiry or path.
 deep_understanding_contract do
+  # Holomovement is internal to Deep Understanding.
+  # Each pass completes folding and unfolding before evaluating marginal gain.
+  holomovement do
+    select :path, as: :complete
+    default :maximum_cycles, to: 3
+    accept :maximum_cycles, when: :explicit_positive_limit
+    preserve :baseline, :evidence, :provenance, :corrections, :uncertainty
+    cycle do
+      investigate :folding, using: :current_understanding
+      investigate :unfolding, using: :integrated_understanding
+      assess :coherence, :sufficiency, relative_to: :active_intention
+      compare :previous_checkpoint, :current_checkpoint
+      qualify :marginal_gain, by: :claim_level_evidence
+      record :supported_changes, :unchanged_claims, :remaining_gaps
+      stop :cycles, when: :sufficient
+      stop :cycles, when: :gain_insignificant_or_indeterminate
+      stop :cycles, when: :resource_limit_or_access_blocked
+      renew :complete_cycle, when: :relevant_gain_and_insufficient_and_investigable_gap
+    end
+    report :limitations, :stop_reason, when: :insufficient
+    prohibit :invented_progress, :unbounded_cycles
+  end
   status :experimental_candidate
   activate :deep_understanding, only_when: :explicitly_requested
   interface "@order.holoflux(with: :deep_understanding)"
@@ -710,40 +732,4 @@ deep_understanding_contract do
     distinguish :observed_outcomes, from: :causal_attribution
     require :actual_host_evidence, for: :execution_claims
   end
-end
-
-# Experimental Holomovement profile. Candidate IOP guidance, not a runtime.
-holomovement_contract do
-  status :experimental_candidate
-  activate :holomovement, only_when: :explicitly_requested
-  interface "holomovement :subject"
-  interface "@order.holoflux(with: :holomovement)"
-  interface "@order.holoflux(with: [:holomovement, :deep_understanding])"
-  combine :deep_understanding, only_when: :explicitly_requested
-  apply :deep_understanding, within: :each_cycle, when: :combined
-  preserve :independent_profile_activation
-  distinguish :step_control, from: :holomovement_profile
-  preserve :ordinary_holoflux, :deep_understanding
-  require :active_intention, :accessible_holoflux_contract
-  select :path, as: :complete
-  default :maximum_cycles, to: 3
-  accept :maximum_cycles, when: :explicit_positive_limit
-  preserve :baseline, :evidence, :provenance, :corrections, :uncertainty
-  cycle do
-    investigate :folding, using: :current_understanding
-    investigate :unfolding, using: :integrated_understanding
-    assess :coherence, :sufficiency, relative_to: :active_intention
-    compare :previous_checkpoint, :current_checkpoint
-    qualify :marginal_gain, by: :claim_level_evidence
-    record :supported_changes, :unchanged_claims, :remaining_gaps
-    stop :cycles, when: :sufficient
-    stop :cycles, when: :gain_insignificant_or_indeterminate
-    stop :cycles, when: :resource_limit_or_access_blocked
-    renew :complete_cycle, when: :relevant_gain_and_insufficient_and_investigable_gap
-  end
-  explicate :understanding, when: :sufficient
-  report :limitations, :stop_reason, when: :insufficient
-  prohibit :invented_progress, :unbounded_cycles, :automatic_external_actions
-  distinguish :cycle_explication, from: :final_deliverable
-  require :host_evidence, for: :execution_claims
 end
