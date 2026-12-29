@@ -56,10 +56,10 @@ source :project_zoat,
   uri: "https://github.com/enogrob/project-zoat",
   ref: "main", catalog: "catalogs/skills.zoat"
 
-apply_skill :lang_iop, from: :project_zoat
+apply_skill :zoat_lang_iop, from: :project_zoat
 ```
 
-Catalog-aware hosts can resolve the alias to `SKILL.md` and read its companion files. Other hosts can open the path listed in the catalog directly. The hidden directory is not an automatic skill installation location. Existing bootstraps using `path: "skills"` should select `catalog: "catalogs/skills.zoat"` and use a skill alias. The ZIP files under `.skills/` are historical distribution snapshots.
+Catalog-aware hosts can resolve the canonical identifier to `SKILL.md` and read its companion files. Other hosts can open the path listed in the catalog directly. The hidden directory is not an automatic skill installation location. Existing bootstraps using `path: "skills"` should select `catalog: "catalogs/skills.zoat"` and use the canonical skill identifier. The ZIP files under `.skills/` are historical distribution snapshots.
 
 ## Getting Started
 
