@@ -7,6 +7,8 @@ skill_entry do
   on :explicit_skill_load do
     emit_literal "# 🔴 HOLOFLUX", as: :first_markdown_heading
     preserve_literal :first_line, "# 🔴 HOLOFLUX"
+    format :entry_metadata, as: :bold_label_colon_value_per_line
+    prohibit :metadata_tables, :blank_lines_between_properties
     show "Crafted (c) 2026 by Zoatworks - **Turning Complexity into Understanding**", once: true
   end
   omit_banner :ordinary_inquiry
