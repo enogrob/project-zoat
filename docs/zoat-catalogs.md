@@ -49,12 +49,27 @@ The [source catalog](../catalogs/sources.zoat) declares `:project_zoat` for the 
 | `:zoat_visual_blog` | Jekyll Mermaid publishing |
 | `:zoat_visual_ebook` | Guided ebook reading |
 | `:zoat_visual_infograph` | Organic visual language |
+| `:zoat_visual_technical` | Technical field guides with monochrome or pastel illustrations |
 | `:zoat_visual_rich` | Portable rich visual components and decks |
 | `:zoat_blog_editor` | Blog discovery, drafting and review |
 | `:zoat_study` | Interactive adaptive study |
 | `:zoat_visual_text` | Semantic text components |
 
 Each skill entry points to a local ZOAT companion. Where a detailed reference is retained, read it alongside the companion for exact examples, mappings, and constraints. Asset and reference files remain in the skill directory.
+
+## Technical documents
+
+```ruby
+apply_skill :zoat_visual_technical,
+  from: :project_zoat,
+  visual_profile: :color
+
+create :technical_document, topic: :rails_request_lifecycle, format: :pdf
+```
+
+The default profile is `:monochrome`. The `:color` profile uses pastel fills
+for illustrations while retaining dark text and fine rules. See the
+[layout guide](../.skills/zoat-visual-technical/layout-guide.md).
 
 See the [Blog Editor guide](zoat-blog-editor.md) for the editorial skill, agent group and blog-history RAG.
 
