@@ -1,15 +1,15 @@
 # Experimental, LLM-interpreted companion to .skills/zoat-lang-iop/SKILL.md.
 # Source snapshot version 0.1.65. Source blob 7891c155961679c402c35a548e2604892b199f08.
-# Amendment source version 0.1.67, skill blob 3891231a68f38b8a80dd350fa3f5405d3ce8954a.
+# Amendment source version 0.1.68, skill blob 9ec2f667b9f363b9b90a245c60aa5dd19d74667a.
 # This file describes guidance. It installs no commands, grants no permissions,
 # and provides no runtime, persistent state, agent engine or verification receipt.
 # Historical wording and examples are linked in historical_reference_catalog.
 
 intention "Provide IOP-first ZOAT language assistance"
 
-# Content amendment for version 0.1.67. Original source snapshot retained above.
+# Content amendment for version 0.1.68. Original source snapshot retained above.
 conditional_access_assessment do
-  example "assess :access, rags(:zoat_knowledge, :blog_history, :ruby_dsl_reference)\n\nreport :assessment, when: :any_not_accessible"
+  example "assess :access, rags(:zoat_knowledge, :blog_history, :ruby_dsl_reference)\n\non :any_not_accessible do\n  interrupt :workflow\n  report :assessment\nend"
   scope :declared_resources_once, using: :positional_rags_selector
   accept :optional_of_keyword
   assess :access, using: :observed_host_evidence
@@ -19,9 +19,15 @@ conditional_access_assessment do
   request :retrieval_smoke_test, when: :retrieval_verification_requested
   preserve :retrieved_source_provenance
   resolve :assessment, to: :immediately_preceding_assessment
-  report :assessment, when: :any_not_accessible
+  on :any_not_accessible do
+    interrupt :workflow
+    report :assessment
+  end
   include :inaccessible_resources, :unverified_resources, :reasons
+  continue :workflow, when: :all_verified_accessible
   remain_silent :report, when: :all_verified_accessible
+  preserve :failure_reporting_after_interruption
+  distinguish :interruption, :report_only_response
   prohibit :invented_access, :implicit_monitoring, :runtime_claims
   clarify :ambiguous_assessment_reference
   guidance "A catalog entry or binding does not prove access. Report missing evidence as unverified, and distinguish it from denial. This is conversational guidance."
