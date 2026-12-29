@@ -131,10 +131,11 @@ integration_boundary do
   prohibit :claim_loaded_without_access
 end
 
-# Holomovement is internal to the optional Deep Understanding profile.
-deep_holomovement_guidance do
-  refer :deep_understanding_contract, in: :canonical_contract
-  explain :folding, :unfolding, :marginal_gain, :stop_reason
-  distinguish :proposed_cycle, from: :observed_execution
-  prohibit :guaranteed_improvement, :unbounded_repetition
+# Presentation guidance for evidence-guided revision.
+evidence_revision_presentation do
+  refer :evidence_revision_guidance, in: :canonical_contract
+  summarize :supported_changes, :evidence_references, :remaining_unknowns, :gain
+  report :proposed_intent_change, when: :applicable
+  distinguish :semantic_summary, from: :verified_execution
+  prohibit :automatic_complete_cycle_repetition, :guaranteed_improvement
 end
