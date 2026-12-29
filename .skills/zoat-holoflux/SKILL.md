@@ -27,4 +27,6 @@ Report inaccessible dependencies. See [holoflux.md](holoflux.md) for documentati
 
 HOLOFLUX compares the understanding before and after the selected passage. Distinguish observations, historical knowledge, inferences and unknowns. Revise relationships affected by supported contradictions, then reassess sufficiency against the intention. Record relevant changes, evidence references, remaining unknowns and the gain assessment. Report a proposed intention change to the user when it would alter objectives or permissions.
 
-Deep Understanding uses the same guidance. Automatic repetition of complete folding and unfolding cycles is deferred. A material investigable gap may justify targeted inquiry under the existing bounded renewal rules. This guidance is interpretive and does not guarantee runtime execution or improvement.
+## Experimental Holomovement within Deep Understanding
+
+The ordinary HOLOFLUX profile remains unchanged. When Deep Understanding is requested, its experimental Holomovement guidance permits one additional complete folding and unfolding passage, for a maximum of two. Continue only with supported relevant gain, insufficient understanding and a material investigable gap. Stop on sufficiency, insignificant or indeterminate gain, blocked access or the limit. Report the stop reason and evidence-qualified changes. This is interpretive guidance, not proof of execution or improvement. No separate Holomovement activation is required.
