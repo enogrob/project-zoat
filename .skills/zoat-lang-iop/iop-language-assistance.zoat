@@ -19,7 +19,18 @@ conditional_access_assessment do
   distinguish :accessible, :denied, :unbound, :unverified
   require :authorized_capabilities, for: :access_checks
   distinguish :source_access, :document_retrieval
-  request :retrieval_smoke_test, when: :retrieval_verification_requested
+  when :rag_required_for_intention do
+    resolve :source_binding, using: :source_binding_resolution
+    reuse :existing_binding, when: :unambiguous
+    assess :access, using: :observed_host_evidence
+    use :first_relevant_query, for: :retrieval_verification, when: :authorized_and_available
+    distinguish :access_failure, :retrieval_failure, :no_relevant_evidence, :sufficient_evidence
+    avoid :duplicate_probe_query, when: :first_query_provides_evidence
+    report :missing_or_ambiguous_binding, :denied_or_unverified_access, when: :applicable
+    stop :dependent_retrieval, when: :required_access_unverified_or_denied
+    integrate :retrieved_evidence, into: :understanding, when: :relevant
+  end
+  request :retrieval_smoke_test, when: :retrieval_verification_requested_and_no_relevant_query_available
   preserve :retrieved_source_provenance
   resolve :assessment, to: :immediately_preceding_assessment
   on :any_failure do
