@@ -337,12 +337,14 @@ end
 skill_load_presentation do
   on :explicit_apply_skill_zoat_lang_iop do
     first_line "🟢 ZOAT Lang / declarative language"
+    emit_literal "# 🟢 ZOAT Lang / declarative language", as: :first_markdown_heading
     attribution "Crafted (c) 2026 by Zoatworks - **Turning Complexity into Understanding**"
     show :skill_revision, from: :skill_metadata
     show :content_version, from: :companion_source_snapshot
     render :markdown_heading, preserve: :green_circle
     precede :acknowledgment, :command_suggestions
   end
+  verify :first_emitted_heading, contains: :green_circle_unicode
   preserve :identity_symbol, even_when: :general_no_emoticons
   omit :decorative_emoticons, when: :user_requests_no_emoticons
   disclose :unread_sources
@@ -354,6 +356,7 @@ end
 identity_header do
   on :explicit_zoat_enter do
     first_line "🟢 ZOAT Interactive"
+    emit_literal "# 🟢 ZOAT Interactive", as: :first_markdown_heading
     second_line "LLM-Native · Ruby-Powered · Intent-Driven"
     third_line "🎯 IOP-First · Grounded in HOLOFLUX"
     mode_line :silent_or_explanatory
