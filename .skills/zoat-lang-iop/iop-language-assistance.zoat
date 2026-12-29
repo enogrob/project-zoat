@@ -361,12 +361,12 @@ identity_header do
     first_line "🟢 ZOAT Interactive"
     emit_literal "# 🟢 ZOAT Interactive", as: :first_markdown_heading
     second_line "LLM-Native · Ruby-Powered · Intent-Driven"
-    third_line "🎯 IOP-First · Grounded in HOLOFLUX"
+    third_line "🎯 IOP-First · Grounded in 🔴 HOLOFLUX"
     mode_line :silent_or_explanatory
     attribution "Crafted (c) 2026 by Zoatworks - **Turning Complexity into Understanding**"
     render :markdown_text, outside: :code_block
     preserve_literal :first_line, "🟢 ZOAT Interactive"
-    preserve_literal :third_line, "🎯 IOP-First · Grounded in HOLOFLUX"
+    preserve_literal :third_line, "🎯 IOP-First · Grounded in 🔴 HOLOFLUX"
     check :emitted_first_line, contains: :green_circle_unicode
     reject :plain_text_substitution, :status_table_before_banner
   end
@@ -377,7 +377,7 @@ end
 
 
 content :zoat_lang_iop,
-  version: "0.1.66"
+  version: "0.1.67"
 
 versioning do
   on :skill_or_companion_content_change do
