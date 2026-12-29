@@ -708,7 +708,15 @@ deep_understanding_contract do
     stop :complete_passages, when: :sufficient_or_no_relevant_gain_or_access_blocked_or_limit
     compare :previous_checkpoint, :current_checkpoint, when: :checkpoints_available
     mark :gain, as: :indeterminate, when: :baseline_unavailable
-    record :supported_changes, :evidence_references, :remaining_unknowns, :stop_reason
+    trace :completed_passages, as: :semantic_summary
+    record :passage_number, :folding_status, :unfolding_status,
+           :supported_changes, :evidence_references, :gain, :sufficiency,
+           :remaining_unknowns, :continuation_or_stop_reason,
+           :next_passage_permitted
+    report :passage_count, :passage_summaries, :stop_reason
+    distinguish :reported_passages, from: :host_verified_execution
+    mark :execution_count, as: :unverified, when: :host_receipts_unavailable
+    prohibit :invented_passage_records, :hidden_reasoning_disclosure
     prohibit :invented_gain, :unbounded_repetition, :automatic_external_actions
   end
   status :experimental_candidate
