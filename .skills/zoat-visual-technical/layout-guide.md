@@ -1,5 +1,14 @@
 # Technical document layout guide
 
+## Output and visual language
+
+Default to PDF for technical documents. Honor an explicit alternative format.
+Use one concept per page where practical. Each page has a central infographic
+that explains its own text. Establish a shared visual vocabulary before drawing
+pages. Reuse shapes, line styles, colors and labels for the same components;
+show how a concept connects to the preceding and following pages. Include a
+legend when symbols need explanation. Use color redundantly with labels.
+
 ## Design
 
 Use a restrained technical field-guide aesthetic. The supplied reference informs
@@ -35,7 +44,8 @@ black on white. Do not apply a full-page color wash by default.
 ## Page composition
 
 1. Establish the running header and a descriptive section heading.
-2. Introduce a comparison, process or labeled figure when it improves understanding.
+2. Give the concept a central infographic showing its relationships or process.
+   Use illustrations as explanations and connect their labels to the text below.
 3. Use original line illustrations to clarify structure or mechanism. Explain
    what each arrow or connection means.
 4. Follow with concise explanatory paragraphs and a numbered protocol when
@@ -68,7 +78,9 @@ runtime or guarantee a PDF renderer.
 
 ## Review
 
-Check the actual rendered pages at reading size. Verify text and figure labels
+Check the actual rendered pages at reading size. Compare adjacent pages for
+consistent symbol meanings and palette. Verify that every central figure explains
+its page's concept and that the sequence is coherent. Verify text and figure labels
 against the supplied sources, diagram relationships, hierarchy, alignment,
 margins, page breaks and contrast. For color, inspect pastel fills and grayscale
 legibility. Check that text is selectable where the renderer supports it.
