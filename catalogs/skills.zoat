@@ -49,6 +49,11 @@ catalog :zoat_skills do
     source: :project_zoat,
     path: ".skills/zoat-visual-study/SKILL.md"
 
+  skill :zoat_visual_technical,
+    aliases: [:visual_technical],
+    source: :project_zoat,
+    path: ".skills/zoat-visual-technical/SKILL.md"
+
   skill :zoat_visual_text,
     aliases: [:visual_text],
     source: :project_zoat,
