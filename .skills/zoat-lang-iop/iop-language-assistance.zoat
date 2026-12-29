@@ -7,7 +7,8 @@
 
 intention "Provide IOP-first ZOAT language assistance"
 
-# Content amendment for version 0.1.70. Original source snapshot retained above.
+# Content amendment for version 0.1.71. Original source snapshot retained above.
+# Previous amendment: version 0.1.70.
 conditional_access_assessment do
   example "assess :access, rags :zoat_knowledge, :blog_history, :ruby_dsl_reference\n\non :any_failure do\n  interrupt :workflow\n  report :assessment\nend"
   scope :declared_resources_once, using: :conversational_rags_shorthand
@@ -942,6 +943,15 @@ epistemic_guidance do
   evaluate :understanding, with: :evolution
   assess :understanding, for: :sufficiency
   distinguish :evolution, :claim_support, :sufficiency
+  # Sufficiency guidance for understanding-oriented requests.
+  preserve :original_intention, :constraints, :current_understanding
+  identify :gaps, when: :understanding_insufficient_for_intention
+  seek :additional_evidence, when: :relevant_and_accessible
+  revise :understanding, from: :new_evidence
+  reassess :understanding, relative_to: :original_intention
+  stop :when_sufficient, :when_no_progress, :when_evidence_unavailable
+  report :remaining_unknowns, :stopping_reason, when: :stopped_without_sufficiency
+  prohibit :invented_evidence, :unbounded_repetition, :unauthorized_actions
 end
 
 intent_continuity do
