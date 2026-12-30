@@ -2063,3 +2063,26 @@ binding_resolution_regression do
   end
   guidance "These scenarios specify observable expectations. A host must supply registry access and actual tool results."
 end
+
+# Bootstrap requires host access before ZOAT interpretation.
+lang_iop_bootstrap do
+  require :authorized_host_access, for: :initial_skill_read
+  read :lang_iop_skill, :required_lang_iop_companion, before: :zoat_interpretation
+  on :initial_read_failure do
+    report :unavailable_resource, :access_limitations
+    stop :dependent_workflow
+  end
+  on :language_guidance_available do
+    resolve :declared_source, :requested_skills, through: :available_catalog
+    check :observed_source_access
+    read :requested_skill_instructions, :required_companions, when: :accessible
+    apply :requested_skill_guidance, when: :required_reads_complete
+    report :declared, :resolved, :read, :applied, when: :resource_report_requested
+  end
+  on :required_resource_unavailable do
+    report :missing_resource, :reason
+    stop :dependent_workflow
+  end
+  distinguish :direct_source_access, :rag_retrieval
+  prohibit :assumed_access, :assumed_application, :implicit_permissions
+end
