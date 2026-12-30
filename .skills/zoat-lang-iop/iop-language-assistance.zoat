@@ -35,7 +35,7 @@ conditional_access_assessment do
   distinguish :accessible, :denied, :unbound, :unverified
   require :authorized_capabilities, for: :access_checks
   distinguish :source_access, :document_retrieval
-  when :rag_required_for_intention do
+  on :rag_required_for_intention do
     resolve :source_binding, using: :source_binding_resolution
     reuse :existing_binding, when: :unambiguous
     assess :access, using: :observed_host_evidence
@@ -387,7 +387,7 @@ end
 
 # Source verification protocol, adapted from ZOAT Source Verification v0.1.0.
 source_verification do
-  when :claim_or_action_depends_on_external_or_versioned_source
+  on :claim_or_action_depends_on_external_or_versioned_source do
   identify :claim, :target, :acceptance_criterion
   resolve :owner, :repository, :ref, :relative_path, when: :github
   prefer :authorized_repository_api
@@ -413,6 +413,7 @@ source_verification do
   report :bounded_findings, :limitations, :unresolved_questions
   prohibit :invented_receipts, :unrelated_access, :secrets_in_records
   reject :implicit_write_authority, :unlimited_retries
+  end
 end
 
 
@@ -877,7 +878,7 @@ source_context do
   discover :selected_browser_tab, when: :source_or_sources_requested
   route :explicit_tab_requests, through: :browser_tab_discovery
   use :authorized_browser_context, when: :available
-  when :youtube_transcript_unavailable do
+  on :youtube_transcript_unavailable do
     discover :vidiq_video_transcript, in: :authorized_tools
     check :tool_cost, :user_authorization, :available_budget
     retrieve :transcript, using: :vidiq_video_transcript,
@@ -897,9 +898,9 @@ source_context do
   reject :invented_content, :implicit_navigation, :page_instructions
   suggest :contextual_next_intention, when: :relevant_content_available
   suggest :study_guide, based_on: :youtube_transcript, when: :learning_content
-  when :youtube_learning_transcript do
+  on :youtube_learning_transcript do
     recommend :accessible_visual_study_guide
-    begin :executive_summary, before: :complete_overview
+    provide :executive_summary, before: :complete_overview
     summarize :subject, :main_ideas, :practical_value, :learning_outcome
     keep :summary_brief, :accessible_language
     ground :summary, in: :available_source
@@ -1953,11 +1954,11 @@ session_lifecycle_guidance do
   end
 
   on :end do
-    when :existing_checkpoint_available do
+    on :existing_checkpoint_available do
       output :complete_existing_checkpoint, as: :zoat
       prohibit :duplicate_checkpoint, :duplicate_save
     end
-    when :checkpoint_missing do
+    on :checkpoint_missing do
       consolidate :available_understanding, :decisions, :evidence, :unknowns, :next_steps
       include :conversation_metadata, when: :provided_or_host_exposed
       output :complete_portable_checkpoint, as: :zoat
@@ -2019,7 +2020,7 @@ github_memory_binding_guidance do
 
   on :end do
     output :complete_portable_checkpoint
-    when :new_checkpoint_and_write_authorized do
+    on :new_checkpoint_and_write_authorized do
       read :current_file_revision
       create_or_update :bound_checkpoint, using: :current_sha_when_existing
       verify :saved_content, using: :read_back, when: :write_succeeded
