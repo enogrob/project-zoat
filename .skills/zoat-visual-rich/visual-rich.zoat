@@ -46,7 +46,7 @@ decks do
 end
 
 deck_realization do
-  when :derive_or_edit_deck do
+  on :derive_or_edit_deck do
     use :zoat_lang, :cosmic_cycles, when: :required_by_order
     implicate :source_deck, :selected_subject
     assess :correspondences, :mismatches, :unknowns
