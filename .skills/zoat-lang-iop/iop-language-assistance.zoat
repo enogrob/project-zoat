@@ -7,7 +7,7 @@
 
 intention "Provide IOP-first ZOAT language assistance"
 
-# Content amendment for version 0.1.71. Original source snapshot retained above.
+# Content amendment for version 0.1.75. Original source snapshot retained above.
 # Previous amendment: version 0.1.70.
 conditional_access_assessment do
   example "assess :access, rags :zoat_knowledge, :blog_history, :ruby_dsl_reference\n\non :any_failure do\n  interrupt :workflow\n  report :assessment\nend"
@@ -326,7 +326,7 @@ end
 # Increment the current content patch version on every meaningful skill or companion edit.
 # Preserve the original source snapshot version and blob for provenance.
 # Recompute the skill revision after updating the companion, then commit both files.
-# Format generated examples with one blank line between related phases.
+# Isolate only standalone understand with one blank line before and after.
 # Source verification is guidance, not permission or proof of execution.
 
 
@@ -353,7 +353,9 @@ zoat_example_formatting do
   group :intention, :inquire
   isolate :understand, with: :single_blank_line_before_and_after
   group :assess, :explain
-  separate :phases, with: :single_blank_line
+  prohibit :blank_lines_between_members_of_groups, :blank_lines_between_every_instruction
+  limit :phase_separation, to: :understand_boundaries
+  distinguish :visual_convention, :ruby_syntax
   indent :blocks, by: 2
   preserve :continued_arguments, :strings, :heredocs, :source_sensitive_layout
   respect :explicit_user_formatting
@@ -445,7 +447,7 @@ end
 
 
 content :zoat_lang_iop,
-  version: "0.1.74"
+  version: "0.1.75"
 
 versioning do
   on :skill_or_companion_content_change do
