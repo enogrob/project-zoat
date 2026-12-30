@@ -85,7 +85,7 @@ holoflux "The Movement of the Whole" do
       preserve :previous_understanding, :active_intention, :inquiry_identity
       examine :current_inquiry_question, against: :previous_understanding
       # Optional profile: actively investigate consequential unknowns.
-      when :deep_understanding_requested do
+      on :deep_understanding_requested do
         identify :unknowns, from: :previous_understanding
         prioritize :unknowns, by: [:materiality, :investigability]
         formulate :specific_source_questions, for: :prioritized_unknowns
@@ -99,7 +99,7 @@ holoflux "The Movement of the Whole" do
         from: :previous_understanding,
         integrate: :supported_changes,
         retain: [:supported_claims, :qualifications, :unresolved_gaps]
-      when :deep_understanding_requested do
+      on :deep_understanding_requested do
         propagate :supported_corrections, across: :affected_relationships
         reassess :remaining_and_emergent_unknowns, against: :current_understanding
         preserve :unresolved_unknowns, :provenance, :uncertainty
@@ -555,10 +555,11 @@ holoflux "The Movement of the Whole" do
     # Renewal resumes at 0 without erasing understanding, rejected claims,
     # corrections, evidence provenance or historical checkpoints.
     renew :inquiry do
-      when :insufficient
-      require :material_investigable_gap
-      from :openmind
-      preserve :accumulated_understanding
+      on :insufficient do
+        require :material_investigable_gap
+        from :openmind
+        preserve :accumulated_understanding
+      end
     end
 
     # Only after supported sufficiency, express the qualified understanding
@@ -867,10 +868,11 @@ assess :understanding do
 end
 
 renew :inquiry do
-  when :insufficient
-  require :material_investigable_gap
-  from :openmind
-  preserve :accumulated_understanding
+  on :insufficient do
+    require :material_investigable_gap
+    from :openmind
+    preserve :accumulated_understanding
+  end
 end
 ```
 
@@ -1533,10 +1535,11 @@ holoflux "The Movement of the Whole" do
     # Renewal resumes at 0 without erasing understanding, rejected claims,
     # corrections, evidence provenance or historical checkpoints.
     renew :inquiry do
-      when :insufficient
-      require :material_investigable_gap
-      from :openmind
-      preserve :accumulated_understanding
+      on :insufficient do
+        require :material_investigable_gap
+        from :openmind
+        preserve :accumulated_understanding
+      end
     end
 
     # Only after supported sufficiency, express the qualified understanding
