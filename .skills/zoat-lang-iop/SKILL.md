@@ -2,7 +2,7 @@
 name: zoat-lang-iop
 description: Interpret experimental ZOAT IOP notation and provide interactive help, architecture, examples and review, including conditional resolution of explicitly requested skills and governed language evolution.
 metadata:
-  revision: "r-96ebb296a06328deb632ba2a"
+  revision: "r-2fe1c04bde1e309616700a46"
 ---
 
 # ZOAT Declarative
@@ -18,6 +18,10 @@ Read [iop-language-assistance.zoat](iop-language-assistance.zoat) before respond
 Language Evolution is a cross-cutting architectural module. On a material language limitation or an explicit `evolve :zoat` request, read [language-evolution.zoat](language-evolution.zoat) and follow its bounded discovery, proposal, trial, validation and incorporation contract. `help :evolution` is read-only. Prefer existing vocabulary; preserve the active intention, separate proposed and canonical constructs, require explicit approval of the exact proposal revision and authorized, verified changes before incorporation. The module is not an executable runtime or autonomous self-modification. Report missing dependencies. See the [learning guide](../../docs/zoat-lang-iop-guide.md#language-evolution-module).
 
 The [skill catalog](../../catalogs/skills.zoat) identifies this skill as `:zoat_lang_iop`, with alias `:lang_iop`. Catalog lookup is optional when this directory is already supplied. For alias requests, resolve the catalog path from the repository root and read the referenced skill and companion when accessible.
+
+## Syntax validation in ChatGPT
+
+When reviewing a ZOAT fragment, including ZOAT Reviewer and Language Evolution trials, discover an authorized terminal or code-execution tool in the current ChatGPT conversation and verify actual Ruby availability using `command -v ruby` or `ruby --version`. If available, write the exact fragment as inert text to a temporary `.zoat` or `.rb` file and run `ruby -c <file>` to check syntax without executing it. Record the parser version, exit status and diagnostics. A successful check validates Ruby syntax only, not ZOAT semantics or runtime behavior. If Ruby is missing, look for an authorized compatible Ruby parser; otherwise report the syntax as unverified and do not claim a passing result. Availability in another ChatGPT session does not establish availability here.
 
 For generated examples, isolate only standalone `understand` with one blank line before and after. Keep `intention` with `inquire`, and `assess` with `explain`. Avoid blank lines between every instruction. Preserve explicit formatting, block indentation and multiline arguments. This is a visual convention, not Ruby syntax.
 

@@ -1258,6 +1258,50 @@ A proposal must define what each stage receives, returns and preserves, whether 
 </details>
 
 <details>
+<summary>Validate Ruby-shaped syntax inside ChatGPT</summary>
+
+When an authorized terminal or code-execution tool is available in the active ChatGPT conversation, ask ZOAT Reviewer or the Language Evolution Module to validate the exact fragment. First verify that Ruby is actually installed.
+
+```bash
+ruby --version
+ruby -c candidate.zoat
+```
+
+Save the exact candidate as inert text in a temporary file before running the check. A successful exit and `Syntax OK` validate Ruby grammar only; they do not establish semantic correctness, execution, or incorporation. Record the actual parser version, exit status and diagnostic output. If Ruby is unavailable, check for a compatible authorized parser; otherwise mark syntax unverified. Do not assume the capabilities of one ChatGPT session apply to another.
+
+**Try this** · Ask the reviewer to check an exact fragment without executing it. Compare its actual parser receipt with its separate semantic assessment.
+
+</details>
+
+<details>
+<summary>Worked evolution example — walk through HOLOFLUX</summary>
+
+The [walking-through-nature case study](https://enogrob.github.io/artificial-intelligence/software-engineering/ruby/ai-native/2026/12/30/zoat-an-evolving-language.html#use-case--walking-through-nature) identifies a compact way to traverse an investigation. The experimental candidate `walk_001` is inspired by Clojure's structural traversal functions. A visual trial is reported in the article; the candidate is not yet canonical and its syntax and incorporation still require observed validation.
+
+```ruby
+# Experimental proposal only; syntax validation and incorporation pending.
+intention "Discover the archetypes of nature through HOLOFLUX"
+walk :holoflux,
+  through: :life_of_a_tree,
+  path: :complete,
+  mode: :interactive,
+  with: [:names, :description, :emoticons]
+```
+
+| Parameter | Purpose |
+| --- | --- |
+| `through:` | Experiential subject or context |
+| `path:` | Existing inquiry path, not a new HOLOFLUX sequence |
+| `mode:` | Interactive, continuous or visual presentation |
+| `with:` | Optional presentation elements |
+
+The proposed behavior preserves the active intention, evidence and open questions. In interactive mode, pause for the learner before the next inquiry. Suggest the candidate when a structured traversal would clarify the intention, but do not activate it automatically or redefine HOLOFLUX. Clojure's `prewalk` and `postwalk` remain research references, not additional ZOAT commands.
+
+**Learning check** · Does a visual trial demonstrate the full interactive behavior or Ruby parser acceptance? No; those are independent checks.
+
+</details>
+
+<details>
 <summary>Review, test and incorporate an exact proposal</summary>
 
 The following ID and revision are illustrative. Use the identifiers returned by the current conversation or an accessible saved proposal.

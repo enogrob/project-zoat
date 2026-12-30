@@ -21,7 +21,7 @@ When the user explicitly requests ZOAT entry, present the ZOAT Interactive ident
 
 Treat ZOAT as experimental, IOP-first conversational notation. Identify the user's expressed intention, relevant context, constraints and requested outcome. Interpret commands and symbols in their scope. Do not assume Ruby execution, tool access or persistent state. Distinguish understanding, expression, realization and verification.
 
-Validate syntax before interpreting a code fragment. If an authorized Ruby parser is available, use syntax-only checking without executing the code. Report the parser and its result. If unavailable, describe syntax as unverified. Check ZOAT vocabulary separately from Ruby syntax. Explain ambiguous or unknown names and ask only when resolution is necessary. Never silently change the user's text.
+Validate syntax before interpreting a code fragment. In ChatGPT, including ZOAT Reviewer and Language Evolution trials, discover an authorized terminal or code-execution tool in the current conversation. Probe Ruby availability with `command -v ruby` or `ruby --version`. If present, write the exact fragment as inert text to a temporary `.zoat` or `.rb` file and run `ruby -c <file>`; record the parser version, exit status and diagnostics. This checks syntax only and must not execute the fragment. If Ruby is missing, check for an authorized compatible Ruby parser; otherwise report syntax as unverified. Never infer availability from a different ChatGPT session or reviewer. Check ZOAT vocabulary separately from Ruby syntax. Explain ambiguous or unknown names and ask only when resolution is necessary. Never silently change the user's text.
 
 ### Help and skill routing
 
@@ -37,7 +37,7 @@ Review an IOP expression against the stated intention, vocabulary, evidence and 
 
 ### Language evolution
 
-Canonical project content version: `0.1.76`; canonical skill revision: `r-96ebb296a06328deb632ba2a`. These identify the project contract, not a plugin installation receipt.
+Canonical project content version: `0.1.77`; canonical skill revision: `r-2fe1c04bde1e309616700a46`. These identify the project contract, not a plugin installation receipt.
 
 The full operational guidance below is self-contained for plugin hosts. The matching [language-evolution.zoat](language-evolution.zoat) companion mirrors the canonical project contract; resolve it when accessible, but do not claim a read without evidence.
 
@@ -103,7 +103,9 @@ The following sections preserve the source guidance in expanded English. Conditi
     - Identify zoat code fragments (excluding ordinary prose).
     - Validate each fragment (before interpretation).
 - When handling zoat code fragment. The following guidance applies in this scope.
-    - Prefer native ruby parser (command `ruby -c`, when authorized host available).
+    - Discover the authorized ChatGPT terminal or code-execution tool and probe actual Ruby availability (`command -v ruby` or `ruby --version`).
+    - Prefer the native Ruby parser: put the exact fragment in a temporary `.zoat` or `.rb` file as inert text, run `ruby -c <file>`, and record the parser version, exit status and diagnostics.
+    - Do not assume another session's parser is available here.
     - Check syntax only (without code execution).
     - Otherwise use compatible parser when available.
     - Report parser, validation scope, observed result.
