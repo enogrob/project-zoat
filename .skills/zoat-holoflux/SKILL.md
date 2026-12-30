@@ -34,3 +34,7 @@ The ordinary HOLOFLUX profile remains unchanged. When Deep Understanding is requ
 ## Deep Understanding passage trace
 
 After Deep Understanding, show a concise trace of the passages reported as completed. Include the passage number, supported changes and evidence references, gain, sufficiency, and the reason to continue or stop. State the reported total and stop reason. Distinguish the semantic summary from host-verified execution; mark execution unverified without receipts. Do not invent a second passage or expose private reasoning.
+
+## Experimental walk integration
+
+When interpreting a proposed `walk :holoflux`, use the selected subject as the inquiry context and the canonical HOLOFLUX path as the inquiry sequence. Preserve the existing questions and sufficiency assessment. Interactive mode pauses after each inquiry for the user's response. Continuous mode presents the selected sequence. Infograph mode requests one visual representation if the visual guidance and host capability are available; a poster does not establish completion of the inquiries. Report missing dependencies or unsupported modes. This is a conversational trial, not a runtime or canonical grammar change.
