@@ -151,35 +151,35 @@ The [Core IOP ontology](docs/zoat-core-iop-ontology.md) describes the concepts, 
 ZOAT uses Ruby-shaped semantic notation for Intent-Oriented Programming. Its architecture distinguishes core intent and understanding, AI assets and their relationships, and the host capabilities that realize authorized requests. The diagram provides a compact view of these responsibilities, including Language Evolution as a cross-cutting architectural module, not a fourth execution layer. AI assets include Sources, Skills, Agents and RAG. Agents may use skills, sources and RAG profiles. RAG profiles reference logical sources, and the host resolves private locations and checks connector permissions.
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8,"nodeSpacing":36,"rankSpacing":44}}}%%
 flowchart TD
   C(["🎯 Core IOP"])
   D(["🧩 AI domain · AI assets"])
   U(["▶️ Use / Execute requests"])
-  subgraph I["ZOAT Interactive"]
+  subgraph I["🟢 ZOAT Interactive"]
     Q(["📖 Interactive help"])
-    R(["🔍 ZOAT Reviewer · optional"])
+    R(["🔎 ZOAT Reviewer · optional"])
   end
-  E(["Language Evolution · cross-cutting"])
+  E(["🔄 Language Evolution · cross-cutting"])
   E -.->|proposes reviewed extensions| C
   E -.->|proposes reviewed extensions| D
   E -.->|proposes reviewed interface changes| H
   C -.->|language gaps| E
   D -.->|language gaps| E
   H(["⚙️ Host realization · external"])
-  H --- SM(["📖 Study Mode · optional host surface"])
+  H ---|optional surface| SM(["📖 Study Mode · optional host surface"])
   D -->|describes| S(["📚 Sources · catalog"])
-  D -->|describes| K["Skills"]
-  D -->|describes| A["Agents"]
+  D -->|describes| K(["🧭 Skills"])
+  D -->|describes| A(["🤖 Agents"])
   D -->|includes pattern| G(["📚 RAG"])
   A -->|uses guidance| K
   A -->|consults| S
   A -->|may use| G
   G -->|references logical source| S
   S -.->|requests authorized access via binding| H
-  H --- M(["🔌 MCP"])
+  H ---|may connect through| M(["🔌 MCP"])
   O(["🧩 Core IOP ontology"])
-  C --- O
+  C ---|conceptual reference| O
   D -->|uses core concepts| C
   C -.->|requests capabilities from| H
   D -.->|requests capabilities from| H
@@ -191,14 +191,18 @@ flowchart TD
   style E fill:#E3D1F2,stroke:#8050A1,color:#3E342C
   style I fill:#F5F5F2,stroke:#B8BAB4,color:#3E342C
   style S fill:#D6EAF8,stroke:#496F91,color:#3E342C
-  style O fill:#FFE4A8,stroke:#936600,color:#3E342C
-  style C fill:#FFE4A8,stroke:#936600,color:#3E342C
+  style O fill:#FFE6A3,stroke:#936600,color:#3E342C
+  style C fill:#FFE6A3,stroke:#936600,color:#3E342C
   style D fill:#CDEEE4,stroke:#317C6B,color:#3E342C
   style U fill:#E6E9ED,stroke:#657180,color:#3E342C
   style Q fill:#DDEDC0,stroke:#607C2E,color:#3E342C
   style R fill:#E3D1F2,stroke:#8050A1,color:#3E342C
   style H fill:#D6EAF8,stroke:#496F91,color:#3E342C
   style SM fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  style K fill:#CDEEE4,stroke:#317C6B,color:#3E342C
+  style A fill:#D5D8F6,stroke:#6267A5,color:#3E342C
+  style G fill:#E3D1F2,stroke:#8050A1,color:#3E342C
+  style M fill:#D6EAF8,stroke:#496F91,color:#3E342C
 ```
 
 ### Language Evolution Module
@@ -208,18 +212,21 @@ ZOAT is an evolving language. Its **Language Evolution Module** investigates and
 Unlike the Intent Loop and HOLOFLUX, which develop understanding within an intention, Language Evolution examines the language used to express that intention. It does not self-modify or grant execution capabilities.
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"}}}%%
-flowchart LR
-  G(["Identify gap"]) --> D(["Discover alternatives"])
-  D --> P(["Propose extension"])
-  P --> T(["Validate / trial"])
-  T --> A{"Approved and checks passed?"}
-  A -->|Yes| I(["Incorporate and version"])
-  A -->|No| R(["Revise, defer or reject"])
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8,"nodeSpacing":36,"rankSpacing":44}}}%%
+flowchart TD
+  G(["🔎 Identify gap"]) -->|explore| D(["🔎 Discover alternatives"])
+  D -->|shape candidate| P(["📌 Propose extension"])
+  P -->|evaluate| T(["🧪 Validate / trial"])
+  T -->|review evidence| A{"⚖️ Approved and checks passed?"}
+  A -->|Yes| I(["⚡ Incorporate and version"])
+  A -->|No| R(["🔄 Revise, defer or reject"])
   R -.->|if useful| D
   I -.->|experience| G
+  style D fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  style A fill:#E3D1F2,stroke:#8050A1,color:#3E342C
+  style R fill:#E6E9ED,stroke:#657180,color:#3E342C
   style G fill:#D6EAF8,stroke:#496F91,color:#3E342C
-  style P fill:#FFE4A8,stroke:#936600,color:#3E342C
+  style P fill:#FFE6A3,stroke:#936600,color:#3E342C
   style T fill:#E3D1F2,stroke:#8050A1,color:#3E342C
   style I fill:#CDEEE4,stroke:#317C6B,color:#3E342C
 ```
@@ -295,7 +302,7 @@ explain :understanding, as: :mermaid
 <summary>Rails request lifecycle — Mermaid output</summary>
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8,"nodeSpacing":36,"rankSpacing":44}}}%%
 flowchart TD
   A(["📩 Request"]) --> B(["⚙️ Rack"])
   B --> C{"🧭 Router"}
@@ -306,7 +313,7 @@ flowchart TD
 
   classDef context fill:#D6EAF8,stroke:#496F91,color:#3E342C
   classDef process fill:#CDEEE4,stroke:#317C6B,color:#3E342C
-  classDef routing fill:#FFE4A8,stroke:#936600,color:#3E342C
+  classDef routing fill:#FFE6A3,stroke:#936600,color:#3E342C
   classDef error fill:#F5C6BD,stroke:#A84B3D,color:#3E342C
   class A,F context
   class B,D process

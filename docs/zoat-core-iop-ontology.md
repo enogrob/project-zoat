@@ -19,6 +19,7 @@ ZOAT remains experimental Ruby-shaped semantic notation interpreted in context b
 The ontology describes Core IOP. AI assets use the core concepts and may add their own domain vocabulary. The host supplies tools, permissions and observed results. The ontology does not grant any of them.
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8,"nodeSpacing":36,"rankSpacing":44}}}%%
 flowchart LR
   D(["🧩 AI assets"]) -->|use| C(["🎯 Core IOP"])
   C -.->|request| H(["⚙️ Host"])
@@ -51,6 +52,7 @@ An expression can refer to a concept without creating an independent object. In 
 ## Relationships
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8,"nodeSpacing":36,"rankSpacing":44}}}%%
 flowchart TD
   I(["🎯 Intention"]) -->|guides| Q(["🔎 Inquiry"])
   I -->|scopes| U(["🧠 Understanding"])
@@ -129,6 +131,7 @@ The first inquiry connects intention, inquiry and understanding. The second adds
 ### Understanding evolution
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8,"nodeSpacing":36,"rankSpacing":44}}}%%
 flowchart LR
   I(["🎯 Intention"]) --> U1(["🧠 Initial understanding"])
   U1 -->|integrate constraints| U2(["🧠 Current understanding"])

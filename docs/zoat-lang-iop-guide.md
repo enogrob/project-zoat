@@ -115,35 +115,35 @@ The layers describe responsibilities. They do not require three separate service
 ### Architecture overview
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8,"nodeSpacing":36,"rankSpacing":44}}}%%
 flowchart TD
   C(["🎯 Core IOP"])
   D(["🧩 AI domain · AI assets"])
   U(["▶️ Use / Execute requests"])
-  subgraph I["ZOAT Interactive"]
+  subgraph I["🟢 ZOAT Interactive"]
     Q(["📖 Interactive help"])
-    R(["🔍 ZOAT Reviewer · optional"])
+    R(["🔎 ZOAT Reviewer · optional"])
   end
-  E(["Language Evolution · cross-cutting"])
+  E(["🔄 Language Evolution · cross-cutting"])
   E -.->|proposes reviewed extensions| C
   E -.->|proposes reviewed extensions| D
   E -.->|proposes reviewed interface changes| H
   C -.->|language gaps| E
   D -.->|language gaps| E
   H(["⚙️ Host realization · external"])
-  H --- SM(["📖 Study Mode · optional host surface"])
+  H ---|optional surface| SM(["📖 Study Mode · optional host surface"])
   D -->|describes| S(["📚 Sources · catalog"])
-  D -->|describes| K["Skills"]
-  D -->|describes| A["Agents"]
+  D -->|describes| K(["🧭 Skills"])
+  D -->|describes| A(["🤖 Agents"])
   D -->|includes pattern| G(["📚 RAG"])
   A -->|uses guidance| K
   A -->|consults| S
   A -->|may use| G
   G -->|references logical source| S
   S -.->|requests authorized access via binding| H
-  H --- M(["🔌 MCP"])
+  H ---|may connect through| M(["🔌 MCP"])
   O(["🧩 Core IOP ontology"])
-  C --- O
+  C ---|conceptual reference| O
   D -->|uses core concepts| C
   C -.->|requests capabilities from| H
   D -.->|requests capabilities from| H
@@ -155,14 +155,18 @@ flowchart TD
   style E fill:#E3D1F2,stroke:#8050A1,color:#3E342C
   style I fill:#F5F5F2,stroke:#B8BAB4,color:#3E342C
   style S fill:#D6EAF8,stroke:#496F91,color:#3E342C
-  style O fill:#FFE4A8,stroke:#936600,color:#3E342C
-  style C fill:#FFE4A8,stroke:#936600,color:#3E342C
+  style O fill:#FFE6A3,stroke:#936600,color:#3E342C
+  style C fill:#FFE6A3,stroke:#936600,color:#3E342C
   style D fill:#CDEEE4,stroke:#317C6B,color:#3E342C
   style U fill:#E6E9ED,stroke:#657180,color:#3E342C
   style Q fill:#DDEDC0,stroke:#607C2E,color:#3E342C
   style R fill:#E3D1F2,stroke:#8050A1,color:#3E342C
   style H fill:#D6EAF8,stroke:#496F91,color:#3E342C
   style SM fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  style K fill:#CDEEE4,stroke:#317C6B,color:#3E342C
+  style A fill:#D5D8F6,stroke:#6267A5,color:#3E342C
+  style G fill:#E3D1F2,stroke:#8050A1,color:#3E342C
+  style M fill:#D6EAF8,stroke:#496F91,color:#3E342C
 ```
 
 This architecture view follows the project README. The [source ontology](zoat-source-ontology.md) describes source kinds, roles and provenance. The agent-skill catalog is one collection of sources. Core IOP and the AI domain can request host capabilities. Interactive help and optional review explain or inspect the representation. The AI domain includes Sources, Skills, Agents and RAG. Agents may consult sources, use skill guidance and select RAG profiles. RAG profiles reference logical sources. The host resolves private locations and checks connector permissions. Dotted request edges do not establish execution. Language Evolution feedback identifies potential gaps and proposes reviewed changes; it never grants host capabilities. Expand the diagrams below for layer detail.
@@ -177,6 +181,7 @@ Core IOP organizes the work of developing **qualified understanding for a human 
 <summary>Detailed diagram — Core IOP</summary>
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8,"nodeSpacing":36,"rankSpacing":44}}}%%
 flowchart TD
   I(["🎯 Intention"]) -->|frames| Q(["🔎 Inquiry"])
   Q -->|informs| U(["🧠 Understanding"])
@@ -428,6 +433,7 @@ Read each expression as a contribution to the intention. In an interactive sessi
 <summary>Detailed diagram — AI assets and their relationships</summary>
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8,"nodeSpacing":36,"rankSpacing":44}}}%%
 flowchart TD
   I(["🎯 Task intention"]) -->|frames| A(["🤖 Agent role"])
   A -->|requests guidance| S(["🧭 Skill"])
@@ -436,7 +442,7 @@ flowchart TD
   A -->|requests capability| T(["⚙️ Tool"])
   A -->|uses scoped context| M(["🗂️ Memory"])
   P(["🛡️ Policy"]) -. governs .-> A
-  A -->|declares output| O(["📦 Artifact"])
+  A -->|declares output| O(["📄 Artifact"])
   A -->|may use| G(["📚 RAG pattern"])
   G -->|references logical source| R
   A -->|may coordinate via| W(["🔄 Workflow"])
@@ -444,7 +450,7 @@ flowchart TD
   X -->|exposes available| T
   classDef context fill:#D6EAF8,stroke:#496F91,color:#3E342C
   classDef guidance fill:#CDEEE4,stroke:#317C6B,color:#3E342C
-  classDef governance fill:#FFE4A8,stroke:#936600,color:#3E342C
+  classDef governance fill:#FFE6A3,stroke:#936600,color:#3E342C
   classDef output fill:#E3D1F2,stroke:#8050A1,color:#3E342C
   class I,A,R,T,M context
   class E output
@@ -739,27 +745,28 @@ The host supplies the capabilities that turn a request into an actual result. It
 <summary>Detailed diagram — Host realization</summary>
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8,"nodeSpacing":36,"rankSpacing":44}}}%%
 flowchart TD
   H(["⚙️ Host realization"])
   H --- M(["🧠 Model interface"])
-  M --- C(["📝 Context"])
+  M --- C(["🌐 Context"])
   H --- T(["⚙️ Capabilities"])
   T --- R(["📚 Source adapter"])
-  R --- L[Source location binding]
+  R --- L(["🧷 Source location binding"])
   R --- A
   T --- D(["🔌 Tool adapter"])
   D --- C1(["🔌 MCP connection"])
   T --- X(["▶️ Execution"])
   H --- A(["🔐 Authorization"])
-  A --- P(["🛡️ Approval"])
+  A --- P(["⚖️ Approval"])
   H --- S(["🗂️ State"])
   S --- B(["💾 Storage"])
   H --- V(["🔬 Verification"])
   V --- O(["📄 Result receipts"])
   H --- SM(["📖 Study Mode · optional"])
   classDef context fill:#D6EAF8,stroke:#496F91,color:#3E342C
-  classDef host fill:#FFDDBD,stroke:#9D5D27,color:#3E342C
-  classDef governance fill:#FFE4A8,stroke:#936600,color:#3E342C
+  classDef host fill:#D5D8F6,stroke:#6267A5,color:#3E342C
+  classDef governance fill:#FFE6A3,stroke:#936600,color:#3E342C
   classDef evidence fill:#E3D1F2,stroke:#8050A1,color:#3E342C
   class H,M,C,SM context
   class T,R,D,C1,X,S,B,L host
@@ -1170,22 +1177,29 @@ ZOAT is an evolving language. Language Evolution is a cross-cutting architectura
 The investigation can encompass syntax, operators, semantics, types, composition, control flow, concurrency, events, error handling, modularity, execution models, policies, constraints and new paradigms. It is selective, not an attempt to copy every language. Ruby remains the preferred syntax shape; no external feature implies its original runtime guarantees in ZOAT.
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8,"nodeSpacing":36,"rankSpacing":44}}}%%
 flowchart TD
-  G(["Material gap"]) --> B["Check existing vocabulary"]
-  B --> C{"Existing notation adequate?"}
-  C -->|Yes| S["Reuse it"]
-  C -->|No| D["Research alternatives"]
-  D --> P["Versioned proposal"]
-  P --> T["Trial and validation"]
-  T --> A{"Exact revision approved?"}
-  A -->|No| R["Revise / defer / reject"]
+  G(["❓ Material gap"]) -->|compare baseline| B(["🔎 Check existing vocabulary"])
+  B -->|assess| C{"⚖️ Existing notation adequate?"}
+  C -->|Yes| S(["▶️ Reuse it"])
+  C -->|No| D(["🔎 Research alternatives"])
+  D -->|shape candidate| P(["📌 Versioned proposal"])
+  P -->|evaluate| T(["🧪 Trial and validation"])
+  T -->|review evidence| A{"⚖️ Exact revision approved?"}
+  A -->|No| R(["🔄 Revise / defer / reject"])
   R -.->|material gain| D
-  A -->|Yes| W["Authorized patch, version and verification"]
-  W --> I["Incorporated"]
+  A -->|Yes| W(["⚡ Authorized patch, version and verification"])
+  W -->|verified write| I(["📦 Incorporated"])
   I -.->|new experience| G
+  style B fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  style C fill:#E3D1F2,stroke:#8050A1,color:#3E342C
+  style S fill:#CDEEE4,stroke:#317C6B,color:#3E342C
+  style D fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  style A fill:#E3D1F2,stroke:#8050A1,color:#3E342C
+  style R fill:#E6E9ED,stroke:#657180,color:#3E342C
+  style W fill:#E3D1F2,stroke:#8050A1,color:#3E342C
   style G fill:#D6EAF8,stroke:#496F91,color:#3E342C
-  style P fill:#FFE4A8,stroke:#936600,color:#3E342C
+  style P fill:#FFE6A3,stroke:#936600,color:#3E342C
   style T fill:#E3D1F2,stroke:#8050A1,color:#3E342C
   style I fill:#CDEEE4,stroke:#317C6B,color:#3E342C
 ```
@@ -2741,7 +2755,7 @@ Each diagram requests a 13px font, 200px label wrapping width, 8px padding, 36px
 <summary>Architecture and skill structure</summary>
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {"fontSize": "13px"}, "flowchart": {"wrappingWidth": 200, "padding": 8, "nodeSpacing": 36, "rankSpacing": 44}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8,"nodeSpacing":36,"rankSpacing":44}}}%%
 flowchart TD
   A(["🎯 User intention"]) --> B(["🎯 Core IOP"])
   C(["🧩 AI assets"]) -->|Use concepts from| B
@@ -2751,7 +2765,7 @@ flowchart TD
   classDef context fill:#D6EAF8,stroke:#496F91,color:#3E342C
   classDef understanding fill:#DDEDC0,stroke:#607C2E,color:#3E342C
   classDef guidance fill:#CDEEE4,stroke:#317C6B,color:#3E342C
-  classDef host fill:#FFDDBD,stroke:#9D5D27,color:#3E342C
+  classDef host fill:#D5D8F6,stroke:#6267A5,color:#3E342C
   class A context
   class B,E understanding
   class C guidance
@@ -2759,7 +2773,7 @@ flowchart TD
 ```
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {"fontSize": "13px"}, "flowchart": {"wrappingWidth": 200, "padding": 8, "nodeSpacing": 36, "rankSpacing": 44}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8,"nodeSpacing":36,"rankSpacing":44}}}%%
 flowchart TD
   C(["📚 Skill catalog"]) -->|Resolves alias lang_iop| S(["🧭 zoat_lang_iop"])
   S --> M(["📄 SKILL.md"])
@@ -2779,7 +2793,7 @@ flowchart TD
 <summary>Topic routing and catalog relationships</summary>
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {"fontSize": "13px"}, "flowchart": {"wrappingWidth": 200, "padding": 8, "nodeSpacing": 36, "rankSpacing": 44}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8,"nodeSpacing":36,"rankSpacing":44}}}%%
 flowchart TD
   R(["🎯 User request"]) --> T(["🧭 Identify topic"])
   T -->|Language| L(["🎯 Core IOP guidance"])
@@ -2803,7 +2817,7 @@ flowchart TD
 ```
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {"fontSize": "13px"}, "flowchart": {"wrappingWidth": 200, "padding": 8, "nodeSpacing": 36, "rankSpacing": 44}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8,"nodeSpacing":36,"rankSpacing":44}}}%%
 flowchart TD
   I(["📚 Catalog index"]) --> S(["🧭 Skills"])
   I --> A(["🤖 Agents"])
@@ -2831,7 +2845,7 @@ flowchart TD
 <summary>Evidence, realization and interpretation boundaries</summary>
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {"fontSize": "13px"}, "flowchart": {"wrappingWidth": 200, "padding": 8, "nodeSpacing": 36, "rankSpacing": 44}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8,"nodeSpacing":36,"rankSpacing":44}}}%%
 flowchart TD
   I(["🎯 Intention"]) --> D(["🔎 Discover resources"])
   D --> C(["⚙️ Check access"])
@@ -2844,7 +2858,7 @@ flowchart TD
   L --> X
   classDef context fill:#D6EAF8,stroke:#496F91,color:#3E342C
   classDef guidance fill:#CDEEE4,stroke:#317C6B,color:#3E342C
-  classDef governance fill:#FFE4A8,stroke:#936600,color:#3E342C
+  classDef governance fill:#FFE6A3,stroke:#936600,color:#3E342C
   classDef evidence fill:#E3D1F2,stroke:#8050A1,color:#3E342C
   classDef understanding fill:#DDEDC0,stroke:#607C2E,color:#3E342C
   class I context
@@ -2855,7 +2869,7 @@ flowchart TD
 ```
 
 ```mermaid
-%%{init: {"theme": "base", "themeVariables": {"fontSize": "13px"}, "flowchart": {"wrappingWidth": 200, "padding": 8, "nodeSpacing": 36, "rankSpacing": 44}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8,"nodeSpacing":36,"rankSpacing":44}}}%%
 flowchart TD
   N(["🟢 ZOAT notation"]) -->|Describes| I(["🎯 Intention"])
   N -->|Guides| S(["🔎 Resource selection"])
@@ -2867,8 +2881,8 @@ flowchart TD
   E --> O(["🔬 Observed results"])
   classDef context fill:#D6EAF8,stroke:#496F91,color:#3E342C
   classDef guidance fill:#CDEEE4,stroke:#317C6B,color:#3E342C
-  classDef host fill:#FFDDBD,stroke:#9D5D27,color:#3E342C
-  classDef governance fill:#FFE4A8,stroke:#936600,color:#3E342C
+  classDef host fill:#D5D8F6,stroke:#6267A5,color:#3E342C
+  classDef governance fill:#FFE6A3,stroke:#936600,color:#3E342C
   classDef evidence fill:#E3D1F2,stroke:#8050A1,color:#3E342C
   class N,I,C context
   class S,A guidance
