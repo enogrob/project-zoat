@@ -13,6 +13,7 @@ Learn ZOAT one conversation at a time, from your first intention to source-groun
 - [Start here](#start-here)
 - [Learning map](#learning-map)
 - [Architecture and learning path](#architecture-and-learning-path)
+  - [Language Evolution Module](#language-evolution-module)
 - [Core IOP ontology](zoat-core-iop-ontology.md)
 - [Agent Skills source catalog](zoat-source-catalog.md)
 - [Source ontology](zoat-source-ontology.md)
@@ -109,7 +110,7 @@ ZOAT explores Intent-Oriented Programming (IOP) through Ruby-shaped expressions 
 | 2. AI domain | What participants and resources does the task describe? | Agents, skills, sources, tools, policies, memory, workflows, artifacts and events |
 | 3. Host realization | What can actually happen, under whose authority? | Model interface, source access, tool adapters, permissions, state storage, execution and receipts |
 
-The layers describe responsibilities. They do not require three separate services or a fixed execution sequence. The host can interpret a request conversationally without executing an operational action.
+The layers describe responsibilities. They do not require three separate services or a fixed execution sequence. Language Evolution is a cross-cutting module that can propose improvements across the layers; it is not a fourth execution layer. The host can interpret a request conversationally without executing an operational action.
 
 ### Architecture overview
 
@@ -123,6 +124,12 @@ flowchart TD
     Q(["📖 Interactive help"])
     R(["🔍 ZOAT Reviewer · optional"])
   end
+  E(["Language Evolution · cross-cutting"])
+  E -.->|proposes reviewed extensions| C
+  E -.->|proposes reviewed extensions| D
+  E -.->|proposes reviewed interface changes| H
+  C -.->|language gaps| E
+  D -.->|language gaps| E
   H(["⚙️ Host realization · external"])
   H --- SM(["📖 Study Mode · optional host surface"])
   D -->|describes| S(["📚 Sources · catalog"])
@@ -145,6 +152,7 @@ flowchart TD
   R -->|reviews supplied representation| D
   U -->|requests capabilities from| H
   Q -->|uses available interface and context| H
+  style E fill:#E3D1F2,stroke:#8050A1,color:#3E342C
   style I fill:#F5F5F2,stroke:#B8BAB4,color:#3E342C
   style S fill:#D6EAF8,stroke:#496F91,color:#3E342C
   style O fill:#FFE4A8,stroke:#936600,color:#3E342C
@@ -157,7 +165,7 @@ flowchart TD
   style SM fill:#D6EAF8,stroke:#496F91,color:#3E342C
 ```
 
-This architecture view follows the project README. The [source ontology](zoat-source-ontology.md) describes source kinds, roles and provenance. The agent-skill catalog is one collection of sources. Core IOP and the AI domain can request host capabilities. Interactive help and optional review explain or inspect the representation. The AI domain includes Sources, Skills, Agents and RAG. Agents may consult sources, use skill guidance and select RAG profiles. RAG profiles reference logical sources. The host resolves private locations and checks connector permissions. Dotted request edges do not establish execution. Expand the diagrams below for layer detail.
+This architecture view follows the project README. The [source ontology](zoat-source-ontology.md) describes source kinds, roles and provenance. The agent-skill catalog is one collection of sources. Core IOP and the AI domain can request host capabilities. Interactive help and optional review explain or inspect the representation. The AI domain includes Sources, Skills, Agents and RAG. Agents may consult sources, use skill guidance and select RAG profiles. RAG profiles reference logical sources. The host resolves private locations and checks connector permissions. Dotted request edges do not establish execution. Language Evolution feedback identifies potential gaps and proposes reviewed changes; it never grants host capabilities. Expand the diagrams below for layer detail.
 
 ### Layer 1 — Core IOP
 
@@ -1142,6 +1150,141 @@ The example is a candidate conversational representation. No repository review o
 
 The [architecture study guide](https://github.com/ezoatworks/zoat/blob/main/docs/zoat-architecture-study-guide.md) describes semantic and epistemic perspectives. The semantic view asks what expressions and relationships mean. The epistemic view asks what supports a claim, what remains unknown and whether the understanding is sufficient. Both apply across the three layers.
 
+### Language Evolution Module
+
+**Learning objective** · Recognize a genuine language limitation, investigate relevant language constructs and distinguish a candidate, trial and incorporated extension.
+
+**Expected outcome** · A portable, versioned proposal with a concrete need, before/after examples, source references, compatibility checks and incorporation criteria.
+
+ZOAT is an evolving language. Language Evolution is a cross-cutting architectural module of the ZOAT Lang IOP skill. It operates across the three layers, investigating new language constructs only when needed. The module is separate from the Intent Loop (sufficiency for the current intention) and HOLOFLUX (evolution of understanding). It does not introduce another execution layer, a formal reasoner or an autonomous self-modifying runtime.
+
+| Responsibility | Purpose |
+| --- | --- |
+| Gap analysis | Identify a concrete expression or architectural need; prefer existing vocabulary when sufficient |
+| Discovery | Compare relevant languages, paradigms, DSLs and primary specifications |
+| Design | Formulate the smallest useful change and its semantic contract |
+| Experimentation | Compare a bounded candidate against existing notation |
+| Validation | Check syntax, meaning, necessity, behavior, compatibility, regressions and host boundaries |
+| Incorporation | Review an exact revision, apply authorized changes, version and verify |
+
+The investigation can encompass syntax, operators, semantics, types, composition, control flow, concurrency, events, error handling, modularity, execution models, policies, constraints and new paradigms. It is selective, not an attempt to copy every language. Ruby remains the preferred syntax shape; no external feature implies its original runtime guarantees in ZOAT.
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"}}}%%
+flowchart TD
+  G(["Material gap"]) --> B["Check existing vocabulary"]
+  B --> C{"Existing notation adequate?"}
+  C -->|Yes| S["Reuse it"]
+  C -->|No| D["Research alternatives"]
+  D --> P["Versioned proposal"]
+  P --> T["Trial and validation"]
+  T --> A{"Exact revision approved?"}
+  A -->|No| R["Revise / defer / reject"]
+  R -.->|material gain| D
+  A -->|Yes| W["Authorized patch, version and verification"]
+  W --> I["Incorporated"]
+  I -.->|new experience| G
+  style G fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  style P fill:#FFE4A8,stroke:#936600,color:#3E342C
+  style T fill:#E3D1F2,stroke:#8050A1,color:#3E342C
+  style I fill:#CDEEE4,stroke:#317C6B,color:#3E342C
+```
+
+<details>
+<summary>Implicit evolution — discover a gap during ordinary use</summary>
+
+```ruby
+intention "Compare evidence from two Rails investigations"
+inquire :request_metrics, :query_traces
+
+understand :latency_regression
+
+assess :understanding, for: :sufficiency
+explain :understanding
+```
+
+In a larger workflow, several explicit state handoffs might become cumbersome. The assistant checks whether existing named references and Ruby-style chaining already express the desired flow. If not, it can briefly surface a proposal, for example: a candidate pipeline that preserves intention, evidence, uncertainty and the assessment outcome across stages. The original investigation continues using the existing vocabulary where possible.
+
+The assistant does not insert a new `pipe` expression into canonical notation or change repository files. A typo, missing permission or unresolved evidence is handled by the existing diagnostic or inquiry rules, not automatically by language evolution.
+
+**Try this** · Ask for a provisional cause of a checkout failure. Does the existing `hypothesize` expression suffice? If it does, no extension is needed.
+
+</details>
+
+<details>
+<summary>Explicit evolution — investigate pipes and composition</summary>
+
+```ruby
+evolve :zoat, explore: :pipes
+```
+
+An equivalent explicit request is:
+
+```ruby
+evolve :zoat, action: :propose, for: :pipes
+```
+
+Compare [Ruby methods and chaining](https://docs.ruby-lang.org/en/3.3/), [F# pipelines and function composition](https://learn.microsoft.com/en-us/dotnet/fsharp/language-reference/functions/), and [Clojure threading macros](https://clojure.org/guides/threading_macros). These are research references, not implementations of ZOAT. Discover more languages only as the need warrants.
+
+An illustrative candidate might be:
+
+```ruby
+# Experimental proposal only; not current canonical ZOAT.
+pipe :understanding do
+  stage :inquiry
+  stage :integration
+  stage :assessment
+end
+```
+
+A proposal must define what each stage receives, returns and preserves, whether it can halt, and how failures, evidence conflicts and the Intent Loop are handled. Compare the candidate with ordinary `inquire`, `understand`, and `assess` expressions. Ruby-shaped syntax by itself does not establish an implemented pipeline; `|>` is not ordinary Ruby syntax. A Ruby parser result, semantic assessment and runtime result are different observations.
+
+**Try this** · Which part of a pipeline is genuinely new in ZOAT? Would method chaining with explicit references be enough?
+
+</details>
+
+<details>
+<summary>Review, test and incorporate an exact proposal</summary>
+
+The following ID and revision are illustrative. Use the identifiers returned by the current conversation or an accessible saved proposal.
+
+| Expression | Purpose |
+| --- | --- |
+| `help :evolution` | Read-only guidance |
+| `evolve :zoat, action: :list` | List accessible proposal records |
+| `evolve :zoat, action: :review, proposal: :pipe_001` | Review candidate, checks and risks |
+| `evolve :zoat, action: :trial, proposal: :pipe_001, revision: 1` | Try a candidate temporarily within an agreed scope |
+| `evolve :zoat, action: :export, proposal: :pipe_001` | Return the portable record for handoff |
+| `evolve :zoat, action: :incorporate, proposal: :pipe_001, revision: 1` | Request incorporation of an exact reviewed candidate |
+| `evolve :zoat, action: :reject, proposal: :pipe_001, revision: 1` | Reject the identified candidate |
+
+```ruby
+evolve :zoat, action: :review, proposal: :pipe_001
+evolve :zoat, action: :trial, proposal: :pipe_001, revision: 1
+```
+
+A trial is a labeled conversational experiment, not a permanent change. Review the proposed contract and validation outcomes. Only if satisfied, explicitly request incorporation of the exact revision:
+
+```ruby
+evolve :zoat, action: :incorporate, proposal: :pipe_001, revision: 1
+```
+
+**Incorporation checklist**
+
+1. Resolve the proposal and repository base version; verify it is still current. Stop on conflicts or changes to the approved candidate.
+2. Check documented vocabulary and alternatives; preserve intent, evidence, uncertainties and host authority. Validate positive, negative and regression examples. For new or changed Ruby-shaped syntax/examples, require an observed Ruby syntax check.
+3. Prepare the minimal patch and migration or rollback. Synchronize both skill distributions (`.skills/zoat-lang-iop` and `skills/zoat`), their companions, README, this guide, affected help/vocabulary, ontology, catalogs and examples.
+4. Increment the current content patch version, recompute skill revision under the existing contract and preserve historical provenance. Review diff, links and distribution consistency.
+5. Apply or commit only through an authorized host. Read back the files and commit or change receipt; mark the proposal incorporated only after a verified write.
+
+If any required check or permission is missing, keep the proposal portable and report the blocker. Export with the command above and use the [proposal template](../examples/language-evolution/proposal-template.md) to resume later. No stored record is assumed.
+
+**Learning check** · What status should a proposal have if it has been approved but GitHub access is unavailable? It is approved but not incorporated.
+
+</details>
+
+The governing contract is [language-evolution.zoat](../.skills/zoat-lang-iop/language-evolution.zoat); the plugin distribution includes equivalent guidance in [skills/zoat/SKILL.md](../skills/zoat/SKILL.md). See also the [Core IOP ontology](zoat-core-iop-ontology.md) for the original semantic commitments.
+
 ### Learning path
 
 | Level | Learning outcome |
@@ -2082,7 +2225,7 @@ help :correction
 
 Explore meanings, visual identities and contextual vocabulary. Deep semantics is a candidate help option.
 
-`help :semantics` · `help :vocabulary` · `help :visual_vocabulary` · `help :icons` · `help :interpretation` · `help :perspectives` · `help :philosophical_inquiry` · `help :knowledge_transmission`
+`help :evolution` · `help :semantics` · `help :vocabulary` · `help :visual_vocabulary` · `help :icons` · `help :interpretation` · `help :perspectives` · `help :philosophical_inquiry` · `help :knowledge_transmission`
 
 ```ruby
 help :semantics, depth: :deep
@@ -2220,6 +2363,7 @@ help :architecture, element: :agent
 help :architecture, layer: 3, element: :authorization
 help :vocabulary, topic: :narrative
 help :vocabulary, full: true
+help :evolution
 ```
 
 These requests explain a scope or display vocabulary. They do not activate a layer, load a skill or change the current understanding. Options such as `depth:` and `layer:` are interpreted help conventions.

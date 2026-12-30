@@ -1,6 +1,6 @@
 # ZOAT Core IOP Ontology
 
-The Core IOP ontology is a conceptual reference for the kinds of things involved in an intention-directed inquiry, their relationships, and the constraints on interpreting ZOAT expressions. It makes existing semantic commitments easier to inspect. It introduces no additional architecture layer.
+The Core IOP ontology is a conceptual reference for the kinds of things involved in an intention-directed inquiry, their relationships, and the constraints on interpreting ZOAT expressions. It makes existing semantic commitments easier to inspect. It introduces no additional architecture layer. The cross-cutting [Language Evolution Module](zoat-lang-iop-guide.md#language-evolution-module) may propose changes to these commitments through the governed evolution process; approved and verified incorporation is needed before a candidate changes the canonical ontology.
 
 ZOAT remains experimental Ruby-shaped semantic notation interpreted in context by an LLM. This document does not define an executable Ruby API, an OWL ontology, or a required runtime.
 

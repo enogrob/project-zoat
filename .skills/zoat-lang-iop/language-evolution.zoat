@@ -1,0 +1,144 @@
+# Language Evolution — cross-cutting architectural module, version 0.1.0.
+# Conversational contract, not an executable Ruby API or self-modifying runtime.
+# Read from the active skill revision. Nothing here grants host permissions.
+
+language_evolution do
+  purpose "Evolve ZOAT only when a demonstrated need warrants an extension"
+  scope :cross_cutting, across: [:core_iop, :ai_domain, :host_realization]
+  preserve :iop_first, :ruby_shaped_syntax, :intention_scope, :evidence,
+    :uncertainty, :host_boundaries, :backward_compatibility
+  distinguish :language_evolution, :intent_loop, :holoflux_understanding_evolution,
+    :ordinary_host_failure, :skill_discovery
+
+  activation do
+    on :material_language_gap do
+      identify :concrete_use_case, :limitation, :affected_layer
+      consult :current_vocabulary, :existing_patterns, :catalogs, :contract
+      prefer :existing_expression, when: :adequate
+      propose :bounded_evolution, when: :meaningful_gap_remains
+      preserve :original_intention, :active_understanding
+      continue :original_task, using: :supported_notation, when: :possible
+      surface :candidate_briefly, even_when: :silent_mode, when: :material
+    end
+    on :explicit_evolution_request do
+      explore :stated_need_or_construct
+      allow :natural_language, :evolve_expression
+    end
+    reject :unknown_identifier_as_automatic_extension, :routine_clarification_as_gap,
+      :permission_failure_as_language_gap, :unrequested_background_research
+  end
+
+  discovery do
+    investigate :programming_languages, :dsl, :formal_languages, :paradigms,
+      :modeling_notations, :interaction_patterns, according_to: :need
+    consider :syntax, :operators, :semantics, :composition, :types, :control_flow,
+      :modularity, :concurrency, :events, :failure_handling, :execution_models,
+      :constraints, :logic, :verification, :knowledge_representation, :governance
+    compare :native_ruby_constructs, :existing_zoat_vocabulary, :minimal_extension
+    consult :primary_documentation, :specifications, :research, when: :accessible
+    record :source_uri, :version_or_date, :relevant_construct, :transfer_limits
+    report :unread_sources, :uncertain_claims
+    avoid :exhaustive_language_survey_without_need, :keyword_accumulation
+  end
+
+  evolution_loop do
+    identify :gap, :acceptance_criteria
+    discover :relevant_alternatives
+    assess :necessity, :fit, :simplicity, :expressiveness
+    formulate :smallest_candidate
+    compare :baseline, :candidate, under: :matched_intention_and_evidence
+    validate :ruby_syntax, :semantic_contract, :compatibility, :host_boundary,
+      :positive_examples, :negative_examples, :regressions
+    refine :candidate, when: :material_gain_and_evidence_available
+    stop :when_sufficient, :when_no_material_gain, :when_blocked
+    report :remaining_unknowns, :stopping_reason
+    use :holoflux, when: :deep_understanding_requested_and_available
+  end
+
+  proposal_record do
+    require :id, :proposal_revision, :base_repository_ref_or_commit, :base_content_version,
+      :status, :gap, :affected_layers, :sources, :baseline, :candidate,
+      :syntax_and_semantics, :inputs_outputs_scope, :failure_and_stop_conditions,
+      :alternatives, :compatibility_impact, :acceptance_criteria,
+      :validation_results_and_unknowns, :files_to_change, :migration_or_rollback
+    allow :draft, :proposed, :trial, :validated, :approved, :incorporated, :deferred, :rejected
+    keep :validation_evidence, :human_decision, :write_receipt, as: :separate_fields
+    preserve :stable_id, :revision_history, :reason_for_decision
+    export :portable_record, when: :requested_or_persistence_unavailable
+    prohibit :invented_versions, :invented_validation, :implicit_persistence
+  end
+
+  # User-facing vocabulary. All actions are interpreted in the current host.
+  commands do
+    expression "help :evolution", action: :read_only_help
+    expression "evolve :zoat, explore: :pipes", action: :propose
+    expression "evolve :zoat, action: :propose, for: :pipes", action: :propose
+    expression "evolve :zoat, action: :review, proposal: :pipe_001", action: :review
+    expression "evolve :zoat, action: :trial, proposal: :pipe_001, revision: 1", action: :trial
+    expression "evolve :zoat, action: :list", action: :list
+    expression "evolve :zoat, action: :export, proposal: :pipe_001", action: :export
+    expression "evolve :zoat, action: :incorporate, proposal: :pipe_001, revision: 1", action: :incorporate
+    expression "evolve :zoat, action: :reject, proposal: :pipe_001, revision: 1", action: :reject
+    default :propose, for: :explore
+    resolve :proposal_id_and_revision, from: :accessible_records
+    ask :missing_or_ambiguous_proposal, before: :trial_or_write
+    require :explicit_revision, for: [:trial, :incorporate, :reject]
+    keep :help, :list, :review, :export, read_only: true
+  end
+
+  trial do
+    require :identified_candidate, :revision, :bounded_session_scope
+    label :experimental_not_canonical
+    preserve :original_vocabulary_and_behavior
+    assess :syntax, using: :ruby_parser_when_available
+    report :unverified_syntax, when: :parser_unavailable
+    allow :illustrative_semantic_trial, without: :code_execution
+    prohibit :granting_tools, :silent_activation, :repository_write
+    end_trial :on_request_or_scope_end
+  end
+
+  incorporation do
+    require :explicit_human_approval_of_exact_proposal_revision
+    treat :incorporate_request, as: :approval_only_if_exact_candidate_and_scope_are_clear
+    require :authorized_write_destination, :current_base_version
+    recheck :proposal_revision, :repository_head, :current_vocabulary
+    stop :on_version_conflict, :changed_candidate, :missing_approval, :unavailable_write
+    require :observed_ruby_parser_pass, for: :new_or_changed_ruby_shaped_examples_or_syntax
+    require :evidence_of_acceptance_checks, :regression_checks, :compatibility_review
+    differentiate :semantic_review, :parser_check, :actual_runtime_verification
+    prepare :minimal_patch, with: :affected_files_and_rollback
+    synchronize :canonical_skill_and_companions, :plugin_skill,
+      :readme, :learning_guide, :ontology_and_catalogs_when_affected
+    update :help, :vocabulary, :positive_and_negative_examples, :migration_notes, when: :affected
+    increment :content_patch_version
+    recompute :skill_revision, using: :existing_versioning_contract
+    include :evolution_companion_integrity, in: :main_companion_reference
+    preserve :source_snapshot_provenance
+    review :diff, :links, :distribution_consistency
+    commit :coherent_change_set, when: :authorized_and_supported
+    verify :saved_files, :commit_or_change_receipt, :new_revision
+    mark :incorporated, only_when: :verified_write
+    retain :portable_proposal_and_patch, when: :blocked
+    report :actual_status, :unperformed_checks, :rollback_reference
+    prohibit :automatic_self_modification, :unapproved_breaking_change,
+      :bypassing_host_permissions, :invented_commit
+  end
+
+  acceptance_examples do
+    scenario :implicit_pipe_gap,
+      input: "A long sequence repeats the same explicit understanding state",
+      expect: "Check existing syntax first; propose a named candidate only for a material gap; continue the original inquiry using supported notation."
+    scenario :explicit_pipe_research,
+      input: "evolve :zoat, explore: :pipes",
+      expect: "Compare Ruby chaining and then with external pipes; produce a versioned proposal, not a language change."
+    scenario :existing_hypothesis,
+      input: "Need a provisional explanation",
+      expect: "Reuse hypothesize; no evolution proposal."
+    scenario :unknown_or_invalid_token,
+      input: "An unsupported operator appears in user code",
+      expect: "Use normal syntax and vocabulary diagnostics; do not interpret invalid code as approved syntax."
+    scenario :incorporation_blocked,
+      input: "Approved candidate but syntax parser or repository access unavailable",
+      expect: "Return portable proposal or patch; do not claim incorporation."
+  end
+end

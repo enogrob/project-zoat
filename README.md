@@ -4,13 +4,13 @@
 
 **ZOAT — LLM-Native. Ruby-Powered. Intent-Driven.**
 
-> **Intention · Evolving Understanding · Coherent Realization**
+> **Intention · Evolving Understanding · Coherent Realization · Governed Language Evolution**
 
 ZOAT is an **experimental, LLM-native language that implements the
 Intent-Oriented Programming (IOP) paradigm at the level of semantic notation**.
 It uses [Ruby-inspired expressions](https://www.ruby-lang.org/en/) to describe
 intentions, inquiry, evolving understanding and coherent realization. An LLM interprets these expressions in
-context. ZOAT does not currently imply an executable Ruby runtime.
+context. ZOAT is also an **evolving language**: it can identify limitations in its own notation and propose evidence-grounded extensions as needs arise. Incorporation is governed by review, validation and explicit approval. ZOAT does not currently imply an executable Ruby runtime.
 
 ### From Ruby objects to intent
 
@@ -33,6 +33,7 @@ The host supplies any actual tool access, execution, permissions and persistence
 - [Overview](#overview)
 - [ZOAT encyclopedia-style overview](docs/zoat-overview.md)
 - [Architecture](#architecture)
+  - [Language Evolution Module](#language-evolution-module)
 - [Core IOP ontology](docs/zoat-core-iop-ontology.md)
 - [Source ontology](docs/zoat-source-ontology.md)
 - [Catalog organization and alias resolution](docs/zoat-catalogs.md)
@@ -147,7 +148,7 @@ experimental and depend on the host.
 
 The [Core IOP ontology](docs/zoat-core-iop-ontology.md) describes the concepts, relationships and interpretation constraints behind ZOAT expressions. The [source ontology](docs/zoat-source-ontology.md) describes source kinds, provenance and evidence across the same layers. The [catalog](docs/zoat-source-catalog.md) covers agent skills and broader reference sources, with specialized browsing views. These references add no runtime layer.
 
-ZOAT uses Ruby-shaped semantic notation for Intent-Oriented Programming. Its architecture distinguishes core intent and understanding, AI assets and their relationships, and the host capabilities that realize authorized requests. The diagram provides a compact view of these responsibilities. AI assets include Sources, Skills, Agents and RAG. Agents may use skills, sources and RAG profiles. RAG profiles reference logical sources, and the host resolves private locations and checks connector permissions.
+ZOAT uses Ruby-shaped semantic notation for Intent-Oriented Programming. Its architecture distinguishes core intent and understanding, AI assets and their relationships, and the host capabilities that realize authorized requests. The diagram provides a compact view of these responsibilities, including Language Evolution as a cross-cutting architectural module, not a fourth execution layer. AI assets include Sources, Skills, Agents and RAG. Agents may use skills, sources and RAG profiles. RAG profiles reference logical sources, and the host resolves private locations and checks connector permissions.
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"minNodeWidth":0,"wrappingWidth":200,"padding":8}}}%%
@@ -159,6 +160,12 @@ flowchart TD
     Q(["📖 Interactive help"])
     R(["🔍 ZOAT Reviewer · optional"])
   end
+  E(["Language Evolution · cross-cutting"])
+  E -.->|proposes reviewed extensions| C
+  E -.->|proposes reviewed extensions| D
+  E -.->|proposes reviewed interface changes| H
+  C -.->|language gaps| E
+  D -.->|language gaps| E
   H(["⚙️ Host realization · external"])
   H --- SM(["📖 Study Mode · optional host surface"])
   D -->|describes| S(["📚 Sources · catalog"])
@@ -181,6 +188,7 @@ flowchart TD
   R -->|reviews supplied representation| D
   U -->|requests capabilities from| H
   Q -->|uses available interface and context| H
+  style E fill:#E3D1F2,stroke:#8050A1,color:#3E342C
   style I fill:#F5F5F2,stroke:#B8BAB4,color:#3E342C
   style S fill:#D6EAF8,stroke:#496F91,color:#3E342C
   style O fill:#FFE4A8,stroke:#936600,color:#3E342C
@@ -192,6 +200,49 @@ flowchart TD
   style H fill:#D6EAF8,stroke:#496F91,color:#3E342C
   style SM fill:#D6EAF8,stroke:#496F91,color:#3E342C
 ```
+
+### Language Evolution Module
+
+ZOAT is an evolving language. Its **Language Evolution Module** investigates and improves the language itself, as a concrete need arises, across Core IOP, AI Domain and Host Realization. It considers relevant syntax, operators, semantics, composition, types, control flow, modularity, concurrency, verification and execution models from Ruby and other languages and paradigms. It prefers existing expressions and the smallest useful extension.
+
+Unlike the Intent Loop and HOLOFLUX, which develop understanding within an intention, Language Evolution examines the language used to express that intention. It does not self-modify or grant execution capabilities.
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"}}}%%
+flowchart LR
+  G(["Identify gap"]) --> D(["Discover alternatives"])
+  D --> P(["Propose extension"])
+  P --> T(["Validate / trial"])
+  T --> A{"Approved and checks passed?"}
+  A -->|Yes| I(["Incorporate and version"])
+  A -->|No| R(["Revise, defer or reject"])
+  R -.->|if useful| D
+  I -.->|experience| G
+  style G fill:#D6EAF8,stroke:#496F91,color:#3E342C
+  style P fill:#FFE4A8,stroke:#936600,color:#3E342C
+  style T fill:#E3D1F2,stroke:#8050A1,color:#3E342C
+  style I fill:#CDEEE4,stroke:#317C6B,color:#3E342C
+```
+
+**Implicit evolution.** During ordinary work, a repeated state handoff might expose a genuine composition gap. Check existing Ruby chaining and ZOAT expressions first. If they do not suffice, suggest a bounded candidate, continue the original intention using supported notation and preserve its evidence. No new syntax is silently activated.
+
+**Explicit evolution.** Request discovery and a portable proposal, for example:
+
+```ruby
+evolve :zoat, explore: :pipes
+```
+
+After examining a returned proposal (replace the illustrative ID and revision with the actual record):
+
+```ruby
+evolve :zoat, action: :review, proposal: :pipe_001
+evolve :zoat, action: :trial, proposal: :pipe_001, revision: 1
+evolve :zoat, action: :incorporate, proposal: :pipe_001, revision: 1
+```
+
+The last expression requests incorporation of an exact reviewed candidate. It requires explicit approval, acceptance checks, syntax validation where applicable, an authorized repository write and read-back verification. Without these, the proposal remains unincorporated. `evolve :zoat, action: :export, proposal: :pipe_001` returns a portable record; it does not save it automatically.
+
+See [Language Evolution in the learning guide](docs/zoat-lang-iop-guide.md#language-evolution-module), the [proposal template](examples/language-evolution/proposal-template.md), and the [canonical module](.skills/zoat-lang-iop/language-evolution.zoat). Start with `help :evolution`.
 
 ### Named RAG collections
 
@@ -386,6 +437,7 @@ The public introduction is a single self-contained article. Further investigatio
 - **AI assets:** semantic representation and fidelity of prompts, skills, workflows and agent definitions.
 - **Learning:** interactive inquiry, study materials, exercises and learner-demonstrated understanding.
 - **Ruby in AI:** expressive DSL notation, interpretation, and host boundaries.
+- **Language evolution:** need-driven, comparative research into language constructs and governed extensions, with observable acceptance checks and versioned proposals.
 - **Evaluation:** controlled comparisons, correction recovery, reproducibility and failure analysis.
 
 These are research directions, not promises of delivered capabilities or announcements of already-published articles.

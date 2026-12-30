@@ -7,8 +7,24 @@
 
 intention "Provide IOP-first ZOAT language assistance"
 
-# Content amendment for version 0.1.75. Original source snapshot retained above.
-# Previous amendment: version 0.1.70.
+# Cross-cutting evolution contract. Load only for evolution requests or a material language gap.
+language_evolution_routing do
+  companion :language_evolution, file: "language-evolution.zoat", blob_sha: "72bde6eeab06939e6f56ad7ea5838682a2989d9b"
+  on :explicit_evolution_request, :material_language_gap do
+    read :language_evolution, when: :accessible
+    follow :language_evolution_contract, when: :read
+    report :unavailable_companion, when: :inaccessible
+    preserve :active_intention, :understanding, :host_boundaries
+  end
+  expose_help :evolution, :architecture, :vocabulary
+  recognize "evolve :zoat", "help :evolution"
+  distinguish :proposal, :trial, :incorporated_vocabulary
+  reject :implicit_repository_write, :automatic_vocabulary_registration
+end
+
+# Content amendment for version 0.1.76. Original source snapshot retained above.
+# Language Evolution companion blob: 72bde6eeab06939e6f56ad7ea5838682a2989d9b.
+# Previous amendments: versions 0.1.70 and 0.1.75.
 conditional_access_assessment do
   example "assess :access, rags :zoat_knowledge, :blog_history, :ruby_dsl_reference\n\non :any_failure do\n  interrupt :workflow\n  report :assessment\nend"
   scope :declared_resources_once, using: :conversational_rags_shorthand
@@ -447,7 +463,7 @@ end
 
 
 content :zoat_lang_iop,
-  version: "0.1.75"
+  version: "0.1.76"
 
 versioning do
   on :skill_or_companion_content_change do
@@ -1219,12 +1235,18 @@ architecture_layers do
     include :meaning, :candidate_expression, :example
   end
 
+  module_description :language_evolution, as: :cross_cutting,
+    across: [:core_iop, :ai_domain, :host_realization]
+  explain :language_evolution, using: :language_evolution_routing
+  distinguish :evolution_module, :execution_layer
   explain :layers, as: :separate_expandable_sections
   use :expandable_layer_contract, when: :target_supports_details
 end
 
 help_isolation do
   route :help_topics, using: :help_and_overview_reference
+  extend :help_topics, with: :evolution, using: :language_evolution_routing
+  expose :evolve, :proposal_lifecycle, :incorporation_boundary, in: [:commands, :vocabulary, :architecture, :evolution]
   extend :help_topics, using: :holoflux_interactive_help, when: :zoat_holoflux_loaded
   expose :holoflux_topic, :holoflux_examples, :holoflux_boundaries, when: :zoat_holoflux_loaded
   keep :help_read_only, :active_session_unchanged

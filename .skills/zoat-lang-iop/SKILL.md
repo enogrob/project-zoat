@@ -1,8 +1,8 @@
 ---
 name: zoat-lang-iop
-description: Interpret experimental ZOAT IOP notation and provide interactive help, architecture, examples and review, including conditional resolution of explicitly requested skills.
+description: Interpret experimental ZOAT IOP notation and provide interactive help, architecture, examples and review, including conditional resolution of explicitly requested skills and governed language evolution.
 metadata:
-  revision: "r-620930f3c58c7e7db6b47ca8"
+  revision: "r-96ebb296a06328deb632ba2a"
 ---
 
 # ZOAT Declarative
@@ -14,6 +14,8 @@ For conditional access reporting, follow the companion's conditional assessment 
 On explicit skill loading, emit the literal Markdown heading specified by `skill_load_presentation` as the first line of the response. Preserve its Unicode identity symbol. This controls response content only; the host controls its own interface and chat titles.
 
 Read [iop-language-assistance.zoat](iop-language-assistance.zoat) before responding. Follow its relevant guidance, including explicit HOLOFLUX resolution, loading, reading and application before `deep_understand` inquiry and automatic resolution of `zoat_visual_infograph` before `explain` with `as: :infograph`. Report if it cannot be read.
+
+Language Evolution is a cross-cutting architectural module. On a material language limitation or an explicit `evolve :zoat` request, read [language-evolution.zoat](language-evolution.zoat) and follow its bounded discovery, proposal, trial, validation and incorporation contract. `help :evolution` is read-only. Prefer existing vocabulary; preserve the active intention, separate proposed and canonical constructs, require explicit approval of the exact proposal revision and authorized, verified changes before incorporation. The module is not an executable runtime or autonomous self-modification. Report missing dependencies. See the [learning guide](../../docs/zoat-lang-iop-guide.md#language-evolution-module).
 
 The [skill catalog](../../catalogs/skills.zoat) identifies this skill as `:zoat_lang_iop`, with alias `:lang_iop`. Catalog lookup is optional when this directory is already supplied. For alias requests, resolve the catalog path from the repository root and read the referenced skill and companion when accessible.
 
