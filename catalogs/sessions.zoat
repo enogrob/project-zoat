@@ -14,7 +14,7 @@ catalog :zoat_sessions do
     on :end do
       return :existing_checkpoint, when: :session_ended_and_checkpoint_available
 
-      when :checkpoint_missing do
+      on :checkpoint_missing do
         consolidate :understanding, :decisions, :evidence
         record :unknowns, :next_steps
         record :conversation_title, :conversation_uri, when: :provided_or_host_exposed
