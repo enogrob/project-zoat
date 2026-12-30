@@ -2086,3 +2086,20 @@ lang_iop_bootstrap do
   distinguish :direct_source_access, :rag_retrieval
   prohibit :assumed_access, :assumed_application, :implicit_permissions
 end
+
+# Experimental walk trial; canonical incorporation remains pending validation.
+walk_trial_guidance do
+  on :walk do
+    preserve :active_intention, :evidence, :open_questions
+    resolve :subject, :selected_path, :presentation_mode
+    require :available_skill_guidance
+    delegate :holoflux_inquiry, to: :zoat_holoflux, when: :holoflux_selected
+    pause :for_user_response, when: :interactive_mode
+    present :selected_inquiries, when: :continuous_mode
+    request :visual_skill, when: :infograph_mode
+    report :missing_dependencies, :unsupported_options
+    stop :dependent_step, when: :required_resource_unavailable
+    prohibit :assumed_runtime, :automatic_persistence
+  end
+  status :experimental_trial
+end
