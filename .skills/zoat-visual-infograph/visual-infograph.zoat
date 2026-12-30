@@ -13,7 +13,15 @@ scope do
   distinguish :cover, from: :context_image
 end
 
-reference_selection do
+derive :visual_grammar, from: :understanding do
+  derive :composition, from: [:structure, :sequence, :relations]
+  derive :colors, from: [:meaning, :identity, :contrast]
+  derive :relationships, from: :source_relations
+  derive :visual_hierarchy, from: :relevance
+  preserve :visual_language, :readability, :source_fidelity
+end
+
+reference_selection when: :references_requested_or_required do
   select :primary_image, :supporting_images, maximum_supporting: 2
   offer :alternatives, range: 2..4, when: :choice_helps
   inspect :actual_pixels, in: :current_session
@@ -43,7 +51,7 @@ end
 realize do
   use :image_capability, when: :rendered_image_requested_and_available
   pass :inspected_reference_pixels, to: :each_independent_generation,
-    when: :tool_supports_reference_images
+    when: :references_used_and_tool_supports_reference_images
   report :reference_files_actually_supplied
   report :visual_reference_not_supplied, when: :required_pixels_unavailable
   prohibit :silent_renderer_substitution, :copied_reference_composition
