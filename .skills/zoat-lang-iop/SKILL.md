@@ -7,6 +7,13 @@ metadata:
 
 # ZOAT Declarative
 
+## Bootstrap and dependency verification
+
+The host must first resolve and read this SKILL.md and its required companion through an authorized source-access mechanism. This initial read cannot depend on interpreting ZOAT commands. If either is unavailable, report the limitation and stop the dependent ZOAT workflow.
+
+Once this guidance is available, resolve the declared project source and requested skills using the catalog. Verify actual access to the source, read each requested SKILL.md and its required companions, and apply their guidance only when the necessary content is available. Distinguish declared, resolved, read and applied states in resource reports. On a required failure, identify the missing resource and stop before the dependent walk. A source is not automatically a RAG; do not use the RAG selector for a direct repository check. These are host-dependent instructions and do not establish a runtime or grant access.
+
+
 For RAG-dependent understanding, follow the companion's source binding resolution and conditional access assessment. Reuse an unambiguous binding, verify authorized access with observed host evidence, and use the first relevant query to verify retrieval when available. Distinguish access failure, retrieval failure, and insufficient evidence. Avoid duplicate probe queries. If required binding or access cannot be established, report the limitation and stop the dependent step. Evaluate evidence sufficiency against the original intention in the Understand Loop. This guidance does not grant access or establish a runtime.
 
 For conditional access reporting, follow the companion's conditional assessment convention: declare resources once using the requested shorthand `assess :access, rags :name` and use `on :any_failure` to interrupt the normal workflow and report the preceding `:assessment` when needed. Distinguish verified access from unknown or denied access. Remain silent when all resources are verified accessible. Treat the shorthand as conversational notation; use parentheses for Ruby-shaped validation.
