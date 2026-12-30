@@ -154,3 +154,27 @@ deep_passage_trace_presentation do
   distinguish :reported_trace, from: :host_verified_execution
   prohibit :invented_passage_records, :hidden_reasoning_disclosure
 end
+
+# Experimental walk integration. Canonical inquiry definitions remain unchanged.
+walk_integration_guidance do
+  on :walk, when: :holoflux_selected do
+    resolve :subject, :canonical_path, :presentation_mode
+    use :canonical_holoflux_inquiries
+    preserve :active_intention, :evidence, :open_questions, :sufficiency_assessment
+    on :interactive_mode do
+      present :current_inquiry
+      wait :user_response
+      update :understanding, from: :supported_response
+    end
+    on :continuous_mode do
+      present :selected_inquiries
+    end
+    on :infograph_mode do
+      request :visual_infograph_guidance, when: :available
+      distinguish :visual_representation, :completed_inquiry
+    end
+    report :missing_dependencies, :unsupported_modes
+    stop :dependent_step, when: :required_resource_unavailable
+  end
+  status :experimental_trial
+end
