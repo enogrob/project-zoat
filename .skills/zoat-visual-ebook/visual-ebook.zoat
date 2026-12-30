@@ -25,7 +25,7 @@ modes do
 end
 
 coordination do
-  when :chapter_markdown_requested do
+  on :chapter_markdown_requested do
     review :visual_text, :visual_mermaid, :visual_rich, :visual_infograph
     apply :relevant_components_only
     report :inaccessible_skills_or_references
