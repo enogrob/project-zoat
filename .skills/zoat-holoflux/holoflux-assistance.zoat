@@ -83,7 +83,7 @@ visual_evolution_guidance do
     resolve :previous, :current, from: :accessible_identifiable_checkpoints
     preserve :active_intention, :inquiry_coverage, :evidence, :corrections, :uncertainty
 
-    when :both_checkpoints_available do
+    on :both_checkpoints_available do
       explain :previous_understanding, :current_understanding, as: :mermaid
       compare :relationships, :claims, :constraints
       identify :added, :changed, :removed, :unchanged
@@ -92,13 +92,13 @@ visual_evolution_guidance do
       mark :uncertain_or_disputed_claims
     end
 
-    when :baseline_unavailable do
+    on :baseline_unavailable do
       show :current_understanding, as: :mermaid
       report :missing_baseline
       qualify :evolution_quality, as: :indeterminate
     end
 
-    when :no_supported_change do
+    on :no_supported_change do
       retain :previous_diagram
       report :unchanged, :reason
     end
