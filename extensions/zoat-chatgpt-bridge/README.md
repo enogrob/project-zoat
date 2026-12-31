@@ -4,20 +4,18 @@ An optional Chrome extension that places an Ask ChatGPT button beside code block
 
 ## Download
 
-- [Download project-zoat ZIP](https://github.com/enogrob/project-zoat/archive/refs/heads/main.zip) downloads the entire repository.
-- [Browse the extension folder](https://github.com/enogrob/project-zoat/tree/main/extensions/zoat-chatgpt-bridge) to inspect its files.
-- Alternatively, open the [repository homepage](https://github.com/enogrob/project-zoat) and select **Code → Download ZIP**.
+[Download ZOAT ChatGPT Bridge ZIP](https://github.com/enogrob/project-zoat/raw/refs/heads/main/extensions/zoat-chatgpt-bridge.zip) contains only the extension folder.
+
+For source files, [browse the extension folder](https://github.com/enogrob/project-zoat/tree/main/extensions/zoat-chatgpt-bridge).
 
 ## Install in Chrome
 
-1. Extract the ZIP and locate `project-zoat-main/extensions/zoat-chatgpt-bridge/`. This folder contains `manifest.json`.
-2. Open [chrome://extensions](chrome://extensions) in Chrome and enable **Developer mode**.
-3. Select **Load unpacked** and choose the folder containing `manifest.json`.
+1. Extract the ZIP and locate `zoat-chatgpt-bridge/`, containing `manifest.json`.
+2. Open [chrome://extensions](chrome://extensions) in Chrome and enable **Developer mode**. If the link is blocked, paste the address into the address bar.
+3. Select **Load unpacked** and choose the extracted folder.
 4. Open the extension's **Details → Extension options**.
 5. Enter your blog URL and authorize its origin. Reload the blog and any open ChatGPT tabs.
 6. Open [ChatGPT](https://chatgpt.com/) and sign in if needed. Click Ask ChatGPT beside a blog code block, then review the draft before sending.
-
-## Example blog
 
 The [ZOAT blog](https://enogrob.github.io/) can be authorized in extension options. For local development, enter the full local origin, such as `http://127.0.0.1:4000`.
 
