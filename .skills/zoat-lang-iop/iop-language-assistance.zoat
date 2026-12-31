@@ -2104,3 +2104,19 @@ walk_trial_guidance do
   end
   status :experimental_trial
 end
+
+# Module and workflow discovery · experimental conversational routing.
+module_workflow_discovery do
+  on :active_intention do
+    consult :catalog_index, file: "../../catalogs/index.zoat", when: :accessible_and_needed
+    consult :module_catalog, file: "../../catalogs/modules.zoat", when: :accessible_and_needed
+    match :active_intention, against: :module_descriptions
+    read :matched_module_file, when: :unambiguous_and_accessible
+    select :compatible_workflow, using: :workflow_intentions
+    use :selected_workflow_guidance, when: :relevant_and_authorized
+    use :module_fallback, when: :no_compatible_workflow_and_fallback_available
+    report :ambiguous_matches, :missing_resources, :unverified_execution
+  end
+  preserve :active_intention, :source_provenance, :host_boundaries
+  prohibit :implicit_writes, :invented_modules, :assumed_execution
+end
