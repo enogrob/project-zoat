@@ -136,6 +136,8 @@ end
 agent :mega_sena_agent do
   goal "Fulfill Mega-Sena intentions using the module's declared resources"
   knows :mega_sena_results, :mega_sena_history
+
+  receives :user_intention
   produces :validated_response
 
   inquire :user_intention
@@ -149,17 +151,22 @@ agent :mega_sena_agent do
     fallback: :historical_download, when: :history_required
   parse :historical_draws, format: :xlsx
   preserve :source_uri, :retrieval_time
+
   validate :contest_identifiers, :dates, :six_unique_numbers_per_draw,
     :range_1_to_60, :no_duplicate_contests, :no_missing_contests
   assess :freshness, against: :latest_official_result
   report :stale_data, :unavailable_data, :validation_failures
+
   handoff :validated_draws, :provenance, to: :mega_sena_history
   handoff :validated_draws, :provenance, to: :selected_workflow
+
   execute :selected_workflow, using: :selected_strategy
 
   assess :understanding, for: :sufficiency
   explain :understanding
-  report :result, :criteria, :provenance, :limitations
+
   prohibit :invented_evidence, :unsupported_prediction_claims,
     :automatic_bet_purchase
+
+  report :result, :criteria, :provenance, :limitations
 end
