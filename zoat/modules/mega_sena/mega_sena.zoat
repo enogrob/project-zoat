@@ -147,21 +147,26 @@ end
 # Guided ticket generation · experimental semantic workflow.
 workflow :generate_tickets do
   intention "Generate the requested number of Mega-Sena tickets"
-  inquire :ticket_count, :budget, when: :unspecified_and_needed
+  inquire :ticket_count, :budget, on: :unspecified_and_needed
   inquire :next_draw, from: :mega_sena_results
   preserve :contest_number, :draw_date, :source_uri
   report :next_draw, :unavailable_schedule
+
+  understand :ticket_requirements
 
   propose :negative_approach, :positive_approach
   evaluate :strategies, using: :evidence_approach
   assess :strategies, for: :evidence_sufficiency
   explain :criteria, :limitations, :cost
+
   guidance "Apply the selected strategy by name to the requested ticket count."
   request :strategy_selection, from: :user
   wait :user_confirmation
 
   generate :distinct_tickets, using: :selected_strategy
-  validate :six_unique_numbers_per_ticket, :range_1_to_60, :requested_count
+  validate :six_unique_numbers_per_ticket,
+    :range_1_to_60, :requested_count, :distinct_tickets
+
   explain :selection_criteria, :probability_limitations
   guidance "Criteria do not improve the probability of an individual combination in a fair draw."
   prohibit :automatic_bet_purchase, :unsupported_prediction_claims
