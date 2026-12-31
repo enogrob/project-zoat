@@ -7,7 +7,9 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "zoat-chatgpt-bridge"
-OUTPUT = ROOT / "zoat-chatgpt-bridge.zip"
+version = json.loads((SOURCE / "manifest.json").read_text())["version"]
+PACKAGE = f"{SOURCE.name}-v{version}"
+OUTPUT = ROOT / f"{PACKAGE}.zip"
 
 
 class LocalAssets(HTMLParser):
@@ -46,7 +48,7 @@ files = sorted(path for path in SOURCE.rglob("*") if path.is_file()
                and not any(part.startswith(".") for part in path.relative_to(SOURCE).parts))
 with ZipFile(OUTPUT, "w", compression=ZIP_DEFLATED) as archive:
     for path in files:
-        name = f"{SOURCE.name}/{path.relative_to(SOURCE).as_posix()}"
+        name = f"{PACKAGE}/{path.relative_to(SOURCE).as_posix()}"
         entry = ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
         entry.compress_type = ZIP_DEFLATED
         entry.external_attr = 0o100644 << 16
@@ -56,7 +58,7 @@ with ZipFile(OUTPUT) as archive:
     if archive.testzip() is not None:
         raise SystemExit("ZIP integrity check failed")
     for path in files:
-        name = f"{SOURCE.name}/{path.relative_to(SOURCE).as_posix()}"
+        name = f"{PACKAGE}/{path.relative_to(SOURCE).as_posix()}"
         if archive.read(name) != path.read_bytes():
             raise SystemExit("ZIP content mismatch: " + name)
 print(OUTPUT)
