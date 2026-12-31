@@ -136,37 +136,50 @@ end
 agent :mega_sena_agent do
   goal "Fulfill Mega-Sena intentions using the module's declared resources"
   knows :mega_sena_results, :mega_sena_history
-
   receives :user_intention
   produces :validated_response
 
-  inquire :user_intention
-  select :workflow, by: :intention, fallback: :fallback
-  select :strategy, by: :workflow_requirements
-  require :user_confirmation, when: :workflow_requires
+  uses :mega_sena_results, :mega_sena_history
+  uses :negative_approach, :positive_approach, :evidence_approach
+  uses :latest_mega_sena_draw, :analyze_mega_sena_draws,
+    :generate_tickets, :fallback
 
-  resolve :historical_download, from: :mega_sena_results,
-    uri: "https://servicebus3.caixa.gov.br/portaldeloterias/api/resultados/download?modalidade=Mega-Sena"
-  retrieve :historical_draws, from: :fresh_authorized_cache,
-    fallback: :historical_download, when: :history_required
-  parse :historical_draws, format: :xlsx
-  preserve :source_uri, :retrieval_time
+  # Named capability groups are declarative, not an execution sequence.
+  capability :orchestration do
+    inquire :user_intention
+    select :workflow, by: :intention, fallback: :fallback
+    select :strategy, by: :workflow_requirements
+    require :user_confirmation, when: :workflow_requires
+    execute :selected_workflow, using: :selected_strategy
+  end
 
-  validate :contest_identifiers, :dates, :six_unique_numbers_per_draw,
-    :range_1_to_60, :no_duplicate_contests, :no_missing_contests
-  assess :freshness, against: :latest_official_result
-  report :stale_data, :unavailable_data, :validation_failures
+  capability :data_acquisition do
+    resolve :historical_download, from: :mega_sena_results,
+      uri: "https://servicebus3.caixa.gov.br/portaldeloterias/api/resultados/download?modalidade=Mega-Sena"
+    retrieve :historical_draws, from: :fresh_authorized_cache,
+      fallback: :historical_download, when: :history_required
+    parse :historical_draws, format: :xlsx
+    preserve :source_uri, :retrieval_time
+  end
 
-  handoff :validated_draws, :provenance, to: :mega_sena_history
-  handoff :validated_draws, :provenance, to: :selected_workflow
+  capability :validation do
+    validate :contest_identifiers, :dates, :six_unique_numbers_per_draw,
+      :range_1_to_60, :no_duplicate_contests, :no_missing_contests
+    assess :freshness, against: :latest_official_result
+    assess :understanding, for: :sufficiency
+  end
 
-  execute :selected_workflow, using: :selected_strategy
-
-  assess :understanding, for: :sufficiency
-  explain :understanding
+  capability :communication do
+    explain :understanding
+    report :stale_data, :unavailable_data, :validation_failures
+    report :result, :criteria, :provenance, :limitations
+  end
 
   prohibit :invented_evidence, :unsupported_prediction_claims,
     :automatic_bet_purchase
 
-  report :result, :criteria, :provenance, :limitations
+  # Internal handoffs are dependencies, not final delivery.
+  handoff :validated_draws, :provenance, to: :mega_sena_history
+  handoff :validated_draws, :provenance, to: :selected_workflow
+  handoff :validated_response, to: :user
 end
