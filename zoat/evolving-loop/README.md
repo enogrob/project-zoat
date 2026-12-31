@@ -1,35 +1,42 @@
 # ZOAT Evolving Loop
 
-Experimental specification for evolving ZOAT through research, review, approval and validation. The .zoat file declares a workflow for a host to interpret. It does not install an executor or establish that the workflow has run.
+The Evolving Loop is an experimental workflow for proposing, reviewing and validating changes to ZOAT. Its declaration is interpreted in context by a host. It does not install an executor, grant permissions or establish that a workflow has run.
 
 ## Architecture
 
-The workflow uses Core IOP and the language conventions to express intent. It may retrieve knowledge from the ZOAT catalog and request external research when evidence is insufficient. The host supplies tools, access and permissions. Roles may be fulfilled by one agent or several.
+Core IOP expresses intent and inquiry. The workflow consults ZOAT knowledge through the RAG catalog and requests external research when evidence is insufficient. The host supplies access, editing and testing tools. The maintainer coordinates changes across areas. One agent may perform multiple roles.
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"nodeSpacing":36,"rankSpacing":44,"padding":8}}}%%
 flowchart TD
   A([Discover sources]) --> B([Propose and review])
-  B --> C{Author approves revision?}
-  C -->|Yes| D([Apply authorized changes])
-  C -->|No| B
+  B --> C{Revision approved?}
+  C -->|No or absent| S([Stop without writing])
+  C -->|Yes| D([Apply within authorized scope])
   D --> E([Validate tests and documentation])
   E --> F{Checks pass?}
-  F -->|No| B
+  F -->|No| R([Record failure and review])
+  R -->|Revised proposal| B
   F -->|Yes| G([Record results and report])
 ```
 
 ## Workflow
 
-1. Retrieve relevant knowledge and record source revisions. Research externally if evidence is insufficient.
-2. Propose Ruby-shaped notation, affected files and acceptance criteria. Request approval of the specific revision.
-3. With host authorization, update affected definitions, examples and documentation. Consult the relevant ZOAT visual skills for documentation changes.
-4. Validate tests, references and documentation consistency. Record failures and return to review when necessary.
-5. Record the approval, changes and results. Refresh the knowledge index when authorized and report outstanding work.
+1. Discover relevant sources, affected components and gaps. Preserve source locations and revisions. Report inaccessible sources.
+2. Propose Ruby-shaped notation, rationale, affected files and acceptance criteria. Ask for approval of the specific revision.
+3. With approval and host authorization, update affected definitions, examples and documentation. Consult the relevant visual skills for documentation changes. Ask again if the scope expands.
+4. Validate tests, references and documentation consistency. Record failures and return to review when a repair is within scope. Stop if approval or required validation is unavailable.
+5. Record the proposal revision, approval, changed files and test results. Refresh the knowledge index when authorized and validated. Report pending items. Publishing requires separate author approval.
 
-## Responsibilities and records
+## Responsibilities
 
-The researcher gathers evidence, the reviewer assesses compatibility, the executor applies approved changes and the validator checks results. The maintainer coordinates affected areas. Publishing requires separate author approval. Store the authoritative change record in the repository and use the RAG to retrieve it.
+The researcher gathers evidence. The reviewer assesses compatibility. The executor applies authorized changes. The validator checks results. The maintainer coordinates affected areas and collects their reports. These are proposed responsibilities, not installed agents.
+
+## Tracking evolution
+
+Keep the authoritative record in the repository and index it for retrieval. Record each resource's proposal revision, scope, approval, changed files, validation results and current status. Distinguish experimental, approved, implemented and validated. A passing check alone does not establish stable incorporation.
+
+For example, a proposed `walk` change remains experimental until the corresponding changes and checks are recorded. If approval is declined, stop before writing. If tests fail, record the failure and leave the resource unvalidated. This example does not assert that `walk` has been incorporated.
 
 ## References
 
@@ -41,4 +48,4 @@ The researcher gathers evidence, the reviewer assesses compatibility, the execut
 
 ## Status
 
-Experimental proposal. Host execution, catalog integration, test results and rendered Mermaid output remain unverified.
+Experimental proposal. Catalog integration, host execution and rendered Mermaid output remain unverified. The catalogs are unchanged by this proposal.
