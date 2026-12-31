@@ -117,6 +117,9 @@ end
 workflow :latest_mega_sena_draw do
   intention "Retrieve the latest Mega-Sena draw"
   inquire :latest_draw, rag: :mega_sena_history
+
+  understand :latest_draw
+
   assess :understanding, for: :sufficiency
   explain :understanding
 end
@@ -125,7 +128,9 @@ workflow :analyze_mega_sena_draws do
   intention "Analyze the last twenty Mega-Sena draws"
   inquire :last_20_draws, rag: :mega_sena_history
   inquire :frequency, :odd_even_distribution, :number_distribution
+
   understand :historical_patterns
+
   assess :understanding, for: :sufficiency
   explain :understanding
   guidance "Historical frequencies do not predict future independent draws."
