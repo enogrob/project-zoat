@@ -98,12 +98,14 @@ For an interactive experience, choose how to open ChatGPT alongside this article
 
 The [ZOAT ChatGPT Bridge](extensions/zoat-chatgpt-bridge/README.md) can insert code blocks into an existing ChatGPT browser conversation.
 
-1. [Download ZOAT ChatGPT Bridge ZIP](https://github.com/enogrob/project-zoat/raw/refs/heads/main/extensions/zoat-chatgpt-bridge-v1.2.3.zip) and extract it.
+1. [Download ZOAT ChatGPT Bridge ZIP](https://github.com/enogrob/project-zoat/raw/refs/heads/main/extensions/zoat-chatgpt-bridge-v1.2.4.zip) and extract it.
 2. Open [chrome://extensions](chrome://extensions), enable **Developer mode**, and select **Load unpacked**.
-3. Choose the extracted `zoat-chatgpt-bridge-v1.2.3/` folder, which contains `manifest.json`.
+3. Choose the extracted `zoat-chatgpt-bridge-v1.2.4/` folder, which contains `manifest.json`.
 4. Open the extension's **Details → Extension options** and authorize this article's blog origin.
-5. Open [ChatGPT](https://chatgpt.com/) in a browser tab. Reload the article and ChatGPT tabs.
-6. Click **Ask ChatGPT** beside a code block. Review the inserted draft and send it when ready.
+5. After authorization, open the [ZOAT blog](https://enogrob.github.io/) or [project-zoat](https://github.com/enogrob/project-zoat) README or a Markdown guide in the first tab. Reload it.
+6. Open [ChatGPT](https://chatgpt.com/) in a second browser tab and sign in if needed. Reload it after installing the bridge.
+7. To see both pages, use [Chrome split view](https://support.google.com/chrome/answer/16971124). Right-click the Split view icon beside the address bar and select **Pin** if you want a toolbar button. Click it and choose the other tab. Alternatively, right-click a tab and select **Add tab to new split view**.
+8. Click **Ask ChatGPT** beside a code block. Review the inserted draft in ChatGPT and send it when ready.
 
 The bridge targets ChatGPT browser tabs. It cannot insert into the ChatGPT side panel.
 

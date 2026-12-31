@@ -4,13 +4,13 @@ An optional Chrome extension that places an Ask ChatGPT button beside code block
 
 ## Download
 
-[Download ZOAT ChatGPT Bridge ZIP](https://github.com/enogrob/project-zoat/raw/refs/heads/main/extensions/zoat-chatgpt-bridge-v1.2.3.zip) contains only the extension folder.
+[Download ZOAT ChatGPT Bridge ZIP](https://github.com/enogrob/project-zoat/raw/refs/heads/main/extensions/zoat-chatgpt-bridge-v1.2.4.zip) contains only the extension folder.
 
 For source files, [browse the extension folder](https://github.com/enogrob/project-zoat/tree/main/extensions/zoat-chatgpt-bridge).
 
 ## Install in Chrome
 
-1. Extract the ZIP into a new location. Choose `zoat-chatgpt-bridge-v1.2.3/`, containing `manifest.json` and `options.html`. Avoid merging it with an older extracted folder.
+1. Extract the ZIP into a new location. Choose `zoat-chatgpt-bridge-v1.2.4/`, containing `manifest.json` and `options.html`. Avoid merging it with an older extracted folder.
 2. Open [chrome://extensions](chrome://extensions) in Chrome and enable **Developer mode**. If the link is blocked, paste the address into the address bar.
 3. Select **Load unpacked** and choose the extracted folder.
 4. Open the extension's **Details → Extension options**.
@@ -24,6 +24,17 @@ The [ZOAT blog](https://enogrob.github.io/) can be authorized in extension optio
 To add Copy and Ask ChatGPT icons to rendered [project-zoat](https://github.com/enogrob/project-zoat) Markdown, open **Extension options** and choose **Authorize project-zoat on GitHub** under Suggested websites. The settings also offer **Authorize ZOAT blog**. Approve Chrome’s permission prompt for each site you choose, then reload the README or guide page. The bridge adds an OpenAI icon beside GitHub's native Copy button, matching its size and theme styling. GitHub actions are limited to this repository's README and Markdown files. It also supports code blocks without a nested `code` element.
 
 Try the [interactive learning guide](https://github.com/enogrob/project-zoat/blob/main/docs/zoat-lang-iop-guide.md). After updating an unpacked installation, use **Reload** on `chrome://extensions` and reload the GitHub and ChatGPT tabs.
+
+## Use alongside ChatGPT in Chrome split view
+
+After installing the bridge and authorizing the sites
+
+1. Open the [ZOAT blog](https://enogrob.github.io/) or [project-zoat](https://github.com/enogrob/project-zoat) README or Markdown guide in the first tab.
+2. Open [ChatGPT](https://chatgpt.com/) in a second tab. Sign in if needed and reload both tabs.
+3. Open [Chrome split view](https://support.google.com/chrome/answer/16971124). To keep its button in the toolbar, right-click the Split view icon beside the address bar and select **Pin**. Click the pinned icon and choose the other tab. You can also right-click a tab and choose **Add tab to new split view**.
+4. Click the ChatGPT icon beside a code block. Review the draft in the ChatGPT view and send it when ready.
+
+The bridge targets an open ChatGPT browser tab. Split view is a Chrome feature and may vary by version.
 
 ## Permissions and behavior
 
