@@ -39,3 +39,5 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
   })().then(() => respond({ok:true}), (error) => respond({ok:false, error:error.message}));
   return true;
 });
+
+chrome.action.onClicked.addListener(() => chrome.runtime.openOptionsPage());
