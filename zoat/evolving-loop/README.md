@@ -79,3 +79,7 @@ For example, a proposed `walk` change remains experimental until the correspondi
 ## Status
 
 Experimental proposal. Catalog integration, host execution and rendered Mermaid output remain unverified. The catalogs are unchanged by this proposal.
+
+---
+
+Crafted (c) 2026 by Zoatworks - **Turning Complexity into Understanding**
