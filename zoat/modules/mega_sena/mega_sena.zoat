@@ -61,11 +61,19 @@ end
 strategy :negative_approach do
   intention "Generate tickets by excluding explicitly defined patterns"
   inquire :historical_draws, rag: :mega_sena_history
+  require :validated_full_history
+  inquire :frequency, :recurrence_intervals, :co_occurrence, :distribution
+
+  deep_understand :historical_patterns
+
+  evaluate :statistical_significance, :multiple_testing, :uncertainty
+  guidance "Analyze all available validated contests, report coverage and freshness, and disclose missing data. Do not invent criteria when evidence is insufficient."
   identify :candidate_exclusions
 
   understand :exclusion_patterns
 
   evaluate :observed_frequency, :theoretical_probability, :evidence_limits
+  explain :candidate_exclusions, :evidence_limits
   request :exclusion_criteria, from: :user
   wait :user_confirmation
 
@@ -82,11 +90,19 @@ end
 strategy :positive_approach do
   intention "Generate tickets favoring explicitly defined patterns"
   inquire :historical_draws, rag: :mega_sena_history
+  require :validated_full_history
+  inquire :frequency, :recurrence_intervals, :co_occurrence, :distribution
+
+  deep_understand :historical_patterns
+
+  evaluate :statistical_significance, :multiple_testing, :uncertainty
+  guidance "Analyze all available validated contests, report coverage and freshness, and disclose missing data. Do not invent criteria when evidence is insufficient."
   identify :candidate_preferences
 
   understand :preference_patterns
 
   evaluate :observed_frequency, :theoretical_probability, :evidence_limits
+  explain :candidate_preferences, :evidence_limits
   request :preference_criteria, from: :user
   wait :user_confirmation
 
@@ -106,6 +122,7 @@ strategy :evidence_approach do
   inquire :historical_draws, rag: :mega_sena_history, on: :relevant
   preserve :source_uri, :contest_number, :date
   evaluate :supporting_evidence, :contradictions, :provenance, :evidence_quality
+  evaluate :statistical_significance, :multiple_testing, :effect_size, :sample_size
   identify :knowledge_gaps, :uncertainty
 
   understand :available_evidence
@@ -167,6 +184,8 @@ workflow :generate_tickets do
 
   understand :ticket_requirements
 
+  inquire :historical_draws, rag: :mega_sena_history
+  guidance "Evaluate the full validated history before proposing criteria; report insufficient coverage or freshness and do not claim predictive advantage."
   propose :negative_approach, :positive_approach
   evaluate :strategies, using: :evidence_approach
   assess :strategies, for: :evidence_sufficiency
