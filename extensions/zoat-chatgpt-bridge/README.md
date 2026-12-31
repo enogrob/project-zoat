@@ -4,13 +4,13 @@ An optional Chrome extension that places an Ask ChatGPT button beside code block
 
 ## Download
 
-[Download ZOAT ChatGPT Bridge ZIP](https://github.com/enogrob/project-zoat/raw/refs/heads/main/extensions/zoat-chatgpt-bridge-v1.2.5.zip) contains only the extension folder.
+[Download ZOAT ChatGPT Bridge ZIP](https://github.com/enogrob/project-zoat/raw/refs/heads/main/extensions/zoat-chatgpt-bridge-v1.2.6.zip) contains only the extension folder.
 
 For source files, [browse the extension folder](https://github.com/enogrob/project-zoat/tree/main/extensions/zoat-chatgpt-bridge).
 
 ## Install in Chrome
 
-1. Extract the ZIP into a new location. Choose `zoat-chatgpt-bridge-v1.2.5/`, containing `manifest.json` and `options.html`. Avoid merging it with an older extracted folder.
+1. Extract the ZIP into a new location. Choose `zoat-chatgpt-bridge-v1.2.6/`, containing `manifest.json` and `options.html`. Avoid merging it with an older extracted folder.
 2. Open [chrome://extensions](chrome://extensions) in Chrome and enable **Developer mode**. If the link is blocked, paste the address into the address bar.
 3. Select **Load unpacked** and choose the extracted folder.
 4. Open the extension's **Details → Extension options**.
