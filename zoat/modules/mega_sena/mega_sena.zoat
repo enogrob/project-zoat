@@ -11,11 +11,36 @@ rag :mega_sena_history do
   source :mega_sena_results
   include :draws
   index :contest_number, :date, :numbers
-  preserve :source_uri, :contest_number, :date
+
+  receives :historical_query
+  produces :validated_draws, :provenance, :freshness, :validation_status
+
   capability :list, :search, :retrieve
   require :source_binding, :authorized_access
-  # Experimental handoff contract; interpreted by the host.
-  guidance "Input: requested contest range or historical query. Output: validated draws, source URI, retrieval time, freshness and validation status."
+
+  cache :historical_draws,
+    path: "zoat/modules/mega_sena/MEGA_SENA.xlsx",
+    format: :xlsx
+
+  refresh :historical_draws, on: :every_query do
+    inquire :latest_official_result,
+      uri: "https://servicebus2.caixa.gov.br/portaldeloterias/api/megasena"
+    assess :freshness, against: :latest_official_result
+    retrieve :historical_draws, from: :mega_sena_results,
+      when: :cache_missing_or_outdated
+    parse :historical_draws, format: :xlsx
+    validate :contest_identifiers, :dates, :six_unique_numbers_per_draw,
+      :range_1_to_60, :no_duplicate_contests, :no_missing_contests
+    assess :download_freshness, against: :latest_official_result
+    replace :cache, when: :download_validated_and_current
+    preserve :cache, when: :source_unavailable_or_validation_failed
+    report :freshness_unverified, :stale_data, :unavailable_data,
+      :validation_failures, when: :applicable
+  end
+
+  preserve :source_uri, :retrieval_time, :contest_number, :date
+  handoff :validated_draws, :provenance, :freshness, :validation_status,
+    to: :requesting_workflow
 end
 
 # Experimental strategy declarations. These are selection methods, not predictions.
@@ -154,18 +179,11 @@ agent :mega_sena_agent do
   end
 
   capability :data_acquisition do
-    resolve :historical_download, from: :mega_sena_results,
-      uri: "https://servicebus3.caixa.gov.br/portaldeloterias/api/resultados/download?modalidade=Mega-Sena"
-    retrieve :historical_draws, from: :fresh_authorized_cache,
-      fallback: :historical_download, when: :history_required
-    parse :historical_draws, format: :xlsx
-    preserve :source_uri, :retrieval_time
+    retrieve :historical_draws, from: :mega_sena_history,
+      when: :history_required
   end
 
   capability :validation do
-    validate :contest_identifiers, :dates, :six_unique_numbers_per_draw,
-      :range_1_to_60, :no_duplicate_contests, :no_missing_contests
-    assess :freshness, against: :latest_official_result
     assess :understanding, for: :sufficiency
   end
 
@@ -179,7 +197,6 @@ agent :mega_sena_agent do
     :automatic_bet_purchase
 
   # Internal handoffs are dependencies, not final delivery.
-  handoff :validated_draws, :provenance, to: :mega_sena_history
   handoff :validated_draws, :provenance, to: :selected_workflow
   handoff :validated_response, to: :user
 end
