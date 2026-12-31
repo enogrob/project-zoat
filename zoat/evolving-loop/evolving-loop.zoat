@@ -1,0 +1,52 @@
+# ZOAT Evolving Loop
+# Experimental semantic proposal. Host execution and catalog integration are separate.
+workflow :evolving_loop do
+  intention "Evolve ZOAT through evidence, review and approved changes"
+
+  phase :discovery do
+    retrieve :zoat_knowledge
+    identify :scope, :affected_components, :knowledge_gaps
+    research :external_sources, when: :knowledge_insufficient
+    preserve :source_uri, :section, :revision
+    report :unavailable_sources
+  end
+
+  phase :proposal do
+    propose :ruby_shaped_notation, :rationale, :affected_files
+    review :compatibility, :dependencies, :acceptance_criteria
+    request :author_approval, on: :proposal_revision
+    guidance "If approval is declined or absent, stop before writing."
+    guidance "A revised proposal needs approval for that revision."
+  end
+
+  phase :implementation do
+    require :author_approval, :host_authorization
+    update :definitions, :examples, :documentation, when: :affected
+    use_skill :zoat_lang_iop
+    use_skill :zoat_visual_mermaid,
+      visual_profile: :conversational, with: :emoticons,
+      font: 13, when: :diagrams_needed
+    use_skill :zoat_visual_text, when: :textual_explanation_needed
+    use_skill :zoat_visual_rich, when: :structured_visuals_needed
+    use_skill :zoat_visual_infograph, when: :infograph_needed
+    guidance "Stay within the approved file scope. Request new approval if scope expands."
+  end
+
+  phase :validation do
+    validate :tests, :references, :documentation_consistency
+    report :diff, :test_results, :unverified_checks
+    guidance "On failure, record the result and return to review within approved scope."
+    guidance "Stop if a repair needs new approval or validation cannot be completed."
+  end
+
+  phase :recording do
+    record :proposal_revision, :approval, :changed_files, :test_results
+    record :status, :source_revisions
+    refresh :knowledge_index, when: :authorized_and_validated
+    report :outcome, :pending_items
+  end
+
+  require :host_authorization, before: :write
+  require :author_approval, before: :publish
+  prohibit :unapproved_changes, :unverified_execution_claims
+end
