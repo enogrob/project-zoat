@@ -6,9 +6,18 @@ source :mega_sena_results,
   provider: :caixa,
   uri: "https://servicebus3.caixa.gov.br/portaldeloterias/api/resultados/download?modalidade=Mega-Sena"
 
+source :mega_sena_file,
+  path: "zoat/modules/mega_sena/MEGA_SENA.xlsx",
+  format: :xlsx
+
+source :mega_sena_attached,
+  filename: "MEGA_SENA.csv",
+  attached: true,
+  format: :csv
+
 rag :mega_sena_history do
   kind :collection
-  source :mega_sena_results
+  source :mega_sena_results, :mega_sena_file, :mega_sena_attached
   include :draws
   index :contest_number, :date, :numbers
 
@@ -19,16 +28,17 @@ rag :mega_sena_history do
   require :source_binding, :authorized_access
 
   cache :historical_draws,
-    path: "zoat/modules/mega_sena/MEGA_SENA.xlsx",
-    format: :xlsx
+    source: :mega_sena_file
 
   refresh :historical_draws, on: :every_query do
+    resolve :historical_draws, from: :mega_sena_attached,
+      fallback: :mega_sena_file, when: :available_and_readable
     inquire :latest_official_result,
       uri: "https://servicebus2.caixa.gov.br/portaldeloterias/api/megasena"
     assess :freshness, against: :latest_official_result
     retrieve :historical_draws, from: :mega_sena_results,
       when: :cache_missing_or_outdated
-    parse :historical_draws, format: :xlsx
+    parse :historical_draws, format: :resolved_source_format
     validate :contest_identifiers, :dates, :six_unique_numbers_per_draw,
       :range_1_to_60, :no_duplicate_contests, :no_missing_contests
     assess :download_freshness, against: :latest_official_result
