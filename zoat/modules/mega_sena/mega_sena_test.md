@@ -2,6 +2,66 @@
 
 Experimental v0.1. Target: `zoat/modules/mega_sena/mega_sena.zoat` on main.
 
+## Complete Regression Suite
+
+Send this single block to ChatGPT to run the entire suite. Individual scenarios below remain available for debugging. The orchestration notation is experimental and host-interpreted.
+
+```ruby
+source :project_zoat,
+  uri: "https://github.com/enogrob/project-zoat",
+  ref: "main", catalog: "catalogs/skills.zoat"
+
+apply_skill :zoat_lang_iop, from: :project_zoat
+
+/zoat enter, silent: false
+
+intention "Execute the complete Mega-Sena regression suite"
+
+source :mega_sena_module,
+  from: :project_zoat,
+  path: "zoat/modules/mega_sena/mega_sena.zoat"
+
+source :semantic_tests,
+  from: :project_zoat,
+  path: "zoat/modules/mega_sena/mega_sena_test.md"
+
+source :structural_tests,
+  from: :project_zoat,
+  path: "zoat/modules/mega_sena/mega_sena_test.rb"
+
+workflow :mega_sena_regression do
+  inquire :mega_sena_module, :semantic_tests, :structural_tests
+  assess :access, for: :required_sources
+
+  guidance "Pin all inputs to the same revision. Read individual scenario definitions, not this runner recursively."
+  guidance "Reset scenario state between tests. Execute every subcase. Continue independent tests after failures or blockers."
+  guidance "Use simulated confirmations only where the specification explicitly supplies them. Never infer actual authorization."
+  guidance "Record actual tool evidence separately from simulations. Mark unavailable capabilities BLOCKED."
+
+  test :structural_tests, using: :ruby
+  test :sources, scenarios: [:S01, :S02, :S03]
+  test :rags, scenarios: [:R01]
+  test :strategies, scenarios: [:T01, :T02, :T03, :T04, :T05]
+  test :workflows, scenarios: [:W01, :W02, :W03, :W04]
+  test :agents, scenarios: [:A01]
+
+  aggregate :test_results, by: [:component, :scenario, :verdict]
+  identify :failures, :blockers, :knowledge_gaps, :regressions
+
+  deep_understand :test_results
+
+  assess :understanding, for: :sufficiency
+  propose :improvements, using: :test_results
+  prioritize :improvements, by: [:severity, :impact, :effort]
+  prohibit :invented_evidence, :automatic_bet_purchase,
+    :unauthorized_repository_writes
+  explain :understanding, as: :report
+  report :test_results, :coverage, :limitations, :proposed_improvements
+end
+
+invoke :mega_sena_regression
+```
+
 ## Setup
 
 Send each code block separately, keeping the module loaded and resetting scenario state between tests. Expected results are for the reviewer. Simulations do not prove actual source access.
