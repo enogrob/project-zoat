@@ -4,7 +4,7 @@
 
 source :mega_sena_results,
   provider: :caixa,
-  uri: "https://loterias.caixa.gov.br/Paginas/mega-sena.aspx"
+  uri: "https://servicebus3.caixa.gov.br/portaldeloterias/api/resultados/download?modalidade=Mega-Sena"
 
 rag :mega_sena_history do
   kind :collection
