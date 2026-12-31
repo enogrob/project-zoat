@@ -1,13 +1,17 @@
 const CHAT_URL = "https://chatgpt.com/";
 
-async function insertCode(text) {
+async function insertCode(text, sourceTab) {
   const tabs = await chrome.tabs.query({url: "https://chatgpt.com/*"});
-  // Prefer a conversation, then the most recently accessed matching tab.
+  // Prefer the ChatGPT tab paired with the source in Chrome Split View.
+  const paired = sourceTab && Number.isInteger(sourceTab.splitViewId) && sourceTab.splitViewId >= 0
+    ? tabs.find((tab) => tab.windowId === sourceTab.windowId && tab.splitViewId === sourceTab.splitViewId)
+    : null;
+  // Otherwise prefer a conversation, then the most recently accessed tab.
   tabs.sort((a, b) => {
     const conversation = (tab) => /\/c\//.test(new URL(tab.url).pathname) ? 1 : 0;
     return conversation(b) - conversation(a) || (b.lastAccessed || 0) - (a.lastAccessed || 0);
   });
-  const tab = tabs[0] || await chrome.tabs.create({url: CHAT_URL, active: true});
+  const tab = paired || tabs[0] || await chrome.tabs.create({url: CHAT_URL, active: true});
   await chrome.windows.update(tab.windowId, {focused: true});
   await chrome.tabs.update(tab.id, {active: true});
 
@@ -40,7 +44,7 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
         !/^\/enogrob\/project-zoat(?:\/?$|\/blob\/.+\.md$)/i.test(source.pathname)) {
       throw new Error("GitHub support is limited to project-zoat Markdown.");
     }
-    await insertCode(message.text);
+    await insertCode(message.text, sender.tab);
   })().then(() => respond({ok:true}), (error) => respond({ok:false, error:error.message}));
   return true;
 });
