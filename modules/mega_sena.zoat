@@ -1,0 +1,33 @@
+# Mega-Sena · experimental ZOAT module
+# Semantic declarations; source access and execution depend on the host.
+
+source :mega_sena_results,
+  provider: :caixa,
+  uri: "https://loterias.caixa.gov.br/Paginas/mega-sena.aspx"
+
+rag :mega_sena_history do
+  kind :collection
+  source :mega_sena_results
+  include :draws
+  index :contest_number, :date, :numbers
+  preserve :source_uri, :contest_number, :date
+  capability :list, :search, :retrieve
+  require :source_binding, :authorized_access
+end
+
+workflow :latest_mega_sena_draw do
+  intention "Retrieve the latest Mega-Sena draw"
+  inquire :latest_draw, rag: :mega_sena_history
+  assess :understanding, for: :sufficiency
+  explain :understanding
+end
+
+workflow :analyze_mega_sena_draws do
+  intention "Analyze the last twenty Mega-Sena draws"
+  inquire :last_20_draws, rag: :mega_sena_history
+  inquire :frequency, :odd_even_distribution, :number_distribution
+  understand :historical_patterns
+  assess :understanding, for: :sufficiency
+  explain :understanding
+  guidance "Historical frequencies do not predict future independent draws."
+end
