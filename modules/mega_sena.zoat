@@ -57,6 +57,7 @@ workflow :generate_tickets do
   propose :negative_approach, :positive_approach
   assess :strategies, for: :evidence_sufficiency
   explain :criteria, :limitations, :cost
+  guidance "Apply the selected strategy by name to the requested ticket count."
   request :strategy_selection, from: :user
   wait :user_confirmation
 
@@ -67,8 +68,8 @@ workflow :generate_tickets do
   prohibit :automatic_bet_purchase, :unsupported_prediction_claims
 end
 
-# Experimental strategies. These are hypotheses about selection, not predictions.
-workflow :negative_approach do
+# Experimental strategy declarations. These are selection methods, not predictions.
+strategy :negative_approach do
   intention "Generate tickets by excluding explicitly defined patterns"
   inquire :historical_draws, rag: :mega_sena_history
   identify :candidate_exclusions
@@ -84,7 +85,7 @@ workflow :negative_approach do
   prohibit :unsupported_prediction_claims, :automatic_bet_purchase
 end
 
-workflow :positive_approach do
+strategy :positive_approach do
   intention "Generate tickets favoring explicitly defined patterns"
   inquire :historical_draws, rag: :mega_sena_history
   identify :candidate_preferences
