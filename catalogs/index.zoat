@@ -9,4 +9,5 @@ catalog_registry :project_zoat do
   catalog :skills, path: "catalogs/skills.zoat"
   catalog :sessions, path: "catalogs/sessions.zoat"
   catalog :workflows, path: "catalogs/workflows.zoat"
+  catalog :modules, path: "catalogs/modules.zoat"
 end
