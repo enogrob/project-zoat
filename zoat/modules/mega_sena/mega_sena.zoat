@@ -23,7 +23,6 @@ rag :mega_sena_history do
 
   receives :historical_query
   produces :validated_draws, :provenance, :freshness, :validation_status
-
   capability :list, :search, :retrieve
   require :source_binding, :authorized_access
 
@@ -32,20 +31,25 @@ rag :mega_sena_history do
 
   refresh :historical_draws, on: :every_query do
     resolve :historical_draws, from: :mega_sena_attached,
-      fallback: :mega_sena_file, when: :available_and_readable
+      fallback: :mega_sena_file, on: :available_and_readable
+
     inquire :latest_official_result,
       uri: "https://servicebus2.caixa.gov.br/portaldeloterias/api/megasena"
+
     assess :freshness, against: :latest_official_result
     retrieve :historical_draws, from: :mega_sena_results,
-      when: :cache_missing_or_outdated
+      on: :cache_missing_or_outdated
+
     parse :historical_draws, format: :resolved_source_format
     validate :contest_identifiers, :dates, :six_unique_numbers_per_draw,
       :range_1_to_60, :no_duplicate_contests, :no_missing_contests
+
     assess :download_freshness, against: :latest_official_result
-    replace :cache, when: :download_validated_and_current
-    preserve :cache, when: :source_unavailable_or_validation_failed
+    replace :cache, on: :download_validated_and_current
+    preserve :cache, on: :source_unavailable_or_validation_failed
+
     report :freshness_unverified, :stale_data, :unavailable_data,
-      :validation_failures, when: :applicable
+      :validation_failures, on: :applicable
   end
 
   preserve :source_uri, :retrieval_time, :contest_number, :date
