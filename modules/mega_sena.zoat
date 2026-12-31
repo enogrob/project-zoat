@@ -123,14 +123,29 @@ agent :mega_sena_agent do
   goal "Fulfill Mega-Sena intentions using the module's declared resources"
   knows :mega_sena_results, :mega_sena_history
   produces :validated_response
-  guidance "Receive the user's intention and select the matching declared workflow; use fallback only when none matches."
-  guidance "Use negative_approach, positive_approach or evidence_approach as required by the workflow; preserve user confirmation requirements."
-  guidance "Resolve the Caixa results download from the bound source. The official page currently requests https://servicebus3.caixa.gov.br/portaldeloterias/api/resultados/download?modalidade=Mega-Sena."
-  guidance "Fetch and parse the XLSX as a collection of draws. Preserve the source URI and retrieval time."
-  guidance "Validate contest identifiers, dates and six distinct integers from 1 to 60 per draw. Check for duplicate contests and missing records."
-  guidance "Check freshness against the latest available official result. Report stale or unavailable data and never invent missing draws."
-  guidance "Return validated draws and provenance for the requested query to the workflow and its selected strategy. Reuse the loaded collection while fresh."
-  guidance "Prefer a fresh authorized cached copy when available; otherwise retrieve on demand. Never assume a persistent cache exists."
-  guidance "Pass validated data and provenance to the workflow and strategy; report failures or insufficient evidence instead of fabricating results."
-  guidance "Return the workflow result, criteria, provenance and limitations to the user. Never purchase bets automatically."
+
+  inquire :user_intention
+  select :workflow, by: :intention, fallback: :fallback
+  select :strategy, by: :workflow_requirements
+  require :user_confirmation, when: :workflow_requires
+
+  resolve :historical_download, from: :mega_sena_results,
+    uri: "https://servicebus3.caixa.gov.br/portaldeloterias/api/resultados/download?modalidade=Mega-Sena"
+  retrieve :historical_draws, from: :fresh_authorized_cache,
+    fallback: :historical_download, when: :history_required
+  parse :historical_draws, format: :xlsx
+  preserve :source_uri, :retrieval_time
+  validate :contest_identifiers, :dates, :six_unique_numbers_per_draw,
+    :range_1_to_60, :no_duplicate_contests, :no_missing_contests
+  assess :freshness, against: :latest_official_result
+  report :stale_data, :unavailable_data, :validation_failures
+  handoff :validated_draws, :provenance, to: :mega_sena_history
+  handoff :validated_draws, :provenance, to: :selected_workflow
+  execute :selected_workflow, using: :selected_strategy
+
+  assess :understanding, for: :sufficiency
+  explain :understanding
+  report :result, :criteria, :provenance, :limitations
+  prohibit :invented_evidence, :unsupported_prediction_claims,
+    :automatic_bet_purchase
 end
