@@ -1,0 +1,24 @@
+.zoat-github-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+}
+.zoat-github-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #8c959f;
+  border-radius: 4px;
+  background: #fff;
+  color: #111;
+  cursor: pointer;
+}
+.zoat-github-actions button:hover,
+.zoat-github-actions button:focus-visible {
+  background: #e8f5e9;
+  outline-color: #16803c;
+}
