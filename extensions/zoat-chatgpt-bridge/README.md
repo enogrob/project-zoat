@@ -1,16 +1,16 @@
 # ZOAT ChatGPT Bridge
 
-An optional Chrome extension that places an Ask ChatGPT button beside code blocks on authorized blogs. It also handles an existing `a.ask-chatgpt-button` inside a `pre` element. The extension focuses the most recently accessed ChatGPT conversation, inserts the code after any existing draft, and leaves sending to the reader. It opens a ChatGPT tab when none exists.
+An optional Chrome extension that places an Ask ChatGPT button beside code blocks on authorized websites. It also handles an existing `a.ask-chatgpt-button` inside a `pre` element. The extension focuses the most recently accessed ChatGPT conversation, inserts the code after any existing draft, and leaves sending to the reader. It opens a ChatGPT tab when none exists.
 
 ## Download
 
-[Download ZOAT ChatGPT Bridge ZIP](https://github.com/enogrob/project-zoat/raw/refs/heads/main/extensions/zoat-chatgpt-bridge-v1.2.1.zip) contains only the extension folder.
+[Download ZOAT ChatGPT Bridge ZIP](https://github.com/enogrob/project-zoat/raw/refs/heads/main/extensions/zoat-chatgpt-bridge-v1.2.2.zip) contains only the extension folder.
 
 For source files, [browse the extension folder](https://github.com/enogrob/project-zoat/tree/main/extensions/zoat-chatgpt-bridge).
 
 ## Install in Chrome
 
-1. Extract the ZIP into a new location. Choose `zoat-chatgpt-bridge-v1.2.1/`, containing `manifest.json` and `options.html`. Avoid merging it with an older extracted folder.
+1. Extract the ZIP into a new location. Choose `zoat-chatgpt-bridge-v1.2.2/`, containing `manifest.json` and `options.html`. Avoid merging it with an older extracted folder.
 2. Open [chrome://extensions](chrome://extensions) in Chrome and enable **Developer mode**. If the link is blocked, paste the address into the address bar.
 3. Select **Load unpacked** and choose the extracted folder.
 4. Open the extension's **Details → Extension options**.
@@ -21,13 +21,13 @@ The [ZOAT blog](https://enogrob.github.io/) can be authorized in extension optio
 
 ## GitHub documentation
 
-To add Copy and Ask ChatGPT icons to rendered [project-zoat](https://github.com/enogrob/project-zoat) Markdown, authorize `https://github.com` in **Extension options**, then reload the README or guide page. The bridge limits GitHub actions to this repository's README and Markdown files. It also supports code blocks without a nested `code` element.
+To add Copy and Ask ChatGPT icons to rendered [project-zoat](https://github.com/enogrob/project-zoat) Markdown, open **Extension options** and choose **Authorize project-zoat on GitHub** under Suggested websites. The settings also offer **Authorize ZOAT blog**. Approve Chrome’s permission prompt for each site you choose, then reload the README or guide page. The bridge limits GitHub actions to this repository's README and Markdown files. It also supports code blocks without a nested `code` element.
 
 Try the [interactive learning guide](https://github.com/enogrob/project-zoat/blob/main/docs/zoat-lang-iop-guide.md). After updating an unpacked installation, use **Reload** on `chrome://extensions` and reload the GitHub and ChatGPT tabs.
 
 ## Permissions and behavior
 
-The extension requests ChatGPT access and asks for each blog host when you authorize it. Only configured origins activate the blog integration. Remove an origin in the options page to stop integration there, then reload the blog. No code is submitted automatically. Modified clicks on an existing blog link retain its normal behavior.
+The extension requests ChatGPT access and asks for each website host when you authorize it. Only configured origins activate the blog integration. Remove an origin in the options page to stop integration there, then reload the blog. No code is submitted automatically. Modified clicks on an existing blog link retain its normal behavior.
 
 When multiple ChatGPT conversations are open, the most recently accessed one is preferred. The extension cannot target a ChatGPT desktop or Work side-panel conversation. ChatGPT may change its composer markup, requiring an update to `chatgpt.js`. If insertion fails, copy and paste the code manually.
 

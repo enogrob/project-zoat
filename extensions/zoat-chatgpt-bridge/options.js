@@ -25,7 +25,7 @@ async function render() {
   list.replaceChildren();
   origins.forEach((origin) => {
     const row = document.createElement("li");
-    row.textContent = origin;
+    row.textContent = origin === "https://github.com" ? "https://github.com/enogrob/project-zoat (Markdown)" : origin;
     const remove = document.createElement("button");
     remove.textContent = "Remove";
     remove.addEventListener("click", async () => {
@@ -43,20 +43,31 @@ async function render() {
     list.appendChild(row);
   });
 }
+async function authorizeWebsite(value) {
+  const url = new URL(value);
+  if (url.protocol !== "https:" && !(url.protocol === "http:" && ["localhost","127.0.0.1"].includes(url.hostname))) {
+    throw new Error("Use HTTPS or a local HTTP address.");
+  }
+  const origin = url.origin;
+  const granted = await chrome.permissions.request({origins:[pattern(origin)]});
+  if (!granted) throw new Error("Permission was not granted.");
+  const {origins = []} = await chrome.storage.local.get("origins");
+  await save([...new Set([...origins, origin])]);
+  status.textContent = "Authorized " + origin + ". Reload the website tab.";
+}
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   try {
-    const url = new URL(document.getElementById("origin").value);
-    if (url.protocol !== "https:" && !(url.protocol === "http:" && ["localhost","127.0.0.1"].includes(url.hostname))) {
-      throw new Error("Use HTTPS or a local HTTP address.");
-    }
-    const origin = url.origin;
-    const granted = await chrome.permissions.request({origins:[pattern(origin)]});
-    if (!granted) throw new Error("Permission was not granted.");
-    const {origins = []} = await chrome.storage.local.get("origins");
-    await save([...new Set([...origins, origin])]);
+    await authorizeWebsite(document.getElementById("origin").value);
     form.reset();
-    status.textContent = "Authorized. Reload the blog tab.";
   } catch (error) { status.textContent = error.message; }
+});
+
+document.querySelectorAll("[data-origin]").forEach((button) => {
+  button.addEventListener("click", async () => {
+    try { await authorizeWebsite(button.dataset.origin); }
+    catch (error) { status.textContent = error.message; }
+  });
 });
 render();
