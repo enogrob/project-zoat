@@ -5,5 +5,5 @@ catalog :zoat_modules do
     kind: :module,
     path: "modules/mega_sena.zoat",
     description: "Mega-Sena lottery results, analysis and guided ticket generation",
-    workflows: [:latest_mega_sena_draw, :analyze_mega_sena_draws, :generate_tickets, :fallback]
+    workflows: [:latest_mega_sena_draw, :analyze_mega_sena_draws, :generate_tickets, :negative_approach, :positive_approach, :fallback]
 end
