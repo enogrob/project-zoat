@@ -5,11 +5,17 @@
 </head>
 <body>
 <h1>ZOAT ChatGPT Bridge</h1>
-<p>Authorize each blog origin where you want code-block buttons.</p>
-<form id="add"><label for="origin">Blog URL</label><br>
+<p>Authorize websites where you want code-block buttons. GitHub access is limited to rendered project-zoat Markdown.</p>
+<form id="add"><label for="origin">Website URL</label><br>
 <input id="origin" type="url" placeholder="https://example.com" required>
-<button type="submit">Authorize blog</button></form>
+<button type="submit">Authorize website</button></form>
+<fieldset>
+<legend>Suggested websites</legend>
+<p>Choose a default and approve the Chrome permission prompt.</p>
+<button type="button" data-origin="https://github.com/enogrob/project-zoat">Authorize project-zoat on GitHub</button> <small>https://github.com/enogrob/project-zoat</small>
+<button type="button" data-origin="https://enogrob.github.io">Authorize ZOAT blog</button> <small>https://enogrob.github.io</small>
+</fieldset>
 <p id="status" role="status"></p>
-<h2>Authorized blogs</h2><ul id="blogs"></ul>
+<h2>Authorized websites</h2><ul id="blogs"></ul>
 <script src="options.js"></script>
 </body></html>
