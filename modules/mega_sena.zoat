@@ -14,6 +14,11 @@ rag :mega_sena_history do
   preserve :source_uri, :contest_number, :date
   capability :list, :search, :retrieve
   require :source_binding, :authorized_access
+  guidance "Resolve the Caixa results download from the bound source. The official page currently requests https://servicebus3.caixa.gov.br/portaldeloterias/api/resultados/download?modalidade=Mega-Sena."
+  guidance "Fetch and parse the XLSX as a collection of draws. Preserve the source URI and retrieval time."
+  guidance "Validate contest identifiers, dates and six distinct integers from 1 to 60 per draw. Check for duplicate contests and missing records."
+  guidance "Check freshness against the latest available official result. Report stale or unavailable data and never invent missing draws."
+  guidance "Return validated draws and provenance for the requested query to the workflow and its selected strategy. Reuse the loaded collection while fresh."
 end
 
 # Experimental strategy declarations. These are selection methods, not predictions.
