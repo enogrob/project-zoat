@@ -180,8 +180,8 @@ agent :mega_sena_agent do
     workflows: [:latest_mega_sena_draw, :analyze_mega_sena_draws,
       :generate_tickets, :fallback]
 
-  # Named capability groups are declarative, not an execution sequence.
-  capability :orchestration do
+  # Named capabilities describe what the agent can do, not an execution sequence.
+  can :orchestrate do
     inquire :user_intention
     select :workflow, by: :intention, fallback: :fallback
     select :strategy, by: :workflow_requirements
@@ -189,16 +189,16 @@ agent :mega_sena_agent do
     execute :selected_workflow, using: :selected_strategy
   end
 
-  capability :data_acquisition do
+  can :acquire_data do
     retrieve :historical_draws, from: :mega_sena_history,
       when: :history_required
   end
 
-  capability :validation do
+  can :validate do
     assess :understanding, for: :sufficiency
   end
 
-  capability :communication do
+  can :communicate do
     explain :understanding
     report :stale_data, :unavailable_data, :validation_failures
     report :result, :criteria, :provenance, :limitations
