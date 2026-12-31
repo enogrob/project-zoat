@@ -5,7 +5,7 @@
 ### Implemented
 
 - Module: [mega_sena.zoat](mega_sena.zoat).
-- Three explicit sources: official Caixa download, repository [MEGA_SENA.xlsx](MEGA_SENA.xlsx), and conversation attachment MEGA_SENA.csv.
+- Three explicit sources: official Caixa download, repository [MEGA_SENA.xlsx](sources/MEGA_SENA.xlsx), and conversation attachment MEGA_SENA.csv.
 - RAG declares attachment preference and workbook fallback, freshness checks and validation before cache replacement.
 - Three strategies: evidence, positive and negative; workflows and agent declarations.
 - Source/RAG update: commit a7aa1986e805aacaeed251570d620f7c7be97aa7.
@@ -30,3 +30,8 @@ These are recorded conversation outputs, not independently verified statistical 
 - [ ] Exercise the full agent → workflow → strategy → RAG flow and record actual results.
 
 Resume from this checkpoint. The module is experimental semantic notation; host execution and end-to-end validation remain pending.
+
+## Tests
+
+- Structural: `ruby zoat/modules/mega_sena/mega_sena_test.rb` from repository root.
+- Semantic: [mega_sena_test.md](mega_sena_test.md), conversational scenarios.
