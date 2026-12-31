@@ -136,12 +136,15 @@ end
 workflow :fallback do
   guidance "Use only when no existing workflow matches the active intention."
   require :module_can_satisfy_intention
+
   propose :temporary_workflow, using: [:available_sources, :rags, :workflows]
   validate :intention_sufficiency, :constraints
-  respond :when_validated
+  respond on: :validated
+
   propose :workflow_incorporation, via: :evolving_loop
   require :author_approval, :host_authorization, before: :write
-  report :limitations, when: :unable_to_satisfy
+
+  report :limitations, on: :unable_to_satisfy
 end
 
 # Guided ticket generation · experimental semantic workflow.
