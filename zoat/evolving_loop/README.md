@@ -2,22 +2,31 @@
 
 The Evolving Loop is an experimental workflow for proposing, reviewing and validating changes to ZOAT. Its declaration is interpreted in context by a host. It does not install an executor, grant permissions or establish that a workflow has run.
 
+## Contents
+
+- [Architecture](#architecture)
+- [Workflow](#workflow)
+- [Responsibilities](#responsibilities)
+- [Tracking evolution](#tracking-evolution)
+- [References](#references)
+- [Status](#status)
+
 ## Architecture
 
 Core IOP expresses intent and inquiry. The workflow consults ZOAT knowledge through the RAG catalog and requests external research when evidence is insufficient. The host supplies access, editing and testing tools. The maintainer coordinates changes across areas. One agent may perform multiple roles.
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"nodeSpacing":36,"rankSpacing":44,"padding":8}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"nodeSpacing":36,"rankSpacing":44,"padding":8,"minNodeWidth":0,"wrappingWidth":200}}}%%
 flowchart TD
-  A(["🔎 Discover sources"]) -->|evidence| B(["💬 Propose and review"])
+  A(["🔎 Discover sources and knowledge gaps"]) -->|evidence| B(["💬 Propose a change and review compatibility"])
   B --> C{"⚖️ Revision approved?"}
   C -->|No or absent| S(["⛔ Stop without writing"])
-  C -->|Yes| D(["⚙️ Apply authorized changes"])
-  D --> E(["🔬 Validate tests and documentation"])
+  C -->|Yes| D(["⚙️ Apply changes within the authorized scope"])
+  D --> E(["🔬 Validate tests, references and documentation"])
   E --> F{"❓ Checks pass?"}
-  F -->|No| R(["⚠️ Record failure and review"])
+  F -->|No| R(["⚠️ Record failure and review the proposal"])
   R -->|Revised proposal| B
-  F -->|Yes| G(["📄 Record results and report"])
+  F -->|Yes| G(["📄 Record results and report pending items"])
   style A fill:#D9EAF7,stroke:#7AA6C2,color:#3E342C
   style B fill:#FFF1BF,stroke:#C8A84E,color:#3E342C
   style C fill:#FFF1BF,stroke:#C8A84E,color:#3E342C
@@ -61,7 +70,7 @@ For example, a proposed `walk` change remains experimental until the correspondi
 
 ## References
 
-- [Workflow declaration](evolving-loop.zoat)
+- [Workflow declaration](evolving_loop.zoat)
 - [ZOAT workflow catalog](https://github.com/enogrob/project-zoat/blob/main/catalogs/workflows.zoat)
 - [ZOAT RAG catalog](https://github.com/enogrob/project-zoat/blob/main/catalogs/rags.zoat)
 - [ZOAT Lang IOP guide](https://github.com/enogrob/project-zoat/blob/main/docs/zoat-lang-iop-guide.md)
@@ -70,3 +79,7 @@ For example, a proposed `walk` change remains experimental until the correspondi
 ## Status
 
 Experimental proposal. Catalog integration, host execution and rendered Mermaid output remain unverified. The catalogs are unchanged by this proposal.
+
+---
+
+Crafted (c) 2026 by Zoatworks - **Turning Complexity into Understanding**
