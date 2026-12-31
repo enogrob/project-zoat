@@ -1,0 +1,9 @@
+# Experimental module discovery index. Paths are relative to the repository root.
+# Entries describe resources and grant no access or execution.
+catalog :zoat_modules do
+  entry :mega_sena,
+    kind: :module,
+    path: "modules/mega_sena.zoat",
+    description: "Mega-Sena lottery results, analysis and guided ticket generation",
+    workflows: [:latest_mega_sena_draw, :analyze_mega_sena_draws, :generate_tickets, :fallback]
+end
