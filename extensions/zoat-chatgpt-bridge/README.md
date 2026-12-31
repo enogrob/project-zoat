@@ -1,16 +1,16 @@
 # ZOAT ChatGPT Bridge
 
-An optional Chrome extension that places an Ask ChatGPT button beside code blocks on authorized websites. It also handles an existing `a.ask-chatgpt-button` inside a `pre` element. The extension focuses the most recently accessed ChatGPT conversation, inserts and sends the selected code when the composer is empty. If a draft already exists, it appends the code and leaves the draft unsent for review. It opens a ChatGPT tab when none exists.
+An optional Chrome extension that places an Ask ChatGPT button beside code blocks on authorized websites. It also handles an existing `a.ask-chatgpt-button` inside a `pre` element. The extension prefers the ChatGPT tab paired with the source in Chrome split view, inserts and sends the selected code when the composer is empty. If a draft already exists, it appends the code and leaves the draft unsent for review. It opens a ChatGPT tab when none exists.
 
 ## Download
 
-[Download ZOAT ChatGPT Bridge ZIP](https://github.com/enogrob/project-zoat/raw/refs/heads/main/extensions/zoat-chatgpt-bridge-v1.2.6.zip) contains only the extension folder.
+[Download ZOAT ChatGPT Bridge ZIP](https://github.com/enogrob/project-zoat/raw/refs/heads/main/extensions/zoat-chatgpt-bridge-v1.2.7.zip) contains only the extension folder.
 
 For source files, [browse the extension folder](https://github.com/enogrob/project-zoat/tree/main/extensions/zoat-chatgpt-bridge).
 
 ## Install in Chrome
 
-1. Extract the ZIP into a new location. Choose `zoat-chatgpt-bridge-v1.2.6/`, containing `manifest.json` and `options.html`. Avoid merging it with an older extracted folder.
+1. Extract the ZIP into a new location. Choose `zoat-chatgpt-bridge-v1.2.7/`, containing `manifest.json` and `options.html`. Avoid merging it with an older extracted folder.
 2. Open [chrome://extensions](chrome://extensions) in Chrome and enable **Developer mode**. If the link is blocked, paste the address into the address bar.
 3. Select **Load unpacked** and choose the extracted folder.
 4. Open the extension's **Details → Extension options**.
@@ -40,7 +40,7 @@ The bridge targets an open ChatGPT browser tab. Split view is a Chrome feature a
 
 The extension requests ChatGPT access and asks for each website host when you authorize it. Only configured origins activate the blog integration. Remove an origin in the options page to stop integration there, then reload the blog. Clicking the ChatGPT icon submits code automatically when the composer is empty. Review code for sensitive information before clicking. If the composer already contains a draft, the bridge leaves it unsent. Modified clicks on an existing blog link retain its normal behavior.
 
-When multiple ChatGPT conversations are open, the most recently accessed one is preferred. The extension cannot target a ChatGPT desktop or Work side-panel conversation. ChatGPT may change its composer markup, requiring an update to `chatgpt.js`. If insertion fails, copy and paste the code manually.
+When the source and ChatGPT share a Chrome split view, the paired ChatGPT tab is preferred. Otherwise, the bridge prefers the most recently accessed conversation. Chrome must expose the Split View tab identifier for pairing to be detected. The extension cannot target a ChatGPT desktop or Work side-panel conversation. ChatGPT may change its composer markup, requiring an update to `chatgpt.js`. If insertion fails, copy and paste the code manually.
 
 ## Files
 
