@@ -52,4 +52,21 @@ class MegaSenaTest < Minitest::Test
   def test_fallback_write_authorization_declaration
     assert_match(/require :author_approval, :host_authorization, before: :write/, section('workflow','fallback'))
   end
+  def test_full_history_before_criteria
+    {'negative_approach'=>'exclusion', 'positive_approach'=>'preference'}.each do |name, criterion|
+      body = section('strategy', name)
+      assert_includes body, 'require :validated_full_history'
+      assert_includes body, 'deep_understand :historical_patterns'
+      assert_includes body, ':statistical_significance'
+      assert_operator body.index('deep_understand'), :<, body.index("request :#{criterion}_criteria")
+      assert_operator body.index('wait :user_confirmation'), :<, body.index('generate :')
+    end
+  end
+
+  def test_evidence_statistical_assessment
+    body = section('strategy', 'evidence_approach')
+    %w[statistical_significance multiple_testing effect_size sample_size].each do |rule|
+      assert_includes body, ":#{rule}"
+    end
+  end
 end
