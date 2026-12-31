@@ -1,5 +1,6 @@
 // Runs only on origins enabled in the extension options.
 (async () => {
+  if (location.hostname === "github.com") return;
   const {origins = []} = await chrome.storage.local.get("origins");
   if (!origins.includes(location.origin) || globalThis.zoatBridgeInstalled) return;
   globalThis.zoatBridgeInstalled = true;

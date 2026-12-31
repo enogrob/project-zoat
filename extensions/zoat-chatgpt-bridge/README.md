@@ -19,6 +19,12 @@ For source files, [browse the extension folder](https://github.com/enogrob/proje
 
 The [ZOAT blog](https://enogrob.github.io/) can be authorized in extension options. For local development, enter the full local origin, such as `http://127.0.0.1:4000`.
 
+## GitHub documentation
+
+To add Copy and Ask ChatGPT icons to rendered [project-zoat](https://github.com/enogrob/project-zoat) Markdown, authorize `https://github.com` in **Extension options**, then reload the README or guide page. The bridge limits GitHub actions to this repository's README and Markdown files. It also supports code blocks without a nested `code` element.
+
+Try the [interactive learning guide](https://github.com/enogrob/project-zoat/blob/main/docs/zoat-lang-iop-guide.md). After updating an unpacked installation, use **Reload** on `chrome://extensions` and reload the GitHub and ChatGPT tabs.
+
 ## Permissions and behavior
 
 The extension requests ChatGPT access and asks for each blog host when you authorize it. Only configured origins activate the blog integration. Remove an origin in the options page to stop integration there, then reload the blog. No code is submitted automatically. Modified clicks on an existing blog link retain its normal behavior.

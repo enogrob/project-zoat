@@ -34,10 +34,29 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
       typeof message.text !== "string" || !message.text.trim() || message.text.length > 100000) return;
   (async () => {
     const {origins = []} = await chrome.storage.local.get("origins");
-    if (!origins.includes(new URL(sender.url).origin)) throw new Error("This blog is not authorized.");
+    const source = new URL(sender.url);
+    if (!origins.includes(source.origin)) throw new Error("This site is not authorized.");
+    if (source.hostname === "github.com" &&
+        !/^\/enogrob\/project-zoat(?:\/?$|\/blob\/.+\.md$)/i.test(source.pathname)) {
+      throw new Error("GitHub support is limited to project-zoat Markdown.");
+    }
     await insertCode(message.text);
   })().then(() => respond({ok:true}), (error) => respond({ok:false, error:error.message}));
   return true;
 });
 
 chrome.action.onClicked.addListener(() => chrome.runtime.openOptionsPage());
+
+chrome.runtime.onInstalled.addListener(async () => {
+  const {origins = []} = await chrome.storage.local.get("origins");
+  const registered = await chrome.scripting.getRegisteredContentScripts();
+  const ids = registered.filter((s) => s.id.startsWith("zoat-blog-")).map((s) => s.id);
+  if (ids.length) await chrome.scripting.unregisterContentScripts({ids});
+  const patterns = [...new Set(origins.map((origin) => {
+    const url = new URL(origin);
+    return url.protocol + "//" + url.hostname + "/*";
+  }))];
+  if (patterns.length) await chrome.scripting.registerContentScripts(patterns.map((p, i) => ({
+    id:"zoat-blog-" + i, matches:[p], js:["blog.js", "github.js"], css:["github.css"], runAt:"document_idle"
+  })));
+});

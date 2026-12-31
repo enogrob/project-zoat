@@ -12,7 +12,7 @@ async function syncScripts(origins) {
   if (ids.length) await chrome.scripting.unregisterContentScripts({ids});
   const patterns = [...new Set(origins.map(pattern))];
   if (patterns.length) await chrome.scripting.registerContentScripts(patterns.map((p, i) => ({
-    id:"zoat-blog-" + i, matches:[p], js:["blog.js"], runAt:"document_idle"
+    id:"zoat-blog-" + i, matches:[p], js:["blog.js", "github.js"], css:["github.css"], runAt:"document_idle"
   })));
 }
 async function save(origins) {
