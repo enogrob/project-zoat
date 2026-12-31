@@ -55,7 +55,7 @@ workflow :generate_tickets do
   report :next_draw, :unavailable_schedule
 
   propose :negative_approach, :positive_approach
-  evaluate :strategies, using: :evidence_based_belief_revision
+  evaluate :strategies, using: :evidence_approach
   assess :strategies, for: :evidence_sufficiency
   explain :criteria, :limitations, :cost
   guidance "Apply the selected strategy by name to the requested ticket count."
@@ -101,7 +101,7 @@ strategy :positive_approach do
 end
 
 # Default evaluation strategy · experimental, independent of ticket selection.
-strategy :evidence_based_belief_revision do
+strategy :evidence_approach do
   intention "Revise claims about selection strategies when evidence changes"
   identify :claims, :assumptions, :open_questions
   inquire :historical_draws, rag: :mega_sena_history, when: :relevant
