@@ -14,7 +14,23 @@ function editorText(editor) {
 }
 
 function normalizeText(value) {
-  return value.replace(/\s+/g, " ").trim();
+  // Rich-text editors may add paragraph breaks or change whitespace.
+  return value.replace(/\s/g, "");
+}
+
+function findSendButton(editor) {
+  const explicit = document.querySelector(
+    'button[data-testid="send-button"], button#composer-submit-button, ' +
+    'button[aria-label="Send prompt"], button[aria-label="Send message"]'
+  );
+  if (explicit && !/stop|cancel|interrupt/i.test(
+    [explicit.getAttribute("aria-label"), explicit.getAttribute("data-testid"), explicit.title].join(" ")
+  )) return explicit;
+  const candidates = [...(editor.closest("form")?.querySelectorAll('button[type="submit"]') || [])]
+    .filter((button) => !/stop|cancel|interrupt/i.test(
+      [button.getAttribute("aria-label"), button.getAttribute("data-testid"), button.title].join(" ")
+    ));
+  return candidates.length === 1 ? candidates[0] : null;
 }
 
 async function insertAndSend(text) {
@@ -48,18 +64,27 @@ async function insertAndSend(text) {
     showBridgeNotice("Code added to your existing draft. Review it before sending.");
     return {ok:true, submitted:false};
   }
-  for (let attempt = 0; attempt < 50; attempt++) {
-    if (normalizeText(editorText(editor)) !== normalizeText(text)) {
-      showBridgeNotice("The draft changed. Review it before sending.");
-      return {ok:true, submitted:false};
+  // Wait for ChatGPT to render its enabled Send button. The editor can be
+  // replaced during a render, so locate it again on every attempt.
+  for (let attempt = 0; attempt < 80; attempt++) {
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    const current = document.querySelector("#prompt-textarea") ||
+      document.querySelector('form [contenteditable="true"][role="textbox"]');
+    if (!current) continue;
+    const expected = normalizeText(text);
+    const values = [editorText(current), current.textContent || ""].map(normalizeText);
+    if (!values.includes(expected)) {
+      if (values.some(Boolean)) {
+        showBridgeNotice("The draft changed. Review it before sending.");
+        return {ok:true, submitted:false};
+      }
+      continue;
     }
-    const send = document.querySelector('button[data-testid="send-button"]') ||
-      document.querySelector('button[aria-label="Send prompt"], button[aria-label="Send message"]');
+    const send = findSendButton(current);
     if (send && !send.disabled && send.getAttribute("aria-disabled") !== "true") {
       send.click();
       return {ok:true, submitted:true};
     }
-    await new Promise((resolve) => setTimeout(resolve, 100));
   }
   showBridgeNotice("Code is ready. Press Return to send it.");
   return {ok:true, submitted:false};
