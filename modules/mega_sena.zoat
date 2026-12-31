@@ -1,4 +1,5 @@
 # Mega-Sena · experimental ZOAT module
+# Crafted (c) 2026 by Zoatworks - Turning Complexity into Understanding
 # Semantic declarations; source access and execution depend on the host.
 
 source :mega_sena_results,
