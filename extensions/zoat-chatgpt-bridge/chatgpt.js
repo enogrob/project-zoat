@@ -19,18 +19,35 @@ function normalizeText(value) {
 }
 
 function findSendButton(editor) {
-  const explicit = document.querySelector(
-    'button[data-testid="send-button"], button#composer-submit-button, ' +
-    'button[aria-label="Send prompt"], button[aria-label="Send message"]'
-  );
-  if (explicit && !/stop|cancel|interrupt/i.test(
-    [explicit.getAttribute("aria-label"), explicit.getAttribute("data-testid"), explicit.title].join(" ")
-  )) return explicit;
-  const candidates = [...(editor.closest("form")?.querySelectorAll('button[type="submit"]') || [])]
-    .filter((button) => !/stop|cancel|interrupt/i.test(
-      [button.getAttribute("aria-label"), button.getAttribute("data-testid"), button.title].join(" ")
-    ));
-  return candidates.length === 1 ? candidates[0] : null;
+  const form = editor.closest("form");
+  const buttons = [...(form || document).querySelectorAll("button")];
+  const isSend = (button) => {
+    const label = [button.getAttribute("aria-label"), button.title,
+      button.getAttribute("data-testid"), button.id].join(" ");
+    if (/stop|cancel|interrupt|parar|cancelar|interromper/i.test(label)) return false;
+    return /send[-_ ]?(button|message|prompt)|composer-submit-button|enviar|enviar mensagem|send prompt/i.test(label);
+  };
+  return buttons.find(isSend) ||
+    (form && [...form.querySelectorAll('button[type="submit"]')].find((button) =>
+      !/stop|cancel|interrupt|parar|cancelar|interromper/i.test(
+        [button.getAttribute("aria-label"), button.title, button.getAttribute("data-testid")].join(" ")
+      ))) || null;
+}
+
+function currentEditor() {
+  return document.querySelector("#prompt-textarea") ||
+    document.querySelector('form [contenteditable="true"][role="textbox"]');
+}
+
+async function waitForSubmission(original, text) {
+  for (let i = 0; i < 30; i++) {
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    const current = currentEditor();
+    if (!current || !normalizeText(editorText(current))) return true;
+    if (normalizeText(editorText(current)) !== normalizeText(text) &&
+        normalizeText(current.textContent || "") !== normalizeText(text)) return false;
+  }
+  return false;
 }
 
 async function insertAndSend(text) {
@@ -83,11 +100,22 @@ async function insertAndSend(text) {
     const send = findSendButton(current);
     if (send && !send.disabled && send.getAttribute("aria-disabled") !== "true") {
       send.click();
-      return {ok:true, submitted:true};
+      if (await waitForSubmission(current, text)) return {ok:true, submitted:true};
+      return {ok:false, error:"Send was clicked but ChatGPT did not clear the composer. Review it before retrying."};
     }
   }
+  // Some layouts expose no identifiable Send button. Dispatch Return once.
+  const current = currentEditor();
+  if (current && [editorText(current), current.textContent || ""].map(normalizeText).includes(normalizeText(text))) {
+    current.focus();
+    for (const type of ["keydown", "keypress", "keyup"]) {
+      current.dispatchEvent(new KeyboardEvent(type, {key:"Enter", code:"Enter", keyCode:13, which:13,
+        bubbles:true, cancelable:true}));
+    }
+    if (await waitForSubmission(current, text)) return {ok:true, submitted:true};
+  }
   showBridgeNotice("Code is ready. Press Return to send it.");
-  return {ok:true, submitted:false};
+  return {ok:false, error:"ChatGPT did not submit the code. Press Return in the composer."};
 }
 
 let bridgeSending = false;
