@@ -92,13 +92,24 @@ The companion files must be accessible to the host. The skill is optional.
 
 ### Quick Start — start ZOAT interactive mode
 
-For a better interactive experience, install the [ChatGPT Chrome extension](https://chromewebstore.google.com/detail/chatgpt/hehggadaopoacecdllhhajmbjkdcmajg) and open it alongside this article.
+For an interactive experience, choose how to open ChatGPT alongside this article.
 
-1. Add the extension to Chrome.
-2. Open the Extensions menu and pin ChatGPT to the toolbar.
-3. Click the pinned ChatGPT icon to open the side panel.
-4. Keep this article open beside the chat. You can select passages and explore them in the conversation.
-5. Paste the bootstrap below into the chat to enter ZOAT interactive mode.
+#### Option 1 — ZOAT ChatGPT Bridge
+
+The [ZOAT ChatGPT Bridge](extensions/zoat-chatgpt-bridge/README.md) can insert code blocks into an existing ChatGPT browser conversation.
+
+1. [Download project-zoat ZIP](https://github.com/enogrob/project-zoat/archive/refs/heads/main.zip) and extract it.
+2. Open `chrome://extensions`, enable **Developer mode**, and select **Load unpacked**.
+3. Choose `project-zoat-main/extensions/zoat-chatgpt-bridge/`, which contains `manifest.json`.
+4. Open the extension's **Details → Extension options** and authorize this article's blog origin.
+5. Open [ChatGPT](https://chatgpt.com/) in a browser tab. Reload the article and ChatGPT tabs.
+6. Click **Ask ChatGPT** beside a code block. Review the inserted draft and send it when ready.
+
+The bridge targets ChatGPT browser tabs. It cannot insert into the ChatGPT side panel.
+
+#### Option 2 — ChatGPT side panel
+
+Install the [ChatGPT Chrome extension](https://chromewebstore.google.com/detail/chatgpt/hehggadaopoacecdllhhajmbjkdcmajg), pin it from the Extensions menu, and click its icon to open the side panel. Keep this article beside the panel to explore selected passages. Copy the bootstrap below into the panel to enter ZOAT interactive mode.
 
 For a host that can read GitHub sources, use the following conversational
 notation to request the skill and enter interactive mode.
