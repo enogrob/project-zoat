@@ -180,28 +180,30 @@ agent :mega_sena_agent do
     workflows: [:latest_mega_sena_draw, :analyze_mega_sena_draws,
       :generate_tickets, :fallback]
 
-  # Named capabilities describe what the agent can do, not an execution sequence.
-  can :orchestrate do
-    inquire :user_intention
-    select :workflow, by: :intention, fallback: :fallback
-    select :strategy, by: :workflow_requirements
-    require :user_confirmation, when: :workflow_requires
-    execute :selected_workflow, using: :selected_strategy
-  end
-
-  can :acquire_data do
-    retrieve :historical_draws, from: :mega_sena_history,
-      when: :history_required
-  end
-
-  can :validate do
-    assess :understanding, for: :sufficiency
-  end
-
-  can :communicate do
-    explain :understanding
-    report :stale_data, :unavailable_data, :validation_failures
-    report :result, :criteria, :provenance, :limitations
+  # Named behaviors describe agent responsibilities, not an execution sequence.
+  performs do
+    action :orchestration do
+      inquire :user_intention
+      select :workflow, by: :intention, fallback: :fallback
+      select :strategy, by: :workflow_requirements
+      require :user_confirmation, when: :workflow_requires
+      execute :selected_workflow, using: :selected_strategy
+    end
+  
+    action :data_acquisition do
+      retrieve :historical_draws, from: :mega_sena_history,
+        when: :history_required
+    end
+  
+    action :validation do
+      assess :understanding, for: :sufficiency
+    end
+  
+    action :communication do
+      explain :understanding
+      report :stale_data, :unavailable_data, :validation_failures
+      report :result, :criteria, :provenance, :limitations
+    end
   end
 
   prohibit :invented_evidence, :unsupported_prediction_claims,
