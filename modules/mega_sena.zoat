@@ -54,7 +54,8 @@ workflow :generate_tickets do
   preserve :contest_number, :draw_date, :source_uri
   report :next_draw, :unavailable_schedule
 
-  propose :strategies, based_on: :evaluated_evidence
+  propose :negative_approach, :positive_approach
+  assess :strategies, for: :evidence_sufficiency
   explain :criteria, :limitations, :cost
   request :strategy_selection, from: :user
   wait :user_confirmation
@@ -64,4 +65,35 @@ workflow :generate_tickets do
   explain :selection_criteria, :probability_limitations
   guidance "Criteria do not improve the probability of an individual combination in a fair draw."
   prohibit :automatic_bet_purchase, :unsupported_prediction_claims
+end
+
+# Experimental strategies. These are hypotheses about selection, not predictions.
+workflow :negative_approach do
+  intention "Generate tickets by excluding explicitly defined patterns"
+  inquire :historical_draws, rag: :mega_sena_history
+  identify :candidate_exclusions
+  evaluate :observed_frequency, :theoretical_probability, :evidence_limits
+  request :exclusion_criteria, from: :user
+  wait :user_confirmation
+  generate :candidate_ticket, using: :random_sampling
+  validate :six_unique_numbers_per_ticket, :range_1_to_60
+  guidance "If a candidate matches an approved exclusion, reject it and sample again."
+  repeat :sampling_and_filtering, until: :requested_count_or_attempt_limit
+  report :excluded_patterns, :attempts, :incomplete_results
+  guidance "Exclusion changes the selection distribution. It does not increase the unconditional chance of a specific combination."
+  prohibit :unsupported_prediction_claims, :automatic_bet_purchase
+end
+
+workflow :positive_approach do
+  intention "Generate tickets favoring explicitly defined patterns"
+  inquire :historical_draws, rag: :mega_sena_history
+  identify :candidate_preferences
+  evaluate :observed_frequency, :theoretical_probability, :evidence_limits
+  request :preference_criteria, from: :user
+  wait :user_confirmation
+  generate :distinct_tickets, using: :approved_preferences
+  validate :six_unique_numbers_per_ticket, :range_1_to_60, :requested_count
+  report :selection_criteria, :sampling_limitations
+  guidance "Historical frequency alone does not establish predictive advantage in independent fair draws."
+  prohibit :unsupported_prediction_claims, :automatic_bet_purchase
 end
