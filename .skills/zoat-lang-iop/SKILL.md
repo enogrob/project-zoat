@@ -2,10 +2,15 @@
 name: zoat-lang-iop
 description: Interpret experimental ZOAT IOP notation and provide interactive help, architecture, examples and review, including conditional resolution of explicitly requested skills and governed language evolution.
 metadata:
-  revision: "r-2fe1c04bde1e309616700a46"
+  revision: "r-b958bd6689f569635a437f9d"
 ---
 
 # ZOAT Declarative
+
+
+## Module discovery by intention
+
+For an expressed goal, consult the catalog index and modules catalog when discovery is needed. Read the matching module and compare workflow intentions. Follow the compatible workflow guidance within host permissions. If no workflow matches, consider the module's fallback. Report ambiguity or unavailable resources. Catalog entries do not execute workflows or grant permissions. Help remains read-only.
 
 ## Bootstrap and dependency verification
 
