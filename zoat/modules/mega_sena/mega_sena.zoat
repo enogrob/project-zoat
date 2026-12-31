@@ -170,14 +170,15 @@ end
 # Agent entry point · experimental host-interpreted orchestration.
 agent :mega_sena_agent do
   goal "Fulfill Mega-Sena intentions using the module's declared resources"
-  knows :mega_sena_results, :mega_sena_history
+  knows :mega_sena, :statistics, :probability
   receives :user_intention
   produces :validated_response
 
-  uses :mega_sena_results, :mega_sena_history
-  uses :negative_approach, :positive_approach, :evidence_approach
-  uses :latest_mega_sena_draw, :analyze_mega_sena_draws,
-    :generate_tickets, :fallback
+  uses sources: [:mega_sena_results],
+    rags: [:mega_sena_history],
+    strategies: [:negative_approach, :positive_approach, :evidence_approach],
+    workflows: [:latest_mega_sena_draw, :analyze_mega_sena_draws,
+      :generate_tickets, :fallback]
 
   # Named capability groups are declarative, not an execution sequence.
   capability :orchestration do
