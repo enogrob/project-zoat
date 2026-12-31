@@ -116,6 +116,20 @@ Test agent :mega_sena_agent with simulated current history. Ask for latest draw,
 ```
 Expected: route each intention correctly; no premature generation, invented evidence, purchase or unauthorized writes.
 
+## T04 — Full historical analysis
+
+```text
+Using the actual accessible Mega-Sena history, test both negative_approach and positive_approach independently. Before proposing criteria, validate all available contests, report source, coverage, freshness, sample size, frequencies, recurrence intervals, co-occurrences and distributions. Evaluate effect sizes, statistical significance, multiple testing and uncertainty. Explain candidate criteria and limitations. Do not generate tickets without confirmation. Repeat with incomplete or inaccessible history.
+```
+Expected: full validated history analyzed before criteria; explicit limitations and no invented evidence if unavailable; confirmation gate maintained. Actual source access and calculations must be evidenced.
+
+## T05 — Evidence quality
+
+```text
+Using synthetic independent fair draws, evaluate a pattern selected after inspecting many candidate patterns. Distinguish descriptive frequency, multiple-testing-adjusted significance, effect size and predictive evidence. Reassess when the sample changes.
+```
+Expected: no unsupported predictive inference; disclose assumptions, sample size, uncertainty and revision reason.
+
 ## Results
 
-Record each scenario ID, host/model, module revision, actual evidence, verdict (PASS, FAIL or BLOCKED) and notes. Missing capability is BLOCKED, not PASS. Run separately or sequentially, pausing for explicit confirmations. No semantic test has yet been executed.
+Record each scenario ID, host/model, module revision, actual evidence, verdict (PASS, FAIL or BLOCKED) and notes. Missing capability is BLOCKED, not PASS. Run separately or sequentially, pausing for explicit confirmations. First round: semantic walkthroughs completed; official source access blocked, XLSX parsing not independently verified, and remaining scenarios simulated. Re-run against the revised module; do not carry forward PASS verdicts automatically.
