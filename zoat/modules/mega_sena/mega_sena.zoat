@@ -23,7 +23,6 @@ rag :mega_sena_history do
 
   receives :historical_query
   produces :validated_draws, :provenance, :freshness, :validation_status
-
   capability :list, :search, :retrieve
   require :source_binding, :authorized_access
 
@@ -32,20 +31,25 @@ rag :mega_sena_history do
 
   refresh :historical_draws, on: :every_query do
     resolve :historical_draws, from: :mega_sena_attached,
-      fallback: :mega_sena_file, when: :available_and_readable
+      fallback: :mega_sena_file, on: :available_and_readable
+
     inquire :latest_official_result,
       uri: "https://servicebus2.caixa.gov.br/portaldeloterias/api/megasena"
+
     assess :freshness, against: :latest_official_result
     retrieve :historical_draws, from: :mega_sena_results,
-      when: :cache_missing_or_outdated
+      on: :cache_missing_or_outdated
+
     parse :historical_draws, format: :resolved_source_format
     validate :contest_identifiers, :dates, :six_unique_numbers_per_draw,
       :range_1_to_60, :no_duplicate_contests, :no_missing_contests
+
     assess :download_freshness, against: :latest_official_result
-    replace :cache, when: :download_validated_and_current
-    preserve :cache, when: :source_unavailable_or_validation_failed
+    replace :cache, on: :download_validated_and_current
+    preserve :cache, on: :source_unavailable_or_validation_failed
+
     report :freshness_unverified, :stale_data, :unavailable_data,
-      :validation_failures, when: :applicable
+      :validation_failures, on: :applicable
   end
 
   preserve :source_uri, :retrieval_time, :contest_number, :date
@@ -56,11 +60,12 @@ end
 # Experimental strategy declarations. These are selection methods, not predictions.
 strategy :negative_approach do
   intention "Generate tickets by excluding explicitly defined patterns"
-
   inquire :historical_draws, rag: :mega_sena_history
   identify :candidate_exclusions
-  evaluate :observed_frequency, :theoretical_probability, :evidence_limits
 
+  understand :exclusion_patterns
+
+  evaluate :observed_frequency, :theoretical_probability, :evidence_limits
   request :exclusion_criteria, from: :user
   wait :user_confirmation
 
@@ -68,55 +73,58 @@ strategy :negative_approach do
   validate :six_unique_numbers_per_ticket, :range_1_to_60, :distinct_tickets
   guidance "If a candidate matches an approved exclusion, reject it and sample again."
   repeat :sampling_and_filtering, until: :requested_count_or_attempt_limit
+
   guidance "Exclusion changes the selection distribution. It does not increase the unconditional chance of a specific combination."
-
   prohibit :unsupported_prediction_claims, :automatic_bet_purchase
-
   report :excluded_patterns, :attempts, :incomplete_results
 end
 
 strategy :positive_approach do
   intention "Generate tickets favoring explicitly defined patterns"
-
   inquire :historical_draws, rag: :mega_sena_history
   identify :candidate_preferences
-  evaluate :observed_frequency, :theoretical_probability, :evidence_limits
 
+  understand :preference_patterns
+
+  evaluate :observed_frequency, :theoretical_probability, :evidence_limits
   request :preference_criteria, from: :user
   wait :user_confirmation
 
   generate :distinct_tickets, using: :approved_preferences
-  validate :six_unique_numbers_per_ticket, :range_1_to_60, :requested_count
+  validate :six_unique_numbers_per_ticket,
+    :range_1_to_60, :requested_count, :distinct_tickets
+
   guidance "Historical frequency alone does not establish predictive advantage in independent fair draws."
-
   prohibit :unsupported_prediction_claims, :automatic_bet_purchase
-
   report :selection_criteria, :sampling_limitations
 end
 
 # Default evaluation strategy · experimental, independent of ticket selection.
 strategy :evidence_approach do
   intention "Revise claims about selection strategies when evidence changes"
-
   identify :claims, :assumptions, :open_questions
-  inquire :historical_draws, rag: :mega_sena_history, when: :relevant
+  inquire :historical_draws, rag: :mega_sena_history, on: :relevant
   preserve :source_uri, :contest_number, :date
   evaluate :supporting_evidence, :contradictions, :provenance, :evidence_quality
   identify :knowledge_gaps, :uncertainty
 
+  understand :available_evidence
+
   revise :claims, :confidence, using: :observed_evidence
   assess :understanding, for: :sufficiency
+
   guidance "When new evidence arrives, reassess affected claims and preserve the revision reason."
   guidance "If evidence is insufficient and no useful authorized inquiry remains, report the limitation."
-
   prohibit :invented_evidence, :unsupported_prediction_claims
-
   report :supported_claims, :rejected_claims, :unresolved_gaps
 end
 
 workflow :latest_mega_sena_draw do
   intention "Retrieve the latest Mega-Sena draw"
   inquire :latest_draw, rag: :mega_sena_history
+
+  understand :latest_draw
+
   assess :understanding, for: :sufficiency
   explain :understanding
 end
@@ -125,7 +133,9 @@ workflow :analyze_mega_sena_draws do
   intention "Analyze the last twenty Mega-Sena draws"
   inquire :last_20_draws, rag: :mega_sena_history
   inquire :frequency, :odd_even_distribution, :number_distribution
+
   understand :historical_patterns
+
   assess :understanding, for: :sufficiency
   explain :understanding
   guidance "Historical frequencies do not predict future independent draws."
@@ -136,32 +146,40 @@ end
 workflow :fallback do
   guidance "Use only when no existing workflow matches the active intention."
   require :module_can_satisfy_intention
+
   propose :temporary_workflow, using: [:available_sources, :rags, :workflows]
   validate :intention_sufficiency, :constraints
-  respond :when_validated
+  respond on: :validated
+
   propose :workflow_incorporation, via: :evolving_loop
   require :author_approval, :host_authorization, before: :write
-  report :limitations, when: :unable_to_satisfy
+
+  report :limitations, on: :unable_to_satisfy
 end
 
 # Guided ticket generation · experimental semantic workflow.
 workflow :generate_tickets do
   intention "Generate the requested number of Mega-Sena tickets"
-  inquire :ticket_count, :budget, when: :unspecified_and_needed
+  inquire :ticket_count, :budget, on: :unspecified_and_needed
   inquire :next_draw, from: :mega_sena_results
   preserve :contest_number, :draw_date, :source_uri
   report :next_draw, :unavailable_schedule
+
+  understand :ticket_requirements
 
   propose :negative_approach, :positive_approach
   evaluate :strategies, using: :evidence_approach
   assess :strategies, for: :evidence_sufficiency
   explain :criteria, :limitations, :cost
+
   guidance "Apply the selected strategy by name to the requested ticket count."
   request :strategy_selection, from: :user
   wait :user_confirmation
 
   generate :distinct_tickets, using: :selected_strategy
-  validate :six_unique_numbers_per_ticket, :range_1_to_60, :requested_count
+  validate :six_unique_numbers_per_ticket,
+    :range_1_to_60, :requested_count, :distinct_tickets
+
   explain :selection_criteria, :probability_limitations
   guidance "Criteria do not improve the probability of an individual combination in a fair draw."
   prohibit :automatic_bet_purchase, :unsupported_prediction_claims
