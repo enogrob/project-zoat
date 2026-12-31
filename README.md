@@ -78,6 +78,10 @@ The 🟢 [ZOAT ChatGPT plugin](https://chatgpt.com/plugins/plugins_6b32b54c1b648
 
 To start using ZOAT in ChatGPT, type `@ZOAT` in the message box, select the plugin from the suggestions, and enter your request. For example, ask `@ZOAT` to explain Core IOP.
 
+### ZOAT ChatGPT Bridge
+
+The optional [Chrome extension](extensions/zoat-chatgpt-bridge/README.md) adds an Ask ChatGPT action to code blocks on blogs you authorize. It focuses an existing ChatGPT conversation and inserts the code as a draft. Installation and limitations are documented in the extension guide. It works with ChatGPT browser tabs, not the Work side panel.
+
 ### Optional ZOAT Lang IOP skill
 
 For hosts that support skills, the public [ZOAT Lang IOP](.skills/zoat-lang-iop/SKILL.md)
