@@ -6,6 +6,6 @@ catalog :zoat_modules do
     path: "modules/mega_sena.zoat",
     description: "Mega-Sena lottery results, analysis and guided ticket generation",
     workflows: [:latest_mega_sena_draw, :analyze_mega_sena_draws, :generate_tickets, :fallback],
-    strategies: [:negative_approach, :positive_approach, :evidence_based_belief_revision],
-    default_evaluation_strategy: :evidence_based_belief_revision
+    strategies: [:negative_approach, :positive_approach, :evidence_approach],
+    default_evaluation_strategy: :evidence_approach
 end
