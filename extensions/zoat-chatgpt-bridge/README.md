@@ -11,7 +11,7 @@ An optional Chrome extension that places an Ask ChatGPT button beside code block
 ## Install in Chrome
 
 1. Extract the ZIP and locate `project-zoat-main/extensions/zoat-chatgpt-bridge/`. This folder contains `manifest.json`.
-2. Open `chrome://extensions` in Chrome and enable **Developer mode**.
+2. Open [chrome://extensions](chrome://extensions) in Chrome and enable **Developer mode**.
 3. Select **Load unpacked** and choose the folder containing `manifest.json`.
 4. Open the extension's **Details → Extension options**.
 5. Enter your blog URL and authorize its origin. Reload the blog and any open ChatGPT tabs.
