@@ -55,6 +55,7 @@ workflow :generate_tickets do
   report :next_draw, :unavailable_schedule
 
   propose :negative_approach, :positive_approach
+  evaluate :strategies, using: :evidence_based_belief_revision
   assess :strategies, for: :evidence_sufficiency
   explain :criteria, :limitations, :cost
   guidance "Apply the selected strategy by name to the requested ticket count."
@@ -97,4 +98,20 @@ strategy :positive_approach do
   report :selection_criteria, :sampling_limitations
   guidance "Historical frequency alone does not establish predictive advantage in independent fair draws."
   prohibit :unsupported_prediction_claims, :automatic_bet_purchase
+end
+
+# Default evaluation strategy · experimental, independent of ticket selection.
+strategy :evidence_based_belief_revision do
+  intention "Revise claims about selection strategies when evidence changes"
+  identify :claims, :assumptions, :open_questions
+  inquire :historical_draws, rag: :mega_sena_history, when: :relevant
+  preserve :source_uri, :contest_number, :date
+  evaluate :supporting_evidence, :contradictions, :provenance, :evidence_quality
+  identify :knowledge_gaps, :uncertainty
+  revise :claims, :confidence, using: :observed_evidence
+  assess :understanding, for: :sufficiency
+  report :supported_claims, :rejected_claims, :unresolved_gaps
+  guidance "When new evidence arrives, reassess affected claims and preserve the revision reason."
+  guidance "If evidence is insufficient and no useful authorized inquiry remains, report the limitation."
+  prohibit :invented_evidence, :unsupported_prediction_claims
 end
