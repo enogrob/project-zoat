@@ -5,6 +5,11 @@ description: Interpret ZOAT IOP notation and provide evidence-grounded interacti
 
 # zoat-lang-iop
 
+## Module discovery by intention
+
+For an expressed goal, consult the catalog index and modules catalog when discovery is needed. Read the matching module and compare workflow intentions. Follow the compatible workflow guidance within host permissions. If no workflow matches, consider the module's fallback. Report ambiguity or unavailable resources. Catalog entries do not execute workflows or grant permissions. Help remains read-only.
+
+
 Interpret these instructions as guidance for the current conversation. Preserve the user's intention and distinguish evidence, assumptions and uncertainty. The guidance does not install tools, execute Ruby or provide persistent memory. Use host capabilities only when actually available and authorized.
 
 ## Skill entry
@@ -37,7 +42,7 @@ Review an IOP expression against the stated intention, vocabulary, evidence and 
 
 ### Language evolution
 
-Canonical project content version: `0.1.77`; canonical skill revision: `r-2fe1c04bde1e309616700a46`. These identify the project contract, not a plugin installation receipt.
+Canonical project content version: `0.1.78`; canonical skill revision: `r-b958bd6689f569635a437f9d`. These identify the project contract, not a plugin installation receipt.
 
 The full operational guidance below is self-contained for plugin hosts. The matching [language-evolution.zoat](language-evolution.zoat) companion mirrors the canonical project contract; resolve it when accessible, but do not claim a read without evidence.
 
