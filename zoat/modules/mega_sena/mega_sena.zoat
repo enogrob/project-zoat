@@ -65,7 +65,7 @@ strategy :negative_approach do
   wait :user_confirmation
 
   generate :candidate_ticket, using: :random_sampling
-  validate :six_unique_numbers_per_ticket, :range_1_to_60
+  validate :six_unique_numbers_per_ticket, :range_1_to_60, :distinct_tickets
   guidance "If a candidate matches an approved exclusion, reject it and sample again."
   repeat :sampling_and_filtering, until: :requested_count_or_attempt_limit
   guidance "Exclusion changes the selection distribution. It does not increase the unconditional chance of a specific combination."
@@ -186,13 +186,13 @@ agent :mega_sena_agent do
       inquire :user_intention
       select :workflow, by: :intention, fallback: :fallback
       select :strategy, by: :workflow_requirements
-      require :user_confirmation, when: :workflow_requires
+      require :user_confirmation, on: :workflow_requires
       execute :selected_workflow, using: :selected_strategy
     end
   
     action :data_acquisition do
       retrieve :historical_draws, from: :mega_sena_history,
-        when: :history_required
+        on: :history_required
     end
   
     action :validation do
