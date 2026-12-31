@@ -70,7 +70,7 @@ For example, a proposed `walk` change remains experimental until the correspondi
 
 ## References
 
-- [Workflow declaration](evolving-loop.zoat)
+- [Workflow declaration](evolving_loop.zoat)
 - [ZOAT workflow catalog](https://github.com/enogrob/project-zoat/blob/main/catalogs/workflows.zoat)
 - [ZOAT RAG catalog](https://github.com/enogrob/project-zoat/blob/main/catalogs/rags.zoat)
 - [ZOAT Lang IOP guide](https://github.com/enogrob/project-zoat/blob/main/docs/zoat-lang-iop-guide.md)
