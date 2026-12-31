@@ -1,27 +1,27 @@
 # ZOAT ChatGPT Bridge
 
-An optional Chrome extension that places an Ask ChatGPT button beside code blocks on authorized websites. It also handles an existing `a.ask-chatgpt-button` inside a `pre` element. The extension focuses the most recently accessed ChatGPT conversation, inserts the code after any existing draft, and leaves sending to the reader. It opens a ChatGPT tab when none exists.
+An optional Chrome extension that places an Ask ChatGPT button beside code blocks on authorized websites. It also handles an existing `a.ask-chatgpt-button` inside a `pre` element. The extension focuses the most recently accessed ChatGPT conversation, inserts and sends the selected code when the composer is empty. If a draft already exists, it appends the code and leaves the draft unsent for review. It opens a ChatGPT tab when none exists.
 
 ## Download
 
-[Download ZOAT ChatGPT Bridge ZIP](https://github.com/enogrob/project-zoat/raw/refs/heads/main/extensions/zoat-chatgpt-bridge-v1.2.4.zip) contains only the extension folder.
+[Download ZOAT ChatGPT Bridge ZIP](https://github.com/enogrob/project-zoat/raw/refs/heads/main/extensions/zoat-chatgpt-bridge-v1.2.5.zip) contains only the extension folder.
 
 For source files, [browse the extension folder](https://github.com/enogrob/project-zoat/tree/main/extensions/zoat-chatgpt-bridge).
 
 ## Install in Chrome
 
-1. Extract the ZIP into a new location. Choose `zoat-chatgpt-bridge-v1.2.4/`, containing `manifest.json` and `options.html`. Avoid merging it with an older extracted folder.
+1. Extract the ZIP into a new location. Choose `zoat-chatgpt-bridge-v1.2.5/`, containing `manifest.json` and `options.html`. Avoid merging it with an older extracted folder.
 2. Open [chrome://extensions](chrome://extensions) in Chrome and enable **Developer mode**. If the link is blocked, paste the address into the address bar.
 3. Select **Load unpacked** and choose the extracted folder.
 4. Open the extension's **Details → Extension options**.
 5. Enter your blog URL and authorize its origin. Reload the blog and any open ChatGPT tabs.
-6. Open [ChatGPT](https://chatgpt.com/) and sign in if needed. Click Ask ChatGPT beside a blog code block, then review the draft before sending.
+6. Open [ChatGPT](https://chatgpt.com/) and sign in if needed. Click Ask ChatGPT beside a blog code block to insert and send it. Existing drafts are left unsent for review.
 
 The [ZOAT blog](https://enogrob.github.io/) can be authorized in extension options. For local development, enter the full local origin, such as `http://127.0.0.1:4000`.
 
 ## GitHub documentation
 
-To add Copy and Ask ChatGPT icons to rendered [project-zoat](https://github.com/enogrob/project-zoat) Markdown, open **Extension options** and choose **Authorize project-zoat on GitHub** under Suggested websites. The settings also offer **Authorize ZOAT blog**. Approve Chrome’s permission prompt for each site you choose, then reload the README or guide page. The bridge adds an OpenAI icon beside GitHub's native Copy button, matching its size and theme styling. GitHub actions are limited to this repository's README and Markdown files. It also supports code blocks without a nested `code` element.
+To add the Ask ChatGPT icon beside GitHub's Copy control in rendered [project-zoat](https://github.com/enogrob/project-zoat) Markdown, open **Extension options** and choose **Authorize project-zoat on GitHub** under Suggested websites. The settings also offer **Authorize ZOAT blog**. Approve Chrome’s permission prompt for each site you choose, then reload the README or guide page. The bridge adds an OpenAI icon beside GitHub's native Copy button, matching its size and theme styling. GitHub actions are limited to this repository's README and Markdown files. It also supports code blocks without a nested `code` element.
 
 Try the [interactive learning guide](https://github.com/enogrob/project-zoat/blob/main/docs/zoat-lang-iop-guide.md). After updating an unpacked installation, use **Reload** on `chrome://extensions` and reload the GitHub and ChatGPT tabs.
 
@@ -32,13 +32,13 @@ After installing the bridge and authorizing the sites
 1. Open the [ZOAT blog](https://enogrob.github.io/) or [project-zoat](https://github.com/enogrob/project-zoat) README or Markdown guide in the first tab.
 2. Open [ChatGPT](https://chatgpt.com/) in a second tab. Sign in if needed and reload both tabs.
 3. Open [Chrome split view](https://support.google.com/chrome/answer/16971124). To keep its button in the toolbar, right-click the Split view icon beside the address bar and select **Pin**. Click the pinned icon and choose the other tab. You can also right-click a tab and choose **Add tab to new split view**.
-4. Click the ChatGPT icon beside a code block. Review the draft in the ChatGPT view and send it when ready.
+4. Click the ChatGPT icon beside a code block to insert and send it. If a draft already exists, review and send the combined draft manually.
 
 The bridge targets an open ChatGPT browser tab. Split view is a Chrome feature and may vary by version.
 
 ## Permissions and behavior
 
-The extension requests ChatGPT access and asks for each website host when you authorize it. Only configured origins activate the blog integration. Remove an origin in the options page to stop integration there, then reload the blog. No code is submitted automatically. Modified clicks on an existing blog link retain its normal behavior.
+The extension requests ChatGPT access and asks for each website host when you authorize it. Only configured origins activate the blog integration. Remove an origin in the options page to stop integration there, then reload the blog. Clicking the ChatGPT icon submits code automatically when the composer is empty. Review code for sensitive information before clicking. If the composer already contains a draft, the bridge leaves it unsent. Modified clicks on an existing blog link retain its normal behavior.
 
 When multiple ChatGPT conversations are open, the most recently accessed one is preferred. The extension cannot target a ChatGPT desktop or Work side-panel conversation. ChatGPT may change its composer markup, requiring an update to `chatgpt.js`. If insertion fails, copy and paste the code manually.
 
@@ -52,4 +52,4 @@ When multiple ChatGPT conversations are open, the most recently accessed one is 
 
 ## Validation
 
-Run `node --check background.js`, `node --check blog.js`, `node --check chatgpt.js` and `node --check options.js`. In Chrome, test with an existing draft, multiple ChatGPT tabs, no ChatGPT tabs, and an unauthorized blog.
+Run `node --check background.js`, `node --check blog.js`, `node --check chatgpt.js` and `node --check options.js`. In Chrome, test automatic sending with an empty composer, preservation of an existing draft, multiple ChatGPT tabs, no ChatGPT tabs, and an unauthorized blog.
