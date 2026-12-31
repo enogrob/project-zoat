@@ -98,9 +98,9 @@ For an interactive experience, choose how to open ChatGPT alongside this article
 
 The [ZOAT ChatGPT Bridge](extensions/zoat-chatgpt-bridge/README.md) can insert code blocks into an existing ChatGPT browser conversation.
 
-1. [Download ZOAT ChatGPT Bridge ZIP](https://github.com/enogrob/project-zoat/raw/refs/heads/main/extensions/zoat-chatgpt-bridge-v1.2.2.zip) and extract it.
+1. [Download ZOAT ChatGPT Bridge ZIP](https://github.com/enogrob/project-zoat/raw/refs/heads/main/extensions/zoat-chatgpt-bridge-v1.2.3.zip) and extract it.
 2. Open [chrome://extensions](chrome://extensions), enable **Developer mode**, and select **Load unpacked**.
-3. Choose the extracted `zoat-chatgpt-bridge-v1.2.2/` folder, which contains `manifest.json`.
+3. Choose the extracted `zoat-chatgpt-bridge-v1.2.3/` folder, which contains `manifest.json`.
 4. Open the extension's **Details → Extension options** and authorize this article's blog origin.
 5. Open [ChatGPT](https://chatgpt.com/) in a browser tab. Reload the article and ChatGPT tabs.
 6. Click **Ask ChatGPT** beside a code block. Review the inserted draft and send it when ready.
