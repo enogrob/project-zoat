@@ -1276,6 +1276,34 @@ Save the exact candidate as inert text in a temporary file before running the ch
 <details>
 <summary>Worked evolution example — walk through HOLOFLUX</summary>
 
+#### Review guidance for visual walks
+
+Treat `walk` as an experimental candidate until an exact revision is approved and incorporated through the [Language Evolution contract](../.skills/zoat-lang-iop/language-evolution.zoat). Reuse existing inquiry notation when it expresses the intention sufficiently.
+
+When an output depends on sufficient understanding, assess the evidence against the intention before the final explanation. If evidence is insufficient, return to inquiry or report the remaining gap.
+
+```ruby
+intention "Explore the life of a tree through HOLOFLUX"
+
+understand :life_of_a_tree, with: :holoflux
+
+assess :understanding, for: :sufficiency
+explain :understanding
+```
+
+For the experimental `walk` proposal, distinguish the requested modes.
+
+| Mode | Requested behavior |
+| --- | --- |
+| `:interactive` | Pause for the reader's response before advancing. Preserve supported understanding and open questions in the available conversation context. |
+| `:continuous` | Present the selected inquiries together, preserving their order and relationships. |
+| `:infograph` | Request a visual presentation of the selected path, subject to available visual guidance and host capabilities. |
+
+A separate `explicate` block specifies the visual result, such as a cover, its layout and the content to preserve. Verify the required visual skill and reference access before claiming visual realization. A requested infographic does not establish that each inquiry has been completed.
+
+Names, descriptions, illustrations and emoticons are configurable presentation options. Apply the reader's preferences and available visual guidance. Omit options that conflict with those preferences. Do not assume automatic advancement, rendering or persistent state.
+
+
 The [walking-through-nature case study](https://enogrob.github.io/artificial-intelligence/software-engineering/ruby/ai-native/2026/12/30/zoat-an-evolving-language.html#use-case--walking-through-nature) identifies a compact way to traverse an investigation. The experimental candidate `walk_001` is inspired by Clojure's structural traversal functions. A visual trial is reported in the article; the candidate is not yet canonical and its syntax and incorporation still require observed validation.
 
 ```ruby
