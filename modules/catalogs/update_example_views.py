@@ -32,7 +32,7 @@ def sync_embedded_skill(check):
     return False
 
 def example_views():
-    for folder in sorted((ROOT / "modules").glob("*/examples/*")):
+    for folder in sorted((ROOT / "modules").glob("**/examples/*")):
         if not folder.is_dir():
             continue
         name = folder.name

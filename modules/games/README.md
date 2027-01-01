@@ -12,4 +12,4 @@ The [module catalog](../../catalogs/modules.zoat) registers Mega-Sena under the 
 
 ## Related examples
 
-[Specialized agents](../openai/examples/specialized-agents/specialized-agents.md) describes browser game collaboration using external role profiles and OpenAI plugin guidance.
+[Specialized agents](openai/examples/specialized-agents/specialized-agents.md) describes browser game collaboration using external role profiles and OpenAI plugin guidance.
