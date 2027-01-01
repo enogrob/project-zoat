@@ -1,0 +1,66 @@
+# Experimental ZOAT definitions. Host access and execution remain separate.
+
+# From catalogs/agents.zoat
+agent :researcher do
+  intention "Discover relevant sources for an intention"
+  role :research
+  capability :search, :discover, :filter
+  source_type :book_catalog, :research_catalog, :documentation, :directory, :repository
+  guidance "Record source identity and distinguish discovery from reading."
+  require :authorized_access
+end
+
+# From catalogs/agents.zoat
+agent :reader do
+  intention "Read selected books and documents"
+  role :reading
+  capability :read, :summarize, :extract_evidence
+  source_type :book, :ebook, :documentation, :research_paper
+  guidance "Preserve edition and passage locations when available."
+  require :authorized_access
+end
+
+# From catalogs/agents.zoat
+agent :paper_analyst do
+  intention "Evaluate research methods and findings"
+  role :research_analysis
+  capability :assess, :compare, :extract_evidence
+  source_type :research_paper, :research_catalog
+  guidance "Separate reported results, limitations and inference."
+  require :authorized_access
+end
+
+# From catalogs/agents.zoat
+agent :analyst do
+  intention "Synthesize findings across sources"
+  role :analysis
+  capability :compare, :relate, :synthesize
+  source_type :book, :ebook, :documentation, :research_paper, :specification
+  guidance "Keep conflicting claims and their evidence scopes visible."
+  require :authorized_access
+end
+
+# From catalogs/agents.zoat
+agent :source_reviewer do
+  intention "Check source provenance and evidence"
+  role :source_verification
+  capability :inspect, :verify, :assess
+  source_type :book, :ebook, :documentation, :research_paper, :specification, :repository
+  guidance "Mark unread content and unsupported claims as unverified."
+  require :authorized_access
+end
+
+# From catalogs/agent_groups.zoat
+agent_group :source_research do
+  agent :researcher
+  agent :reader
+  agent :analyst
+  agent :source_reviewer
+end
+
+# From catalogs/agent_groups.zoat
+agent_group :research_review do
+  agent :paper_analyst
+  agent :analyst
+  agent :source_reviewer
+end

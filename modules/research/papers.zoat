@@ -19,3 +19,39 @@ rag :reference_metadata do
   require :authorized_access
   guidance "Verify bibliographic metadata with DOI records. Crossref is not a full-text library. Check abstract rights and resolve publisher access separately."
 end
+
+# From catalogs/sources.zoat
+source :openalex,
+  domains: [:research],
+  type: :research_catalog,
+  uri: "https://help.openalex.org/api/",
+  roles: [:knowledge, :evidence],
+  zoat_elements: [:inquire, :compare, :assess],
+  description: "Scholarly works discovery and API documentation",
+  access: :landing_page_observed,
+  checked_on: "2026-12-26"
+
+# From catalogs/sources.zoat
+source :arxiv,
+  type: :research_repository,
+  uri: "https://arxiv.org/",
+  api_docs: "https://info.arxiv.org/help/api/index.html",
+  license_docs: "https://info.arxiv.org/help/license/index.html",
+  domains: [:computer_science, :ai, :mathematics, :physics],
+  roles: [:knowledge, :evidence],
+  zoat_elements: [:inquire, :search, :read, :study],
+  description: "Research preprints with versioned records and papers. Peer review is not guaranteed.",
+  access: :documentation_observed,
+  checked_on: "2026-12-27"
+
+# From catalogs/sources.zoat
+source :crossref,
+  type: :research_metadata,
+  uri: "https://www.crossref.org/",
+  api_docs: "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+  domains: [:bibliography, :research],
+  roles: [:reference, :discovery],
+  zoat_elements: [:inquire, :search, :verify],
+  description: "DOI and scholarly metadata discovery. Abstract rights and full-text access vary.",
+  access: :documentation_observed,
+  checked_on: "2026-12-27"

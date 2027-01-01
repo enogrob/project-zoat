@@ -13,3 +13,82 @@ workflow :catalog_discovery do
 
   prohibit :implicit_activation, :unapproved_installation
 end
+
+# From catalogs/agents.zoat
+agent :discovery_researcher do
+  intention "Discover and recommend relevant ZOAT assets and knowledge"
+  role :discovery
+  capability :interpret_intention, :search, :resolve, :assess, :verify, :recommend
+  scope :skills, :agents, :agent_groups, :rags, :sources, :workflows, :modules, :books, :papers
+  guidance "Read the catalog index and relevant entries. Resolve aliases and paths, then rank candidates by relevance, authority and observed accessibility."
+  guidance "Use external discovery when requested or when useful and authorized. Preserve source links, versions and evidence. Report incomplete access and ambiguous matches."
+  prohibit :implicit_activation, :unapproved_installation, :unverified_access_claims
+  require :authorized_access
+end
+
+# From catalogs/sessions.zoat
+session_template :discovery do
+  on :start do
+    resolve :memory_binding, for: :current_session, from: [:supplied_binding, :authorized_host_registry]
+    retrieve :session_memory, via: :bound_provider, when: :authorized_binding_available
+    report :binding_unavailable, when: :binding_not_resolved
+    restore :session_memory, when: :checkpoint_retrieved_and_validated
+    recall :session_memory, for: :current_session
+    assess :previous_understanding, for: [:scope, :freshness, :evidence], when: :checkpoint_available
+    invite :discovery_researcher
+  end
+
+  on :end do
+    return :existing_checkpoint, when: :session_ended_and_checkpoint_available
+
+    on :checkpoint_missing do
+      consolidate :understanding, :decisions, :evidence
+      record :unknowns, :next_steps
+      record :conversation_title, :conversation_uri, when: :provided_or_host_exposed
+      checkpoint :session_memory, for: :current_session, default: :portable
+    end
+
+    save :session_memory, via: :bound_provider, when: :new_checkpoint_created_and_destination_authorized_and_available
+    verify :saved_checkpoint, when: :write_succeeded
+    close :session, when: :checkpoint_created
+    report :checkpoint_status
+  end
+
+  guidance "Resolve memory by session identity and accessible binding. If no checkpoint is available, report the gap and start fresh or request the checkpoint. Never infer storage or private chat access. Record conversation title and URI only when provided or exposed by the host; omit unavailable values. Repeated end requests return the existing checkpoint without creating a duplicate. If an ended session lacks a checkpoint, attempt to generate one from accessible context and report any gaps. If generation fails, report the failure and do not mark an active session closed unless explicitly requested."
+end
+
+# From catalogs/sessions.zoat
+session :discovery do
+  use_template :discovery
+  intention "Find and recommend assets and sources for a user intention"
+  agent :discovery_researcher, catalog: "catalogs/agents.zoat"
+
+  phase :discovery do
+    read :catalog_index, when: :accessible
+    search :skills, :agents, :agent_groups, :rags, :sources, :workflows, :modules, :sessions
+    resolve :aliases, :catalog_paths, :definition_paths
+    discover :external_sources, when: :requested_or_useful_and_authorized
+  end
+
+  phase :assessment do
+    assess :relevance, :authority, :availability
+    verify :provenance, :versions, :access, when: :accessible
+    report :unverified_candidates, :missing_access
+  end
+
+  phase :recommendation do
+    recommend :assets, :combinations, :next_steps
+    report :matches, :references, :limitations
+    wait_for :user_selection
+    prohibit :implicit_activation, :unapproved_installation
+  end
+
+  guidance "Interpret this session in the current conversation. Use catalog reads or available CLI lookup where supported. Inviting a role does not launch a process or grant access."
+end
+
+# From catalogs/workflows.zoat
+workflow :discovery_session do
+  intention "Find and recommend assets and sources for a user intention"
+  use_session :discovery, catalog: "catalogs/sessions.zoat"
+  guidance "Follow the discovery session and wait for user selection."
+end

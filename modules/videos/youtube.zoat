@@ -57,3 +57,10 @@ agent :transcript_researcher do
   prohibit :invented_transcripts, :unsupported_attribution
   guidance "Use an authorized transcript capability when exposed. Report missing captions or access. Request authorization before paid calls."
 end
+
+# From catalogs/agent_groups.zoat
+agent_group :video_research do
+  agent :transcript_researcher
+  agent :analyst
+  agent :source_reviewer
+end

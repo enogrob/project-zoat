@@ -38,3 +38,10 @@ agent :agent_reviewer do
   guidance "Preserve provenance and do not activate profiles implicitly."
   require :authorized_access
 end
+
+# From catalogs/agent_groups.zoat
+agent_group :capability_review do
+  agent :skill_reviewer
+  agent :agent_reviewer
+  agent :tool_evaluator
+end

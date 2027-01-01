@@ -1,83 +1,19 @@
 # Entries with definition: resolve the named session in that repository-relative file.
 # Reusable conversational sessions. Invitations describe roles in the current conversation.
 catalog :zoat_sessions do
-  session_template :discovery do
-    on :start do
-      resolve :memory_binding, for: :current_session, from: [:supplied_binding, :authorized_host_registry]
-      retrieve :session_memory, via: :bound_provider, when: :authorized_binding_available
-      report :binding_unavailable, when: :binding_not_resolved
-      restore :session_memory, when: :checkpoint_retrieved_and_validated
-      recall :session_memory, for: :current_session
-      assess :previous_understanding, for: [:scope, :freshness, :evidence], when: :checkpoint_available
-      invite :discovery_researcher
-    end
+  session_template :discovery,
+    definition: "modules/catalogs/discovery.zoat"
 
-    on :end do
-      return :existing_checkpoint, when: :session_ended_and_checkpoint_available
+  session :discovery,
+    definition: "modules/catalogs/discovery.zoat"
 
-      on :checkpoint_missing do
-        consolidate :understanding, :decisions, :evidence
-        record :unknowns, :next_steps
-        record :conversation_title, :conversation_uri, when: :provided_or_host_exposed
-        checkpoint :session_memory, for: :current_session, default: :portable
-      end
-
-      save :session_memory, via: :bound_provider, when: :new_checkpoint_created_and_destination_authorized_and_available
-      verify :saved_checkpoint, when: :write_succeeded
-      close :session, when: :checkpoint_created
-      report :checkpoint_status
-    end
-
-    guidance "Resolve memory by session identity and accessible binding. If no checkpoint is available, report the gap and start fresh or request the checkpoint. Never infer storage or private chat access. Record conversation title and URI only when provided or exposed by the host; omit unavailable values. Repeated end requests return the existing checkpoint without creating a duplicate. If an ended session lacks a checkpoint, attempt to generate one from accessible context and report any gaps. If generation fails, report the failure and do not mark an active session closed unless explicitly requested."
-  end
-
-  session :discovery do
-    use_template :discovery
-    intention "Find and recommend assets and sources for a user intention"
-    agent :discovery_researcher, catalog: "catalogs/agents.zoat"
-
-    phase :discovery do
-      read :catalog_index, when: :accessible
-      search :skills, :agents, :agent_groups, :rags, :sources, :workflows, :modules, :sessions
-      resolve :aliases, :catalog_paths, :definition_paths
-      discover :external_sources, when: :requested_or_useful_and_authorized
-    end
-
-    phase :assessment do
-      assess :relevance, :authority, :availability
-      verify :provenance, :versions, :access, when: :accessible
-      report :unverified_candidates, :missing_access
-    end
-
-    phase :recommendation do
-      recommend :assets, :combinations, :next_steps
-      report :matches, :references, :limitations
-      wait_for :user_selection
-      prohibit :implicit_activation, :unapproved_installation
-    end
-
-    guidance "Interpret this session in the current conversation. Use catalog reads or available CLI lookup where supported. Inviting a role does not launch a process or grant access."
-  end
-
-  session :study do
-    intention "Develop demonstrated learner understanding"
-    use_skill :zoat_study, catalog: "catalogs/skills.zoat"
-    guidance "Follow the study skill's adaptive protocol. Ask one learning question at a time and wait for actual learner input before assessing or advancing."
-    use :accessible_sources, when: :relevant
-    report :learning_gaps, :unavailable_sources
-  end
+  session :study,
+    definition: "modules/zoat/learning.zoat"
 
   session :editorial,
     definition: "modules/blogs/enogrob.zoat"
 
-  session :review do
-    intention "Review a supplied asset or its evidence"
-    invite :source_reviewer, when: :evidence_review
-    invite :zoat_reviewer, when: :zoat_review
-    invite :skill_reviewer, when: :skill_review
-    inspect :requested_target, when: :accessible
-    assess :requested_criteria, :evidence
-    report :findings, :limitations, :references
-    prohibit :implicit_changes, :unverified_claims
-  end
+  session :review,
+    definition: "modules/catalogs/validation.zoat"
+
 end

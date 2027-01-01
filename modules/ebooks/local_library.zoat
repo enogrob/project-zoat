@@ -161,3 +161,25 @@ rag :ebooks_library do
     Preserve references to the original book and location.
       Report unavailable files or sections."
   end
+
+# From catalogs/sources.zoat
+source :epub_specification,
+  domains: [:publishing, :epub],
+  type: :specification,
+  uri: "https://www.w3.org/TR/epub-33/",
+  roles: [:knowledge, :specification, :validation],
+  zoat_elements: [:inquire, :assess, :validate],
+  description: "EPUB 3.3 authoring requirements",
+  access: :landing_page_observed,
+  checked_on: "2026-12-26"
+
+# From catalogs/sources.zoat
+source :epubcheck,
+  domains: [:epub, :publishing],
+  type: :tool_repository,
+  uri: "https://github.com/w3c/epubcheck",
+  roles: [:validation, :capability],
+  zoat_elements: [:inquire, :select, :assess],
+  description: "EPUB conformance checker; execution requires an installed tool",
+  access: :landing_page_observed,
+  checked_on: "2026-12-26"

@@ -3,50 +3,20 @@
 # Profiles describe roles. Host tools and permissions remain separate.
 
 catalog :zoat_agents do
-  agent :researcher do
-    intention "Discover relevant sources for an intention"
-    role :research
-    capability :search, :discover, :filter
-    source_type :book_catalog, :research_catalog, :documentation, :directory, :repository
-    guidance "Record source identity and distinguish discovery from reading."
-    require :authorized_access
-  end
+  agent :researcher,
+    definition: "modules/research/agents.zoat"
 
-  agent :reader do
-    intention "Read selected books and documents"
-    role :reading
-    capability :read, :summarize, :extract_evidence
-    source_type :book, :ebook, :documentation, :research_paper
-    guidance "Preserve edition and passage locations when available."
-    require :authorized_access
-  end
+  agent :reader,
+    definition: "modules/research/agents.zoat"
 
-  agent :documentation_guide do
-    intention "Explain technical documentation"
-    role :documentation
-    capability :navigate, :explain, :compare
-    source_type :documentation, :specification
-    guidance "Track product versions and distinguish examples from requirements."
-    require :authorized_access
-  end
+  agent :documentation_guide,
+    definition: "modules/zoat/agents.zoat"
 
-  agent :paper_analyst do
-    intention "Evaluate research methods and findings"
-    role :research_analysis
-    capability :assess, :compare, :extract_evidence
-    source_type :research_paper, :research_catalog
-    guidance "Separate reported results, limitations and inference."
-    require :authorized_access
-  end
+  agent :paper_analyst,
+    definition: "modules/research/agents.zoat"
 
-  agent :specification_reviewer do
-    intention "Interpret standards and requirements"
-    role :specification_review
-    capability :inspect, :compare, :assess
-    source_type :specification, :documentation
-    guidance "Record the version and distinguish normative requirements from examples."
-    require :authorized_access
-  end
+  agent :specification_reviewer,
+    definition: "modules/zoat/agents.zoat"
 
   agent :skill_reviewer,
     definition: "modules/skills/evaluation.zoat"
@@ -57,35 +27,17 @@ catalog :zoat_agents do
   agent :agent_reviewer,
     definition: "modules/skills/evaluation.zoat"
 
-  agent :analyst do
-    intention "Synthesize findings across sources"
-    role :analysis
-    capability :compare, :relate, :synthesize
-    source_type :book, :ebook, :documentation, :research_paper, :specification
-    guidance "Keep conflicting claims and their evidence scopes visible."
-    require :authorized_access
-  end
+  agent :analyst,
+    definition: "modules/research/agents.zoat"
 
-  agent :source_reviewer do
-    intention "Check source provenance and evidence"
-    role :source_verification
-    capability :inspect, :verify, :assess
-    source_type :book, :ebook, :documentation, :research_paper, :specification, :repository
-    guidance "Mark unread content and unsupported claims as unverified."
-    require :authorized_access
-  end
+  agent :source_reviewer,
+    definition: "modules/research/agents.zoat"
 
   agent :transcript_researcher,
     definition: "modules/videos/youtube.zoat"
 
-  agent :visualizer do
-    intention "Explain qualified understanding visually"
-    role :visual_explanation
-    capability :explain, :visualize
-    input :understanding, :evidence
-    guidance "Preserve source references and label interpretive choices."
-    require :authorized_access
-  end
+  agent :visualizer,
+    definition: "modules/zoat/agents.zoat"
 
   agent :zoat_reviewer,
     definition: "modules/zoat/core_iop.zoat"
@@ -99,16 +51,8 @@ catalog :zoat_agents do
   agent :blog_reviewer,
     definition: "modules/blogs/enogrob.zoat"
 
-  agent :discovery_researcher do
-    intention "Discover and recommend relevant ZOAT assets and knowledge"
-    role :discovery
-    capability :interpret_intention, :search, :resolve, :assess, :verify, :recommend
-    scope :skills, :agents, :agent_groups, :rags, :sources, :workflows, :modules, :books, :papers
-    guidance "Read the catalog index and relevant entries. Resolve aliases and paths, then rank candidates by relevance, authority and observed accessibility."
-    guidance "Use external discovery when requested or when useful and authorized. Preserve source links, versions and evidence. Report incomplete access and ambiguous matches."
-    prohibit :implicit_activation, :unapproved_installation, :unverified_access_claims
-    require :authorized_access
-  end
+  agent :discovery_researcher,
+    definition: "modules/catalogs/discovery.zoat"
 
   agent :zoat_documentation_maintainer,
     definition: "modules/zoat/core_iop.zoat"

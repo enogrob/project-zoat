@@ -15,3 +15,6 @@ These are experimental, host-interpreted workflows. Reading a catalog does not a
 From the repository root, run `python3 -m unittest discover -s modules/catalogs/tests`.
 
 To run all discovered domain suites, including Ruby tests, use `python3 modules/catalogs/tests/run_all.py` from the repository root. Use `--python-only` to skip Ruby explicitly.
+
+- [Discovery session and role](discovery.zoat)
+- [Review session](validation.zoat)

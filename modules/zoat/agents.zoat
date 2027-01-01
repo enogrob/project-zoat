@@ -1,0 +1,52 @@
+# Experimental ZOAT definitions. Host access and execution remain separate.
+
+# From catalogs/agents.zoat
+agent :documentation_guide do
+  intention "Explain technical documentation"
+  role :documentation
+  capability :navigate, :explain, :compare
+  source_type :documentation, :specification
+  guidance "Track product versions and distinguish examples from requirements."
+  require :authorized_access
+end
+
+# From catalogs/agents.zoat
+agent :specification_reviewer do
+  intention "Interpret standards and requirements"
+  role :specification_review
+  capability :inspect, :compare, :assess
+  source_type :specification, :documentation
+  guidance "Record the version and distinguish normative requirements from examples."
+  require :authorized_access
+end
+
+# From catalogs/agents.zoat
+agent :visualizer do
+  intention "Explain qualified understanding visually"
+  role :visual_explanation
+  capability :explain, :visualize
+  input :understanding, :evidence
+  guidance "Preserve source references and label interpretive choices."
+  require :authorized_access
+end
+
+# From catalogs/agent_groups.zoat
+agent_group :technical_learning do
+  agent :documentation_guide
+  agent :specification_reviewer
+  agent :reader
+end
+
+# From catalogs/agent_groups.zoat
+agent_group :visual_learning do
+  agent :reader
+  agent :analyst
+  agent :visualizer
+  agent :source_reviewer
+end
+
+# From catalogs/agent_groups.zoat
+agent_group :zoat_review do
+  agent :zoat_reviewer
+  agent :source_reviewer
+end

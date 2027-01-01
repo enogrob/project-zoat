@@ -1,0 +1,89 @@
+# Experimental ZOAT definitions. Host access and execution remain separate.
+
+# From catalogs/sources.zoat
+source :rails_guides,
+  domains: [:rails, :software_engineering],
+  type: :documentation,
+  uri: "https://guides.rubyonrails.org/",
+  roles: [:knowledge],
+  zoat_elements: [:inquire, :understand, :explain],
+  description: "Rails application guides",
+  access: :landing_page_observed,
+  checked_on: "2026-12-26"
+
+# From catalogs/sources.zoat
+source :ruby_documentation,
+  domains: [:ruby, :software_engineering],
+  type: :documentation,
+  uri: "https://www.ruby-lang.org/en/documentation/",
+  roles: [:knowledge],
+  zoat_elements: [:inquire, :study, :explain],
+  description: "Ruby documentation directory",
+  access: :landing_page_observed,
+  checked_on: "2026-12-26"
+
+# From catalogs/sources.zoat
+source :openapi_specification,
+  domains: [:api, :development],
+  type: :specification,
+  uri: "https://spec.openapis.org/oas/latest.html",
+  roles: [:specification, :knowledge],
+  zoat_elements: [:inquire, :assess, :review],
+  description: "OpenAPI specification; pin a version before using it as a contract",
+  access: :landing_page_observed,
+  checked_on: "2026-12-26"
+
+# From catalogs/sources.zoat
+source :json_schema,
+  domains: [:data, :development],
+  type: :specification,
+  uri: "https://json-schema.org/specification",
+  roles: [:specification, :validation],
+  zoat_elements: [:inquire, :assess, :validate],
+  description: "JSON Schema specification resources",
+  access: :landing_page_observed,
+  checked_on: "2026-12-26"
+
+# From catalogs/sources.zoat
+source :mcp_registry,
+  domains: [:mcp, :development],
+  type: :registry,
+  uri: "https://registry.modelcontextprotocol.io/",
+  roles: [:capability],
+  zoat_elements: [:inquire, :select, :assess],
+  description: "Discovery metadata for public MCP servers; availability is host-dependent",
+  access: :landing_page_observed,
+  checked_on: "2026-12-26"
+
+# From catalogs/sources.zoat
+source :rspec_core,
+  domains: [:ruby, :testing],
+  type: :tool_repository,
+  uri: "https://github.com/rspec/rspec-core",
+  roles: [:capability, :validation],
+  zoat_elements: [:inquire, :select, :assess],
+  description: "Ruby test framework core; actual test results require execution",
+  access: :landing_page_observed,
+  checked_on: "2026-12-26"
+
+# From catalogs/sources.zoat
+source :w3c_prov,
+  domains: [:provenance],
+  type: :specification,
+  uri: "https://www.w3.org/TR/prov-overview/",
+  roles: [:knowledge, :specification],
+  zoat_elements: [:inquire, :understand, :evaluate],
+  description: "Overview of provenance specifications",
+  access: :landing_page_observed,
+  checked_on: "2026-12-26"
+
+# From catalogs/sources.zoat
+source :w3c_skos,
+  domains: [:knowledge_organization],
+  type: :specification,
+  uri: "https://www.w3.org/TR/skos-reference/",
+  roles: [:knowledge, :specification],
+  zoat_elements: [:inquire, :relate, :understand],
+  description: "Concept schemes and knowledge organization",
+  access: :landing_page_observed,
+  checked_on: "2026-12-26"

@@ -17,7 +17,7 @@ For the visual overview, full inventory and relationship examples, see the [Cata
 | [Sessions](../catalogs/sessions.zoat) | Conversational contexts, invited roles and boundaries |
 | [Workflows](../catalogs/workflows.zoat) | Coordinated phases, roles and approval boundaries |
 
-Domain-specific catalog entries may contain a `definition:` path. Resolve that path from the repository root and read the declaration matching the entry kind and identifier. Shared definitions may remain inline. See [domain modules](../modules/README.md).
+Domain-specific catalog entries may contain a `definition:` path. Resolve that path from the repository root and read the declaration matching the entry kind and identifier. Domain definitions live in module files. Skill index entries retain their source, alias and SKILL.md path metadata for direct lookup. The module catalog remains the index of module files. See [domain modules](../modules/README.md).
 
 Private bindings remain under [src/](../src/README.md). They are supplied separately by the authorized host.
 

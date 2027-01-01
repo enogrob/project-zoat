@@ -32,7 +32,7 @@ class ModuleCatalogTest(unittest.TestCase):
         seen = {}
         for file in (ROOT / "modules").rglob("*.zoat"):
             for kind, name in re.findall(
-                r'^(source|rag|agent|workflow|agent_group|session|strategy) :(\w+)\b',
+                r'^(source|rag|agent|workflow|agent_group|session|session_template|skill|strategy) :(\w+)\b',
                 file.read_text(), re.M
             ):
                 key = (kind, name)
@@ -52,10 +52,10 @@ class ModuleCatalogTest(unittest.TestCase):
 
     def test_definition_references(self):
         count = 0
-        for catalog in ("sources", "rags", "agents", "workflows", "agent_groups", "sessions"):
+        for catalog in ("sources", "rags", "agents", "workflows", "agent_groups", "sessions", "skills"):
             text = (ROOT / f"catalogs/{catalog}.zoat").read_text()
             for kind, name, path in re.findall(
-                r'^  (source|rag|agent|workflow|agent_group|session) :(\w+),\s*definition: "([^"]+)"',
+                r'^  (source|rag|agent|workflow|agent_group|session|session_template|skill) :(\w+),\s*definition: "([^"]+)"',
                 text, re.M
             ):
                 count += 1

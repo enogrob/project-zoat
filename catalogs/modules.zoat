@@ -118,4 +118,36 @@ catalog :zoat_modules do
     domain: :research,
     path: "modules/research/papers.zoat",
     description: "Research paper discovery and bibliographic metadata"
+
+  entry :zoat_technical_sources,
+    kind: :module,
+    domain: :zoat,
+    path: "modules/zoat/technical_sources.zoat",
+    description: "Shared technical reference sources"
+
+  entry :research_agents,
+    kind: :module,
+    domain: :research,
+    path: "modules/research/agents.zoat",
+    description: "Research roles and groups"
+
+  entry :zoat_agents,
+    kind: :module,
+    domain: :zoat,
+    path: "modules/zoat/agents.zoat",
+    description: "Technical and visual roles and groups"
+
+
+
+  entry :zoat_learning,
+    kind: :module,
+    domain: :zoat,
+    path: "modules/zoat/learning.zoat",
+    description: "Study session"
+
+  entry :skills_registry,
+    kind: :module,
+    domain: :skills,
+    path: "modules/skills/registry.zoat",
+    description: "Skill discovery metadata"
 end

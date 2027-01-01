@@ -6,11 +6,8 @@ catalog :zoat_workflows do
 
 
   # Compatibility entry for earlier references to discovery_session.
-  workflow :discovery_session do
-    intention "Find and recommend assets and sources for a user intention"
-    use_session :discovery, catalog: "catalogs/sessions.zoat"
-    guidance "Follow the discovery session and wait for user selection."
-  end
+  workflow :discovery_session,
+    definition: "modules/catalogs/discovery.zoat"
 
   workflow :zoat_documentation_update,
     definition: "modules/zoat/core_iop.zoat"

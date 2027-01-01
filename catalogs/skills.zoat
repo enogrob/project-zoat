@@ -5,61 +5,73 @@
 # The source identifies the public distribution; aliases do not grant access.
 catalog :zoat_skills do
   skill :zoat_lang_iop,
+    definition: "modules/skills/registry.zoat",
     aliases: [:lang_iop],
     source: :project_zoat,
     path: ".skills/zoat-lang-iop/SKILL.md"
 
   skill :zoat_holoflux,
+    definition: "modules/skills/registry.zoat",
     aliases: [:holoflux],
     source: :project_zoat,
     path: ".skills/zoat-holoflux/SKILL.md"
 
   skill :zoat_visual_mermaid,
+    definition: "modules/skills/registry.zoat",
     aliases: [:visual_mermaid],
     source: :project_zoat,
     path: ".skills/zoat-visual-mermaid/SKILL.md"
 
   skill :zoat_source_verification,
+    definition: "modules/skills/registry.zoat",
     aliases: [:source_verification],
     source: :project_zoat,
     path: ".skills/zoat-source-verification/SKILL.md"
 
   skill :zoat_visual_blog,
+    definition: "modules/skills/registry.zoat",
     aliases: [:visual_blog],
     source: :project_zoat,
     path: ".skills/zoat-visual-blog/SKILL.md"
 
   skill :zoat_visual_ebook,
+    definition: "modules/skills/registry.zoat",
     aliases: [:visual_ebook],
     source: :project_zoat,
     path: ".skills/zoat-visual-ebook/SKILL.md"
 
   skill :zoat_visual_infograph,
+    definition: "modules/skills/registry.zoat",
     aliases: [:visual_infograph],
     source: :project_zoat,
     path: ".skills/zoat-visual-infograph/SKILL.md"
 
   skill :zoat_visual_rich,
+    definition: "modules/skills/registry.zoat",
     aliases: [:visual_rich],
     source: :project_zoat,
     path: ".skills/zoat-visual-rich/SKILL.md"
 
   skill :zoat_study,
+    definition: "modules/skills/registry.zoat",
     aliases: [:study],
     source: :project_zoat,
     path: ".skills/zoat-visual-study/SKILL.md"
 
   skill :zoat_visual_technical,
+    definition: "modules/skills/registry.zoat",
     aliases: [:visual_technical],
     source: :project_zoat,
     path: ".skills/zoat-visual-technical/SKILL.md"
 
   skill :zoat_visual_text,
+    definition: "modules/skills/registry.zoat",
     aliases: [:visual_text],
     source: :project_zoat,
     path: ".skills/zoat-visual-text/SKILL.md"
 
   skill :zoat_blog_editor,
+    definition: "modules/skills/registry.zoat",
     aliases: [:blog_editor],
     source: :project_zoat,
     path: ".skills/zoat-blog-editor/SKILL.md"

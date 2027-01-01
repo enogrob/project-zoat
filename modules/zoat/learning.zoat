@@ -1,0 +1,10 @@
+# Experimental ZOAT definitions. Host access and execution remain separate.
+
+# From catalogs/sessions.zoat
+session :study do
+  intention "Develop demonstrated learner understanding"
+  use_skill :zoat_study, catalog: "catalogs/skills.zoat"
+  guidance "Follow the study skill's adaptive protocol. Ask one learning question at a time and wait for actual learner input before assessing or advancing."
+  use :accessible_sources, when: :relevant
+  report :learning_gaps, :unavailable_sources
+end

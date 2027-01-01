@@ -18,3 +18,5 @@ Domain-specific sources, RAG profiles, agents and workflows are declared in the 
 - [Language evolution proposal template](examples/proposal-template.md)
 
 The profiles support multiple domains and are resolved through the RAG catalog.
+
+[Shared roles and groups](agents.zoat), [technical sources](technical_sources.zoat) and [study session](learning.zoat) are indexed in the catalogs.

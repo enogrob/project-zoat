@@ -11,3 +11,15 @@ workflow :catalog_validation do
 
   prohibit :implicit_modification, :unverified_success_claims
 end
+
+# From catalogs/sessions.zoat
+session :review do
+  intention "Review a supplied asset or its evidence"
+  invite :source_reviewer, when: :evidence_review
+  invite :zoat_reviewer, when: :zoat_review
+  invite :skill_reviewer, when: :skill_review
+  inspect :requested_target, when: :accessible
+  assess :requested_criteria, :evidence
+  report :findings, :limitations, :references
+  prohibit :implicit_changes, :unverified_claims
+end
