@@ -4,8 +4,8 @@
 catalog :zoat_modules do
   entry :mega_sena,
     kind: :module,
-    domain: :mega_sena,
-    path: "modules/mega_sena/mega_sena.zoat",
+    domain: :games,
+    path: "modules/games/mega_sena.zoat",
     description: "Mega-Sena lottery results, analysis and guided ticket generation",
     workflows: [:latest_mega_sena_draw, :analyze_mega_sena_draws, :generate_tickets, :fallback],
     strategies: [:negative_approach, :positive_approach, :evidence_approach],

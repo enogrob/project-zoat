@@ -7,7 +7,7 @@ source :mega_sena_results,
   uri: "https://servicebus3.caixa.gov.br/portaldeloterias/api/resultados/download?modalidade=Mega-Sena"
 
 source :mega_sena_file,
-  path: "modules/mega_sena/sources/MEGA_SENA.xlsx",
+  path: "modules/games/sources/MEGA_SENA.xlsx",
   format: :xlsx
 
 source :mega_sena_attached,

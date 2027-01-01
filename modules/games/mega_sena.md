@@ -33,5 +33,5 @@ Resume from this checkpoint. The module is experimental semantic notation; host 
 
 ## Tests
 
-- Structural: `ruby modules/mega_sena/mega_sena_test.rb` from repository root.
+- Structural: `ruby modules/games/mega_sena_test.rb` from repository root.
 - Semantic: [mega_sena_test.md](mega_sena_test.md), conversational scenarios.

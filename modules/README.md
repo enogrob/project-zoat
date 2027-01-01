@@ -11,7 +11,7 @@ Domain folders contain one or more experimental `.zoat` files. A file can declar
 | [Skills](skills/README.md) | Discovery, evaluation |
 | [Videos](videos/README.md) | YouTube |
 | [Catalogs](catalogs/README.md) | Discovery, resolution, validation |
-| [Mega-Sena](mega_sena/README.md) | Lottery analysis and guided ticket generation |
+| [Games](games/README.md) | Mega-Sena analysis and guided ticket generation |
 
 ## Discovery and references
 
@@ -23,4 +23,4 @@ David Bohm and the Zoatworks blog have no configured source in this repository. 
 
 ## Validation
 
-Run `python3 -m unittest discover -s tests` to check module paths and catalog references. The Mega-Sena structural suite can also be run with `ruby modules/mega_sena/mega_sena_test.rb` when Ruby is installed.
+Run `python3 -m unittest discover -s tests` to check module paths and catalog references. The Mega-Sena structural suite can also be run with `ruby modules/games/mega_sena_test.rb` when Ruby is installed.
