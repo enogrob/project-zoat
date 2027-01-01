@@ -29,7 +29,7 @@ The host supplies any actual tool access, execution, permissions and persistence
 ## Contents
 
 - [Getting Started](#getting-started)
-- [ZOAT in ChatGPT — announcement and DSL](docs/zoat-in-chatgpt.md)
+- [ZOAT in ChatGPT — announcement and DSL](resources/plugins/zoat-chatgpt/README.md)
 - [Overview](#overview)
 - [ZOAT encyclopedia-style overview](docs/zoat-overview.md)
 - [Architecture](#architecture)
@@ -84,7 +84,7 @@ To start using ZOAT in ChatGPT, type `@ZOAT` in the message box, select the plug
 
 ### ZOAT ChatGPT Bridge
 
-The optional [Chrome extension](extensions/zoat-chatgpt-bridge/README.md) adds an Ask ChatGPT action to code blocks on blogs you authorize. It focuses an existing ChatGPT conversation and submits the selected code on click. Installation and limitations are documented in the extension guide. It works with ChatGPT browser tabs, not the Work side panel.
+The optional [Chrome extension](resources/extensions/zoat-chatgpt-bridge/README.md) adds an Ask ChatGPT action to code blocks on blogs you authorize. It focuses an existing ChatGPT conversation and submits the selected code on click. Installation and limitations are documented in the extension guide. It works with ChatGPT browser tabs, not the Work side panel.
 
 ### Optional ZOAT Lang IOP skill
 
@@ -100,11 +100,11 @@ For an interactive experience, choose how to open ChatGPT alongside this article
 
 #### Option 1 — ZOAT ChatGPT Bridge
 
-The [ZOAT ChatGPT Bridge](extensions/zoat-chatgpt-bridge/README.md) can insert code blocks into an existing ChatGPT browser conversation.
+The [ZOAT ChatGPT Bridge](resources/extensions/zoat-chatgpt-bridge/README.md) can insert code blocks into an existing ChatGPT browser conversation.
 
-1. [Download ZOAT ChatGPT Bridge ZIP](https://github.com/enogrob/project-zoat/raw/refs/heads/main/extensions/zoat-chatgpt-bridge-v1.2.8.zip) and extract it.
+1. [Download ZOAT ChatGPT Bridge ZIP](https://github.com/enogrob/project-zoat/raw/refs/heads/main/resources/extensions/zoat-chatgpt-bridge-v1.2.8.zip) and extract it.
 2. Open [chrome://extensions](chrome://extensions), enable **Developer mode**, and select **Load unpacked**.
-3. Choose the extracted `zoat-chatgpt-bridge-v1.2.6/` folder, which contains `manifest.json`.
+3. Choose the extracted `zoat-chatgpt-bridge-v1.2.8/` folder, which contains `manifest.json`.
 4. Open the extension's **Details → Extension options** and authorize this article's blog origin.
 5. After authorization, open the [ZOAT blog](https://enogrob.github.io/) or [project-zoat](https://github.com/enogrob/project-zoat) README or a Markdown guide in the first tab. Reload it.
 6. Open [ChatGPT](https://chatgpt.com/) in a second browser tab and sign in if needed. Reload it after installing the bridge.
