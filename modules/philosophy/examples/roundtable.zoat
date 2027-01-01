@@ -1,0 +1,15 @@
+# Grounded philosophical dialogue during a reading journey.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
+# Source: https://github.com/enogrob/blog-source/blob/main/_posts/2026-12-21-zoat-beyond-context-engineering.md (Copy 6C)
+# Example input; declarations are scoped to this example.
+  dialogue :roundtable do
+    topic :identity_and_thought
+    invite :krishnamurti, :david_bohm, :michio_kushi
+    source :michio_kushi, binding: :authorized_reader_copy
+    ground :perspectives, in: :consulted_works
+    distinguish :interpretation, :documented_position
+    bookmark :current_reading_position
+    return_to :current_chapter, when: :reader_ready
+    language :en_US
+  end

@@ -78,4 +78,9 @@ catalog :zoat_skills do
     aliases: [:blog_editor],
     source: :project_zoat,
     path: ".skills/zoat-blog-editor/SKILL.md"
+  skill :zoat_philosophical_journey,
+    definition: "modules/philosophy/skills/philosophical-journey.zoat",
+    source: :project_zoat,
+    path: ".skills/zoat-philosophical-journey/SKILL.md"
+
 end

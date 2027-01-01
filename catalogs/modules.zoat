@@ -1,4 +1,6 @@
 # Experimental module discovery index. Paths are relative to the repository root.
+
+Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
 # Entries describe resources and grant no access or execution.
 # A domain can contain multiple files; each entry names a specific definition file.
 catalog :zoat_modules do
@@ -150,4 +152,16 @@ catalog :zoat_modules do
     domain: :skills,
     path: "modules/skills/registry.zoat",
     description: "Skill discovery metadata"
+  entry :holoflux_traversal,
+    kind: :module,
+    domain: :holoflux,
+    path: "modules/holoflux/traversal.zoat",
+    description: "Explore ordered HOLOFLUX inquiry"
+
+  entry :rails_associations,
+    kind: :module,
+    domain: :rails,
+    path: "modules/rails/associations.zoat",
+    description: "Explore Rails association conventions and evidence
+
 end

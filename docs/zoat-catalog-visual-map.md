@@ -1,5 +1,7 @@
 # ZOAT Catalog Visual Map
 
+Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
 This map originated with the seven-catalog snapshot at [`e1f17c9`](https://github.com/enogrob/project-zoat/commit/e1f17c926e36afd6115989b663d0f40e903c8c23). The current [catalog index](../catalogs/index.zoat) also registers modules. The overview includes that navigation path. Catalog declarations describe resources and relationships. Access, permissions and execution depend on the host.
 
 ## Catalog overview
@@ -90,10 +92,10 @@ Counts and definitions below are generated from the current catalog indexes.
 | [agents](../catalogs/agents.zoat) | 18 |
 | [agent_groups](../catalogs/agent_groups.zoat) | 8 |
 | [rags](../catalogs/rags.zoat) | 18 |
-| [skills](../catalogs/skills.zoat) | 12 |
+| [skills](../catalogs/skills.zoat) | 13 |
 | [sessions](../catalogs/sessions.zoat) | 5 |
 | [workflows](../catalogs/workflows.zoat) | 6 |
-| [modules](../catalogs/modules.zoat) | 24 |
+| [modules](../catalogs/modules.zoat) | 26 |
 
 ## Sources
 
@@ -221,6 +223,7 @@ Counts and definitions below are generated from the current catalog indexes.
 | `:zoat_visual_technical` | `:skill` | [File](../modules/skills/registry.zoat) | :visual_technical |
 | `:zoat_visual_text` | `:skill` | [File](../modules/skills/registry.zoat) | :visual_text |
 | `:zoat_blog_editor` | `:skill` | [File](../modules/skills/registry.zoat) | :blog_editor |
+| `:zoat_philosophical_journey` | `:skill` | [File](../modules/philosophy/skills/philosophical-journey.zoat) | — |
 
 ## Sessions
 
@@ -271,5 +274,7 @@ Counts and definitions below are generated from the current catalog indexes.
 | `:zoat_agents` | `:module` | [File](../modules/zoat/agents.zoat) | `:zoat` |
 | `:zoat_learning` | `:module` | [File](../modules/zoat/learning.zoat) | `:zoat` |
 | `:skills_registry` | `:module` | [File](../modules/skills/registry.zoat) | `:skills` |
+| `:holoflux_traversal` | `:module` | [File](../modules/holoflux/traversal.zoat) | `:holoflux` |
+| `:rails_associations` | `:module` | [File](../modules/rails/associations.zoat) | `:rails` |
 
 <!-- end catalog inventory -->

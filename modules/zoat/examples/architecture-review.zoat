@@ -1,0 +1,24 @@
+# Translate an architecture review prompt into ZOAT.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
+# Source: https://github.com/enogrob/blog-source/blob/main/_posts/2026-12-21-zoat-beyond-context-engineering.md (Represent AI assets)
+# Example input; declarations are scoped to this example.
+  intention "Represent this architecture-review prompt as ZOAT without losing its constraints"
+
+  source :prompt, text: <<~PROMPT
+    Act as a senior software architect.
+    Review the proposed architecture for scalability,
+    security and reliability risks.
+    Distinguish facts from assumptions.
+    Recommend improvements but do not invent requirements.
+  PROMPT
+
+  understand :prompt
+
+  inquire :intention
+  inquire :responsibilities
+  inquire :constraints
+  inquire :outputs
+
+  assess :understanding, for: :semantic_fidelity
+  explain :understanding, as: :zoat

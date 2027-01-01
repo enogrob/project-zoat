@@ -1,0 +1,18 @@
+# Explore Rails conventions using HOLOFLUX.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
+# Source: https://github.com/enogrob/blog-source/blob/main/_posts/2026-12-21-zoat-beyond-context-engineering.md (Rails conventions)
+# Example input; declarations are scoped to this example.
+  intention "Understand why Rails uses conventions"
+
+  apply_skill :zoat_lang_iop
+  apply_skill :zoat_holoflux
+
+  understand :rails_conventions
+
+  with :holoflux do
+    inquire :convention_over_configuration
+  end
+
+  assess :understanding, for: :sufficiency
+  explicate :understanding, as: :study_guide

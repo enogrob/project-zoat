@@ -1,0 +1,17 @@
+# Model software delivery phases and relationships.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
+# Source: https://github.com/enogrob/blog-source/blob/main/_posts/2026-12-19-holoflux-a-semantic-and-visual-language.md (Beyond one domain)
+# Example input; declarations are scoped to this example.
+  holoflux :sdlc do
+    concept :planning, kind: :phase
+    concept :development, kind: :phase
+    concept :testing, kind: :phase
+    concept :deployment, kind: :phase
+    concept :production, kind: :environment
+
+    relation :planning, :leads_to, :development
+    relation :development, :is_validated_by, :testing
+    relation :testing, :enables, :deployment
+    relation :deployment, :changes, :production
+  end

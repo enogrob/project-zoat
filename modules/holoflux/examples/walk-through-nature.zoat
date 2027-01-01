@@ -1,0 +1,12 @@
+# Explore nature through a HOLOFLUX walk.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
+# Source: https://github.com/enogrob/blog-source/blob/main/_posts/2026-12-30-zoat-an-evolving-language.md (Walk through nature)
+# Example input; declarations are scoped to this example.
+  # Experimental proposal — not canonical ZOAT.
+  intention "Discover the archetypes of nature through HOLOFLUX"
+  walk :holoflux,
+    through: :life_of_a_tree,
+    path: :complete,
+    mode: :interactive,
+    with: [:order, :inquire]

@@ -1,0 +1,10 @@
+# Rails association inquiry workflow.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
+workflow :rails_associations do
+  intention "Understand Rails association resolution"
+  inquire :association_name, :class_name, :foreign_key
+  assess :understanding, for: :sufficiency
+  renew :inquiry, when: :insufficient
+  explain :understanding, as: :checkpoint
+end

@@ -1,0 +1,39 @@
+# Explore Rails association lookup and renew insufficient inquiry.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
+# Source: https://github.com/enogrob/blog-source/blob/main/_posts/2026-12-21-zoat-beyond-context-engineering.md (Rails association lookup)
+# Example input; declarations are scoped to this example.
+  intention "Understand how Rails resolves Book#writer"
+
+  source :rails_associations,
+    uri: "https://guides.rubyonrails.org/association_basics.html"
+
+  inquire :default_association_conventions
+  understand :writer_lookup
+  assess :understanding, for: :sufficiency
+
+  explain :understanding, as: :checkpoint do
+    include :sufficiency_status, :reason, :missing_evidence
+  end
+
+  source :book_model, text: <<~RUBY
+    class Book < ApplicationRecord
+      belongs_to :writer,
+        class_name: "Author",
+        foreign_key: "author_id"
+    end
+  RUBY
+
+  renew :inquiry, when: :insufficient do
+    inquire :explicit_association_options
+    understand :writer_lookup
+  end
+
+  assess :understanding, for: :sufficiency
+
+  explain :understanding, as: :checkpoint do
+    include :sufficiency_status, :reason, :next_action
+  end
+
+  evaluate :understanding, with: :evolution,
+    from: :previous, to: :current

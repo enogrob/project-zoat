@@ -1,0 +1,12 @@
+# HOLOFLUX traversal workflow.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
+workflow :holoflux_traversal do
+  intention "Explore a topic through ordered HOLOFLUX inquiry"
+  use_skill :zoat_holoflux, catalog: "catalogs/skills.zoat"
+  inquire :user_topic
+  walk :holoflux, through: :user_topic, path: :complete, mode: :interactive,
+    with: [:order, :inquire]
+  assess :understanding, for: :sufficiency
+  explain :understanding
+end

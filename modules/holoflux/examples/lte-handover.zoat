@@ -1,0 +1,16 @@
+# Model LTE handover concepts and relationships.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
+# Source: https://github.com/enogrob/blog-source/blob/main/_posts/2026-12-19-holoflux-a-semantic-and-visual-language.md (Beyond one domain)
+# Example input; declarations are scoped to this example.
+  domain :lte_handover do
+    concept :ue
+    concept :source_cell
+    concept :target_cell
+    concept :measurement_report
+    concept :handover_command
+
+    relation :ue, :reports_to, :source_cell
+    relation :source_cell, :selects, :target_cell
+    relation :source_cell, :sends, :handover_command
+  end

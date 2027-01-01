@@ -1,5 +1,7 @@
 # Philosophy
 
+Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
 Krishnamurti uses the existing private and public RAG profiles. David Bohm requires a user-supplied authorized source; no collection is registered for him yet.
 
 ## Definitions
@@ -11,3 +13,11 @@ Krishnamurti uses the existing private and public RAG profiles. David Bohm requi
 Paths are registered in [the module catalog](../../catalogs/modules.zoat). These experimental declarations require a host to resolve sources and interpret workflows.
 
 Domain-specific sources, RAG profiles, agents and workflows are declared in the linked files where applicable. Catalog entries with a `definition:` path point to the authoritative declaration. Shared profiles and skill files remain in their existing locations.
+
+## Reading and comparison examples
+
+- [Philosophical journey skill](skills/philosophical-journey.zoat) and [host guidance](../../.skills/zoat-philosophical-journey/SKILL.md)
+- [Sophie's World](examples/sophies-world.zoat) uses the skill with an authorized reader copy.
+- [Roundtable](examples/roundtable.zoat) illustrates a grounded detour.
+- [Cosmic cycles](examples/cosmic-cycles.zoat) compares video perspectives.
+- [Infinity comparison](examples/infinity-comparison.zoat) compares a talk with two reader-supplied works.
