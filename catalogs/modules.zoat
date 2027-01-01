@@ -1,11 +1,91 @@
 # Experimental module discovery index. Paths are relative to the repository root.
 # Entries describe resources and grant no access or execution.
+# A domain can contain multiple files; each entry names a specific definition file.
 catalog :zoat_modules do
   entry :mega_sena,
     kind: :module,
+    domain: :mega_sena,
     path: "modules/mega_sena/mega_sena.zoat",
     description: "Mega-Sena lottery results, analysis and guided ticket generation",
     workflows: [:latest_mega_sena_draw, :analyze_mega_sena_draws, :generate_tickets, :fallback],
     strategies: [:negative_approach, :positive_approach, :evidence_approach],
     default_evaluation_strategy: :evidence_approach
+
+  entry :evolving_loop,
+    kind: :module,
+    domain: :zoat,
+    path: "modules/zoat/evolving_loop.zoat",
+    description: "Review and validate proposed language changes"
+
+  entry :zoat_core_iop,
+    kind: :module,
+    domain: :zoat,
+    path: "modules/zoat/core_iop.zoat",
+    description: "Understand and review ZOAT Core IOP"
+
+  entry :zoat_holoflux,
+    kind: :module,
+    domain: :zoat,
+    path: "modules/zoat/holoflux.zoat",
+    description: "Explore a topic through HOLOFLUX inquiry"
+
+  entry :philosophy_krishnamurti,
+    kind: :module,
+    domain: :philosophy,
+    path: "modules/philosophy/krishnamurti.zoat",
+    description: "Study Krishnamurti using accessible source passages"
+
+  entry :philosophy_david_bohm,
+    kind: :module,
+    domain: :philosophy,
+    path: "modules/philosophy/david_bohm.zoat",
+    description: "Explore David Bohm using sources supplied by the user"
+
+  entry :blogs_enogrob,
+    kind: :module,
+    domain: :blogs,
+    path: "modules/blogs/enogrob.zoat",
+    description: "Research and prepare posts for Roberto Nogueira’s blog"
+
+  entry :blogs_zoatworks,
+    kind: :module,
+    domain: :blogs,
+    path: "modules/blogs/zoatworks.zoat",
+    description: "Prepare editorial work for a user-bound Zoatworks blog"
+
+  entry :ebooks_calibre,
+    kind: :module,
+    domain: :ebooks,
+    path: "modules/ebooks/calibre.zoat",
+    description: "Discover and read selected books in the bound Calibre collection"
+
+  entry :ebooks_local_library,
+    kind: :module,
+    domain: :ebooks,
+    path: "modules/ebooks/local_library.zoat",
+    description: "Study registered local ebook sources"
+
+  entry :skills_discovery,
+    kind: :module,
+    domain: :skills,
+    path: "modules/skills/discovery.zoat",
+    description: "Discover skills relevant to an intention"
+
+  entry :skills_evaluation,
+    kind: :module,
+    domain: :skills,
+    path: "modules/skills/evaluation.zoat",
+    description: "Review a selected skill and its dependencies"
+
+  entry :videos_youtube,
+    kind: :module,
+    domain: :videos,
+    path: "modules/videos/youtube.zoat",
+    description: "Discover videos and analyze accessible transcripts"
+
+  entry :philosophy_stanford_encyclopedia,
+    kind: :module,
+    domain: :philosophy,
+    path: "modules/philosophy/stanford_encyclopedia.zoat",
+    description: "Explore philosophy reference entries"
 end

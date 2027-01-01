@@ -1,0 +1,54 @@
+# Experimental ZOAT domain entry. Host access and execution remain separate.
+workflow :philosophy_krishnamurti do
+  intention "Study Krishnamurti using accessible source passages"
+
+  inquire :user_topic, rag: :krishnamurti
+  inquire :user_topic, rag: :krishnamurti_public, when: :public_sources_requested
+  preserve :source_uri, :title, :page_reference, :section
+  understand :teachings
+  assess :understanding, for: :sufficiency
+  explain :understanding
+end
+
+# Definition moved from catalogs/sources.zoat
+source :krishnamurti_collection,
+  provider: :google_drive,
+  type: :book_catalog,
+  format: :html,
+  binding: :required
+
+# Definition moved from catalogs/sources.zoat
+source :krishnamurti_foundation,
+  type: :foundation_archive,
+  uri: "https://kfoundation.org/",
+  downloads: "https://kfoundation.org/downloads/",
+  books: "https://kfoundation.org/krishnamurti-books/",
+  domains: [:philosophy, :consciousness, :education],
+  roles: [:knowledge, :reference],
+  zoat_elements: [:inquire, :study, :read],
+  description: "Official Krishnamurti Foundation Trust pages, talks and selected free booklets. Public access does not imply public-domain rights.",
+  access: :catalog_and_sample_read,
+  checked_on: "2026-12-27"
+
+# Definition moved from catalogs/rags.zoat
+rag :krishnamurti do
+  kind :collection
+  profile :html_collection
+  source :krishnamurti_collection
+  include :talks, :ebooks
+  preserve :title, :date, :chapter, :source_uri
+  require :source_binding, :authorized_access
+  guidance "Resolve the logical source in catalogs/sources.zoat, then its host or private binding. Keep the Drive location private."
+end
+
+# Definition moved from catalogs/rags.zoat
+rag :krishnamurti_public do
+  kind :collection
+  source :krishnamurti_foundation
+  format :html, :pdf, :epub
+  include :public_articles, :talks, :free_booklets
+  capability :search, :retrieve
+  preserve :source_uri, :title, :author, :date, :page_reference, :section
+  require :authorized_access
+  guidance "Search official Foundation pages and read accessible selected material. Check rights and cite the original page or document. Keep the private krishnamurti collection separate. Report unavailable full text."
+end

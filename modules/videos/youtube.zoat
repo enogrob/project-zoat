@@ -1,0 +1,59 @@
+# Experimental ZOAT domain entry. Host access and execution remain separate.
+workflow :videos_youtube do
+  intention "Discover videos and analyze accessible transcripts"
+
+  inquire :videos, rag: :youtube_videos
+  inquire :transcripts, rag: :youtube_transcripts, when: :authorized_access
+  invite :transcript_researcher, catalog: "catalogs/agents.zoat"
+  preserve :video_id, :source_uri, :language, :timestamp
+  report :findings, :unavailable_captions
+end
+
+# Definition moved from catalogs/sources.zoat
+source :youtube,
+  type: :video_platform,
+  uri: "https://www.youtube.com/",
+  api_docs: "https://developers.google.com/youtube/v3",
+  domains: [:video, :education, :research],
+  roles: [:discovery, :knowledge],
+  zoat_elements: [:search, :inquire, :read, :study],
+  description: "Discover videos, channels and playlists. Transcript and audiovisual access depend on available authorized tools.",
+  access: :documentation_observed,
+  checked_on: "2026-12-27"
+
+# Definition moved from catalogs/rags.zoat
+rag :youtube_videos do
+  kind :collection
+  source :youtube
+  include :videos, :channels, :playlists
+  capability :search, :retrieve_metadata
+  preserve :source_uri, :video_id, :channel, :title, :published_at
+  require :authorized_access
+  guidance "Use available public search or an authorized YouTube search tool. Record links and metadata. A search result does not establish transcript or video access."
+end
+
+# Definition moved from catalogs/rags.zoat
+rag :youtube_transcripts do
+  kind :collection
+  profile :document_collection
+  source :youtube
+  format :text, :html
+  include :available_captions, :authorized_transcripts
+  preserve :source_uri, :video_id, :channel, :language, :timestamp, :caption_type
+  require :authorized_access
+  guidance "Retrieve only accessible authorized transcripts. Identify automatic captions and missing segments when known. Cite video timestamps. Transcript text does not establish visual content."
+end
+
+# Definition moved from catalogs/agents.zoat
+agent :transcript_researcher do
+  intention "Retrieve and inspect transcripts from authorized video sources"
+  role :transcript_research
+  capability :discover, :retrieve, :inspect, :summarize
+  source_type :video, :transcript
+  prefer_tool :vidiq, when: :transcript_capability_available
+  preserve :source_identity, :language, :timestamps, :speaker_labels, when: :available
+  report :availability, :completeness, :retrieval_limitations
+  require :authorized_host_access, :observed_tool_result
+  prohibit :invented_transcripts, :unsupported_attribution
+  guidance "Use an authorized transcript capability when exposed. Report missing captions or access. Request authorization before paid calls."
+end

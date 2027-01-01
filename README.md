@@ -48,6 +48,10 @@ The host supplies any actual tool access, execution, permissions and persistence
 - [License](#license)
 - [References](#references)
 
+## Domain modules
+
+The [module catalog](catalogs/modules.zoat) indexes domain folders under [modules/](modules/README.md). Domain files contain workflows and, where relevant, their sources, RAG profiles and agents. Catalog entries with a `definition:` path point to the named declaration in the domain file. Shared definitions remain in the catalogs.
+
 ## Catalog discovery
 
 The [workflow catalog](catalogs/workflows.zoat) describes coordinated work, including `:blog_post_creation`. The [catalog guide](docs/zoat-catalogs.md) explains resolution and lists the available skills. The [source catalog](catalogs/sources.zoat) identifies this repository as `:project_zoat`. The [catalog index](catalogs/index.zoat) lists sources, agents, agent groups, RAG profiles and skills. The [skill catalog](catalogs/skills.zoat) maps stable identifiers and aliases to files under `.skills/`.

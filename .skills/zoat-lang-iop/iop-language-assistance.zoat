@@ -2110,6 +2110,7 @@ module_workflow_discovery do
   on :active_intention do
     consult :catalog_index, file: "../../catalogs/index.zoat", when: :accessible_and_needed
     consult :module_catalog, file: "../../catalogs/modules.zoat", when: :accessible_and_needed
+    guidance "Resolve catalog entries with definition paths from the repository root and read the named declaration before use."
     match :active_intention, against: :module_descriptions
     read :matched_module_file, when: :unambiguous_and_accessible
     select :compatible_workflow, using: :workflow_intentions

@@ -1,0 +1,158 @@
+# Experimental ZOAT domain entry. Host access and execution remain separate.
+workflow :zoat_core_iop do
+  intention "Understand and review ZOAT Core IOP"
+
+  inquire :core_iop, rag: :zoat_knowledge
+  invite :zoat_reviewer, catalog: "catalogs/agents.zoat"
+  assess :understanding, for: :sufficiency
+  explain :understanding
+end
+
+# Definition moved from catalogs/sources.zoat
+source :project_zoat,
+  type: :skill_repository,
+  uri: "https://github.com/enogrob/project-zoat",
+  ref: "main",
+  path: ".skills",
+  roles: [:skill, :reference],
+  description: "Public ZOAT skills and their companion guidance",
+  access: :inspected,
+  checked_on: "2026-12-27",
+  example_skills: [
+    {name: "zoat-lang-iop", path: ".skills/zoat-lang-iop/SKILL.md"},
+    {name: "zoat-holoflux", path: ".skills/zoat-holoflux/SKILL.md"},
+    {name: "zoat-visual-mermaid", path: ".skills/zoat-visual-mermaid/SKILL.md"},
+    {name: "zoat-source-verification", path: ".skills/zoat-source-verification/SKILL.md"},
+    {name: "zoat-visual-blog", path: ".skills/zoat-visual-blog/SKILL.md"},
+    {name: "zoat-visual-ebook", path: ".skills/zoat-visual-ebook/SKILL.md"},
+    {name: "zoat-visual-infograph", path: ".skills/zoat-visual-infograph/SKILL.md"},
+    {name: "zoat-visual-rich", path: ".skills/zoat-visual-rich/SKILL.md"},
+    {name: "zoat-study", path: ".skills/zoat-visual-study/SKILL.md"},
+    {name: "zoat-visual-text", path: ".skills/zoat-visual-text/SKILL.md"},
+    {name: "zoat-blog-editor", path: ".skills/zoat-blog-editor/SKILL.md"}
+  ]
+
+# Definition moved from catalogs/sources.zoat
+source :zoat_core_docs,
+  type: :documentation,
+  uri: "https://github.com/ezoatworks/zoat",
+  ref: "main",
+  path: "docs",
+  format: :markdown,
+  roles: [:knowledge],
+  description: "Core ZOAT language, semantic contract and architecture documentation",
+  checked_on: "2026-12-27"
+
+# Definition moved from catalogs/sources.zoat
+source :zoat_project_docs,
+  type: :documentation,
+  uri: "https://github.com/enogrob/project-zoat",
+  ref: "main",
+  path: "docs",
+  format: :markdown,
+  roles: [:knowledge],
+  description: "Project-specific ZOAT skills, catalogs and usage guides",
+  checked_on: "2026-12-27"
+
+# Definition moved from catalogs/sources.zoat
+source :ruby_api,
+  type: :documentation,
+  uri: "https://docs.ruby-lang.org/en/3.4/",
+  roles: [:knowledge],
+  description: "Ruby 3.4 API reference for language and metaprogramming concepts",
+  access: :landing_page_observed,
+  checked_on: "2026-12-27"
+
+# Definition moved from catalogs/rags.zoat
+rag :zoat_knowledge do
+  kind :collection
+  profile :technical_documentation
+  source :zoat_core_docs
+  include :language_reference, :semantic_contract, :architecture
+  preserve :source_uri, :section, :commit
+  require :source_binding, :authorized_access
+  guidance "Read core documentation at an observed commit. Consult zoat_project_docs separately for project-specific behavior. Report inaccessible sources."
+end
+
+# Definition moved from catalogs/rags.zoat
+rag :ruby_dsl_reference do
+  kind :collection
+  profile :technical_documentation
+  source :ruby_api
+  include :blocks, :symbols, :modules, :metaprogramming, :reflection
+  preserve :source_uri, :version, :section
+  require :source_binding, :authorized_access
+  guidance "Consult Ruby API documentation for precise method behavior. Use rails_guides separately for Rails DSL examples. Retrieval can use direct document reads."
+end
+
+# Definition moved from catalogs/agents.zoat
+agent :zoat_reviewer do
+  intention "Review supplied ZOAT expressions and artifacts"
+  role :zoat_review
+  rag :zoat_knowledge
+  guidance "Consult the core language reference and semantic contract when accessible. Consult zoat_project_docs separately for project-specific conventions. Base findings on the actual target and report unavailable references."
+  capability :inspect, :assess, :review
+  source_type :zoat, :skill, :workflow, :agent
+  reference :zoat_reviewer, from: :zoat_lang_iop, topic: :zoat_reviewer
+  require :actual_target_content
+  review :core_iop, :domain_vocabulary, :collaboration, :evidence, :host_authority
+  check :ruby_syntax, :tree_sitter_structure, when: :available
+  report :findings, :limitations, :suggested_corrections
+  prohibit :unrequested_modification, :implicit_execution
+end
+
+# Definition moved from catalogs/agents.zoat
+agent :zoat_documentation_maintainer do
+  intention "Keep ZOAT documentation consistent with its evolving catalogs and guidance"
+  role :documentation_maintenance
+  rag :zoat_knowledge
+  source :zoat_project_docs
+  skill :zoat_lang_iop
+  skill :zoat_visual_mermaid, visual_profile: :conversational, with: :emoticons, when: :diagrams_needed
+  skill :zoat_visual_text, when: :textual_explanatory_components_needed
+  skill :zoat_visual_rich, when: :portable_visual_components_needed
+  skill :zoat_source_verification
+  capability :discover, :compare, :update, :review
+  require :actual_target_content
+  inspect :catalogs, :architecture, :examples, :diagrams, :references
+  preserve :core_iop, :existing_behavior
+  guidance "Consult relevant core and project documentation at observed revisions. Select visual skills according to the medium and their contracts. Report missing access and unverified checks."
+  require :host_authorization, before: :write
+  prohibit :unrequested_modification, :unverified_execution_claims
+end
+
+# Definition moved from catalogs/workflows.zoat
+workflow :zoat_documentation_update do
+  intention "Update ZOAT documentation and diagrams consistently"
+  agent :zoat_documentation_maintainer, catalog: "catalogs/agents.zoat"
+
+  phase :discovery do
+    use_session :discovery, catalog: "catalogs/sessions.zoat"
+    invite :discovery_researcher
+    identify :affected_documents, :source_revisions, :scope
+  end
+
+  phase :update do
+    use_skill :zoat_lang_iop
+    use_skill :zoat_visual_mermaid, visual_profile: :conversational, with: :emoticons, when: :diagrams_needed
+    use_skill :zoat_visual_text, when: :textual_explanatory_components_needed
+    use_skill :zoat_visual_rich, when: :portable_visual_components_needed
+    update :documentation, :diagrams, :examples, when: :authorized
+    prepare :proposed_changes, when: :write_unavailable
+    preserve :core_iop, :existing_behavior
+  end
+
+  phase :review do
+    invite :zoat_reviewer
+    use_skill :zoat_source_verification
+    check :semantic_consistency, :references, :diagram_relationships
+    validate :mermaid_rendering, when: :authorized_tool_available
+    report :findings, :unverified_checks
+  end
+
+  phase :publication do
+    require :host_authorization, before: :write
+    require :author_approval, before: :merge
+    report :actual_changes, :publication_status
+  end
+end

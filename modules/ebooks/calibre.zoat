@@ -1,0 +1,26 @@
+# Experimental ZOAT domain entry. Host access and execution remain separate.
+workflow :ebooks_calibre do
+  intention "Discover and read selected books in the bound Calibre collection"
+
+  inquire :books, rag: :calibre
+  require :source_binding, :authorized_access
+  preserve :source_uri, :edition, :chapter, :page_reference
+  report :available_books, :unavailable_text
+end
+
+# Definition moved from catalogs/sources.zoat
+source :calibre_drive,
+  provider: :google_drive,
+  type: :book_catalog,
+  format: :mixed,
+  binding: :required
+
+# Definition moved from catalogs/rags.zoat
+rag :calibre do
+  kind :collection
+  profile :calibre_library
+  source :calibre_drive
+  include :ebooks
+  require :source_binding, :authorized_access
+  guidance "Resolve the logical source in catalogs/sources.zoat, then its host or private binding."
+end

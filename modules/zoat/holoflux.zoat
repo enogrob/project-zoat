@@ -1,0 +1,10 @@
+# Experimental ZOAT domain entry. Host access and execution remain separate.
+workflow :zoat_holoflux do
+  intention "Explore a topic through HOLOFLUX inquiry"
+
+  use_skill :zoat_holoflux, catalog: "catalogs/skills.zoat"
+  inquire :user_topic
+  deep_understand :user_topic
+  assess :understanding, for: :sufficiency
+  explain :understanding
+end

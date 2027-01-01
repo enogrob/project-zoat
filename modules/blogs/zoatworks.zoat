@@ -1,0 +1,11 @@
+# Experimental ZOAT domain entry. Host access and execution remain separate.
+workflow :blogs_zoatworks do
+  intention "Prepare editorial work for a user-bound Zoatworks blog"
+
+  request :zoatworks_blog_source, from: :user, on: :source_unavailable
+  require :zoatworks_blog_source
+  use_skill :zoat_blog_editor, catalog: "catalogs/skills.zoat"
+  draft :markdown
+  review :claims, :references, :voice
+  require :author_approval, :host_authorization, before: :publish
+end

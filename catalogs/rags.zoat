@@ -1,3 +1,4 @@
+# Entries with definition: resolve the named declaration in that repository-relative file.
 # Reusable RAG profiles. Host access and source bindings are supplied separately.
 catalog :zoat_rags do
   rag :html_collection do
@@ -37,87 +38,29 @@ catalog :zoat_rags do
     require :source_binding, :authorized_access
     guidance "Use available Calibre metadata or observed file metadata. Parse supported formats and report unavailable text."
   end
-  rag :calibre do
-    kind :collection
-    profile :calibre_library
-    source :calibre_drive
-    include :ebooks
-    require :source_binding, :authorized_access
-    guidance "Resolve the logical source in catalogs/sources.zoat, then its host or private binding."
-  end
+  rag :calibre,
+    definition: "modules/ebooks/calibre.zoat"
 
-  rag :krishnamurti do
-    kind :collection
-    profile :html_collection
-    source :krishnamurti_collection
-    include :talks, :ebooks
-    preserve :title, :date, :chapter, :source_uri
-    require :source_binding, :authorized_access
-    guidance "Resolve the logical source in catalogs/sources.zoat, then its host or private binding. Keep the Drive location private."
-  end
+  rag :krishnamurti,
+    definition: "modules/philosophy/krishnamurti.zoat"
 
-  rag :blog_history do
-    kind :collection
-    source :blog_source
-    format :markdown
-    include :published_posts
-    index :title, :date, :categories, :tags, :heading, :passage, :references
-    capability :list, :search, :retrieve
-    preserve :source_uri, :file_path, :section, :commit
-    require :source_binding, :authorized_access
-    guidance "Use authorized GitHub search, repository listings and selective file reads in the current LLM environment. Read matching passages and linked posts; consult Git history when revisions matter. No separate vector index is required. Report incomplete access."
-  end
+  rag :blog_history,
+    definition: "modules/blogs/enogrob.zoat"
 
-  rag :zoat_knowledge do
-    kind :collection
-    profile :technical_documentation
-    source :zoat_core_docs
-    include :language_reference, :semantic_contract, :architecture
-    preserve :source_uri, :section, :commit
-    require :source_binding, :authorized_access
-    guidance "Read core documentation at an observed commit. Consult zoat_project_docs separately for project-specific behavior. Report inaccessible sources."
-  end
+  rag :zoat_knowledge,
+    definition: "modules/zoat/core_iop.zoat"
 
-  rag :ruby_dsl_reference do
-    kind :collection
-    profile :technical_documentation
-    source :ruby_api
-    include :blocks, :symbols, :modules, :metaprogramming, :reflection
-    preserve :source_uri, :version, :section
-    require :source_binding, :authorized_access
-    guidance "Consult Ruby API documentation for precise method behavior. Use rails_guides separately for Rails DSL examples. Retrieval can use direct document reads."
-  end
+  rag :ruby_dsl_reference,
+    definition: "modules/zoat/core_iop.zoat"
 
-  rag :gutenberg do
-    kind :collection
-    profile :document_collection
-    source :project_gutenberg
-    format :html, :epub, :text
-    include :ebooks
-    preserve :source_uri, :ebook_id, :edition, :chapter, :section
-    require :authorized_access
-    guidance "Discover titles through the catalog and read selected editions when accessible. Use official machine-readable catalogs or approved access methods for automation; respect Gutenberg's robot access policy. Check edition rights and report unavailable chapters. No persistent vector index is required for selective reading."
-  end
+  rag :gutenberg,
+    definition: "modules/ebooks/local_library.zoat"
 
-  rag :philosophy_knowledge do
-    kind :collection
-    profile :technical_documentation
-    source :stanford_encyclopedia
-    include :philosophy_entries
-    preserve :source_uri, :author, :archive_edition, :section
-    require :authorized_access
-    guidance "Read relevant entries and cite their authors, sections and fixed archive editions where available. Follow source terms."
-  end
+  rag :philosophy_knowledge,
+    definition: "modules/philosophy/stanford_encyclopedia.zoat"
 
-  rag :book_discovery do
-    kind :collection
-    source :open_library
-    include :works, :editions, :authors
-    capability :search, :retrieve_metadata
-    preserve :source_uri, :work_id, :edition_id, :author, :publication_date
-    require :authorized_access
-    guidance "Use catalog records for discovery. Confirm the edition and separately verify reading access and rights."
-  end
+  rag :book_discovery,
+    definition: "modules/ebooks/local_library.zoat"
 
   rag :research_papers do
     kind :collection
@@ -139,70 +82,17 @@ catalog :zoat_rags do
     guidance "Verify bibliographic metadata with DOI records. Crossref is not a full-text library. Check abstract rights and resolve publisher access separately."
   end
 
-  rag :krishnamurti_public do
-    kind :collection
-    source :krishnamurti_foundation
-    format :html, :pdf, :epub
-    include :public_articles, :talks, :free_booklets
-    capability :search, :retrieve
-    preserve :source_uri, :title, :author, :date, :page_reference, :section
-    require :authorized_access
-    guidance "Search official Foundation pages and read accessible selected material. Check rights and cite the original page or document. Keep the private krishnamurti collection separate. Report unavailable full text."
-  end
+  rag :krishnamurti_public,
+    definition: "modules/philosophy/krishnamurti.zoat"
 
-  rag :youtube_videos do
-    kind :collection
-    source :youtube
-    include :videos, :channels, :playlists
-    capability :search, :retrieve_metadata
-    preserve :source_uri, :video_id, :channel, :title, :published_at
-    require :authorized_access
-    guidance "Use available public search or an authorized YouTube search tool. Record links and metadata. A search result does not establish transcript or video access."
-  end
+  rag :youtube_videos,
+    definition: "modules/videos/youtube.zoat"
 
-  rag :youtube_transcripts do
-    kind :collection
-    profile :document_collection
-    source :youtube
-    format :text, :html
-    include :available_captions, :authorized_transcripts
-    preserve :source_uri, :video_id, :channel, :language, :timestamp, :caption_type
-    require :authorized_access
-    guidance "Retrieve only accessible authorized transcripts. Identify automatic captions and missing segments when known. Cite video timestamps. Transcript text does not establish visual content."
-  end
+  rag :youtube_transcripts,
+    definition: "modules/videos/youtube.zoat"
 
-  rag :ebooks_library do
-    kind :collection
-    profile :document_collection
+  rag :ebooks_library,
+    definition: "modules/ebooks/local_library.zoat"
 
-    sources :sophies_world,
-      :awakening_of_intelligence,
-      :the_kybalion,
-      :constructing_the_universe,
-      :the_book_of_macrobiotics,
-      :game_of_life,
-      :book_of_wisdom
-
-    format :pdf, :epub
-
-    include :books, :chapters, :passages
-
-    index :title, :author, :chapter, :heading, :passage
-
-    capability :list, :search, :retrieve
-
-    preserve :source_identity,
-      :source_uri,
-      :edition,
-      :chapter,
-      :page_reference
-
-    require :source_binding, :authorized_access
-
-    guidance "Resolve each registered ebook source.
-      Retrieve relevant passages from accessible files.
-      Preserve references to the original book and location.
-        Report unavailable files or sections."
-    end
 end
   

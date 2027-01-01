@@ -1,3 +1,4 @@
+# Entries with definition: resolve the named group in that repository-relative file.
 # Reusable selections of built-in ZOAT agent profiles.
 # Group membership provides guidance for an intention; the host controls execution.
 
@@ -45,9 +46,6 @@ agent_groups :zoat_agents do
     agent :tool_evaluator
   end
 
-  agent_group :blog_editorial do
-    agent :blog_researcher
-    agent :blog_editor
-    agent :blog_reviewer
-  end
+  agent_group :blog_editorial,
+    definition: "modules/blogs/enogrob.zoat"
 end

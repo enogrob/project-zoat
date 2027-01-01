@@ -1,0 +1,31 @@
+# Experimental domain entry.
+workflow :philosophy_stanford_encyclopedia do
+  intention "Explore philosophy through accessible Stanford Encyclopedia entries"
+  inquire :user_topic, rag: :philosophy_knowledge
+  preserve :source_uri, :author, :archive_edition, :section
+  assess :understanding, for: :sufficiency
+  explain :understanding
+end
+
+# Definition moved from catalogs/sources.zoat
+source :stanford_encyclopedia,
+  type: :reference_encyclopedia,
+  uri: "https://plato.stanford.edu/",
+  archive: "https://plato.stanford.edu/archives/",
+  domains: [:philosophy, :epistemology, :consciousness],
+  roles: [:knowledge, :reference],
+  zoat_elements: [:inquire, :study, :read],
+  description: "Expert-authored, refereed philosophy entries. Cite a fixed archive edition when possible.",
+  access: :documentation_observed,
+  checked_on: "2026-12-27"
+
+# Definition moved from catalogs/rags.zoat
+rag :philosophy_knowledge do
+  kind :collection
+  profile :technical_documentation
+  source :stanford_encyclopedia
+  include :philosophy_entries
+  preserve :source_uri, :author, :archive_edition, :section
+  require :authorized_access
+  guidance "Read relevant entries and cite their authors, sections and fixed archive editions where available. Follow source terms."
+end

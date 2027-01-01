@@ -1,3 +1,4 @@
+# Entries with definition: resolve the named session in that repository-relative file.
 # Reusable conversational sessions. Invitations describe roles in the current conversation.
 catalog :zoat_sessions do
   session_template :discovery do
@@ -37,8 +38,8 @@ catalog :zoat_sessions do
 
     phase :discovery do
       read :catalog_index, when: :accessible
-      search :skills, :agents, :agent_groups, :rags, :sources, :workflows, :sessions
-      resolve :aliases, :catalog_paths
+      search :skills, :agents, :agent_groups, :rags, :sources, :workflows, :modules, :sessions
+      resolve :aliases, :catalog_paths, :definition_paths
       discover :external_sources, when: :requested_or_useful_and_authorized
     end
 
@@ -66,15 +67,8 @@ catalog :zoat_sessions do
     report :learning_gaps, :unavailable_sources
   end
 
-  session :editorial do
-    intention "Develop and review source-grounded editorial material"
-    invite :blog_researcher, :blog_editor, :blog_reviewer
-    use_skill :zoat_blog_editor, catalog: "catalogs/skills.zoat", when: :blog_post_requested
-    follow :blog_post_creation, catalog: "catalogs/workflows.zoat", when: :blog_post_requested
-    require :author_approval, before: :publish
-    require :host_authorization, before: :write
-    guidance "Use discovery for asset selection when needed. Preserve author decisions, references and publication boundaries."
-  end
+  session :editorial,
+    definition: "modules/blogs/enogrob.zoat"
 
   session :review do
     intention "Review a supplied asset or its evidence"

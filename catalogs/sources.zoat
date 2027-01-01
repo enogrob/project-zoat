@@ -1,3 +1,4 @@
+# Entries with definition: resolve the named declaration in that repository-relative file.
 # ZOAT source catalog · experimental semantic notation
 # Curated discovery snapshot, 2026-12-26. References grant no permissions.
 # Repository licenses below describe root metadata; check each selected file.
@@ -7,140 +8,43 @@
 
 catalog :agent_skill_sources do
   source :skills_sh,
-    domains: [:discovery],
-    uri: "https://skills.sh/",
-    type: :directory,
-    description: "Broad discovery and installation hints"
+    definition: "modules/skills/discovery.zoat"
 
   source :agent_skills_spec,
-    domains: [:standards],
-    uri: "https://agentskills.io/specification",
-    type: :specification,
-    description: "Agent Skills directory and SKILL.md format"
+    definition: "modules/skills/discovery.zoat"
 
   source :official_skills,
-    domains: [:discovery],
-    uri: "https://www.officialskills.sh/",
-    type: :directory,
-    description: "Vendor and community skill discovery"
+    definition: "modules/skills/discovery.zoat"
 
   source :matt_pocock_skills,
-    domains: [:software_engineering, :domain_modeling, :testing],
-    uri: "https://github.com/mattpocock/skills",
-    type: :skill_repository,
-    description: "Engineering practices and domain modeling",
-    ref: "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
-    path: "skills/engineering",
-    repository_license: "MIT",
-    example_skills: [
-      {name: "domain-modeling", path: "skills/engineering/domain-modeling/SKILL.md"},
-      {name: "tdd", path: "skills/engineering/tdd/SKILL.md"},
-      {name: "grill-with-docs", path: "skills/engineering/grill-with-docs/SKILL.md"}
-    ],
-    example_skill: "domain-modeling",
-    example_path: "skills/engineering/domain-modeling/SKILL.md",
-    checked_on: "2026-12-26"
+    definition: "modules/skills/discovery.zoat"
 
   source :rails_agent_skills,
-    domains: [:rails, :software_engineering, :testing, :security],
-    uri: "https://github.com/igmarin/rails-agent-skills",
-    type: :skill_repository,
-    description: "Rails baseline and focused migration and security review skills",
-    ref: "1215158fe49968bf404edec3ff436644ba833ff6",
-    path: "skills",
-    repository_license: "MIT",
-    example_skills: [
-      {name: "rails-baseline", path: "skills/rails-baseline/SKILL.md"},
-      {name: "review-migration", path: "skills/review-migration/SKILL.md"},
-      {name: "security-check", path: "skills/security-check/SKILL.md"}
-    ],
-    checked_on: "2026-12-28"
+    definition: "modules/skills/discovery.zoat"
 
   source :rails_conventions,
-    domains: [:rails, :software_engineering],
-    uri: "https://github.com/ethos-link/rails-conventions",
-    type: :skill_repository,
-    description: "Version-aware Rails conventions and codebase review guidance",
-    ref: "e576b270ffa714626706c6b2e198eb464f391cdf",
-    example_skill: "rails-conventions",
-    example_path: "SKILL.md",
-    checked_on: "2026-12-28"
+    definition: "modules/skills/discovery.zoat"
 
   source :anthropic_skills,
-    domains: [:documents, :development],
-    uri: "https://github.com/anthropics/skills",
-    type: :skill_repository,
-    description: "Claude skill implementation examples",
-    ref: "719bc4d770751e89b8937629f83a2f87bcdef070",
-    path: "skills",
-    example_skill: "pdf",
-    example_path: "skills/pdf/SKILL.md",
-    checked_on: "2026-12-26"
+    definition: "modules/skills/discovery.zoat"
 
   source :openai_skills,
-    domains: [:development, :codex],
-    uri: "https://github.com/openai/skills",
-    type: :legacy_skill_repository,
-    description: "Deprecated; prefer openai/plugins for current Codex examples",
-    ref: "49f948faa9258a0c61caceaf225e179651397431",
-    path: "skills/.curated",
-    example_skill: "cli-creator",
-    example_path: "skills/.curated/cli-creator/SKILL.md",
-    checked_on: "2026-12-26"
+    definition: "modules/skills/discovery.zoat"
 
   source :openai_plugins,
-    domains: [:development, :codex],
-    uri: "https://github.com/openai/plugins",
-    type: :plugin_repository,
-    description: "Codex plugin and skill examples",
-    ref: "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
-    path: "plugins",
-    example_skill: "requesting-code-review",
-    example_path: "plugins/superpowers/skills/requesting-code-review/SKILL.md",
-    checked_on: "2026-12-26"
+    definition: "modules/skills/discovery.zoat"
 
   source :voltagent_skills,
-    domains: [:discovery],
-    uri: "https://github.com/VoltAgent/claude-code-skills",
-    type: :discovery_repository,
-    description: "Curated directory; former awesome-agent-skills URL redirects here",
-    ref: "ce4763dc3ae92b1b6d1afb95ac8fc3d3fcdabdad",
-    former_uri: "https://github.com/VoltAgent/awesome-agent-skills",
-    checked_on: "2026-12-26"
+    definition: "modules/skills/discovery.zoat"
 
   source :github_copilot,
-    domains: [:software_engineering, :development],
-    uri: "https://github.com/github/awesome-copilot",
-    type: :skill_repository,
-    description: "Copilot community skills and workflows",
-    ref: "72b50b3a8e3730d0d4f715cb8202740894414f74",
-    path: "skills",
-    repository_license: "MIT",
-    example_skill: "postgresql-code-review",
-    example_path: "skills/postgresql-code-review/SKILL.md",
-    checked_on: "2026-12-26"
+    definition: "modules/skills/discovery.zoat"
 
   source :trail_of_bits,
-    domains: [:security, :testing],
-    uri: "https://github.com/trailofbits/skills",
-    type: :plugin_repository,
-    description: "Security review and audit preparation",
-    ref: "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
-    path: "plugins",
-    repository_license: "CC-BY-SA-4.0",
-    example_skill: "audit-context-building",
-    example_path: "plugins/audit-context-building/skills/audit-context-building/SKILL.md",
-    checked_on: "2026-12-26"
+    definition: "modules/skills/discovery.zoat"
 
   source :agency_agents,
-    domains: [:software_engineering, :agents],
-    uri: "https://github.com/msitarzewski/agency-agents",
-    type: :agent_repository,
-    description: "Specialized agent profiles; review format before adapting to skills",
-    ref: "687985bce193e5e3f21a40723bab5cba8a7b0a4b",
-    path: "engineering",
-    repository_license: "MIT",
-    checked_on: "2026-12-26"
+    definition: "modules/skills/discovery.zoat"
 
 end
 
@@ -168,16 +72,7 @@ catalog :reference_sources do
     checked_on: "2026-12-26"
 
   source :project_gutenberg,
-    domains: [:books, :literature, :philosophy, :science, :history],
-    type: :book_catalog,
-    uri: "https://www.gutenberg.org/",
-    catalog_metadata: "https://www.gutenberg.org/ebooks/offline_catalogs.html",
-    access_policy: "https://www.gutenberg.org/policy/robot_access.html",
-    roles: [:knowledge],
-    zoat_elements: [:inquire, :study, :search, :read],
-    description: "Public ebook catalog with online reading, EPUB and text editions; verify rights for each edition and jurisdiction.",
-    access: :catalog_and_sample_read,
-    checked_on: "2026-12-27"
+    definition: "modules/ebooks/local_library.zoat"
 
   source :openalex,
     domains: [:research],
@@ -274,120 +169,42 @@ end
 # Logical collection sources. Locations are supplied by each host or user.
 catalog :collection_sources do
   source :calibre_drive,
-    provider: :google_drive,
-    type: :book_catalog,
-    format: :mixed,
-    binding: :required
+    definition: "modules/ebooks/calibre.zoat"
 
   source :krishnamurti_collection,
-    provider: :google_drive,
-    type: :book_catalog,
-    format: :html,
-    binding: :required
+    definition: "modules/philosophy/krishnamurti.zoat"
+
 end
 
 # Public distribution of this project's skills. Paths are repository-relative.
 catalog :project_sources do
   source :project_zoat,
-    type: :skill_repository,
-    uri: "https://github.com/enogrob/project-zoat",
-    ref: "main",
-    path: ".skills",
-    roles: [:skill, :reference],
-    description: "Public ZOAT skills and their companion guidance",
-    access: :inspected,
-    checked_on: "2026-12-27",
-    example_skills: [
-      {name: "zoat-lang-iop", path: ".skills/zoat-lang-iop/SKILL.md"},
-      {name: "zoat-holoflux", path: ".skills/zoat-holoflux/SKILL.md"},
-      {name: "zoat-visual-mermaid", path: ".skills/zoat-visual-mermaid/SKILL.md"},
-      {name: "zoat-source-verification", path: ".skills/zoat-source-verification/SKILL.md"},
-      {name: "zoat-visual-blog", path: ".skills/zoat-visual-blog/SKILL.md"},
-      {name: "zoat-visual-ebook", path: ".skills/zoat-visual-ebook/SKILL.md"},
-      {name: "zoat-visual-infograph", path: ".skills/zoat-visual-infograph/SKILL.md"},
-      {name: "zoat-visual-rich", path: ".skills/zoat-visual-rich/SKILL.md"},
-      {name: "zoat-study", path: ".skills/zoat-visual-study/SKILL.md"},
-      {name: "zoat-visual-text", path: ".skills/zoat-visual-text/SKILL.md"},
-      {name: "zoat-blog-editor", path: ".skills/zoat-blog-editor/SKILL.md"}
-    ]
+    definition: "modules/zoat/core_iop.zoat"
+
 end
 
 # Editorial sources. A source declaration grants no repository access.
 catalog :editorial_sources do
   source :blog_source,
-    type: :repository,
-    uri: "https://github.com/enogrob/blog-source",
-    ref: "main",
-    path: "_posts",
-    format: :markdown,
-    roles: [:knowledge, :editorial_history],
-    description: "Roberto Nogueira's blog posts and editorial history",
-    access: :inspected,
-    checked_on: "2026-12-27"
+    definition: "modules/blogs/enogrob.zoat"
 
   source :agency_editorial_roles,
-    type: :agent_repository,
-    uri: "https://github.com/msitarzewski/agency-agents",
-    ref: "4f675ffa9dea9397de3e02fc49ac8d2c4c74073e",
-    roles: [:reference],
-    description: "External role profiles informing editorial research and review",
-    example_agents: [
-      {name: "Research Synthesist", path: "research/research-synthesist.md"},
-      {name: "Technical Writer", path: "engineering/engineering-technical-writer.md"},
-      {name: "Content Creator", path: "marketing/marketing-content-creator.md"},
-      {name: "SEO Specialist", path: "marketing/marketing-seo-specialist.md"}
-    ],
-    checked_on: "2026-12-27"
+    definition: "modules/blogs/enogrob.zoat"
 
   source :zoat_core_docs,
-    type: :documentation,
-    uri: "https://github.com/ezoatworks/zoat",
-    ref: "main",
-    path: "docs",
-    format: :markdown,
-    roles: [:knowledge],
-    description: "Core ZOAT language, semantic contract and architecture documentation",
-    checked_on: "2026-12-27"
+    definition: "modules/zoat/core_iop.zoat"
 
   source :zoat_project_docs,
-    type: :documentation,
-    uri: "https://github.com/enogrob/project-zoat",
-    ref: "main",
-    path: "docs",
-    format: :markdown,
-    roles: [:knowledge],
-    description: "Project-specific ZOAT skills, catalogs and usage guides",
-    checked_on: "2026-12-27"
+    definition: "modules/zoat/core_iop.zoat"
 
   source :ruby_api,
-    type: :documentation,
-    uri: "https://docs.ruby-lang.org/en/3.4/",
-    roles: [:knowledge],
-    description: "Ruby 3.4 API reference for language and metaprogramming concepts",
-    access: :landing_page_observed,
-    checked_on: "2026-12-27"
+    definition: "modules/zoat/core_iop.zoat"
 
   source :stanford_encyclopedia,
-    type: :reference_encyclopedia,
-    uri: "https://plato.stanford.edu/",
-    archive: "https://plato.stanford.edu/archives/",
-    domains: [:philosophy, :epistemology, :consciousness],
-    roles: [:knowledge, :reference],
-    zoat_elements: [:inquire, :study, :read],
-    description: "Expert-authored, refereed philosophy entries. Cite a fixed archive edition when possible.",
-    access: :documentation_observed,
-    checked_on: "2026-12-27"
+    definition: "modules/philosophy/stanford_encyclopedia.zoat"
 
   source :open_library,
-    type: :book_catalog,
-    uri: "https://openlibrary.org/",
-    api_docs: "https://openlibrary.org/developers",
-    domains: [:books, :bibliography],
-    roles: [:knowledge, :discovery],
-    zoat_elements: [:inquire, :search, :study],
-    description: "Book and edition discovery. Availability of readable full text varies by edition and access rights.",
-    access: :documentation_observed,
-    checked_on: "2026-12-27"
+    definition: "modules/ebooks/local_library.zoat"
 
   source :arxiv,
     type: :research_repository,
@@ -413,101 +230,33 @@ catalog :editorial_sources do
     checked_on: "2026-12-27"
 
   source :krishnamurti_foundation,
-    type: :foundation_archive,
-    uri: "https://kfoundation.org/",
-    downloads: "https://kfoundation.org/downloads/",
-    books: "https://kfoundation.org/krishnamurti-books/",
-    domains: [:philosophy, :consciousness, :education],
-    roles: [:knowledge, :reference],
-    zoat_elements: [:inquire, :study, :read],
-    description: "Official Krishnamurti Foundation Trust pages, talks and selected free booklets. Public access does not imply public-domain rights.",
-    access: :catalog_and_sample_read,
-    checked_on: "2026-12-27"
+    definition: "modules/philosophy/krishnamurti.zoat"
 
   source :youtube,
-    type: :video_platform,
-    uri: "https://www.youtube.com/",
-    api_docs: "https://developers.google.com/youtube/v3",
-    domains: [:video, :education, :research],
-    roles: [:discovery, :knowledge],
-    zoat_elements: [:search, :inquire, :read, :study],
-    description: "Discover videos, channels and playlists. Transcript and audiovisual access depend on available authorized tools.",
-    access: :documentation_observed,
-    checked_on: "2026-12-27"
+    definition: "modules/videos/youtube.zoat"
+
 end
 
 catalog :ebook_sources do
   source :sophies_world,
-    type: :ebook,
-    uri: "https://github.com/enogrob/project-zoat",
-    ref: "main",
-    path: ".ebooks/ebook01.pdf",
-    format: :pdf,
-    roles: [:knowledge],
-    description: "Sophie's World - Jostein Gaarder",
-    checked_on: "2026-12-27"
-    uri: ""
+    definition: "modules/ebooks/local_library.zoat"
 
   source :awakening_of_intelligence,
-    type: :ebook,
-    uri: "https://github.com/enogrob/project-zoat",
-    ref: "main",
-    path: ".ebooks/ebook02.pdf",
-    format: :pdf,
-    roles: [:knowledge],
-    description: "The Awakening of Intelligence - J. Krishnamurti",
-    checked_on: "2026-12-27"
-    uri: ""
+    definition: "modules/ebooks/local_library.zoat"
 
   source :the_kybalion,
-    type: :ebook,
-    uri: "https://github.com/enogrob/project-zoat",
-    ref: "main",
-    path: ".ebooks/ebook03.pdf",
-    format: :pdf,
-    roles: [:knowledge],
-    description: "The Kybalion - Three Initiates",
-    checked_on: "2026-12-27"
-    uri: ""
+    definition: "modules/ebooks/local_library.zoat"
 
   source :constructing_the_universe,
-    type: :ebook,
-    uri: "https://github.com/enogrob/project-zoat",
-    ref: "main",
-    path: ".ebooks/ebook04.epub",
-    format: :epub,
-    roles: [:knowledge],
-    description: "A Beginner's Guide To Constructing The Universe - Michael Scheider",
-    checked_on: "2026-12-27"
-    uri: ""
+    definition: "modules/ebooks/local_library.zoat"
+
   source :the_book_of_macrobiotics,
-    type: :ebook,
-    uri: "https://github.com/enogrob/project-zoat",
-    ref: "main",
-    path: ".ebooks/ebook05.epub",
-    format: :pdf,
-    roles: [:knowledge],
-    description: "The Book of Macrobiotics - Michio Kushi",
-    checked_on: "2026-12-27"
-    uri: ""
+    definition: "modules/ebooks/local_library.zoat"
+
   source :game_of_life,
-    type: :ebook,
-    uri: "https://github.com/enogrob/project-zoat",
-    ref: "main",
-    path: ".ebooks/ebook06.epub",
-    format: :pdf,
-    roles: [:knowledge],
-    description: "Game of Life - Florence Scovel Shinn",
-    checked_on: "2026-12-27"
-    uri: ""
+    definition: "modules/ebooks/local_library.zoat"
+
   source :book_of_wisdom,
-    type: :ebook,
-    uri: "https://github.com/enogrob/project-zoat",
-    ref: "main",
-    path: ".ebooks/ebook07.epub",
-    format: :pdf,
-    roles: [:knowledge],
-    description: "Book of Wisdom - Harry Joseph",
-    checked_on: "2026-12-27"
-    uri: ""
+    definition: "modules/ebooks/local_library.zoat"
+
 end

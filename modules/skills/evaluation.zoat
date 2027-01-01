@@ -1,0 +1,40 @@
+# Experimental ZOAT domain entry. Host access and execution remain separate.
+workflow :skills_evaluation do
+  intention "Review a selected skill and its dependencies"
+
+  invite :skill_reviewer, catalog: "catalogs/agents.zoat"
+  inspect :requested_skill, when: :accessible
+  assess :instructions, :dependencies, :evidence
+  report :findings, :limitations, :references
+  prohibit :implicit_activation
+end
+
+# Definition moved from catalogs/agents.zoat
+agent :skill_reviewer do
+  intention "Review agent skill instructions"
+  role :skill_review
+  capability :inspect, :assess, :compare
+  source_type :skill_repository, :legacy_skill_repository, :plugin_repository, :discovery_repository
+  guidance "Inspect instructions and dependencies before proposing application."
+  require :authorized_access
+end
+
+# Definition moved from catalogs/agents.zoat
+agent :tool_evaluator do
+  intention "Assess tools and MCP resources"
+  role :tool_evaluation
+  capability :discover, :inspect, :assess
+  source_type :tool_repository, :registry, :mcp_server
+  guidance "Separate advertised capabilities from host-confirmed availability."
+  require :authorized_access
+end
+
+# Definition moved from catalogs/agents.zoat
+agent :agent_reviewer do
+  intention "Compare external agent profiles"
+  role :agent_review
+  capability :inspect, :compare, :assess
+  source_type :agent_repository, :skill_repository
+  guidance "Preserve provenance and do not activate profiles implicitly."
+  require :authorized_access
+end

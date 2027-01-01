@@ -1,94 +1,9 @@
+# Entries with definition: resolve the named declaration in that repository-relative file.
 # Experimental semantic workflows. A host supplies execution and permissions.
 catalog :zoat_workflows do
-  workflow :blog_post_creation do
-    intention "Create an original, coherent and source-grounded blog post"
+  workflow :blog_post_creation,
+    definition: "modules/blogs/enogrob.zoat"
 
-    source :blog_source
-    rag :blog_history
-    group :blog_editorial
-    skill :zoat_blog_editor
-
-    realization do
-      use :github, when: :authorized
-      use :image_generation, when: :available_and_requested
-      validate :jekyll_build, when: :available_and_authorized
-
-      require :author_approval, before: :publish
-      require :host_authorization, before: :write
-      report :unavailable_capabilities, :unverified_checks
-    end
-
-    phase :discovery do
-      invite :discovery_researcher
-      use_session :discovery, catalog: "catalogs/sessions.zoat"
-      preserve :blog_researcher, :editorial_context
-      retrieve :blog_history, using: :github_search_and_file_reads
-      use :user_provided_posts, when: :github_unavailable_and_material_provided
-      inquire :editorial_context,
-        agent: :blog_researcher, rag: :blog_history
-      inquire :zoat_concepts, agent: :blog_researcher, rag: :zoat_knowledge,
-        when: :zoat_related_topic
-      inquire :ruby_dsl_concepts, agent: :blog_researcher, rag: :ruby_dsl_reference,
-        when: :ruby_dsl_relevant
-      inquire :rails_examples, agent: :blog_researcher, from: :rails_guides,
-        when: :rails_relevant
-      inquire :book_context, agent: :blog_researcher, rag: :calibre,
-        when: :relevant_books_accessible
-      identify :related_posts, :gaps, :insights
-      distinguish :core_contract, :project_conventions, :ruby_behavior
-      preserve :reference_locations, :versions
-      preserve :source_uri, :file_path, :section, :commit
-      inspect :git_history, when: :revision_history_matters_and_accessible
-    end
-
-    phase :planning do
-      propose :central_insight, :outline
-      include :contents, :sections, :references
-      propose :cover_brief, :context_image_briefs
-      request :author_feedback, on: :direction
-    end
-
-    phase :drafting do
-      draft :markdown, agent: :blog_editor
-      preserve :author_voice, :source_meaning, :agreed_direction
-      include :front_matter, :contents, :sections, :references
-      link :relevant_previous_posts
-    end
-
-    phase :visuals do
-      use_skill :zoat_visual_infograph, for: [:cover, :context_images]
-      propose :animated_context, when: :motion_improves_explanation
-      provide :static_alternative, :text_description, when: :animation_requested
-      render :animation, when: :requested_and_tool_available
-      inspect :actual_frames, :playback, when: :rendered_result_accessible
-      use_skill :zoat_visual_mermaid,
-        visual_profile: :conversational, with: :emoticons
-      use_skill :zoat_visual_text, when: :semantic_prose_helps
-      use_skill :zoat_visual_rich, when: :structured_visuals_help
-      use_skill :zoat_visual_blog, when: :jekyll_publication
-      render :images, when: :requested_and_tool_available
-      inspect :generated_images, when: :available
-      report :briefs_only, when: :rendering_unavailable
-    end
-
-    phase :review do
-      use_skill :zoat_source_verification
-      review :accuracy, :references, :continuity, :voice, :visuals,
-        agent: :blog_reviewer
-      check :front_matter, :contents_links, :sections, :reference_links
-      validate :jekyll_build, when: :authorized_tool_available
-      report :findings, :unverified_checks
-    end
-
-    phase :publication do
-      prepare :jekyll_markdown
-      require :author_approval, :host_authorization, before: :publish
-      report :actual_write, :build, :deployment_status
-    end
-
-    guidance "Follow the phases in order. Return to planning or drafting when review finds material issues. Pause for author decisions and before publication. Report missing capabilities."
-    prohibit :unapproved_publication, :invented_references, :unverified_execution_claims
-  end
 
   # Compatibility entry for earlier references to discovery_session.
   workflow :discovery_session do
@@ -97,38 +12,7 @@ catalog :zoat_workflows do
     guidance "Follow the discovery session and wait for user selection."
   end
 
-  workflow :zoat_documentation_update do
-    intention "Update ZOAT documentation and diagrams consistently"
-    agent :zoat_documentation_maintainer, catalog: "catalogs/agents.zoat"
+  workflow :zoat_documentation_update,
+    definition: "modules/zoat/core_iop.zoat"
 
-    phase :discovery do
-      use_session :discovery, catalog: "catalogs/sessions.zoat"
-      invite :discovery_researcher
-      identify :affected_documents, :source_revisions, :scope
-    end
-
-    phase :update do
-      use_skill :zoat_lang_iop
-      use_skill :zoat_visual_mermaid, visual_profile: :conversational, with: :emoticons, when: :diagrams_needed
-      use_skill :zoat_visual_text, when: :textual_explanatory_components_needed
-      use_skill :zoat_visual_rich, when: :portable_visual_components_needed
-      update :documentation, :diagrams, :examples, when: :authorized
-      prepare :proposed_changes, when: :write_unavailable
-      preserve :core_iop, :existing_behavior
-    end
-
-    phase :review do
-      invite :zoat_reviewer
-      use_skill :zoat_source_verification
-      check :semantic_consistency, :references, :diagram_relationships
-      validate :mermaid_rendering, when: :authorized_tool_available
-      report :findings, :unverified_checks
-    end
-
-    phase :publication do
-      require :host_authorization, before: :write
-      require :author_approval, before: :merge
-      report :actual_changes, :publication_status
-    end
-  end
 end

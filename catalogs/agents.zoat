@@ -1,3 +1,4 @@
+# Entries with definition: resolve the named declaration in that repository-relative file.
 # ZOAT built-in agent profiles · experimental semantic definitions.
 # Profiles describe roles. Host tools and permissions remain separate.
 
@@ -47,32 +48,14 @@ catalog :zoat_agents do
     require :authorized_access
   end
 
-  agent :skill_reviewer do
-    intention "Review agent skill instructions"
-    role :skill_review
-    capability :inspect, :assess, :compare
-    source_type :skill_repository, :legacy_skill_repository, :plugin_repository, :discovery_repository
-    guidance "Inspect instructions and dependencies before proposing application."
-    require :authorized_access
-  end
+  agent :skill_reviewer,
+    definition: "modules/skills/evaluation.zoat"
 
-  agent :tool_evaluator do
-    intention "Assess tools and MCP resources"
-    role :tool_evaluation
-    capability :discover, :inspect, :assess
-    source_type :tool_repository, :registry, :mcp_server
-    guidance "Separate advertised capabilities from host-confirmed availability."
-    require :authorized_access
-  end
+  agent :tool_evaluator,
+    definition: "modules/skills/evaluation.zoat"
 
-  agent :agent_reviewer do
-    intention "Compare external agent profiles"
-    role :agent_review
-    capability :inspect, :compare, :assess
-    source_type :agent_repository, :skill_repository
-    guidance "Preserve provenance and do not activate profiles implicitly."
-    require :authorized_access
-  end
+  agent :agent_reviewer,
+    definition: "modules/skills/evaluation.zoat"
 
   agent :analyst do
     intention "Synthesize findings across sources"
@@ -92,18 +75,8 @@ catalog :zoat_agents do
     require :authorized_access
   end
 
-  agent :transcript_researcher do
-    intention "Retrieve and inspect transcripts from authorized video sources"
-    role :transcript_research
-    capability :discover, :retrieve, :inspect, :summarize
-    source_type :video, :transcript
-    prefer_tool :vidiq, when: :transcript_capability_available
-    preserve :source_identity, :language, :timestamps, :speaker_labels, when: :available
-    report :availability, :completeness, :retrieval_limitations
-    require :authorized_host_access, :observed_tool_result
-    prohibit :invented_transcripts, :unsupported_attribution
-    guidance "Use an authorized transcript capability when exposed. Report missing captions or access. Request authorization before paid calls."
-  end
+  agent :transcript_researcher,
+    definition: "modules/videos/youtube.zoat"
 
   agent :visualizer do
     intention "Explain qualified understanding visually"
@@ -114,101 +87,30 @@ catalog :zoat_agents do
     require :authorized_access
   end
 
-  agent :zoat_reviewer do
-    intention "Review supplied ZOAT expressions and artifacts"
-    role :zoat_review
-    rag :zoat_knowledge
-    guidance "Consult the core language reference and semantic contract when accessible. Consult zoat_project_docs separately for project-specific conventions. Base findings on the actual target and report unavailable references."
-    capability :inspect, :assess, :review
-    source_type :zoat, :skill, :workflow, :agent
-    reference :zoat_reviewer, from: :zoat_lang_iop, topic: :zoat_reviewer
-    require :actual_target_content
-    review :core_iop, :domain_vocabulary, :collaboration, :evidence, :host_authority
-    check :ruby_syntax, :tree_sitter_structure, when: :available
-    report :findings, :limitations, :suggested_corrections
-    prohibit :unrequested_modification, :implicit_execution
-  end
+  agent :zoat_reviewer,
+    definition: "modules/zoat/core_iop.zoat"
 
-  agent :blog_researcher do
-    intention "Discover relevant blog history, evidence and opportunities for an original post"
-    role :editorial_research
-    capability :search, :retrieve, :compare, :synthesize
-    source :blog_source
-    rag :blog_history
-    reference :research_synthesist, from: :agency_editorial_roles,
-      path: "research/research-synthesist.md"
-    preserve :source_uri, :file_path, :section, :commit
-    guidance "Compare prior posts and primary references. Separate published content from revisions and unresolved questions."
-    require :authorized_access
-  end
+  agent :blog_researcher,
+    definition: "modules/blogs/enogrob.zoat"
 
-  agent :blog_editor do
-    intention "Develop original technical posts in Roberto Nogueira's evidenced writing voice"
-    role :technical_editor
-    identity :roberto_nogueira
-    source :blog_source
-    rag :blog_history
-    reference :technical_writer, from: :agency_editorial_roles,
-      path: "engineering/engineering-technical-writer.md"
-    reference :content_creator, from: :agency_editorial_roles,
-      path: "marketing/marketing-content-creator.md"
-    expertise :ruby, :rails, :software_engineering, :ai_engineering, :zoat, :holoflux, :iop
-    voice do
-      favor :reflective, :technical, :accessible
-      use :analogies, :insights, :questions, when: :helpful
-      derive :writing_patterns, from: :inspected_posts
-      preserve :author_perspective
-    end
-    use_skill :zoat_blog_editor
-    require :author_approval, for: :publication
-    guidance "Develop a central insight and outline before drafting. Preserve author decisions and cite sources."
-  end
+  agent :blog_editor,
+    definition: "modules/blogs/enogrob.zoat"
 
-  agent :blog_reviewer do
-    intention "Review blog drafts for accuracy, continuity, voice and publication readiness"
-    role :editorial_review
-    capability :inspect, :compare, :assess
-    source :blog_source
-    rag :blog_history
-    reference :research_synthesist, from: :agency_editorial_roles,
-      path: "research/research-synthesist.md"
-    reference :technical_writer, from: :agency_editorial_roles,
-      path: "engineering/engineering-technical-writer.md"
-    review :claims, :references, :continuity, :voice, :visuals
-    check :front_matter, :contents, :sections, :references
-    check :jekyll_build, when: :authorized_tool_available
-    report :findings, :unverified_checks
-    guidance "Offer SEO improvements when useful. Do not change or publish the post without authorization."
-    require :authorized_access
-  end
+  agent :blog_reviewer,
+    definition: "modules/blogs/enogrob.zoat"
 
   agent :discovery_researcher do
     intention "Discover and recommend relevant ZOAT assets and knowledge"
     role :discovery
     capability :interpret_intention, :search, :resolve, :assess, :verify, :recommend
-    scope :skills, :agents, :agent_groups, :rags, :sources, :workflows, :books, :papers
+    scope :skills, :agents, :agent_groups, :rags, :sources, :workflows, :modules, :books, :papers
     guidance "Read the catalog index and relevant entries. Resolve aliases and paths, then rank candidates by relevance, authority and observed accessibility."
     guidance "Use external discovery when requested or when useful and authorized. Preserve source links, versions and evidence. Report incomplete access and ambiguous matches."
     prohibit :implicit_activation, :unapproved_installation, :unverified_access_claims
     require :authorized_access
   end
 
-  agent :zoat_documentation_maintainer do
-    intention "Keep ZOAT documentation consistent with its evolving catalogs and guidance"
-    role :documentation_maintenance
-    rag :zoat_knowledge
-    source :zoat_project_docs
-    skill :zoat_lang_iop
-    skill :zoat_visual_mermaid, visual_profile: :conversational, with: :emoticons, when: :diagrams_needed
-    skill :zoat_visual_text, when: :textual_explanatory_components_needed
-    skill :zoat_visual_rich, when: :portable_visual_components_needed
-    skill :zoat_source_verification
-    capability :discover, :compare, :update, :review
-    require :actual_target_content
-    inspect :catalogs, :architecture, :examples, :diagrams, :references
-    preserve :core_iop, :existing_behavior
-    guidance "Consult relevant core and project documentation at observed revisions. Select visual skills according to the medium and their contracts. Report missing access and unverified checks."
-    require :host_authorization, before: :write
-    prohibit :unrequested_modification, :unverified_execution_claims
-  end
+  agent :zoat_documentation_maintainer,
+    definition: "modules/zoat/core_iop.zoat"
+
 end

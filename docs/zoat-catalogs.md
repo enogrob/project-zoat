@@ -8,6 +8,7 @@ For the visual overview, full inventory and relationship examples, see the [Cata
 
 | Catalog | Contents |
 | --- | --- |
+| [Modules](../catalogs/modules.zoat) | Domain folders and their definition files |
 | [Sources](../catalogs/sources.zoat) | Resource identities, locations and provenance |
 | [Agents](../catalogs/agents.zoat) | Reusable agent role profiles |
 | [Agent groups](../catalogs/agent_groups.zoat) | Named selections of agent profiles |
@@ -15,6 +16,8 @@ For the visual overview, full inventory and relationship examples, see the [Cata
 | [Skills](../catalogs/skills.zoat) | Skill identifiers, aliases and entry paths |
 | [Sessions](../catalogs/sessions.zoat) | Conversational contexts, invited roles and boundaries |
 | [Workflows](../catalogs/workflows.zoat) | Coordinated phases, roles and approval boundaries |
+
+Domain-specific catalog entries may contain a `definition:` path. Resolve that path from the repository root and read the declaration matching the entry kind and identifier. Shared definitions may remain inline. See [domain modules](../modules/README.md).
 
 Private bindings remain under [src/](../src/README.md). They are supplied separately by the authorized host.
 

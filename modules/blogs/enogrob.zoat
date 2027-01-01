@@ -1,0 +1,213 @@
+# Experimental ZOAT domain entry. Host access and execution remain separate.
+workflow :blogs_enogrob do
+  intention "Research and prepare posts for Roberto Nogueira’s blog"
+
+  follow :blog_post_creation, catalog: "catalogs/workflows.zoat"
+  inquire :editorial_context, rag: :blog_history
+  require :author_approval, :host_authorization, before: :publish
+end
+
+# Definition moved from catalogs/sources.zoat
+source :blog_source,
+  type: :repository,
+  uri: "https://github.com/enogrob/blog-source",
+  ref: "main",
+  path: "_posts",
+  format: :markdown,
+  roles: [:knowledge, :editorial_history],
+  description: "Roberto Nogueira's blog posts and editorial history",
+  access: :inspected,
+  checked_on: "2026-12-27"
+
+# Definition moved from catalogs/sources.zoat
+source :agency_editorial_roles,
+  type: :agent_repository,
+  uri: "https://github.com/msitarzewski/agency-agents",
+  ref: "4f675ffa9dea9397de3e02fc49ac8d2c4c74073e",
+  roles: [:reference],
+  description: "External role profiles informing editorial research and review",
+  example_agents: [
+    {name: "Research Synthesist", path: "research/research-synthesist.md"},
+    {name: "Technical Writer", path: "engineering/engineering-technical-writer.md"},
+    {name: "Content Creator", path: "marketing/marketing-content-creator.md"},
+    {name: "SEO Specialist", path: "marketing/marketing-seo-specialist.md"}
+  ],
+  checked_on: "2026-12-27"
+
+# Definition moved from catalogs/rags.zoat
+rag :blog_history do
+  kind :collection
+  source :blog_source
+  format :markdown
+  include :published_posts
+  index :title, :date, :categories, :tags, :heading, :passage, :references
+  capability :list, :search, :retrieve
+  preserve :source_uri, :file_path, :section, :commit
+  require :source_binding, :authorized_access
+  guidance "Use authorized GitHub search, repository listings and selective file reads in the current LLM environment. Read matching passages and linked posts; consult Git history when revisions matter. No separate vector index is required. Report incomplete access."
+end
+
+# Definition moved from catalogs/agents.zoat
+agent :blog_researcher do
+  intention "Discover relevant blog history, evidence and opportunities for an original post"
+  role :editorial_research
+  capability :search, :retrieve, :compare, :synthesize
+  source :blog_source
+  rag :blog_history
+  reference :research_synthesist, from: :agency_editorial_roles,
+    path: "research/research-synthesist.md"
+  preserve :source_uri, :file_path, :section, :commit
+  guidance "Compare prior posts and primary references. Separate published content from revisions and unresolved questions."
+  require :authorized_access
+end
+
+# Definition moved from catalogs/agents.zoat
+agent :blog_editor do
+  intention "Develop original technical posts in Roberto Nogueira's evidenced writing voice"
+  role :technical_editor
+  identity :roberto_nogueira
+  source :blog_source
+  rag :blog_history
+  reference :technical_writer, from: :agency_editorial_roles,
+    path: "engineering/engineering-technical-writer.md"
+  reference :content_creator, from: :agency_editorial_roles,
+    path: "marketing/marketing-content-creator.md"
+  expertise :ruby, :rails, :software_engineering, :ai_engineering, :zoat, :holoflux, :iop
+  voice do
+    favor :reflective, :technical, :accessible
+    use :analogies, :insights, :questions, when: :helpful
+    derive :writing_patterns, from: :inspected_posts
+    preserve :author_perspective
+  end
+  use_skill :zoat_blog_editor
+  require :author_approval, for: :publication
+  guidance "Develop a central insight and outline before drafting. Preserve author decisions and cite sources."
+end
+
+# Definition moved from catalogs/agents.zoat
+agent :blog_reviewer do
+  intention "Review blog drafts for accuracy, continuity, voice and publication readiness"
+  role :editorial_review
+  capability :inspect, :compare, :assess
+  source :blog_source
+  rag :blog_history
+  reference :research_synthesist, from: :agency_editorial_roles,
+    path: "research/research-synthesist.md"
+  reference :technical_writer, from: :agency_editorial_roles,
+    path: "engineering/engineering-technical-writer.md"
+  review :claims, :references, :continuity, :voice, :visuals
+  check :front_matter, :contents, :sections, :references
+  check :jekyll_build, when: :authorized_tool_available
+  report :findings, :unverified_checks
+  guidance "Offer SEO improvements when useful. Do not change or publish the post without authorization."
+  require :authorized_access
+end
+
+# Definition moved from catalogs/workflows.zoat
+workflow :blog_post_creation do
+  intention "Create an original, coherent and source-grounded blog post"
+
+  source :blog_source
+  rag :blog_history
+  group :blog_editorial
+  skill :zoat_blog_editor
+
+  realization do
+    use :github, when: :authorized
+    use :image_generation, when: :available_and_requested
+    validate :jekyll_build, when: :available_and_authorized
+
+    require :author_approval, before: :publish
+    require :host_authorization, before: :write
+    report :unavailable_capabilities, :unverified_checks
+  end
+
+  phase :discovery do
+    invite :discovery_researcher
+    use_session :discovery, catalog: "catalogs/sessions.zoat"
+    preserve :blog_researcher, :editorial_context
+    retrieve :blog_history, using: :github_search_and_file_reads
+    use :user_provided_posts, when: :github_unavailable_and_material_provided
+    inquire :editorial_context,
+      agent: :blog_researcher, rag: :blog_history
+    inquire :zoat_concepts, agent: :blog_researcher, rag: :zoat_knowledge,
+      when: :zoat_related_topic
+    inquire :ruby_dsl_concepts, agent: :blog_researcher, rag: :ruby_dsl_reference,
+      when: :ruby_dsl_relevant
+    inquire :rails_examples, agent: :blog_researcher, from: :rails_guides,
+      when: :rails_relevant
+    inquire :book_context, agent: :blog_researcher, rag: :calibre,
+      when: :relevant_books_accessible
+    identify :related_posts, :gaps, :insights
+    distinguish :core_contract, :project_conventions, :ruby_behavior
+    preserve :reference_locations, :versions
+    preserve :source_uri, :file_path, :section, :commit
+    inspect :git_history, when: :revision_history_matters_and_accessible
+  end
+
+  phase :planning do
+    propose :central_insight, :outline
+    include :contents, :sections, :references
+    propose :cover_brief, :context_image_briefs
+    request :author_feedback, on: :direction
+  end
+
+  phase :drafting do
+    draft :markdown, agent: :blog_editor
+    preserve :author_voice, :source_meaning, :agreed_direction
+    include :front_matter, :contents, :sections, :references
+    link :relevant_previous_posts
+  end
+
+  phase :visuals do
+    use_skill :zoat_visual_infograph, for: [:cover, :context_images]
+    propose :animated_context, when: :motion_improves_explanation
+    provide :static_alternative, :text_description, when: :animation_requested
+    render :animation, when: :requested_and_tool_available
+    inspect :actual_frames, :playback, when: :rendered_result_accessible
+    use_skill :zoat_visual_mermaid,
+      visual_profile: :conversational, with: :emoticons
+    use_skill :zoat_visual_text, when: :semantic_prose_helps
+    use_skill :zoat_visual_rich, when: :structured_visuals_help
+    use_skill :zoat_visual_blog, when: :jekyll_publication
+    render :images, when: :requested_and_tool_available
+    inspect :generated_images, when: :available
+    report :briefs_only, when: :rendering_unavailable
+  end
+
+  phase :review do
+    use_skill :zoat_source_verification
+    review :accuracy, :references, :continuity, :voice, :visuals,
+      agent: :blog_reviewer
+    check :front_matter, :contents_links, :sections, :reference_links
+    validate :jekyll_build, when: :authorized_tool_available
+    report :findings, :unverified_checks
+  end
+
+  phase :publication do
+    prepare :jekyll_markdown
+    require :author_approval, :host_authorization, before: :publish
+    report :actual_write, :build, :deployment_status
+  end
+
+  guidance "Follow the phases in order. Return to planning or drafting when review finds material issues. Pause for author decisions and before publication. Report missing capabilities."
+  prohibit :unapproved_publication, :invented_references, :unverified_execution_claims
+end
+
+# Editorial group from catalogs/agent_groups.zoat
+agent_group :blog_editorial do
+  agent :blog_researcher
+  agent :blog_editor
+  agent :blog_reviewer
+end
+
+# Editorial session from catalogs/sessions.zoat
+session :editorial do
+  intention "Develop and review source-grounded editorial material"
+  invite :blog_researcher, :blog_editor, :blog_reviewer
+  use_skill :zoat_blog_editor, catalog: "catalogs/skills.zoat", when: :blog_post_requested
+  follow :blog_post_creation, catalog: "catalogs/workflows.zoat", when: :blog_post_requested
+  require :author_approval, before: :publish
+  require :host_authorization, before: :write
+  guidance "Use discovery for asset selection when needed. Preserve author decisions, references and publication boundaries."
+end

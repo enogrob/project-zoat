@@ -1,0 +1,169 @@
+# Experimental ZOAT domain entry. Host access and execution remain separate.
+workflow :ebooks_local_library do
+  intention "Study registered local ebook sources"
+
+  inquire :user_topic, rag: :ebooks_library
+  preserve :source_identity, :edition, :chapter, :page_reference
+  assess :understanding, for: :sufficiency
+  explain :understanding
+end
+
+# Definition moved from catalogs/sources.zoat
+source :project_gutenberg,
+  domains: [:books, :literature, :philosophy, :science, :history],
+  type: :book_catalog,
+  uri: "https://www.gutenberg.org/",
+  catalog_metadata: "https://www.gutenberg.org/ebooks/offline_catalogs.html",
+  access_policy: "https://www.gutenberg.org/policy/robot_access.html",
+  roles: [:knowledge],
+  zoat_elements: [:inquire, :study, :search, :read],
+  description: "Public ebook catalog with online reading, EPUB and text editions; verify rights for each edition and jurisdiction.",
+  access: :catalog_and_sample_read,
+  checked_on: "2026-12-27"
+
+# Definition moved from catalogs/sources.zoat
+source :open_library,
+  type: :book_catalog,
+  uri: "https://openlibrary.org/",
+  api_docs: "https://openlibrary.org/developers",
+  domains: [:books, :bibliography],
+  roles: [:knowledge, :discovery],
+  zoat_elements: [:inquire, :search, :study],
+  description: "Book and edition discovery. Availability of readable full text varies by edition and access rights.",
+  access: :documentation_observed,
+  checked_on: "2026-12-27"
+
+# Definition moved from catalogs/sources.zoat
+source :sophies_world,
+  type: :ebook,
+  uri: "https://github.com/enogrob/project-zoat",
+  ref: "main",
+  path: ".ebooks/ebook01.pdf",
+  format: :pdf,
+  roles: [:knowledge],
+  description: "Sophie's World - Jostein Gaarder",
+  checked_on: "2026-12-27"
+
+# Definition moved from catalogs/sources.zoat
+source :awakening_of_intelligence,
+  type: :ebook,
+  uri: "https://github.com/enogrob/project-zoat",
+  ref: "main",
+  path: ".ebooks/ebook02.pdf",
+  format: :pdf,
+  roles: [:knowledge],
+  description: "The Awakening of Intelligence - J. Krishnamurti",
+  checked_on: "2026-12-27"
+
+# Definition moved from catalogs/sources.zoat
+source :the_kybalion,
+  type: :ebook,
+  uri: "https://github.com/enogrob/project-zoat",
+  ref: "main",
+  path: ".ebooks/ebook03.pdf",
+  format: :pdf,
+  roles: [:knowledge],
+  description: "The Kybalion - Three Initiates",
+  checked_on: "2026-12-27"
+
+# Definition moved from catalogs/sources.zoat
+source :constructing_the_universe,
+  type: :ebook,
+  uri: "https://github.com/enogrob/project-zoat",
+  ref: "main",
+  path: ".ebooks/ebook04.epub",
+  format: :epub,
+  roles: [:knowledge],
+  description: "A Beginner's Guide To Constructing The Universe - Michael Scheider",
+  checked_on: "2026-12-27"
+
+# Definition moved from catalogs/sources.zoat
+source :the_book_of_macrobiotics,
+  type: :ebook,
+  uri: "https://github.com/enogrob/project-zoat",
+  ref: "main",
+  path: ".ebooks/ebook05.pdf",
+  format: :pdf,
+  roles: [:knowledge],
+  description: "The Book of Macrobiotics - Michio Kushi",
+  checked_on: "2026-12-27"
+
+# Definition moved from catalogs/sources.zoat
+source :game_of_life,
+  type: :ebook,
+  uri: "https://github.com/enogrob/project-zoat",
+  ref: "main",
+  path: ".ebooks/ebook06.pdf",
+  format: :pdf,
+  roles: [:knowledge],
+  description: "Game of Life - Florence Scovel Shinn",
+  checked_on: "2026-12-27"
+
+# Definition moved from catalogs/sources.zoat
+source :book_of_wisdom,
+  type: :ebook,
+  uri: "https://github.com/enogrob/project-zoat",
+  ref: "main",
+  path: ".ebooks/ebook07.pdf",
+  format: :pdf,
+  roles: [:knowledge],
+  description: "Book of Wisdom - Harry Joseph",
+  checked_on: "2026-12-27"
+
+# Definition moved from catalogs/rags.zoat
+rag :gutenberg do
+  kind :collection
+  profile :document_collection
+  source :project_gutenberg
+  format :html, :epub, :text
+  include :ebooks
+  preserve :source_uri, :ebook_id, :edition, :chapter, :section
+  require :authorized_access
+  guidance "Discover titles through the catalog and read selected editions when accessible. Use official machine-readable catalogs or approved access methods for automation; respect Gutenberg's robot access policy. Check edition rights and report unavailable chapters. No persistent vector index is required for selective reading."
+end
+
+# Definition moved from catalogs/rags.zoat
+rag :book_discovery do
+  kind :collection
+  source :open_library
+  include :works, :editions, :authors
+  capability :search, :retrieve_metadata
+  preserve :source_uri, :work_id, :edition_id, :author, :publication_date
+  require :authorized_access
+  guidance "Use catalog records for discovery. Confirm the edition and separately verify reading access and rights."
+end
+
+# Definition moved from catalogs/rags.zoat
+rag :ebooks_library do
+  kind :collection
+  profile :document_collection
+
+  sources :sophies_world,
+    :awakening_of_intelligence,
+    :the_kybalion,
+    :constructing_the_universe,
+    :the_book_of_macrobiotics,
+    :game_of_life,
+    :book_of_wisdom
+
+  format :pdf, :epub
+
+  include :books, :chapters, :passages
+
+  index :title, :author, :chapter, :heading, :passage
+
+  capability :list, :search, :retrieve
+
+  preserve :source_identity,
+    :source_uri,
+    :edition,
+    :chapter,
+    :page_reference
+
+  require :source_binding, :authorized_access
+
+  guidance "Resolve each registered ebook source.
+    Retrieve relevant passages from accessible files.
+    Preserve references to the original book and location.
+      Report unavailable files or sections."
+  end
