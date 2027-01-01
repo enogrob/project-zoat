@@ -6,8 +6,8 @@ HOLOFLUX explores concepts and their relationships using semantic and visual rep
 
 ## Examples
 
-- [Walk through nature](examples/walk-through-nature.zoat) — interactive traversal and visual explanation.
-- [LTE handover](examples/lte-handover.zoat) — concepts and directed relationships.
-- [Software delivery](examples/sdlc.zoat) — phase relationships.
+- [Walk through nature](examples/walk-through-nature/walk-through-nature.md) — interactive traversal and visual explanation.
+- [LTE handover](examples/lte-handover/lte-handover.md) — concepts and directed relationships.
+- [Software delivery](examples/sdlc/sdlc.md) — phase relationships.
 
 Examples are experimental inputs for a capable host. Rendering and source access depend on host capabilities.

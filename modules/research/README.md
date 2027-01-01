@@ -10,4 +10,4 @@ Crossref metadata does not establish access to a paper's full text.
 
 ## Examples
 
-- [API evidence](examples/api-evidence.zoat) models success, missing resources and timeouts with read-only guardrails. The host must perform requests and supply observed responses.
+- [API evidence](examples/api-evidence/api-evidence.md) models success, missing resources and timeouts with read-only guardrails. The host must perform requests and supply observed responses.

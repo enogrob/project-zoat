@@ -16,4 +16,4 @@ The [module catalog](../../catalogs/modules.zoat) registers the Mega-Sena entry 
 
 ## Specialized agents
 
-- [Browser game collaboration](examples/specialized-agents.zoat) describes role selection, handoffs and validation. External skills, execution and publication require host support and authorization.
+- [Browser game collaboration](examples/specialized-agents/specialized-agents.md) describes role selection, handoffs and validation. External skills, execution and publication require host support and authorization.

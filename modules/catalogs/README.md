@@ -1,5 +1,7 @@
 # Catalogs
 
+Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
 This module describes discovery, resolution and validation of ZOAT catalogs. The central [catalog registry](../../catalogs/index.zoat) and the catalogs it lists remain under `catalogs/`.
 
 ## Definitions
@@ -18,3 +20,7 @@ To run all discovered domain suites, including Ruby tests, use `python3 modules/
 
 - [Discovery session and role](discovery.zoat)
 - [Review session](validation.zoat)
+
+## Example Markdown views
+
+Edit the domain example’s ZOAT file, then run `python3 modules/catalogs/update_example_views.py` from the repository root. Use `--check` to verify the copyable Markdown views without writing files. Each example folder contains a matching ZOAT and Markdown file. Additional skill or runtime files stay alongside the example.

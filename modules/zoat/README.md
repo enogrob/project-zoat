@@ -25,6 +25,6 @@ The profiles support multiple domains and are resolved through the RAG catalog.
 
 ## Blog examples
 
-- [Architecture review](examples/architecture-review.zoat) represents a prompt and its constraints.
-- [Document assistant](examples/document-assistant.zoat) explores role-based design tradeoffs.
+- [Architecture review](examples/architecture-review/architecture-review.md) represents a prompt and its constraints.
+- [Document assistant](examples/document-assistant/document-assistant.md) explores role-based design tradeoffs.
 - [HOLOFLUX examples](../holoflux/README.md) and [Rails examples](../rails/README.md) live in their respective domains.

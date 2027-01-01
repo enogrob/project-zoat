@@ -1,0 +1,9 @@
+# Review an owner-scoped Rails task lookup.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
+# Source: https://github.com/enogrob/blog-source/blob/main/_posts/2026-12-23-zoat-rails-specialized-agents.md
+  intention "Review task ownership before returning a Rails response"
+  source :ownership_query, path: "modules/rails/examples/ownership-query/ownership_query.rb"
+  inquire :authorization, from: :ownership_query
+  assess :understanding, for: :sufficiency
+  explain :understanding, as: :review_report
