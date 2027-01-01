@@ -142,6 +142,7 @@ end
 # Source: https://github.com/enogrob/blog-source/blob/main/_posts/2026-12-21-zoat-beyond-context-engineering.md (Copy 6B)
 # Example input; declarations are scoped to this example.
 
+game :sophies_world do
   intention "Experience Sophie’s World as an interactive philosophical journey"
 
   source :ebook,
@@ -165,6 +166,7 @@ end
   end
 
   start :journey
+end
 ```
 
 <!-- zoat-example:end -->

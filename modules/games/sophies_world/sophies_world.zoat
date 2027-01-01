@@ -122,6 +122,7 @@
   end
 # embedded-skill:end
 
+game :sophies_world do
   intention "Experience Sophie’s World as an interactive philosophical journey"
 
   source :ebook,
@@ -145,3 +146,4 @@
   end
 
   start :journey
+end

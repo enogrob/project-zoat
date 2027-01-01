@@ -36,7 +36,13 @@ def sync_embedded_skill(check):
 def sync_games_sophies_world(check):
     source = ROOT / "modules/philosophy/examples/sophies-world/sophies-world.zoat"
     mirror = ROOT / "modules/games/sophies_world/sophies_world.zoat"
-    expected = source.read_text()
+    text = source.read_text()
+    marker = "# embedded-skill:end"
+    if text.count(marker) != 1:
+        raise ValueError("Missing or repeated embedded skill marker")
+    head, journey = text.split(marker, 1)
+    expected = (f"{head}{marker}\n\ngame :sophies_world do\n"
+                f"{journey.strip(chr(10))}\nend\n")
     if mirror.exists() and mirror.read_text() == expected:
         return False
     if check:
