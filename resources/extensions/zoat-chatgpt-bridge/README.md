@@ -29,7 +29,7 @@ Try the [interactive learning guide](https://github.com/enogrob/project-zoat/blo
 
 After installing the bridge and authorizing the sites
 
-1. Open the [ZOAT blog](https://enogrob.github.io/) or [project-zoat](https://github.com/enogrob/project-zoat) README or Markdown guide in the first tab.
+1. Open the [enogrob blog](https://enogrob.github.io/) in the first tab to keep up with the latest ZOAT posts. Choose a post with ZOAT code blocks and authorize the blog under **Extension options → Authorize ZOAT blog**. Reload the post after granting permission. For reference material, you can also open the [project-zoat](https://github.com/enogrob/project-zoat) README or Markdown guide and authorize it separately.
 2. Open [ChatGPT](https://chatgpt.com/) in a second tab. Sign in if needed and reload both tabs.
 3. Open [Chrome split view](https://support.google.com/chrome/answer/16971124). To keep its button in the toolbar, right-click the Split view icon beside the address bar and select **Pin**. Click the pinned icon and choose the other tab. You can also right-click a tab and choose **Add tab to new split view**.
 4. Click the ChatGPT icon beside a code block to insert and send it. If a draft already exists, review and send the combined draft manually.
