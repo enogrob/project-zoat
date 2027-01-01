@@ -31,6 +31,19 @@ def sync_embedded_skill(check):
     example.write_text(expected)
     return False
 
+
+def sync_games_sophies_world(check):
+    source = ROOT / "modules/philosophy/examples/sophies-world/sophies-world.zoat"
+    mirror = ROOT / "modules/games/examples/sophies-world/sophies-world.zoat"
+    expected = source.read_text()
+    if mirror.exists() and mirror.read_text() == expected:
+        return False
+    if check:
+        print(f"Out of date mirror: {mirror.relative_to(ROOT)}", file=sys.stderr)
+        return True
+    mirror.write_text(expected)
+    return False
+
 def example_views():
     for folder in sorted((ROOT / "modules").glob("**/examples/*")):
         if not folder.is_dir():
@@ -54,6 +67,7 @@ def main():
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     stale = sync_embedded_skill(args.check)
+    stale |= sync_games_sophies_world(args.check)
     for page, expected in example_views():
         if page.read_text() != expected:
             if args.check:
