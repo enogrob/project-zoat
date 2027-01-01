@@ -79,7 +79,7 @@ catalog :zoat_skills do
     source: :project_zoat,
     path: ".skills/zoat-blog-editor/SKILL.md"
   skill :zoat_philosophical_journey,
-    definition: "modules/philosophy/examples/sophies-world/skill.zoat",
+    definition: "modules/philosophy/examples/sophies_world/skill.zoat",
     source: :project_zoat,
     path: ".skills/zoat-philosophical-journey/SKILL.md"
 
