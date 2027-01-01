@@ -23,4 +23,6 @@ David Bohm and the Zoatworks blog have no configured source in this repository. 
 
 ## Validation
 
-Run `python3 -m unittest discover -s modules/catalogs/tests` to check module paths and catalog references. Run `python3 -m unittest discover -s modules/ebooks/tests` to check local ebook paths. The Mega-Sena structural suite can also be run with `ruby modules/games/mega_sena_test.rb` when Ruby is installed.
+From the repository root, run `python3 modules/catalogs/tests/run_all.py` to run the Python structural suites and Ruby module tests. Ruby must be installed for the full run. Use `python3 modules/catalogs/tests/run_all.py --python-only` to explicitly skip Ruby.
+
+Tests remain in their domain folders. The runner discovers Python suites under `modules/*/tests/` and Ruby files matching `*_test.rb` under `modules/`. These checks cover structure and references. Host execution and semantic scenarios require separate validation.

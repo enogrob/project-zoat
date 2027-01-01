@@ -23,6 +23,23 @@ class ModuleCatalogTest(unittest.TestCase):
         for path in paths:
             self.assertTrue((ROOT / path).is_file(), path)
 
+    def test_domain_file_paths(self):
+        for file in (ROOT / "modules").rglob("*.zoat"):
+            for path in re.findall(r'(?:path|file): "(modules/[^"]+)"', file.read_text()):
+                self.assertTrue((ROOT / path).is_file(), f"{file}: {path}")
+
+    def test_unique_domain_declarations(self):
+        seen = {}
+        for file in (ROOT / "modules").rglob("*.zoat"):
+            for kind, name in re.findall(
+                r'^(source|rag|agent|workflow|agent_group|session|strategy) :(\w+)\b',
+                file.read_text(), re.M
+            ):
+                key = (kind, name)
+                self.assertNotIn(key, seen, f"{key}: {seen.get(key)} and {file}")
+                seen[key] = file
+        self.assertTrue(seen)
+
     def test_definition_references(self):
         count = 0
         for catalog in ("sources", "rags", "agents", "workflows", "agent_groups", "sessions"):
@@ -36,8 +53,6 @@ class ModuleCatalogTest(unittest.TestCase):
                 self.assertTrue(target.is_file(), path)
                 self.assertRegex(target.read_text(), rf'(?m)^{kind} :{name}\b', path)
         self.assertGreater(count, 0)
-
-
 
 if __name__ == "__main__":
     unittest.main()
