@@ -14,8 +14,8 @@ END = "<!-- zoat-example:end -->"
 
 
 def sync_embedded_skill(check):
-    folder = ROOT / "modules/philosophy/examples/sophies-world"
-    example = folder / "sophies-world.zoat"
+    folder = ROOT / "modules/philosophy/examples/sophies_world"
+    example = folder / "sophies_world.zoat"
     text = example.read_text()
     start, end = "# embedded-skill:start", "# embedded-skill:end"
     if text.count(start) != 1 or text.count(end) != 1:
@@ -34,7 +34,7 @@ def sync_embedded_skill(check):
 
 
 def sync_games_sophies_world(check):
-    source = ROOT / "modules/philosophy/examples/sophies-world/sophies-world.zoat"
+    source = ROOT / "modules/philosophy/examples/sophies_world/sophies_world.zoat"
     mirror = ROOT / "modules/games/sophies_world/sophies_world.zoat"
     text = source.read_text()
     marker = "# embedded-skill:end"
@@ -72,7 +72,7 @@ def example_views():
 
 
 def render_view(before, after, code, name):
-    if name in ("sophies-world", "sophies_world"):
+    if name in ("sophies_world", "sophies_world"):
         start, end = "# embedded-skill:start", "# embedded-skill:end"
         if code.count(start) != 1 or code.count(end) != 1:
             raise ValueError("Missing or repeated embedded skill markers")
