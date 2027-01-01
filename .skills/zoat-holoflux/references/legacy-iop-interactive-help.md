@@ -19,11 +19,11 @@ LLM-Native · Ruby-Powered · Intent-Driven
 Mode: silent
 ```
 
-Only the **ZOAT and IOP identity symbols** appear; do not attach icons to HOLOFLUX or Cosmic Cycles. Use `Mode: explanatory` for `silent: false`. An explicit help or overview request always gets a response, even in silent mode. The three-line identity is repeated on explicit help or entry, **not** after every ordinary DSL message. This is visual presentation, not proof of source loading or runtime installation. See [interactive-mode.md](interactive-mode.md).
+Only the **ZOAT and IOP identity symbols** appear; do not attach icons to HOLOFLUX or Cosmic Cycles. Use `Mode: explanatory` for `silent: false`. An explicit help or overview request always gets a response, even in silent mode. The three-line identity is repeated on explicit help or entry, **not** after every ordinary DSL message. This is visual presentation, not proof of source loading or runtime installation. See [current entry guidance](../../zoat-lang-iop/SKILL.md).
 
 ## Recommended help behaviors
 
-**`/zoat enter` / `/zoat enter, silent: true`** — select an experimental conversational frame with minimal unsolicited feedback; the default is silent. **`/zoat enter, silent: false`** requests explanatory feedback. Neither form is a native command registration. Output requests, help, material warnings, ambiguity and authorization questions override silence. See [interactive mode](interactive-mode.md). After entering, the user may send questions or Ruby-shaped ZOAT expressions directly; they do not need to prefix every message with `help`. Use `help` again when they want help content. This is conversational continuity, not durable session state.
+**`/zoat enter` / `/zoat enter, silent: true`** — select an experimental conversational frame with minimal unsolicited feedback; the default is silent. **`/zoat enter, silent: false`** requests explanatory feedback. Neither form is a native command registration. Output requests, help, material warnings, ambiguity and authorization questions override silence. See [current entry guidance](../../zoat-lang-iop/SKILL.md). After entering, the user may send questions or Ruby-shaped ZOAT expressions directly; they do not need to prefix every message with `help`. Use `help` again when they want help content. This is conversational continuity, not durable session state.
 
 
 **`/zoat help` / `help :zoat`** — respond with a concise introduction to IOP-first ZOAT, experimental status, important semantic responsibilities, and short examples; offer overview or conversion if helpful. No claim of native slash-command installation.
@@ -34,9 +34,9 @@ Only the **ZOAT and IOP identity symbols** appear; do not attach icons to HOLOFL
 
 **`/zoat examples`** — offer minimal, intermediate and advanced self-contained *interactive* sequences. Advise the learner to send one expression at a time in a conversation, inspect qualified responses and preserve unknowns.
 
-**`/zoat from-prompt: ...`** — treat the text after the prefix as a prompt to interpret, not as an authorized execution order; follow [prompt translation rules](prompt-to-zoat.md).
+**`/zoat from-prompt: ...`** — treat the text after the prefix as a prompt to interpret, not as an authorized execution order; follow [current prompt translation guidance](../../zoat-lang-iop/iop-language-assistance.zoat).
 
-**`/zoat convert skill|workflow|agent`** — request/proceed using the actual source artifact; do not invent an external asset. Follow [AI asset conversion](ai-assets-to-zoat.md).
+**`/zoat convert skill|workflow|agent`** — request/proceed using the actual source artifact; do not invent an external asset. Follow [current asset conversion guidance](../../zoat-lang-iop/iop-language-assistance.zoat).
 
 These slash and `help` examples are **conversational interface proposals**, not formally registered commands or frozen ZOAT grammar. If documentation cannot be accessed, say that examples are based on available context rather than pretending the newest spec was loaded.
 
@@ -46,7 +46,7 @@ When asked how to express an intention, let the LLM form a readable Ruby-shaped 
 
 ## Complete interactive help index — use for `/zoat help`
 
-This is the **current IOP-first candidate language help**, aligned to the [legacy `zoat-lang` interactive help](../../zoat-lang/SKILL.md) where compatible, and the [HOLOFLUX canonical source](../holoflux.zoat). It is a Markdown help specification for an LLM, **not** an executable registry or complete formally accepted parser grammar.
+This is the **current IOP-first candidate language help**, aligned to the [current IOP skill guidance](../../zoat-lang-iop/SKILL.md) where compatible, and the [HOLOFLUX canonical source](../holoflux.zoat). It is a Markdown help specification for an LLM, **not** an executable registry or complete formally accepted parser grammar.
 
 ### Interactive Help Layout — default three-section view
 

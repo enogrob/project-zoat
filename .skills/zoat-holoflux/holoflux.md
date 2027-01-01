@@ -1729,7 +1729,7 @@ The following table is synchronized with the **complete v1.9.0 `holoflux.zoat` d
 | Krishnamurti — *Freedom from the Known* | Conditioning and observation |
 | [Schneider — *A Beginner’s Guide to Constructing the Universe*](https://books.google.com.br/books/about/A_Beginner_s_Guide_to_Constructing_the_U.html?id=3JwMAwAAQBAJ) | Number and geometry as symbolic perspectives |
 | [Earlier HOLOFLUX foundations](https://github.com/ezoatworks/holoflux/blob/main/docs/foundations/holoflux.md) | Project conceptual background |
-| [ZOAT visual Mermaid — conversational profile](../zoat-visual-mermaid/references/conversational-profile.md) | Visual convention used by the diagrams, **not** a HOLOFLUX semantic requirement |
+| [ZOAT visual Mermaid — conversational profile](../zoat-visual-mermaid/mermaid-guidance.zoat) | Visual convention used by the diagrams, **not** a HOLOFLUX semantic requirement |
 | [ZOAT visual text](../zoat-visual-text/SKILL.md) | Editorial conventions |
 | [ZOAT visual rich](../zoat-visual-rich/SKILL.md) and [semantic deck registry](../zoat-visual-rich/decks/README.md) | Optional future cards and symbolic collections |
 

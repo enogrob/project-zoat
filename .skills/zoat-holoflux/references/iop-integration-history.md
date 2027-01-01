@@ -15,7 +15,7 @@ evaluate :understanding, with: :evolution, from: :previous, to: :current
 
 `evolution_quality` compares accessible prior/current understanding (`:improved`, `:unchanged`, `:regressed`, `:indeterminate`); `claim_support` separately judges evidence (`:supported`, `:mixed`, `:insufficient`). The implicit form must not invent a baseline; a missing one makes evolution indeterminate even when present claims are supported. Both forms should agree on identical supplied checkpoints and evidence. Preserve source-level support and unknowns, avoid mistaking more fluent text for progress, and do not attribute actual state mutation or verification to the expression.
 
-The 2026-11-22 local HOLOFLUX 003 dual-axis report found 9/10 quality agreement, 6/10 support agreement, 5/10 joint agreement (Qwen3:4b, 10 calls); independent explanation review remains pending. Refer to [zoat-holoflux v1.10.0](../zoat-holoflux/SKILL.md) and its canonical `holoflux.zoat`. No Cosmic Cycles replacement or new agent interface is implied.
+The 2026-11-22 local HOLOFLUX 003 dual-axis report found 9/10 quality agreement, 6/10 support agreement, 5/10 joint agreement (Qwen3:4b, 10 calls); independent explanation review remains pending. Refer to [zoat-holoflux v1.10.0](../SKILL.md) and its canonical `holoflux.zoat`. No Cosmic Cycles replacement or new agent interface is implied.
 
 
 

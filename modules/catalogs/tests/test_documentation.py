@@ -10,10 +10,10 @@ ROOT = Path(__file__).resolve().parents[3]
 class DocumentationTest(unittest.TestCase):
     def test_local_markdown_links(self):
         files = [ROOT / "README.md", ROOT / "src/README.md"]
-        for directory in ("modules", "catalogs", "docs"):
+        for directory in ("modules", "catalogs", "docs", ".skills"):
             files.extend((ROOT / directory).rglob("*.md"))
         for file in files:
-            for link in re.findall(r'(?<!!)\[[^\]\n]+\]\(([^\s)]+)\)', file.read_text()):
+            for link in re.findall(r'!?\[[^\]\n]+\]\(([^\s)]+)\)', file.read_text()):
                 target = urlsplit(link)
                 if target.scheme or target.netloc or not target.path:
                     continue
