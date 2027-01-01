@@ -15,7 +15,7 @@ Domain folders contain one or more experimental `.zoat` files. A file can declar
 
 ## Discovery and references
 
-Start with [the module catalog](../catalogs/modules.zoat). The source, RAG, agent and workflow catalogs retain identifiers for discovery. An entry with a `definition:` path refers to the declaration of the same kind and identifier in that file. Paths are relative to the repository root. Read the declaration before interpreting it.
+Start with [the module catalog](../catalogs/modules.zoat). The source, RAG, agent, group, session and workflow catalogs retain identifiers for discovery. An entry with a `definition:` path refers to the declaration of the same kind and identifier in that file. Paths are relative to the repository root. Read the declaration before interpreting it.
 
 Shared definitions, agent groups and session templates remain in their catalogs. Domain-specific groups and sessions can also use definition references. Skill packages remain in their existing skill directories. A module can reference them across domains. Catalog entries and workflows do not grant access or execute actions. Hosts must resolve bindings and permissions.
 

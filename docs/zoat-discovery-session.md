@@ -9,7 +9,7 @@ intention "Find resources to study observation"
 
 session :discovery do
   invite :discovery_researcher
-  explore :skills, :agents, :rags, :sources, :workflows
+  explore :skills, :agents, :rags, :sources, :workflows, :modules
   discover :external_sources, when: :needed_and_authorized
   recommend :resources, :next_steps
 end
@@ -20,7 +20,7 @@ This is conversational ZOAT notation. The invitation selects a role for the sess
 ## How discovery works
 
 1. Read the [catalog index](../catalogs/index.zoat) and resolve relevant entries and aliases. Use available CLI lookup for exact matches when supported.
-2. Search across relevant catalogs. Follow external sources when requested or useful and authorized.
+2. Search across relevant catalogs, including the [module catalog](../catalogs/modules.zoat). For catalog-specific tasks, use the [catalog workflows](../modules/catalogs/README.md). Follow external sources when requested or useful and authorized.
 3. Compare relevance, authority and observed accessibility. Record source links, versions and missing evidence.
 4. Recommend a short list and explain how the assets fit the intention. Wait for the user to select what to activate.
 

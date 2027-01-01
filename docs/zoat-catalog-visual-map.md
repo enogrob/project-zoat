@@ -1,6 +1,6 @@
 # ZOAT Catalog Visual Map
 
-This map consolidates the seven catalogs registered in [index.zoat](../catalogs/index.zoat). It describes the catalog snapshot at [`e1f17c9`](https://github.com/enogrob/project-zoat/commit/e1f17c926e36afd6115989b663d0f40e903c8c23). Catalog declarations describe resources and relationships. Access, permissions and execution depend on the host.
+This map originated with the seven-catalog snapshot at [`e1f17c9`](https://github.com/enogrob/project-zoat/commit/e1f17c926e36afd6115989b663d0f40e903c8c23). The current [catalog index](../catalogs/index.zoat) also registers modules. The overview includes that navigation path. Catalog declarations describe resources and relationships. Access, permissions and execution depend on the host.
 
 ## Catalog overview
 
@@ -15,10 +15,11 @@ flowchart LR
   C --> skills(["🛠️ skills"])
   C --> sessions(["💬 sessions"])
   C --> workflows(["⚙️ workflows"])
+  C --> modules["modules"]
   classDef core fill:#FFF1BF,stroke:#C8A84E,color:#263238
   classDef asset fill:#DCEFD6,stroke:#86A878,color:#263238
   class I,D core
-  class C,sources,agents,agent_groups,rags,skills,sessions,workflows asset
+  class C,sources,agents,agent_groups,rags,skills,sessions,workflows,modules asset
 ```
 
 Arrows in this overview indicate navigation from the index. Discovery is a conversational activity, and the index does not launch it.

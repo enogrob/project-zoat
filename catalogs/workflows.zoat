@@ -15,4 +15,13 @@ catalog :zoat_workflows do
   workflow :zoat_documentation_update,
     definition: "modules/zoat/core_iop.zoat"
 
+
+  workflow :catalog_discovery,
+    definition: "modules/catalogs/discovery.zoat"
+
+  workflow :catalog_resolution,
+    definition: "modules/catalogs/resolution.zoat"
+
+  workflow :catalog_validation,
+    definition: "modules/catalogs/validation.zoat"
 end

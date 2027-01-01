@@ -54,7 +54,7 @@ The [module catalog](catalogs/modules.zoat) indexes domain folders under [module
 
 ## Catalog discovery
 
-The [workflow catalog](catalogs/workflows.zoat) describes coordinated work, including `:blog_post_creation`. The [catalog guide](docs/zoat-catalogs.md) explains resolution and lists the available skills. The [source catalog](catalogs/sources.zoat) identifies this repository as `:project_zoat`. The [catalog index](catalogs/index.zoat) lists sources, agents, agent groups, RAG profiles and skills. The [skill catalog](catalogs/skills.zoat) maps stable identifiers and aliases to files under `.skills/`.
+The [workflow catalog](catalogs/workflows.zoat) describes coordinated work, including `:blog_post_creation`. The [catalog guide](docs/zoat-catalogs.md) explains resolution and lists the available skills. The [source catalog](catalogs/sources.zoat) identifies this repository as `:project_zoat`. The [catalog index](catalogs/index.zoat) lists sources, agents, agent groups, RAG profiles, skills, sessions, workflows and modules. The [skill catalog](catalogs/skills.zoat) maps stable identifiers and aliases to files under `.skills/`.
 
 ```ruby
 source :project_zoat,
