@@ -47,7 +47,7 @@ def sync_games_sophies_world(check):
 
 def example_views():
     folders = list((ROOT / "modules").glob("**/examples/*"))
-    folders.extend(ROOT / "modules/games" / name for name in ("sophies_world", "specialized-agents"))
+    folders.extend(ROOT / "modules/games" / name for name in ("sophies_world", "specialized_agents"))
     for folder in sorted(folders):
         if not folder.is_dir():
             continue

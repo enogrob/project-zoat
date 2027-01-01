@@ -4,7 +4,7 @@ Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
 
 ## Files
 
-[specialized-agents.zoat](specialized-agents.zoat) contains the example input.
+[specialized_agents.zoat](specialized_agents.zoat) contains the example input.
 
 ## Example input
 
