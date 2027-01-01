@@ -1,3 +1,6 @@
+# Catalog of ZOAT sessions.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
 # Entries with definition: resolve the named session in that repository-relative file.
 # Reusable conversational sessions. Invitations describe roles in the current conversation.
 catalog :zoat_sessions do

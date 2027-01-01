@@ -1,3 +1,6 @@
+# Workflow for exploration through HOLOFLUX inquiry.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
 # Experimental ZOAT domain entry. Host access and execution remain separate.
 workflow :zoat_holoflux do
   intention "Explore a topic through HOLOFLUX inquiry"

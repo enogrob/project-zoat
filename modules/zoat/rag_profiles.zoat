@@ -1,3 +1,6 @@
+# ZOAT zoat module for rag profiles.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
 # Experimental ZOAT definitions. Host access remains separate.
 
 rag :html_collection do

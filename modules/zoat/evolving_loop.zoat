@@ -1,7 +1,9 @@
+# Workflow for proposing, reviewing and validating ZOAT changes.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
 # ZOAT Evolving Loop
 # Experimental workflow for proposing, reviewing and validating ZOAT changes.
 #
-# Crafted (c) 2026 by Zoatworks - Turning Complexity into Understanding
 # Experimental semantic proposal. Host execution and catalog integration are separate.
 workflow :evolving_loop do
   intention "Evolve ZOAT through evidence, review and approved changes"

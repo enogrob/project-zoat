@@ -1,3 +1,6 @@
+# ZOAT skills module for registry.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
 # Skill discovery metadata. Skill guidance remains in the referenced SKILL.md files.
 
 skill :zoat_lang_iop,

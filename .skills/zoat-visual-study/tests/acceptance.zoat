@@ -1,3 +1,6 @@
+# Manual acceptance scenarios for the study skill.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
 # Manual behavioral scenarios; no test runner or passing result implied.
 validate :zoat_study do
   scenario :first_lesson do

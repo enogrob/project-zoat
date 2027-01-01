@@ -1,3 +1,6 @@
+# ZOAT research module for papers.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
 # Experimental ZOAT definitions. Host access remains separate.
 
 rag :research_papers do

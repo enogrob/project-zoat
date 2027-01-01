@@ -1,3 +1,6 @@
+# ZOAT skills module for discovery.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
 # Experimental ZOAT domain entry. Host access and execution remain separate.
 workflow :skills_discovery do
   intention "Discover skills relevant to an intention"

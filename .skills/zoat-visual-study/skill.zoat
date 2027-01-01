@@ -1,3 +1,6 @@
+# Adaptive study skill contract and learning guidance.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
 # Experimental LLM-interpreted contract; not executable Ruby.
 skill :zoat_study do
   version "0.2.0"
