@@ -54,6 +54,8 @@ The [module catalog](catalogs/modules.zoat) indexes domain folders under [module
 
 ## Regression tests
 
+The [live acceptance scenarios](modules/catalogs/tests/live_acceptance.md) and [recorded results](modules/catalogs/tests/live_results.md) cover conversational host behavior. The regression guide also explains the optional local pre-commit hook.
+
 Run `python3 modules/catalogs/tests/run_all.py` from the repository root.
 The suite requires Python 3, Git and Ruby with Minitest. See the
 [regression guide](modules/catalogs/tests/README.md) for coverage, host

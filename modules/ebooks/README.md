@@ -16,3 +16,5 @@ Domain-specific sources, RAG profiles, agents and workflows are declared in the 
 ## Tests
 
 From the repository root, run `python3 -m unittest discover -s modules/ebooks/tests`.
+
+See the [distribution review](rights_review.md) for edition-level limitations.

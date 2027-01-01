@@ -48,3 +48,24 @@ A reachable URL or catalog record does not establish permission. Keep
 unverified or privately licensed copies in the ignored local directory.
 Review repository history and existing distributions separately if earlier
 copies were published. This suite does not audit remote rights or erase history.
+
+## Automatic local checks
+
+Enable the versioned pre-commit hook in your clone with
+
+```sh
+git config --local core.hooksPath modules/catalogs/tests/hooks
+```
+
+The hook runs the full suite against a temporary copy of the staged tree.
+It requires Git, Python 3, Ruby and Minitest. A failure stops the commit.
+This replaces the clone's configured hooks path, so review existing hooks first.
+To disable it, unset `core.hooksPath` or restore its previous value.
+No hosted CI configuration is installed.
+
+## Documentation consistency
+
+The suite checks local Markdown link targets in the root README, domain
+modules, catalogs, docs and local-source guide. Domain examples are kept
+under their module directories. Skill examples remain with their skill packages.
+External URLs and Markdown anchor destinations are outside this check.

@@ -18,7 +18,7 @@ Domain folders contain one or more experimental `.zoat` files. A file can declar
 
 Start with [the module catalog](../catalogs/modules.zoat). The source, RAG, agent, group, session and workflow catalogs retain identifiers for discovery. An entry with a `definition:` path refers to the declaration of the same kind and identifier in that file. Paths are relative to the repository root. Read the declaration before interpreting it.
 
-Shared definitions, agent groups and session templates remain in their catalogs. Domain-specific groups and sessions can also use definition references. Skill packages remain in their existing skill directories. A module can reference them across domains. Catalog entries and workflows do not grant access or execute actions. Hosts must resolve bindings and permissions.
+Catalogs index definitions in domain files, including agent groups and session templates. Skill packages remain in their existing skill directories. A module can reference them across domains. Catalog entries and workflows do not grant access or execute actions. Hosts must resolve bindings and permissions.
 
 David Bohm and the Zoatworks blog have no configured source in this repository. Supply authorized sources when using those entries.
 
@@ -27,3 +27,5 @@ David Bohm and the Zoatworks blog have no configured source in this repository. 
 From the repository root, run `python3 modules/catalogs/tests/run_all.py` to run the Python structural suites and Ruby module tests. Ruby must be installed for the full run. Use `python3 modules/catalogs/tests/run_all.py --python-only` to explicitly skip Ruby.
 
 Tests remain in their domain folders. The runner discovers Python suites under `modules/*/tests/` and Ruby files matching `*_test.rb` under `modules/`. These checks cover structure and references. Host execution and semantic scenarios require separate validation.
+
+See the [live acceptance tests](catalogs/tests/live_acceptance.md), [recorded results](catalogs/tests/live_results.md), and [regression guide](catalogs/tests/README.md) for the local hook and limitations.

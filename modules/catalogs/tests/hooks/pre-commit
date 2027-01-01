@@ -1,0 +1,15 @@
+#!/bin/sh
+# Test the staged tree, including changes not yet committed.
+set -eu
+root=$(git rev-parse --show-toplevel)
+tree=$(git write-tree)
+tmp=$(mktemp -d "${TMPDIR:-/tmp}/zoat-staged.XXXXXX")
+trap 'rm -rf "$tmp"' EXIT HUP INT TERM
+git -C "$root" archive "$tree" | tar -x -C "$tmp"
+# Git hooks can inherit index and repository environment variables.
+# Clear them before creating the isolated repository.
+unset $(git rev-parse --local-env-vars)
+git -C "$tmp" init -q
+git -C "$tmp" add -f .
+cd "$tmp"
+PYTHONDONTWRITEBYTECODE=1 python3 modules/catalogs/tests/run_all.py
