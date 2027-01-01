@@ -36,6 +36,10 @@ After installing the bridge and authorizing the sites
 
 The bridge targets an open ChatGPT browser tab. Split view is a Chrome feature and may vary by version.
 
+![Annotated Chrome split view showing project-zoat on the left, a regular ChatGPT conversation on the right, and the Bridge and code-block buttons](chatgpt-bridge-split-view.webp)
+
+*The numbered annotations show the Split view control, the project-zoat tab and the regular ChatGPT tab. The green annotations identify the Bridge and the code handoff. The screenshot illustrates the workflow; Chrome and ChatGPT controls may change.*
+
 ## Permissions and behavior
 
 The extension requests ChatGPT access and asks for each website host when you authorize it. Only configured origins activate the blog integration. Remove an origin in the options page to stop integration there, then reload the blog. Clicking the ChatGPT icon submits code automatically when the composer is empty. Review code for sensitive information before clicking. If the composer already contains a draft, the bridge leaves it unsent. Modified clicks on an existing blog link retain its normal behavior.
