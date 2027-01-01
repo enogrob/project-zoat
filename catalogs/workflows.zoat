@@ -1,3 +1,6 @@
+# Catalog of ZOAT workflows.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
 # Entries with definition: resolve the named declaration in that repository-relative file.
 # Experimental semantic workflows. A host supplies execution and permissions.
 catalog :zoat_workflows do

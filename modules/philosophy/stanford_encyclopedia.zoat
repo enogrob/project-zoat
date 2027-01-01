@@ -1,3 +1,6 @@
+# ZOAT philosophy module for stanford encyclopedia.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
 # Experimental domain entry.
 workflow :philosophy_stanford_encyclopedia do
   intention "Explore philosophy through accessible Stanford Encyclopedia entries"

@@ -1,3 +1,6 @@
+# ZOAT skills module for evaluation.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
 # Experimental ZOAT domain entry. Host access and execution remain separate.
 workflow :skills_evaluation do
   intention "Review a selected skill and its dependencies"

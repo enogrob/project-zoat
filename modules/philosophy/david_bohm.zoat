@@ -1,3 +1,6 @@
+# ZOAT philosophy module for david bohm.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
 # Experimental ZOAT domain entry. Host access and execution remain separate.
 workflow :philosophy_david_bohm do
   intention "Explore David Bohm using sources supplied by the user"

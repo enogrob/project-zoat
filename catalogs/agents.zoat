@@ -1,3 +1,6 @@
+# Catalog of ZOAT agents.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
 # Entries with definition: resolve the named declaration in that repository-relative file.
 # ZOAT built-in agent profiles · experimental semantic definitions.
 # Profiles describe roles. Host tools and permissions remain separate.

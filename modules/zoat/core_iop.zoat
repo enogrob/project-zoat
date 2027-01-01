@@ -1,3 +1,6 @@
+# ZOAT zoat module for core iop.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
 # Experimental ZOAT domain entry. Host access and execution remain separate.
 workflow :zoat_core_iop do
   intention "Understand and review ZOAT Core IOP"

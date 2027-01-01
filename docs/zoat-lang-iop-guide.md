@@ -1159,6 +1159,8 @@ The [architecture study guide](https://github.com/ezoatworks/zoat/blob/main/docs
 
 ### Language Evolution Module
 
+![ZOAT architecture showing the three layers and the Language Evolution Module loop](../images/zoat-architecture.webp)
+
 **Learning objective** · Recognize a genuine language limitation, investigate relevant language constructs and distinguish a candidate, trial and incorporated extension.
 
 **Expected outcome** · A portable, versioned proposal with a concrete need, before/after examples, source references, compatibility checks and incorporation criteria.

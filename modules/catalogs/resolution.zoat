@@ -1,3 +1,6 @@
+# ZOAT catalogs module for resolution.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
 # Experimental catalog resolution workflow.
 workflow :catalog_resolution do
   intention "Resolve a catalog identifier or alias to its definition"

@@ -1,3 +1,6 @@
+# ZOAT blogs module for zoatworks.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
 # Experimental ZOAT domain entry. Host access and execution remain separate.
 workflow :blogs_zoatworks do
   intention "Prepare editorial work for a user-bound Zoatworks blog"
