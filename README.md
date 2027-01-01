@@ -239,6 +239,8 @@ flowchart TD
 
 ### Language Evolution Module
 
+![ZOAT three layers and Language Evolution Module](images/zoat-architecture.webp)
+
 ZOAT is an evolving language. Its **Language Evolution Module** investigates and improves the language itself, as a concrete need arises, across Core IOP, AI Domain and Host Realization. It considers relevant syntax, operators, semantics, composition, types, control flow, modularity, concurrency, verification and execution models from Ruby and other languages and paradigms. It prefers existing expressions and the smallest useful extension.
 
 Unlike the Intent Loop and HOLOFLUX, which develop understanding within an intention, Language Evolution examines the language used to express that intention. It does not self-modify or grant execution capabilities.
