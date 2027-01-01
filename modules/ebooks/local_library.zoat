@@ -33,82 +33,76 @@ source :open_library,
   access: :documentation_observed,
   checked_on: "2026-12-27"
 
-# Definition moved from catalogs/sources.zoat
+# Ebook locations. Local files require an authorized host binding.
 source :sophies_world,
   type: :ebook,
-  uri: "https://github.com/enogrob/project-zoat",
-  ref: "main",
-  path: "modules/ebooks/sources/ebook01.pdf",
+  provider: :local,
+  path: "src/ebooks/ebook01.pdf",
+  binding: :required,
+  reference_uri: "https://us.macmillan.com/books/9781250860491/sophiesworld/",
   format: :pdf,
   roles: [:knowledge],
-  description: "Sophie's World - Jostein Gaarder",
-  checked_on: "2026-12-27"
+  description: "Sophie's World - Jostein Gaarder"
 
-# Definition moved from catalogs/sources.zoat
 source :awakening_of_intelligence,
   type: :ebook,
-  uri: "https://github.com/enogrob/project-zoat",
-  ref: "main",
-  path: "modules/ebooks/sources/ebook02.pdf",
+  provider: :local,
+  path: "src/ebooks/ebook02.pdf",
+  binding: :required,
+  reference_uri: "https://kfimumbai.org/en/publication/the-awakening-of-intelligence/",
   format: :pdf,
   roles: [:knowledge],
-  description: "The Awakening of Intelligence - J. Krishnamurti",
-  checked_on: "2026-12-27"
+  description: "The Awakening of Intelligence - J. Krishnamurti"
 
-# Definition moved from catalogs/sources.zoat
 source :the_kybalion,
   type: :ebook,
-  uri: "https://github.com/enogrob/project-zoat",
-  ref: "main",
-  path: "modules/ebooks/sources/ebook03.pdf",
+  uri: "https://www.kybalion.org/TheKybalion.pdf",
+  access: :pdf_link_observed,
+  fallback_path: "src/ebooks/ebook03.pdf",
+  reference_uri: "https://www.gutenberg.org/ebooks/14209",
   format: :pdf,
   roles: [:knowledge],
-  description: "The Kybalion - Three Initiates",
-  checked_on: "2026-12-27"
+  description: "The Kybalion - Three Initiates"
 
-# Definition moved from catalogs/sources.zoat
 source :constructing_the_universe,
   type: :ebook,
-  uri: "https://github.com/enogrob/project-zoat",
-  ref: "main",
-  path: "modules/ebooks/sources/ebook04.epub",
+  provider: :local,
+  path: "src/ebooks/ebook04.epub",
+  binding: :required,
+  reference_uri: "https://openlibrary.org/books/OL1745732M",
   format: :epub,
   roles: [:knowledge],
-  description: "A Beginner's Guide To Constructing The Universe - Michael Scheider",
-  checked_on: "2026-12-27"
+  description: "A Beginner's Guide To Constructing The Universe - Michael S. Schneider"
 
-# Definition moved from catalogs/sources.zoat
 source :the_book_of_macrobiotics,
   type: :ebook,
-  uri: "https://github.com/enogrob/project-zoat",
-  ref: "main",
-  path: "modules/ebooks/sources/ebook05.pdf",
+  provider: :local,
+  path: "src/ebooks/ebook05.pdf",
+  binding: :required,
+  reference_uri: "https://www.simonandschuster.com/books/The-Book-of-Macrobiotics/Michio-Kushi/9780757053429",
   format: :pdf,
   roles: [:knowledge],
-  description: "The Book of Macrobiotics - Michio Kushi",
-  checked_on: "2026-12-27"
+  description: "The Book of Macrobiotics - Michio Kushi"
 
-# Definition moved from catalogs/sources.zoat
 source :game_of_life,
   type: :ebook,
-  uri: "https://github.com/enogrob/project-zoat",
-  ref: "main",
-  path: "modules/ebooks/sources/ebook06.pdf",
+  uri: "https://pdf.infobooks.org/ING/aldus/the-game-of-life-and-how-to-play-it-florence-scovel-shinn.pdf",
+  access: :pdf_unverified,
+  fallback_path: "src/ebooks/ebook06.pdf",
+  reference_uri: "https://www.gutenberg.org/ebooks/74878",
   format: :pdf,
   roles: [:knowledge],
-  description: "Game of Life - Florence Scovel Shinn",
-  checked_on: "2026-12-27"
+  description: "The Game of Life and How to Play It - Florence Scovel Shinn"
 
-# Definition moved from catalogs/sources.zoat
 source :book_of_wisdom,
   type: :ebook,
-  uri: "https://github.com/enogrob/project-zoat",
-  ref: "main",
-  path: "modules/ebooks/sources/ebook07.pdf",
+  provider: :local,
+  path: "src/ebooks/ebook07.pdf",
+  binding: :required,
+  reference_uri: "https://books.apple.com/gb/book/the-book-of-wisdom/id6797658559",
   format: :pdf,
   roles: [:knowledge],
-  description: "Book of Wisdom - Harry Joseph",
-  checked_on: "2026-12-27"
+  description: "Book of Wisdom - Harry Joseph"
 
 # Definition moved from catalogs/rags.zoat
 rag :gutenberg do

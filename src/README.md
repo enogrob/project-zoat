@@ -44,3 +44,7 @@ sources action: :refresh,
 Optionally provide `agents.zoat` and `rags.zoat` to the host. These files are ignored by Git. See the [agent guide](../docs/zoat-agent-catalog.md) and [RAG guide](../docs/zoat-rag-catalog.md). Keep private identifiers and credentials out of public commits. Git ignore rules do not protect files already tracked by Git.
 
 A declaration does not authenticate the host or establish that a book has been read. Index changes require explicit authorization and a writable host.
+
+## Local ebooks
+
+Place authorized local copies under `src/ebooks/` using the filenames in [the ebook definitions](../modules/ebooks/local_library.zoat). This directory is ignored by Git. Public PDF links are separate from bibliographic reference links. A host must confirm access and may use the local fallback when the PDF is unavailable.

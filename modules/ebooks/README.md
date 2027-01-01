@@ -2,7 +2,7 @@
 
 Calibre uses a private host binding. The local library uses the existing ebooks_library profile and registered sources. Check edition access and rights before reading.
 
-Local ebook files are stored in [sources/](sources/). Paths in the local library definition are relative to the repository root.
+Local ebook files belong in the ignored `src/ebooks/` directory. Create it and supply authorized copies using the filenames in `local_library.zoat`. Public PDF links are used where available. The Game of Life PDF link is unverified and has a local fallback. Publisher and catalog links are reference metadata, not full-text URLs.
 
 ## Definitions
 
