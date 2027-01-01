@@ -36,6 +36,20 @@ After installing the bridge and authorizing the sites
 
 The bridge targets an open ChatGPT browser tab. Split view is a Chrome feature and may vary by version.
 
+### Set up the split-view shortcuts
+
+The screenshot shows an optional shortcut-based setup. Your shortcut names can differ.
+
+1. Open Chrome **Split view** using the pinned toolbar button or the tab menu.
+2. In the left pane, select your **ZOAT Lang IOP** shortcut, or open the [enogrob blog](https://enogrob.github.io/) to follow the latest posts.
+3. In the right pane, select your **ChatGPT** shortcut or open [ChatGPT](https://chatgpt.com/). Sign in if needed.
+
+![Chrome split view with numbered steps for the Split view button, the ZOAT Lang IOP shortcut and the ChatGPT shortcut](chatgpt-bridge-0.webp)
+
+*The numbered shortcuts illustrate the setup. After opening a post, use the Bridge button beside a code block as shown below.*
+
+### Send a code block to ChatGPT
+
 ![Annotated Chrome split view showing project-zoat on the left, a regular ChatGPT conversation on the right, and the Bridge and code-block buttons](chatgpt-bridge-split-view.webp)
 
 *The numbered annotations show the Split view control, the project-zoat tab and the regular ChatGPT tab. The green annotations identify the Bridge and the code handoff. The screenshot illustrates the workflow; Chrome and ChatGPT controls may change.*
