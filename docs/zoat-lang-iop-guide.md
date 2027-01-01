@@ -1359,7 +1359,7 @@ evolve :zoat, action: :incorporate, proposal: :pipe_001, revision: 1
 
 1. Resolve the proposal and repository base version; verify it is still current. Stop on conflicts or changes to the approved candidate.
 2. Check documented vocabulary and alternatives; preserve intent, evidence, uncertainties and host authority. Validate positive, negative and regression examples. For new or changed Ruby-shaped syntax/examples, require an observed Ruby syntax check.
-3. Prepare the minimal patch and migration or rollback. Synchronize both skill distributions (`.skills/zoat-lang-iop` and `skills/zoat`), their companions, README, this guide, affected help/vocabulary, ontology, catalogs and examples.
+3. Prepare the minimal patch and migration or rollback. Synchronize the `.skills/zoat-lang-iop` skill and its companions, README, this guide, affected help/vocabulary, ontology, catalogs and examples.
 4. Increment the current content patch version, recompute skill revision under the existing contract and preserve historical provenance. Review diff, links and distribution consistency.
 5. Apply or commit only through an authorized host. Read back the files and commit or change receipt; mark the proposal incorporated only after a verified write.
 
@@ -1369,7 +1369,7 @@ If any required check or permission is missing, keep the proposal portable and r
 
 </details>
 
-The governing contract is [language-evolution.zoat](../.skills/zoat-lang-iop/language-evolution.zoat); the plugin distribution includes equivalent guidance in [skills/zoat/SKILL.md](../skills/zoat/SKILL.md). See also the [Core IOP ontology](zoat-core-iop-ontology.md) for the original semantic commitments.
+The governing contract is [language-evolution.zoat](../.skills/zoat-lang-iop/language-evolution.zoat), with guidance in [ZOAT Lang IOP](../.skills/zoat-lang-iop/SKILL.md). See also the [Core IOP ontology](zoat-core-iop-ontology.md) for the original semantic commitments.
 
 ### Learning path
 
