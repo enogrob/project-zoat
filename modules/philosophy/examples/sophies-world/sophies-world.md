@@ -153,7 +153,7 @@ end
   source :ebook,
     title: "O Mundo de Sofia",
     author: "Jostein Gaarder",
-    binding: :authorized_reader_copy,
+    uri: "https://www.colegioceijf.com.br/wp-content/uploads/2021/06/O-MUNDO-DE-SOFIA-JOSTEIN-GAARDEN-1-3o-B.pdf",
     language: :pt_BR
 
   apply_skill :zoat_philosophical_journey,
