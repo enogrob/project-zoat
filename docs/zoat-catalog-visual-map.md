@@ -223,7 +223,7 @@ Counts and definitions below are generated from the current catalog indexes.
 | `:zoat_visual_technical` | `:skill` | [File](../modules/skills/registry/registry.zoat) | :visual_technical |
 | `:zoat_visual_text` | `:skill` | [File](../modules/skills/registry/registry.zoat) | :visual_text |
 | `:zoat_blog_editor` | `:skill` | [File](../modules/skills/registry/registry.zoat) | :blog_editor |
-| `:zoat_philosophical_journey` | `:skill` | [File](../modules/philosophy/examples/sophies-world/skill.zoat) | — |
+| `:zoat_philosophical_journey` | `:skill` | [File](../modules/philosophy/examples/sophies_world/skill.zoat) | — |
 
 ## Sessions
 
