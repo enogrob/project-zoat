@@ -2,7 +2,7 @@
 
 See the [catalog organization and resolution guide](zoat-catalogs.md).
 
-The [built-in catalog](../catalogs/agents.zoat) contains reusable semantic profiles for working with ZOAT sources. Definitions use `do ... end` blocks and multiple symbol arguments. They describe intended contributions. The host supplies tools and enforces permissions.
+The [built-in catalog](../catalogs/agents.zoat) indexes reusable semantic profiles for working with ZOAT sources. Definitions use `do ... end` blocks and multiple symbol arguments. They describe intended contributions. The host supplies tools and enforces permissions.
 
 ## Profiles
 
@@ -94,7 +94,7 @@ project-zoat/
 
 ## Agent groups
 
-[agent_groups.zoat](../catalogs/agent_groups.zoat) defines `:source_research`, `:technical_learning`, `:research_review`, `:visual_learning`, `:zoat_review`, `:capability_review` and `:video_research`. Members refer to profiles in the built-in catalog.
+[agent_groups.zoat](../catalogs/agent_groups.zoat) indexes `:source_research`, `:technical_learning`, `:research_review`, `:visual_learning`, `:zoat_review`, `:capability_review` and `:video_research`. Members refer to profiles in the built-in catalog.
 
 ```ruby
 agents as: :groups
@@ -169,6 +169,6 @@ The actual target remains required. Report inaccessible documentation, distingui
 
 ## Documentation maintenance
 
-The `:zoat_documentation_maintainer` compares actual documentation against `:zoat_knowledge` and relevant `:zoat_project_docs`. It follows `:zoat_lang_iop` and `:zoat_source_verification`. Use `:zoat_visual_mermaid` with `visual_profile: :conversational, with: :emoticons` for diagrams, `:zoat_visual_text` for explanatory text components, and `:zoat_visual_rich` for portable visual components when appropriate to the medium.
+The `:zoat_documentation_maintainer` compares actual documentation against `:zoat_knowledge` and relevant `:zoat_project_docs`. It follows `:zoat_lang_iop` and `:zoat_source_verification`. Use `:zoat_visual_mermaid` with `visual_profile: :conversational, with: :emoticons, font_size: 13` for diagrams, `:zoat_visual_text` for explanatory text components, and `:zoat_visual_rich` for portable visual components when appropriate to the medium.
 
 The [documentation update workflow](../catalogs/workflows.zoat) invites the discovery researcher and ZOAT reviewer. It preserves Core IOP semantics, requires authorization for writes and author approval before merging. Report unverified rendering or source access.

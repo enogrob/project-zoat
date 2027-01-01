@@ -17,7 +17,7 @@ The [Source Ontology](zoat-source-ontology.md) describes the broader source mode
 
 ## Logical collection sources
 
-The [source catalog](../catalogs/sources.zoat) declares `:calibre_drive` and `:krishnamurti_collection` with `provider: :google_drive`. Their corresponding RAGs are `:calibre` and `:krishnamurti`. Supply the private folder location using the same source identifier in `src/sources.zoat`. The host requests missing locations and checks authorized connector access. See the [RAG guide](zoat-rag-catalog.md).
+The [source catalog](../catalogs/sources.zoat) indexes `:calibre_drive` and `:krishnamurti_collection` with `provider: :google_drive`. Their corresponding RAGs are `:calibre` and `:krishnamurti`. Supply the private folder location using the same source identifier in `src/sources.zoat`. The host requests missing locations and checks authorized connector access. See the [RAG guide](zoat-rag-catalog.md).
 
 ## Local sources
 
@@ -292,7 +292,7 @@ The catalog does not certify quality or safety. A source can be declared, access
 
 ## Contribute
 
-Add a `source` entry to [sources.zoat](../catalogs/sources.zoat) with an identifier, URI, type and description. For repositories, include a verified commit ref and relevant path. Include a sample skill path only after inspecting it. Record a repository license only when verified and note file-specific terms separately. Update the checked date and this guide when adding a source category.
+Add a `source` declaration to the appropriate [domain module](../modules/README.md), then index its identifier and definition path in [sources.zoat](../catalogs/sources.zoat). Include the URI, type and description in the declaration. For repositories, include a verified commit ref and relevant path. Include a sample skill path only after inspecting it. Record a repository license only when verified and note file-specific terms separately. Update the checked date and this guide when adding a source category.
 
 ## References
 

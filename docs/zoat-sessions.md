@@ -28,9 +28,10 @@ Session declarations describe behavior in the current conversation. Consult the 
 ## Discovery and workflow boundaries
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"nodeSpacing":36,"rankSpacing":44,"padding":8}}}%%
 flowchart TD
-    I[User intention] --> D[Discovery session]
-    D -->|invites| R[Discovery researcher]
+    I(["🎯 User intention"]) --> D(["💬 Discovery session"])
+    D -->|invites| R(["🧠 Discovery researcher"])
     R -->|consults| C[Project catalogs]
     R -.->|when useful and authorized| X[External sources]
     C --> A[Assess candidates]

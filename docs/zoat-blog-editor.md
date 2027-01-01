@@ -24,7 +24,7 @@ For ZOAT topics, consult `:zoat_knowledge` and the project documentation as need
 
 ## Workflow catalog
 
-The [workflow catalog](../catalogs/workflows.zoat) defines `:blog_post_creation`. It coordinates the `:blog_editorial` group, `:blog_history` RAG and visual skills through discovery, planning, drafting, visuals, review and publication. The host supplies actual execution. Pause for author decisions and obtain approval before publishing.
+The [workflow catalog](../catalogs/workflows.zoat) indexes `:blog_post_creation` in the [blog module](../modules/blogs/enogrob.zoat). It coordinates the `:blog_editorial` group, `:blog_history` RAG and visual skills through discovery, planning, drafting, visuals, review and publication. The host supplies actual execution. Pause for author decisions and obtain approval before publishing.
 
 ```ruby
 intention "Create a post about ZOAT and AI agents"
@@ -38,7 +38,7 @@ explain :editorial_direction, as: :outline, with: :references
 
 ## Realization and GitHub access
 
-The workflow's `realization` block requests GitHub access, image generation when requested and available, and a Jekyll build when authorized tools are available. The current LLM environment supplies those capabilities. The declarations do not install a runtime, grant permissions or perform actions.
+The workflow's `realization` block requests GitHub access, image generation when requested and available, and a Jekyll build when authorized tools are available. The host must confirm which capabilities are available. The declarations do not install a runtime, grant permissions or perform actions.
 
 Read access supports discovery. Remote writes require authorization, and publication requires explicit author approval. If GitHub is unavailable, use posts supplied by the author or report the missing access. A draft-only request can stop before any remote write. When image generation or a Jekyll build is unavailable, provide the image brief or mark the build unverified. Report actual tool results and deployment status separately.
 
@@ -48,7 +48,7 @@ Read access supports discovery. Remote writes require authorization, and publica
 2. Propose a central insight, audience, outline, links and image briefs. Ask for direction when the author needs to decide.
 3. Draft Markdown with front matter, Contents, sections and References. Link relevant earlier posts and verify material claims.
 4. Use `:zoat_visual_infograph` for distinct cover and context briefs. A cover represents the whole post. Context images explain their surrounding section. Inspect generated images when tools are available and disclose brief-only output.
-5. Use `:zoat_visual_mermaid` with `visual_profile: :conversational, with: :emoticons`. Use `:zoat_visual_text` and `:zoat_visual_rich` where they clarify meaning. Apply `:zoat_visual_blog` for Jekyll Mermaid packaging.
+5. Use `:zoat_visual_mermaid` with `visual_profile: :conversational, with: :emoticons, font_size: 13`. Use `:zoat_visual_text` and `:zoat_visual_rich` where they clarify meaning. Apply `:zoat_visual_blog` for Jekyll Mermaid packaging.
 6. Review source fidelity, voice, accessibility, links and structure. Validate the Jekyll build when authorized tools are available.
 7. Obtain explicit author approval before publication. Report actual writes, build results and deployment status separately.
 

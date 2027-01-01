@@ -27,6 +27,7 @@ This is an experimental conceptual model. The examples use Ruby-shaped semantic 
 The three layers have distinct responsibilities. AI assets use Core IOP concepts. Host capabilities can be requested when retrieval or execution is needed.
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontSize":"13px"},"flowchart":{"nodeSpacing":36,"rankSpacing":44,"padding":8}}}%%
 flowchart LR
   D(["🧩 Layer 2 · AI assets"]) -->|use| C(["🎯 Layer 1 · Core IOP"])
   C -.->|request capability| H(["⚙️ Layer 3 · Host realization"])

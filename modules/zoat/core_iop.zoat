@@ -108,7 +108,7 @@ agent :zoat_documentation_maintainer do
   rag :zoat_knowledge
   source :zoat_project_docs
   skill :zoat_lang_iop
-  skill :zoat_visual_mermaid, visual_profile: :conversational, with: :emoticons, when: :diagrams_needed
+  skill :zoat_visual_mermaid, visual_profile: :conversational, with: :emoticons, font_size: 13, when: :diagrams_needed
   skill :zoat_visual_text, when: :textual_explanatory_components_needed
   skill :zoat_visual_rich, when: :portable_visual_components_needed
   skill :zoat_source_verification
@@ -134,7 +134,7 @@ workflow :zoat_documentation_update do
 
   phase :update do
     use_skill :zoat_lang_iop
-    use_skill :zoat_visual_mermaid, visual_profile: :conversational, with: :emoticons, when: :diagrams_needed
+    use_skill :zoat_visual_mermaid, visual_profile: :conversational, with: :emoticons, font_size: 13, when: :diagrams_needed
     use_skill :zoat_visual_text, when: :textual_explanatory_components_needed
     use_skill :zoat_visual_rich, when: :portable_visual_components_needed
     update :documentation, :diagrams, :examples, when: :authorized

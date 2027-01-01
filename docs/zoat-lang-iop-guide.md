@@ -662,8 +662,8 @@ source :project_zoat,
 
 use_skill :zoat_visual_mermaid,
   visual_profile: :conversational,
-  emoticons: true,
-  with: :emoticons
+  with: :emoticons,
+  font_size: 13
 
 intention "Explain Rails request routing"
 inquire :routing, from: :rails_guides
@@ -1617,7 +1617,7 @@ explain :understanding, as: :mermaid
 
 The book is a placeholder. Provide the actual edition and file or an authorized library reference. If only the guide is accessible, state which claims it supports and leave the book unverified.
 
-For a conversational diagram, request the [ZOAT Visual Mermaid](../.skills/zoat-visual-mermaid/SKILL.md) skill with `visual_profile: :conversational` and `with: :emoticons` when available.
+For a conversational diagram, request the [ZOAT Visual Mermaid](../.skills/zoat-visual-mermaid/SKILL.md) skill with `visual_profile: :conversational` and `with: :emoticons` and `font_size: 13` when available.
 
 </details>
 
@@ -1672,7 +1672,8 @@ source :project_zoat,
 apply_skill :zoat_visual_mermaid,
   from: :project_zoat,
   visual_profile: :conversational,
-  with: :emoticons
+  with: :emoticons,
+  font_size: 13
 
 explain :understanding, as: :mermaid
 ```
@@ -2794,7 +2795,8 @@ apply_skill :zoat_lang_iop, from: :project_zoat
 
 apply_skill :zoat_visual_mermaid,
   visual_profile: :conversational,
-  with: :emoticons
+  with: :emoticons,
+  font_size: 13
 
 intention "Visualize the complete architecture of zoat_lang_iop"
 

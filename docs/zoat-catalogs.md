@@ -41,7 +41,7 @@ Use a commit SHA for `ref` when reproducibility matters. An alias supplies a loc
 
 ## Project skill sources
 
-The [source catalog](../catalogs/sources.zoat) declares `:project_zoat` for the public repository. The [skill catalog](../catalogs/skills.zoat) maps these identifiers to their entry files.
+The [source catalog](../catalogs/sources.zoat) indexes `:project_zoat` for the public repository. The [skill catalog](../catalogs/skills.zoat) maps these identifiers to their entry files.
 
 | Identifier | Purpose |
 | --- | --- |
