@@ -3,7 +3,7 @@
 
 # Experimental LLM-interpreted contract; not executable Ruby.
 skill :zoat_study do
-  version "0.2.0"
+  version "0.3.0"
   intention "Develop demonstrated learner understanding through adaptive study"
 
   defaults do
@@ -119,7 +119,15 @@ skill :zoat_study do
 
   representations do
     prefer :conversational
-    use :diagrams, when: :helpful
+    on :visual_learning_selected do
+      prefer :original_labeled_figure, :instructional_drawing
+      render :figure, using: :available_drawing_capability
+      include :caption, :accessible_description
+      disclose :rendering_limitation, when: :drawing_unavailable
+      fallback :accessible_text
+      exclude :mermaid_output, :poster_infographics, unless: :explicitly_requested
+    end
+    use :diagrams, when: :helpful_and_requested
     use :interactive_flashcards, when: :requested_or_helpful
     use_skill :zoat_visual_infograph, when: :motion_improves_understanding
     request :animated_context, when: :motion_improves_understanding

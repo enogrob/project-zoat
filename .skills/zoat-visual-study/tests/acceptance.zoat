@@ -63,3 +63,24 @@ validate :zoat_study do
 end
 # Record host, model, source access, actual turns and observed pass/fail.
 # Compare against equivalent natural-language instructions before claiming benefit.
+
+
+# Manual illustrated-learning acceptance scenario.
+validate :visual_learning do
+  scenario :figure_before_question do
+    given :visual_learning_requested, :drawing_capability_available
+    expect :original_labeled_figure, :accessible_description
+    expect :brief_explanation, :single_question, :actual_turn_boundary
+    reject :mermaid_output, :unrequested_poster
+  end
+  scenario :drawing_unavailable do
+    given :visual_learning_requested, :drawing_capability_unavailable
+    expect :rendering_limitation, :accessible_text
+    reject :invented_rendering
+  end
+  scenario :learner_response do
+    given :actual_learner_response
+    expect :evidence_based_feedback, :adapted_next_inquiry
+    reject :assessment_before_response
+  end
+end

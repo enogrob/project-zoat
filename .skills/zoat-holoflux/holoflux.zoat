@@ -757,3 +757,28 @@ deep_understanding_contract do
     require :actual_host_evidence, for: :execution_claims
   end
 end
+
+
+# Experimental illustrated learning presentation for a HOLOFLUX walk.
+visual_learning_guidance do
+  on :walk, when: :visual_learning_requested do
+    select :current_inquiry, from: :selected_holoflux_path
+    identify :one_teaching_objective, :visual_relationship
+    create :instructional_figure, using: :available_drawing_capability
+    prefer :original_labeled_illustration, :simple_shapes, :clear_relationships
+    include :figure_caption, :accessible_description
+    explain :current_concept, using: :figure, briefly: true
+    on :drawing_unavailable do
+      disclose :rendering_limitation
+      provide :accessible_text_explanation
+    end
+    question :learner, count: 1, when: :interactive_mode
+    wait_for :learner_response, when: :interactive_mode
+    assess :learner_response, for: :understanding, when: :response_received
+    adapt :next_inquiry, to: :learner_evidence, when: :response_received
+    preserve :selected_path, :active_intention, :learner_control
+    prohibit :mermaid_output, :poster_infographics, :invented_rendering
+    request :infographic_only_when_explicitly_requested
+  end
+  status :experimental_presentation
+end

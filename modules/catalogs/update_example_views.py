@@ -4,11 +4,32 @@
 import argparse
 from pathlib import Path
 import sys
+from textwrap import indent
 
 ROOT = Path(__file__).resolve().parents[2]
 START = "<!-- zoat-example:start -->"
 END = "<!-- zoat-example:end -->"
 
+
+
+def sync_embedded_skill(check):
+    folder = ROOT / "modules/philosophy/examples/sophies-world"
+    example = folder / "sophies-world.zoat"
+    text = example.read_text()
+    start, end = "# embedded-skill:start", "# embedded-skill:end"
+    if text.count(start) != 1 or text.count(end) != 1:
+        raise ValueError("Missing or repeated embedded skill markers")
+    before, rest = text.split(start, 1)
+    _, after = rest.split(end, 1)
+    skill = indent((folder / "skill.zoat").read_text().rstrip(), "  ")
+    expected = f"{before}{start}\n{skill}\n{end}{after}"
+    if text == expected:
+        return False
+    if check:
+        print(f"Out of date embedded skill: {example.relative_to(ROOT)}", file=sys.stderr)
+        return True
+    example.write_text(expected)
+    return False
 
 def example_views():
     for folder in sorted((ROOT / "modules").glob("*/examples/*")):
@@ -32,7 +53,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    stale = False
+    stale = sync_embedded_skill(args.check)
     for page, expected in example_views():
         if page.read_text() != expected:
             if args.check:

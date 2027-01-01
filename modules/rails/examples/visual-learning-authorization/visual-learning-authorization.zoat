@@ -1,0 +1,10 @@
+# Explore Rails authorization through illustrated HOLOFLUX inquiries.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
+intention "Understand Rails authorization"
+apply_skill :zoat_holoflux
+walk :holoflux,
+  through: :rails_authorization,
+  path: :complete,
+  mode: :interactive,
+  approach: :visual_learning

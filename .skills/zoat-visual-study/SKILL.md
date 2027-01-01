@@ -5,7 +5,7 @@ description: >-
   Use for studying ebooks, programming, languages, exam preparation, or
   requests for one-question-at-a-time tutoring and learner assessment.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   status: "experimental"
 ---
 
@@ -24,3 +24,9 @@ In visual learning mode, present a visual explanation before asking one question
 The learner-response boundary means end the current assistant turn.
 Use [examples](examples/usage.zoat) and [acceptance scenarios](tests/acceptance.zoat)
 when relevant. Do not claim tests passed without observed transcripts.
+
+For `approach: :visual_learning`, show a labeled instructional drawing before
+the explanation and question. Use an available rendering capability and
+describe the figure for accessibility. Do not default to Mermaid or a poster.
+If drawing is unavailable, disclose that limitation and use text. Wait for
+the learner's response before assessment or advancement.

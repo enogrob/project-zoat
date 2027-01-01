@@ -1819,3 +1819,12 @@ evaluate :understanding, with: :evolution, from: :previous, to: :current
 This is an LLM-interpreted interface, not executable Ruby. Compare canonical and deep profiles with identical baselines, source snapshots/access, paths and rubrics, and independent review. Report execution fidelity separately. Comparative testing remains pending.
 
 Both forms share the investigative semantics. Both examples use the complete path by default or explicit selection. The explicit form requests visible checkpoints and comparative evaluation; the declarative form does not imply those additional requests. For matched experiments specify the same path and evaluation conditions. Semantic equivalence under matched conditions remains to be tested.
+
+
+## Illustrated visual learning
+
+Use `approach: :visual_learning` with an interactive walk to teach each
+inquiry through an original labeled figure, a short explanation and one
+question. Wait for the learner's response. Keep the selected HOLOFLUX path
+and report drawing limitations. Mermaid and poster infographics require an
+explicit request. See the [Rails example](../../modules/rails/examples/visual-learning-authorization/visual-learning-authorization.md).

@@ -36,3 +36,13 @@ study :request_routing do
   use :visual_learning
   practice :interactive_flashcards
 end
+
+
+# Illustrated HOLOFLUX inquiry
+intention "Understand Rails authorization"
+apply_skill :zoat_holoflux
+walk :holoflux,
+  through: :rails_authorization,
+  path: :complete,
+  mode: :interactive,
+  approach: :visual_learning

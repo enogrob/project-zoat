@@ -2,7 +2,7 @@
 name: zoat-holoflux
 description: Interpret an active IOP intention through evidence-guided HOLOFLUX inquiry.
 metadata:
-  version: "1.12.3"
+  version: "1.12.4"
   status: "experimental"
 ---
 
@@ -38,3 +38,16 @@ After Deep Understanding, show a concise trace of the passages reported as compl
 ## Experimental walk integration
 
 When interpreting a proposed `walk :holoflux`, use the selected subject as the inquiry context and the canonical HOLOFLUX path as the inquiry sequence. Preserve the existing questions and sufficiency assessment. Interactive mode pauses after each inquiry for the user's response. Continuous mode presents the selected sequence. Infograph mode requests one visual representation if the visual guidance and host capability are available; a poster does not establish completion of the inquiries. Report missing dependencies or unsupported modes. This is a conversational trial, not a runtime or canonical grammar change.
+
+
+## Illustrated visual learning
+
+For `walk :holoflux, through: :subject, path: :complete, mode: :interactive,
+approach: :visual_learning`, follow the selected HOLOFLUX inquiries one at a
+time. Show an original labeled instructional drawing or figure before the brief
+explanation and one question. Wait for the learner's reply before assessing or
+advancing. Use an available drawing or image tool when possible. Supply a
+caption and accessible description. If rendering is unavailable, say so and
+provide a concise text explanation. Do not substitute Mermaid or an infographic
+poster unless explicitly requested. This presentation option is experimental
+and does not establish native Study Mode activation.
