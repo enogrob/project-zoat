@@ -1,0 +1,13 @@
+# Experimental catalog validation workflow.
+workflow :catalog_validation do
+  intention "Check catalog paths and definition references for consistency"
+
+  read :catalog_index, path: "catalogs/index.zoat"
+  inspect :registered_catalogs, :entry_paths, :definition_paths
+  check :path_exists, :identifier_matches, :kind_matches
+  check :duplicate_identifiers, :ambiguous_aliases, :broken_references
+  validate :ruby_syntax, when: :authorized_tool_available
+  report :findings, :checked_paths, :unverified_checks
+
+  prohibit :implicit_modification, :unverified_success_claims
+end

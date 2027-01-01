@@ -1,0 +1,14 @@
+# Experimental catalog resolution workflow.
+workflow :catalog_resolution do
+  intention "Resolve a catalog identifier or alias to its definition"
+
+  read :catalog_index, path: "catalogs/index.zoat"
+  match :requested_identifier, against: [:identifiers, :aliases]
+  resolve :catalog_path, :definition_path, relative_to: :repository_root
+  read :matching_declaration, on: :unique_match_and_authorized_access
+  verify :kind, :identifier, :revision
+  report :resolved_definition, :source_location
+  report :missing_or_ambiguous_entries, :unavailable_access
+
+  prohibit :implicit_execution, :unverified_resolution
+end

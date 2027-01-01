@@ -1,0 +1,15 @@
+# Experimental catalog discovery workflow.
+workflow :catalog_discovery do
+  intention "Discover catalog entries relevant to a user intention"
+
+  read :catalog_index, path: "catalogs/index.zoat"
+  search :registered_catalogs, for: :user_intention
+  resolve :matching_entries, from: :registered_catalogs
+  assess :relevance, :authority, :availability
+  preserve :catalog_path, :definition_path, :identifier, :revision
+  recommend :matching_entries
+  report :unavailable_catalogs, :ambiguous_matches
+  wait_for :user_selection
+
+  prohibit :implicit_activation, :unapproved_installation
+end

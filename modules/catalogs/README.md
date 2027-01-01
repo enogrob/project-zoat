@@ -1,0 +1,11 @@
+# Catalogs
+
+This module describes discovery, resolution and validation of ZOAT catalogs. The central [catalog registry](../../catalogs/index.zoat) and the catalogs it lists remain under `catalogs/`.
+
+## Definitions
+
+- [Discovery](discovery.zoat) finds relevant entries and waits for selection.
+- [Resolution](resolution.zoat) follows identifiers, aliases and repository-relative definition paths.
+- [Validation](validation.zoat) checks references and reports unverified checks.
+
+These are experimental, host-interpreted workflows. Reading a catalog does not activate a skill, execute an agent or grant access. The [discovery session](../../catalogs/sessions.zoat) provides the broader conversational context.

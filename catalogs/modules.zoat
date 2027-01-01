@@ -88,4 +88,22 @@ catalog :zoat_modules do
     domain: :philosophy,
     path: "modules/philosophy/stanford_encyclopedia.zoat",
     description: "Explore philosophy reference entries"
+
+  entry :catalog_discovery,
+    kind: :module,
+    domain: :catalogs,
+    path: "modules/catalogs/discovery.zoat",
+    description: "Discover relevant catalog entries"
+
+  entry :catalog_resolution,
+    kind: :module,
+    domain: :catalogs,
+    path: "modules/catalogs/resolution.zoat",
+    description: "Resolve catalog identifiers and aliases"
+
+  entry :catalog_validation,
+    kind: :module,
+    domain: :catalogs,
+    path: "modules/catalogs/validation.zoat",
+    description: "Validate catalog paths and references"
 end

@@ -10,6 +10,7 @@ Domain folders contain one or more experimental `.zoat` files. A file can declar
 | [Ebooks](ebooks/README.md) | Calibre, local library |
 | [Skills](skills/README.md) | Discovery, evaluation |
 | [Videos](videos/README.md) | YouTube |
+| [Catalogs](catalogs/README.md) | Discovery, resolution, validation |
 | [Mega-Sena](mega_sena/README.md) | Lottery analysis and guided ticket generation |
 
 ## Discovery and references
