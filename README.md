@@ -180,6 +180,19 @@ experimental and depend on the host.
 
 The [Core IOP ontology](docs/zoat-core-iop-ontology.md) describes the concepts, relationships and interpretation constraints behind ZOAT expressions. The [source ontology](docs/zoat-source-ontology.md) describes source kinds, provenance and evidence across the same layers. The [catalog](docs/zoat-source-catalog.md) covers agent skills and broader reference sources, with specialized browsing views. These references add no runtime layer.
 
+### Architectural intentions
+
+ZOAT Lang IOP explores how AI assets can be described, designed and tested through programming-like notation within an LLM conversation. Existing assets can be converted into ZOAT descriptions to make their intentions, components, relationships and constraints easier to inspect. Preserve references to the original assets and identify any meaning that the description cannot capture.
+
+| Architectural responsibility | Intention |
+| --- | --- |
+| Core IOP | Guide intention, inquiry, understanding, assessment and explanation. |
+| AI domain | Describe existing skills, agents, sources, RAG profiles and workflows; support collaborative design and scenario-based experiments. |
+| Host realization | Provide authorized tools and execution capabilities when available, and distinguish simulated results from verified actions. |
+| Language Evolution | Propose and review extensions when existing notation is insufficient, with validation and explicit approval before incorporation. |
+
+An LLM can help explore a proposed asset and simulate scenarios. Actual execution and verification depend on host capabilities and observed evidence. These intentions describe the existing architecture and introduce no additional runtime layers.
+
 ZOAT uses Ruby-shaped semantic notation for Intent-Oriented Programming. Its architecture distinguishes core intent and understanding, AI assets and their relationships, and the host capabilities that realize authorized requests. The diagram provides a compact view of these responsibilities, including Language Evolution as a cross-cutting architectural module, not a fourth execution layer. AI assets include Sources, Skills, Agents and RAG. Agents may use skills, sources and RAG profiles. RAG profiles reference logical sources, and the host resolves private locations and checks connector permissions.
 
 ```mermaid
