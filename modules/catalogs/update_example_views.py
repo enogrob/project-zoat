@@ -3,6 +3,7 @@
 
 import argparse
 from pathlib import Path
+import re
 import sys
 from textwrap import indent
 
@@ -34,7 +35,7 @@ def sync_embedded_skill(check):
 
 def sync_games_sophies_world(check):
     source = ROOT / "modules/philosophy/examples/sophies-world/sophies-world.zoat"
-    mirror = ROOT / "modules/games/examples/sophies-world/sophies-world.zoat"
+    mirror = ROOT / "modules/games/sophies-world/sophies-world.zoat"
     expected = source.read_text()
     if mirror.exists() and mirror.read_text() == expected:
         return False
@@ -45,7 +46,9 @@ def sync_games_sophies_world(check):
     return False
 
 def example_views():
-    for folder in sorted((ROOT / "modules").glob("**/examples/*")):
+    folders = list((ROOT / "modules").glob("**/examples/*"))
+    folders.append(ROOT / "modules/games/sophies-world")
+    for folder in sorted(folders):
         if not folder.is_dir():
             continue
         name = folder.name
@@ -59,7 +62,24 @@ def example_views():
         before, rest = text.split(START, 1)
         _, after = rest.split(END, 1)
         code = script.read_text().rstrip()
-        yield page, f"{before}{START}\n\n```ruby\n{code}\n```\n\n{END}{after}"
+        yield page, render_view(before, after, code, name)
+
+
+def render_view(before, after, code, name):
+    if name == "sophies-world":
+        start, end = "# embedded-skill:start", "# embedded-skill:end"
+        if code.count(start) != 1 or code.count(end) != 1:
+            raise ValueError("Missing or repeated embedded skill markers")
+        prefix, rest = code.split(start, 1)
+        skill, suffix = rest.split(end, 1)
+        skill = "\n".join(line[2:] if line.startswith("  ") else line
+                           for line in (start + skill + end).split("\n"))
+        journey = re.sub(r"\n{3,}", "\n\n", prefix + suffix).rstrip()
+        blocks = (f"### Reusable skill\n\n```ruby\n{skill}\n```\n\n"
+                  f"### Journey example\n\n```ruby\n{journey}\n```")
+    else:
+        blocks = f"```ruby\n{code}\n```"
+    return f"{before}{START}\n\n{blocks}\n\n{END}{after}"
 
 
 def main():
