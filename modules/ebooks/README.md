@@ -2,6 +2,8 @@
 
 Calibre uses a private host binding. The local library uses the existing ebooks_library profile and registered sources. Check edition access and rights before reading.
 
+Local ebook files are stored in [sources/](sources/). Paths in the local library definition are relative to the repository root.
+
 ## Definitions
 
 - [calibre.zoat](calibre.zoat)

@@ -31,7 +31,7 @@ class ModuleCatalogTest(unittest.TestCase):
 
     def test_local_ebook_paths(self):
         text = (ROOT / "modules/ebooks/local_library.zoat").read_text()
-        for path in re.findall(r'path: "(\.ebooks/[^"]+)"', text):
+        for path in re.findall(r'path: "(modules/ebooks/sources/[^"]+)"', text):
             self.assertTrue((ROOT / path).is_file(), path)
 
 
