@@ -23,4 +23,4 @@ David Bohm and the Zoatworks blog have no configured source in this repository. 
 
 ## Validation
 
-Run `python3 -m unittest discover -s tests` to check module paths and catalog references. The Mega-Sena structural suite can also be run with `ruby modules/games/mega_sena_test.rb` when Ruby is installed.
+Run `python3 -m unittest discover -s modules/catalogs/tests` to check module paths and catalog references. Run `python3 -m unittest discover -s modules/ebooks/tests` to check local ebook paths. The Mega-Sena structural suite can also be run with `ruby modules/games/mega_sena_test.rb` when Ruby is installed.

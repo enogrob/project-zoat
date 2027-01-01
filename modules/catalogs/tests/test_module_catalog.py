@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 import unittest
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 
 
 class ModuleCatalogTest(unittest.TestCase):
@@ -37,10 +37,6 @@ class ModuleCatalogTest(unittest.TestCase):
                 self.assertRegex(target.read_text(), rf'(?m)^{kind} :{name}\b', path)
         self.assertGreater(count, 0)
 
-    def test_local_ebook_paths(self):
-        text = (ROOT / "modules/ebooks/local_library.zoat").read_text()
-        for path in re.findall(r'path: "(modules/ebooks/sources/[^"]+)"', text):
-            self.assertTrue((ROOT / path).is_file(), path)
 
 
 if __name__ == "__main__":

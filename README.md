@@ -270,7 +270,7 @@ evolve :zoat, action: :incorporate, proposal: :pipe_001, revision: 1
 
 The last expression requests incorporation of an exact reviewed candidate. It requires explicit approval, acceptance checks, syntax validation where applicable, an authorized repository write and read-back verification. Without these, the proposal remains unincorporated. `evolve :zoat, action: :export, proposal: :pipe_001` returns a portable record; it does not save it automatically.
 
-See [Language Evolution in the learning guide](docs/zoat-lang-iop-guide.md#language-evolution-module), the [proposal template](examples/language-evolution/proposal-template.md), and the [canonical module](.skills/zoat-lang-iop/language-evolution.zoat). Start with `help :evolution`.
+See [Language Evolution in the learning guide](docs/zoat-lang-iop-guide.md#language-evolution-module), the [proposal template](modules/zoat/examples/proposal-template.md), and the [canonical module](.skills/zoat-lang-iop/language-evolution.zoat). Start with `help :evolution`.
 
 ### Named RAG collections
 

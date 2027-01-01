@@ -9,3 +9,7 @@ This module describes discovery, resolution and validation of ZOAT catalogs. The
 - [Validation](validation.zoat) checks references and reports unverified checks.
 
 These are experimental, host-interpreted workflows. Reading a catalog does not activate a skill, execute an agent or grant access. The [discovery session](../../catalogs/sessions.zoat) provides the broader conversational context.
+
+## Tests
+
+From the repository root, run `python3 -m unittest discover -s modules/catalogs/tests`.

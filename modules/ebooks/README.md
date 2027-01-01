@@ -12,3 +12,7 @@ Local ebook files are stored in [sources/](sources/). Paths in the local library
 Paths are registered in [the module catalog](../../catalogs/modules.zoat). These experimental declarations require a host to resolve sources and interpret workflows.
 
 Domain-specific sources, RAG profiles, agents and workflows are declared in the linked files where applicable. Catalog entries with a `definition:` path point to the authoritative declaration. Shared profiles and skill files remain in their existing locations.
+
+## Tests
+
+From the repository root, run `python3 -m unittest discover -s modules/ebooks/tests`.

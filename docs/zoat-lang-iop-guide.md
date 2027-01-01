@@ -1363,7 +1363,7 @@ evolve :zoat, action: :incorporate, proposal: :pipe_001, revision: 1
 4. Increment the current content patch version, recompute skill revision under the existing contract and preserve historical provenance. Review diff, links and distribution consistency.
 5. Apply or commit only through an authorized host. Read back the files and commit or change receipt; mark the proposal incorporated only after a verified write.
 
-If any required check or permission is missing, keep the proposal portable and report the blocker. Export with the command above and use the [proposal template](../examples/language-evolution/proposal-template.md) to resume later. No stored record is assumed.
+If any required check or permission is missing, keep the proposal portable and report the blocker. Export with the command above and use the [proposal template](../modules/zoat/examples/proposal-template.md) to resume later. No stored record is assumed.
 
 **Learning check** · What status should a proposal have if it has been approved but GitHub access is unavailable? It is approved but not incorporated.
 
