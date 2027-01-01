@@ -50,7 +50,14 @@ The host supplies any actual tool access, execution, permissions and persistence
 
 ## Domain modules
 
-The [module catalog](catalogs/modules.zoat) indexes domain folders under [modules/](modules/README.md). Domain files contain workflows and, where relevant, their sources, RAG profiles and agents. Catalog entries with a `definition:` path point to the named declaration in the domain file. Shared definitions remain in the catalogs.
+The [module catalog](catalogs/modules.zoat) indexes domain folders under [modules/](modules/README.md). Domain files contain workflows and, where relevant, their sources, RAG profiles and agents. Catalog entries with a `definition:` path point to the named declaration in the domain file. Catalogs index the definitions in the domain modules.
+
+## Regression tests
+
+Run `python3 modules/catalogs/tests/run_all.py` from the repository root.
+The suite requires Python 3, Git and Ruby with Minitest. See the
+[regression guide](modules/catalogs/tests/README.md) for coverage, host
+acceptance scenarios and ebook rights review.
 
 ## Catalog discovery
 
