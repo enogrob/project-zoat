@@ -16,8 +16,8 @@ Domain-specific sources, RAG profiles, agents and workflows are declared in the 
 
 ## Reading and comparison examples
 
-- [Philosophical journey skill](examples/sophies-world/skill.zoat) and [host guidance](../../.skills/zoat-philosophical-journey/SKILL.md)
-- [Sophie's World](examples/sophies-world/sophies-world.md) uses the skill with an authorized reader copy.
+- [Philosophical journey skill](examples/sophies_world/skill.zoat) and [host guidance](../../.skills/zoat-philosophical-journey/SKILL.md)
+- [Sophie's World](examples/sophies_world/sophies_world.md) uses the skill with an authorized reader copy.
 - [Roundtable](examples/roundtable/roundtable.md) illustrates a grounded detour.
 - [Cosmic cycles](examples/cosmic-cycles/cosmic-cycles.md) compares video perspectives.
 - [Infinity comparison](examples/infinity-comparison/infinity-comparison.md) compares a talk with two reader-supplied works.
