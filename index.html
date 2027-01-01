@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore ZOAT, an experimental Ruby-shaped language for intent-oriented programming with LLMs.">
+  <title>ZOAT — The Language of Intent</title>
+  <link rel="icon" type="image/x-icon" href="./favicon.ico">
+  <style>
+    :root{color-scheme:dark;--bg:#101321;--panel:#191e30;--text:#f1f2fa;--muted:#b4bdd2;--yellow:#ffe078;--line:#30394f}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,sans-serif}
+    a{color:var(--yellow)}a:focus-visible{outline:2px solid var(--yellow);outline-offset:5px}
+    header,main,footer{max-width:1120px;margin:auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:12px;font-size:1.3rem;font-weight:750;color:var(--text);text-decoration:none}
+    .brand img{width:44px;height:44px}.hero{padding:48px 0 36px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:36px}
+    h1{font-size:clamp(2.5rem,6vw,5rem);line-height:1.05;letter-spacing:-.055em;margin:12px 0 20px;background:linear-gradient(100deg,#a9a1ff,#75d5ff,#ffe078,#ff9074);color:transparent;background-clip:text}
+    h2,h3{line-height:1.25}p{color:var(--muted)}.eyebrow{font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--yellow);font-weight:700}
+    .hero img{width:100%;border:1px solid var(--line);border-radius:18px}
+    .button{display:inline-block;background:var(--yellow);color:#171923;padding:10px 18px;border-radius:9px;text-decoration:none;font-weight:700}
+    .links{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-top:22px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0 40px}
+    .card,pre{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+    .card h3{margin:0 0 8px}.card p{margin:0}pre{overflow:auto;font-size:.92rem;line-height:1.55}
+    footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+    @media(max-width:740px){.hero,.cards{grid-template-columns:1fr}.hero{padding-top:20px}}
+    @media(prefers-reduced-motion:no-preference){a:hover{opacity:.85}}
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img src="./images/zoat.png" alt="">ZOAT</a>
+    <a href="https://github.com/enogrob/project-zoat">GitHub repository</a>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">LLM-Native · Ruby-Powered · Intent-Driven</div>
+        <h1>The Language of Intent</h1>
+        <p>ZOAT is an experimental semantic language for expressing intentions, inquiry and evolving understanding through Ruby-shaped notation.</p>
+        <div class="links">
+          <a class="button" href="https://github.com/enogrob/project-zoat#quick-start--start-zoat-interactive-mode">Get started</a>
+          <a href="https://chatgpt.com/plugins/plugins_6b32b54c1b6481918228bb17287510ea">ZOAT in ChatGPT</a>
+        </div>
+      </div>
+      <img src="./images/cover.webp" alt="ZOAT — AI-Native Language">
+    </section>
+    <section aria-labelledby="architecture">
+      <h2 id="architecture">Architecture at a glance</h2>
+      <div class="cards">
+        <article class="card"><h3>Core IOP</h3><p>Intention, inquiry, understanding and coherent realization.</p></article>
+        <article class="card"><h3>AI Domain</h3><p>Sources, skills, agents and RAG provide context for the intention.</p></article>
+        <article class="card"><h3>Host realization</h3><p>The host supplies available tools, permissions and execution capabilities.</p></article>
+      </div>
+    </section>
+    <section aria-labelledby="start">
+      <h2 id="start">Start an interactive session</h2>
+      <p>For a host that can read GitHub sources, use this conversational bootstrap.</p>
+      <pre><code>source :project_zoat,
+  uri: "https://github.com/enogrob/project-zoat",
+  ref: "main", catalog: "catalogs/skills.zoat"
+
+apply_skill :zoat_lang_iop, from: :project_zoat
+
+/zoat enter, silent: false</code></pre>
+      <div class="links">
+        <a href="https://github.com/enogrob/project-zoat#readme">Project README</a>
+        <a href="https://github.com/enogrob/project-zoat/blob/main/docs/zoat-lang-iop-guide.md">Learning guide</a>
+        <a href="https://github.com/enogrob/project-zoat/blob/main/docs/zoat-core-iop-ontology.md">Core IOP</a>
+      </div>
+    </section>
+  </main>
+  <footer>Created by Roberto Nogueira · Zoatworks · <a href="https://github.com/enogrob/project-zoat/blob/main/LICENSE">Apache 2.0</a></footer>
+</body>
+</html>
