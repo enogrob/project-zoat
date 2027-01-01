@@ -23,7 +23,8 @@
     .card,pre{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
     .code-block{position:relative;padding-top:54px}
     .code-actions{position:absolute;top:8px;right:10px;display:flex;gap:7px;align-items:center}
-    .code-actions button,.code-actions a{font:600 12px/1.4 system-ui,sans-serif;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--text);padding:5px 9px;cursor:pointer;text-decoration:none}
+    .code-actions button,.code-actions a{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--text);padding:6px;cursor:pointer;text-decoration:none}
+    .code-actions svg{width:18px;height:18px;display:block;flex:none}
     .code-actions button:hover,.code-actions a:hover{border-color:var(--link);color:var(--link)}
     .code-actions :focus-visible{outline:2px solid var(--link);outline-offset:2px}
     .copy-status{font-size:.8rem;color:var(--muted)}
@@ -63,8 +64,8 @@
       <h2 id="start">Start an interactive session</h2>
       <p>For a host that can read GitHub sources, use this conversational bootstrap.</p>
       <pre class="code-block"><span class="code-actions">
-        <button type="button" class="copy-code">Copy</button>
-        <a class="ask-chatgpt-button" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" title="Use the ZOAT Bridge to send code, or copy and paste into ChatGPT">ChatGPT</a>
+        <button type="button" class="copy-code" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>
+        <a class="ask-chatgpt-button" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT" title="Ask ChatGPT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H9l-5 3v-6a8 8 0 1 1 17-5Z"/><path d="m12 6 1.3 3.7L17 11l-3.7 1.3L12 16l-1.3-3.7L7 11l3.7-1.3Z"/></svg></a>
       </span><code>source :project_zoat,
   uri: "https://github.com/enogrob/project-zoat",
   ref: "main", catalog: "catalogs/skills.zoat"
@@ -76,8 +77,8 @@ apply_skill :zoat_lang_iop, from: :project_zoat
       <h3>Example — Understand Rails request routing</h3>
       <p>After starting ZOAT Interactive, send this example to explore how Rails handles an HTTP request.</p>
       <pre class="code-block"><span class="code-actions">
-        <button type="button" class="copy-code">Copy</button>
-        <a class="ask-chatgpt-button" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" title="Use the ZOAT Bridge to send code, or copy and paste into ChatGPT">ChatGPT</a>
+        <button type="button" class="copy-code" aria-label="Copy code" title="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>
+        <a class="ask-chatgpt-button" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT" title="Ask ChatGPT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H9l-5 3v-6a8 8 0 1 1 17-5Z"/><path d="m12 6 1.3 3.7L17 11l-3.7 1.3L12 16l-1.3-3.7L7 11l3.7-1.3Z"/></svg></a>
       </span><code>intention "Understand how Rails routes an HTTP request"
 inquire :routes, :controllers
 
