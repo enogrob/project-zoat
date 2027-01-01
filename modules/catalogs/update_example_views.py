@@ -35,7 +35,7 @@ def sync_embedded_skill(check):
 
 def sync_games_sophies_world(check):
     source = ROOT / "modules/philosophy/examples/sophies-world/sophies-world.zoat"
-    mirror = ROOT / "modules/games/sophies_world/sophies-world.zoat"
+    mirror = ROOT / "modules/games/sophies_world/sophies_world.zoat"
     expected = source.read_text()
     if mirror.exists() and mirror.read_text() == expected:
         return False
@@ -51,7 +51,7 @@ def example_views():
     for folder in sorted(folders):
         if not folder.is_dir():
             continue
-        name = "sophies-world" if folder.name == "sophies_world" else folder.name
+        name = folder.name
         script = folder / f"{name}.zoat"
         page = folder / f"{name}.md"
         if not script.is_file() or not page.is_file():
@@ -66,7 +66,7 @@ def example_views():
 
 
 def render_view(before, after, code, name):
-    if name == "sophies-world":
+    if name in ("sophies-world", "sophies_world"):
         start, end = "# embedded-skill:start", "# embedded-skill:end"
         if code.count(start) != 1 or code.count(end) != 1:
             raise ValueError("Missing or repeated embedded skill markers")
