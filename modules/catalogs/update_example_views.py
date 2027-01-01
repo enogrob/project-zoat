@@ -35,7 +35,7 @@ def sync_embedded_skill(check):
 
 def sync_games_sophies_world(check):
     source = ROOT / "modules/philosophy/examples/sophies-world/sophies-world.zoat"
-    mirror = ROOT / "modules/games/sophies-world/sophies-world.zoat"
+    mirror = ROOT / "modules/games/sophies_world/sophies-world.zoat"
     expected = source.read_text()
     if mirror.exists() and mirror.read_text() == expected:
         return False
@@ -47,11 +47,11 @@ def sync_games_sophies_world(check):
 
 def example_views():
     folders = list((ROOT / "modules").glob("**/examples/*"))
-    folders.append(ROOT / "modules/games/sophies-world")
+    folders.extend(ROOT / "modules/games" / name for name in ("sophies_world", "specialized-agents"))
     for folder in sorted(folders):
         if not folder.is_dir():
             continue
-        name = folder.name
+        name = "sophies-world" if folder.name == "sophies_world" else folder.name
         script = folder / f"{name}.zoat"
         page = folder / f"{name}.md"
         if not script.is_file() or not page.is_file():

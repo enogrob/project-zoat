@@ -145,7 +145,7 @@ Provide authorized role profiles and a host with generation and validation capab
 
 ## Test in a ZOAT host
 
-1. Load the [ZOAT language guidance](../../../../../.skills/zoat-lang-iop/SKILL.md) and any required domain skills.
+1. Load the [ZOAT language guidance](../../../.skills/zoat-lang-iop/SKILL.md) and any required domain skills.
 2. Provide the inputs above, then open or paste the example file into the host. Ask it to interpret the intention and report missing capabilities.
 3. Check the result against the acceptance criterion below. Record actual evidence and any limitations.
 
