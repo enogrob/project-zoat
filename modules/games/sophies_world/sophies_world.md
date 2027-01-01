@@ -2,7 +2,7 @@
 
 Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
 
-This Games entry mirrors the [philosophy example](../../philosophy/examples/sophies-world/sophies-world.md). The [canonical skill](../../philosophy/examples/sophies-world/skill.zoat) is embedded in the input. The original remains available in Philosophy.
+This Games entry mirrors the [philosophy example](../../philosophy/examples/sophies_world/sophies_world.md). The [canonical skill](../../philosophy/examples/sophies_world/skill.zoat) is embedded in the input. The original remains available in Philosophy.
 
 ## Example input
 
