@@ -1,10 +1,12 @@
 # Videos
 
+Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
 Video discovery and transcript retrieval use separate RAG profiles. Metadata does not establish access to captions or audiovisual content.
 
 ## Definitions
 
-- [youtube.zoat](youtube.zoat)
+- [youtube.zoat](youtube/youtube.zoat)
 
 Paths are registered in [the module catalog](../../catalogs/modules.zoat). These experimental declarations require a host to resolve sources and interpret workflows.
 

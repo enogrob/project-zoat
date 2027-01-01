@@ -24,7 +24,7 @@ class EbookDistributionTest(unittest.TestCase):
             self.assertEqual(git("check-ignore", "--no-index", path).strip(), path)
 
     def test_ebook_sources_separate_reference_and_local_paths(self):
-        content = (ROOT / "modules/ebooks/local_library.zoat").read_text()
+        content = (ROOT / "modules/ebooks/local_library/local_library.zoat").read_text()
         blocks = re.findall(r'^source :(\w+),\n(.*?)(?=^source |^rag |\Z)', content, re.M | re.S)
         books = [(name, body) for name, body in blocks if "type: :ebook" in body]
         self.assertTrue(books)

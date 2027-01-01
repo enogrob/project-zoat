@@ -6,9 +6,9 @@ Krishnamurti uses the existing private and public RAG profiles. David Bohm requi
 
 ## Definitions
 
-- [krishnamurti.zoat](krishnamurti.zoat)
-- [stanford_encyclopedia.zoat](stanford_encyclopedia.zoat)
-- [david_bohm.zoat](david_bohm.zoat)
+- [krishnamurti.zoat](krishnamurti/README.md)
+- [stanford_encyclopedia.zoat](stanford_encyclopedia/README.md)
+- [david_bohm.zoat](david_bohm/README.md)
 
 Paths are registered in [the module catalog](../../catalogs/modules.zoat). These experimental declarations require a host to resolve sources and interpret workflows.
 

@@ -1,4 +1,5 @@
 # Experimental ZOAT domain entry. Host access and execution remain separate.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
 workflow :ebooks_local_library do
   intention "Study registered local ebook sources"
 

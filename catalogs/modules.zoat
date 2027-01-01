@@ -7,7 +7,7 @@ catalog :zoat_modules do
   entry :mega_sena,
     kind: :module,
     domain: :games,
-    path: "modules/games/mega_sena.zoat",
+    path: "modules/games/mega_sena/mega_sena.zoat",
     description: "Mega-Sena lottery results, analysis and guided ticket generation",
     workflows: [:latest_mega_sena_draw, :analyze_mega_sena_draws, :generate_tickets, :fallback],
     strategies: [:negative_approach, :positive_approach, :evidence_approach],
@@ -16,127 +16,127 @@ catalog :zoat_modules do
   entry :evolving_loop,
     kind: :module,
     domain: :zoat,
-    path: "modules/zoat/evolving_loop.zoat",
+    path: "modules/zoat/evolving_loop/evolving_loop.zoat",
     description: "Review and validate proposed language changes"
 
   entry :zoat_core_iop,
     kind: :module,
     domain: :zoat,
-    path: "modules/zoat/core_iop.zoat",
+    path: "modules/zoat/core_iop/core_iop.zoat",
     description: "Understand and review ZOAT Core IOP"
 
   entry :zoat_holoflux,
     kind: :module,
     domain: :zoat,
-    path: "modules/zoat/holoflux.zoat",
+    path: "modules/zoat/holoflux/holoflux.zoat",
     description: "Explore a topic through HOLOFLUX inquiry"
 
   entry :philosophy_krishnamurti,
     kind: :module,
     domain: :philosophy,
-    path: "modules/philosophy/krishnamurti.zoat",
+    path: "modules/philosophy/krishnamurti/krishnamurti.zoat",
     description: "Study Krishnamurti using accessible source passages"
 
   entry :philosophy_david_bohm,
     kind: :module,
     domain: :philosophy,
-    path: "modules/philosophy/david_bohm.zoat",
+    path: "modules/philosophy/david_bohm/david_bohm.zoat",
     description: "Explore David Bohm using sources supplied by the user"
 
   entry :blogs_enogrob,
     kind: :module,
     domain: :blogs,
-    path: "modules/blogs/enogrob.zoat",
+    path: "modules/blogs/enogrob/enogrob.zoat",
     description: "Research and prepare posts for Roberto Nogueira’s blog"
 
   entry :blogs_zoatworks,
     kind: :module,
     domain: :blogs,
-    path: "modules/blogs/zoatworks.zoat",
+    path: "modules/blogs/zoatworks/zoatworks.zoat",
     description: "Prepare editorial work for a user-bound Zoatworks blog"
 
   entry :ebooks_calibre,
     kind: :module,
     domain: :ebooks,
-    path: "modules/ebooks/calibre.zoat",
+    path: "modules/ebooks/calibre/calibre.zoat",
     description: "Discover and read selected books in the bound Calibre collection"
 
   entry :ebooks_local_library,
     kind: :module,
     domain: :ebooks,
-    path: "modules/ebooks/local_library.zoat",
+    path: "modules/ebooks/local_library/local_library.zoat",
     description: "Study registered local ebook sources"
 
   entry :skills_discovery,
     kind: :module,
     domain: :skills,
-    path: "modules/skills/discovery.zoat",
+    path: "modules/skills/discovery/discovery.zoat",
     description: "Discover skills relevant to an intention"
 
   entry :skills_evaluation,
     kind: :module,
     domain: :skills,
-    path: "modules/skills/evaluation.zoat",
+    path: "modules/skills/evaluation/evaluation.zoat",
     description: "Review a selected skill and its dependencies"
 
   entry :videos_youtube,
     kind: :module,
     domain: :videos,
-    path: "modules/videos/youtube.zoat",
+    path: "modules/videos/youtube/youtube.zoat",
     description: "Discover videos and analyze accessible transcripts"
 
   entry :philosophy_stanford_encyclopedia,
     kind: :module,
     domain: :philosophy,
-    path: "modules/philosophy/stanford_encyclopedia.zoat",
+    path: "modules/philosophy/stanford_encyclopedia/stanford_encyclopedia.zoat",
     description: "Explore philosophy reference entries"
 
   entry :catalog_discovery,
     kind: :module,
     domain: :catalogs,
-    path: "modules/catalogs/discovery.zoat",
+    path: "modules/catalogs/workflows/discovery.zoat",
     description: "Discover relevant catalog entries"
 
   entry :catalog_resolution,
     kind: :module,
     domain: :catalogs,
-    path: "modules/catalogs/resolution.zoat",
+    path: "modules/catalogs/workflows/resolution.zoat",
     description: "Resolve catalog identifiers and aliases"
 
   entry :catalog_validation,
     kind: :module,
     domain: :catalogs,
-    path: "modules/catalogs/validation.zoat",
+    path: "modules/catalogs/workflows/validation.zoat",
     description: "Validate catalog paths and references"
 
   entry :zoat_rag_profiles,
     kind: :module,
     domain: :zoat,
-    path: "modules/zoat/rag_profiles.zoat",
+    path: "modules/zoat/resources/rag_profiles.zoat",
     description: "Reusable HTML, document and technical documentation RAG profiles"
 
   entry :research_papers,
     kind: :module,
     domain: :research,
-    path: "modules/research/papers.zoat",
+    path: "modules/research/papers/papers.zoat",
     description: "Research paper discovery and bibliographic metadata"
 
   entry :zoat_technical_sources,
     kind: :module,
     domain: :zoat,
-    path: "modules/zoat/technical_sources.zoat",
+    path: "modules/zoat/resources/technical_sources.zoat",
     description: "Shared technical reference sources"
 
   entry :research_agents,
     kind: :module,
     domain: :research,
-    path: "modules/research/agents.zoat",
+    path: "modules/research/agents/agents.zoat",
     description: "Research roles and groups"
 
   entry :zoat_agents,
     kind: :module,
     domain: :zoat,
-    path: "modules/zoat/agents.zoat",
+    path: "modules/zoat/resources/agents.zoat",
     description: "Technical and visual roles and groups"
 
 
@@ -144,24 +144,24 @@ catalog :zoat_modules do
   entry :zoat_learning,
     kind: :module,
     domain: :zoat,
-    path: "modules/zoat/learning.zoat",
+    path: "modules/zoat/learning/learning.zoat",
     description: "Study session"
 
   entry :skills_registry,
     kind: :module,
     domain: :skills,
-    path: "modules/skills/registry.zoat",
+    path: "modules/skills/registry/registry.zoat",
     description: "Skill discovery metadata"
   entry :holoflux_traversal,
     kind: :module,
     domain: :holoflux,
-    path: "modules/holoflux/traversal.zoat",
+    path: "modules/holoflux/traversal/traversal.zoat",
     description: "Explore ordered HOLOFLUX inquiry"
 
   entry :rails_associations,
     kind: :module,
     domain: :rails,
-    path: "modules/rails/associations.zoat",
+    path: "modules/rails/associations/associations.zoat",
     description: "Explore Rails association conventions and evidence
 
 end

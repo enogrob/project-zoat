@@ -6,9 +6,9 @@ This module describes discovery, resolution and validation of ZOAT catalogs. The
 
 ## Definitions
 
-- [Discovery](discovery.zoat) finds relevant entries and waits for selection.
-- [Resolution](resolution.zoat) follows identifiers, aliases and repository-relative definition paths.
-- [Validation](validation.zoat) checks references and reports unverified checks.
+- [Discovery](workflows/discovery.zoat) finds relevant entries and waits for selection.
+- [Resolution](workflows/resolution.zoat) follows identifiers, aliases and repository-relative definition paths.
+- [Validation](workflows/validation.zoat) checks references and reports unverified checks.
 
 These are experimental, host-interpreted workflows. Reading a catalog does not activate a skill, execute an agent or grant access. The [discovery session](../../catalogs/sessions.zoat) provides the broader conversational context.
 
@@ -18,8 +18,8 @@ From the repository root, run `python3 -m unittest discover -s modules/catalogs/
 
 To run all discovered domain suites, including Ruby tests, use `python3 modules/catalogs/tests/run_all.py` from the repository root. Use `--python-only` to skip Ruby explicitly.
 
-- [Discovery session and role](discovery.zoat)
-- [Review session](validation.zoat)
+- [Discovery session and role](workflows/discovery.zoat)
+- [Review session](workflows/validation.zoat)
 
 ## Example Markdown views
 

@@ -1,6 +1,8 @@
 # Ebook distribution review
 
-This inventory covers the logical sources in [local_library.zoat](local_library.zoat).
+Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
+This inventory covers the logical sources in [local_library.zoat](local_library/local_library.zoat).
 No book files were downloaded or added. Keep local copies in ignored
 `src/ebooks/`. A publisher or catalog page identifies a work and does not
 grant redistribution rights. Review the exact edition, translation, images,

@@ -2,7 +2,7 @@
 
 Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
 
-HOLOFLUX explores concepts and their relationships using semantic and visual representations. The shared workflow remains in [ZOAT](../zoat/holoflux.zoat), with guidance in the [skill](../../.skills/zoat-holoflux/SKILL.md).
+HOLOFLUX explores concepts and their relationships using semantic and visual representations. The shared workflow remains in [ZOAT](../zoat/holoflux/holoflux.zoat), with guidance in the [skill](../../.skills/zoat-holoflux/SKILL.md).
 
 ## Examples
 

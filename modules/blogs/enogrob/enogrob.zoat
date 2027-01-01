@@ -1,4 +1,5 @@
 # Experimental ZOAT domain entry. Host access and execution remain separate.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
 workflow :blogs_enogrob do
   intention "Research and prepare posts for Roberto Nogueira’s blog"
 

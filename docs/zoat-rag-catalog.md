@@ -1,5 +1,7 @@
 # ZOAT RAG Catalog
 
+Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
 See the [catalog organization and resolution guide](zoat-catalogs.md).
 
 A named RAG definition describes retrieval-augmented generation over a source collection. A source identifies material, an agent describes a specialized role, and a RAG definition describes retrieval for a collection. The host provides authentication, indexing and retrieval. These expressions are experimental semantic guidance.
@@ -16,11 +18,11 @@ rags scope: :private
 rags :html_collection
 ```
 
-The [built-in catalog](../catalogs/rags.zoat) indexes RAG definitions. Follow each `definition:` path from the repository root to read the named declaration. Shared profiles live in [ZOAT RAG profiles](../modules/zoat/rag_profiles.zoat), while domain collections live in their respective modules. Private bindings can be provided in `src/rags.zoat`, which is ignored by Git. Listing a profile does not create an index or establish access.
+The [built-in catalog](../catalogs/rags.zoat) indexes RAG definitions. Follow each `definition:` path from the repository root to read the named declaration. Shared profiles live in [ZOAT RAG profiles](../modules/zoat/resources/rag_profiles.zoat), while domain collections live in their respective modules. Private bindings can be provided in `src/rags.zoat`, which is ignored by Git. Listing a profile does not create an index or establish access.
 
 ## Krishnamurti collection
 
-The [RAG catalog](../catalogs/rags.zoat) points to [the Krishnamurti definition](../modules/philosophy/krishnamurti.zoat), which defines `:krishnamurti` using the `:html_collection` profile and the source identifier `:krishnamurti_collection`.
+The [RAG catalog](../catalogs/rags.zoat) points to [the Krishnamurti definition](../modules/philosophy/krishnamurti/krishnamurti.zoat), which defines `:krishnamurti` using the `:html_collection` profile and the source identifier `:krishnamurti_collection`.
 
 ```ruby
 rags :krishnamurti

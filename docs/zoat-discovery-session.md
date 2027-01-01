@@ -1,6 +1,8 @@
 # ZOAT discovery sessions
 
-A discovery session interprets an intention and invites `:discovery_researcher` to find relevant assets and sources. The [agent catalog](../catalogs/agents.zoat) indexes the role and the [session catalog](../catalogs/sessions.zoat) indexes the session. Definitions are in the [catalog discovery module](../modules/catalogs/discovery.zoat). The [workflow catalog](../catalogs/workflows.zoat) retains `:discovery_session` as a compatibility reference.
+Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
+A discovery session interprets an intention and invites `:discovery_researcher` to find relevant assets and sources. The [agent catalog](../catalogs/agents.zoat) indexes the role and the [session catalog](../catalogs/sessions.zoat) indexes the session. Definitions are in the [catalog discovery module](../modules/catalogs/workflows/discovery.zoat). The [workflow catalog](../catalogs/workflows.zoat) retains `:discovery_session` as a compatibility reference.
 
 ## Start a session
 

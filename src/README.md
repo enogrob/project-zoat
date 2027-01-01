@@ -1,5 +1,7 @@
 # Local sources, agents and RAG definitions
 
+Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
 Keep private configuration under `src/`. Git ignores local files here. The tracked source example is safe to copy.
 
 ## Source bindings
@@ -47,4 +49,4 @@ A declaration does not authenticate the host or establish that a book has been r
 
 ## Local ebooks
 
-Place authorized local copies under `src/ebooks/` using the filenames in [the ebook definitions](../modules/ebooks/local_library.zoat). This directory is ignored by Git. Public PDF links are separate from bibliographic reference links. A host must confirm access and may use the local fallback when the PDF is unavailable.
+Place authorized local copies under `src/ebooks/` using the filenames in [the ebook definitions](../modules/ebooks/local_library/local_library.zoat). This directory is ignored by Git. Public PDF links are separate from bibliographic reference links. A host must confirm access and may use the local fallback when the PDF is unavailable.

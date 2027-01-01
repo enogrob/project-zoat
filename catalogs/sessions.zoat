@@ -5,18 +5,18 @@
 # Reusable conversational sessions. Invitations describe roles in the current conversation.
 catalog :zoat_sessions do
   session_template :discovery,
-    definition: "modules/catalogs/discovery.zoat"
+    definition: "modules/catalogs/workflows/discovery.zoat"
 
   session :discovery,
-    definition: "modules/catalogs/discovery.zoat"
+    definition: "modules/catalogs/workflows/discovery.zoat"
 
   session :study,
-    definition: "modules/zoat/learning.zoat"
+    definition: "modules/zoat/learning/learning.zoat"
 
   session :editorial,
-    definition: "modules/blogs/enogrob.zoat"
+    definition: "modules/blogs/enogrob/enogrob.zoat"
 
   session :review,
-    definition: "modules/catalogs/validation.zoat"
+    definition: "modules/catalogs/workflows/validation.zoat"
 
 end

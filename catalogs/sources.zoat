@@ -1,4 +1,5 @@
 # Entries with definition: resolve the named declaration in that repository-relative file.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
 # ZOAT source catalog · experimental semantic notation
 # Curated discovery snapshot, 2026-12-26. References grant no permissions.
 # Repository licenses below describe root metadata; check each selected file.
@@ -8,43 +9,43 @@
 
 catalog :agent_skill_sources do
   source :skills_sh,
-    definition: "modules/skills/discovery.zoat"
+    definition: "modules/skills/discovery/discovery.zoat"
 
   source :agent_skills_spec,
-    definition: "modules/skills/discovery.zoat"
+    definition: "modules/skills/discovery/discovery.zoat"
 
   source :official_skills,
-    definition: "modules/skills/discovery.zoat"
+    definition: "modules/skills/discovery/discovery.zoat"
 
   source :matt_pocock_skills,
-    definition: "modules/skills/discovery.zoat"
+    definition: "modules/skills/discovery/discovery.zoat"
 
   source :rails_agent_skills,
-    definition: "modules/skills/discovery.zoat"
+    definition: "modules/skills/discovery/discovery.zoat"
 
   source :rails_conventions,
-    definition: "modules/skills/discovery.zoat"
+    definition: "modules/skills/discovery/discovery.zoat"
 
   source :anthropic_skills,
-    definition: "modules/skills/discovery.zoat"
+    definition: "modules/skills/discovery/discovery.zoat"
 
   source :openai_skills,
-    definition: "modules/skills/discovery.zoat"
+    definition: "modules/skills/discovery/discovery.zoat"
 
   source :openai_plugins,
-    definition: "modules/skills/discovery.zoat"
+    definition: "modules/skills/discovery/discovery.zoat"
 
   source :voltagent_skills,
-    definition: "modules/skills/discovery.zoat"
+    definition: "modules/skills/discovery/discovery.zoat"
 
   source :github_copilot,
-    definition: "modules/skills/discovery.zoat"
+    definition: "modules/skills/discovery/discovery.zoat"
 
   source :trail_of_bits,
-    definition: "modules/skills/discovery.zoat"
+    definition: "modules/skills/discovery/discovery.zoat"
 
   source :agency_agents,
-    definition: "modules/skills/discovery.zoat"
+    definition: "modules/skills/discovery/discovery.zoat"
 
 end
 
@@ -52,117 +53,117 @@ end
 # Landing-page access does not establish full-content access or tool availability.
 catalog :reference_sources do
   source :rails_guides,
-    definition: "modules/zoat/technical_sources.zoat"
+    definition: "modules/zoat/resources/technical_sources.zoat"
 
   source :ruby_documentation,
-    definition: "modules/zoat/technical_sources.zoat"
+    definition: "modules/zoat/resources/technical_sources.zoat"
 
   source :project_gutenberg,
-    definition: "modules/ebooks/local_library.zoat"
+    definition: "modules/ebooks/local_library/local_library.zoat"
 
   source :openalex,
-    definition: "modules/research/papers.zoat"
+    definition: "modules/research/papers/papers.zoat"
 
   source :epub_specification,
-    definition: "modules/ebooks/local_library.zoat"
+    definition: "modules/ebooks/local_library/local_library.zoat"
 
   source :openapi_specification,
-    definition: "modules/zoat/technical_sources.zoat"
+    definition: "modules/zoat/resources/technical_sources.zoat"
 
   source :json_schema,
-    definition: "modules/zoat/technical_sources.zoat"
+    definition: "modules/zoat/resources/technical_sources.zoat"
 
   source :mcp_registry,
-    definition: "modules/zoat/technical_sources.zoat"
+    definition: "modules/zoat/resources/technical_sources.zoat"
 
   source :epubcheck,
-    definition: "modules/ebooks/local_library.zoat"
+    definition: "modules/ebooks/local_library/local_library.zoat"
 
   source :rspec_core,
-    definition: "modules/zoat/technical_sources.zoat"
+    definition: "modules/zoat/resources/technical_sources.zoat"
 
   source :w3c_prov,
-    definition: "modules/zoat/technical_sources.zoat"
+    definition: "modules/zoat/resources/technical_sources.zoat"
 
   source :w3c_skos,
-    definition: "modules/zoat/technical_sources.zoat"
+    definition: "modules/zoat/resources/technical_sources.zoat"
 
 end
 
 # Logical collection sources. Locations are supplied by each host or user.
 catalog :collection_sources do
   source :calibre_drive,
-    definition: "modules/ebooks/calibre.zoat"
+    definition: "modules/ebooks/calibre/calibre.zoat"
 
   source :krishnamurti_collection,
-    definition: "modules/philosophy/krishnamurti.zoat"
+    definition: "modules/philosophy/krishnamurti/krishnamurti.zoat"
 
 end
 
 # Public distribution of this project's skills. Paths are repository-relative.
 catalog :project_sources do
   source :project_zoat,
-    definition: "modules/zoat/core_iop.zoat"
+    definition: "modules/zoat/core_iop/core_iop.zoat"
 
 end
 
 # Editorial sources. A source declaration grants no repository access.
 catalog :editorial_sources do
   source :blog_source,
-    definition: "modules/blogs/enogrob.zoat"
+    definition: "modules/blogs/enogrob/enogrob.zoat"
 
   source :agency_editorial_roles,
-    definition: "modules/blogs/enogrob.zoat"
+    definition: "modules/blogs/enogrob/enogrob.zoat"
 
   source :zoat_core_docs,
-    definition: "modules/zoat/core_iop.zoat"
+    definition: "modules/zoat/core_iop/core_iop.zoat"
 
   source :zoat_project_docs,
-    definition: "modules/zoat/core_iop.zoat"
+    definition: "modules/zoat/core_iop/core_iop.zoat"
 
   source :ruby_api,
-    definition: "modules/zoat/core_iop.zoat"
+    definition: "modules/zoat/core_iop/core_iop.zoat"
 
   source :stanford_encyclopedia,
-    definition: "modules/philosophy/stanford_encyclopedia.zoat"
+    definition: "modules/philosophy/stanford_encyclopedia/stanford_encyclopedia.zoat"
 
   source :open_library,
-    definition: "modules/ebooks/local_library.zoat"
+    definition: "modules/ebooks/local_library/local_library.zoat"
 
   source :arxiv,
-    definition: "modules/research/papers.zoat"
+    definition: "modules/research/papers/papers.zoat"
 
   source :crossref,
-    definition: "modules/research/papers.zoat"
+    definition: "modules/research/papers/papers.zoat"
 
   source :krishnamurti_foundation,
-    definition: "modules/philosophy/krishnamurti.zoat"
+    definition: "modules/philosophy/krishnamurti/krishnamurti.zoat"
 
   source :youtube,
-    definition: "modules/videos/youtube.zoat"
+    definition: "modules/videos/youtube/youtube.zoat"
 
 end
 
 catalog :ebook_sources do
   source :sophies_world,
-    definition: "modules/ebooks/local_library.zoat"
+    definition: "modules/ebooks/local_library/local_library.zoat"
 
   source :awakening_of_intelligence,
-    definition: "modules/ebooks/local_library.zoat"
+    definition: "modules/ebooks/local_library/local_library.zoat"
 
   source :the_kybalion,
-    definition: "modules/ebooks/local_library.zoat"
+    definition: "modules/ebooks/local_library/local_library.zoat"
 
   source :constructing_the_universe,
-    definition: "modules/ebooks/local_library.zoat"
+    definition: "modules/ebooks/local_library/local_library.zoat"
 
   source :the_book_of_macrobiotics,
-    definition: "modules/ebooks/local_library.zoat"
+    definition: "modules/ebooks/local_library/local_library.zoat"
 
   source :game_of_life,
-    definition: "modules/ebooks/local_library.zoat"
+    definition: "modules/ebooks/local_library/local_library.zoat"
 
   source :book_of_wisdom,
-    definition: "modules/ebooks/local_library.zoat"
+    definition: "modules/ebooks/local_library/local_library.zoat"
 
 end

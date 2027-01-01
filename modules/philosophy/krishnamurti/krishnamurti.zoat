@@ -1,4 +1,5 @@
 # Experimental ZOAT domain entry. Host access and execution remain separate.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
 workflow :philosophy_krishnamurti do
   intention "Study Krishnamurti using accessible source passages"
 

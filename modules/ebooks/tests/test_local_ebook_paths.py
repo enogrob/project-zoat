@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[3]
 
 class LocalEbookPathsTest(unittest.TestCase):
     def test_private_ebook_paths(self):
-        text = (ROOT / "modules/ebooks/local_library.zoat").read_text()
+        text = (ROOT / "modules/ebooks/local_library/local_library.zoat").read_text()
         paths = re.findall(r'(?:path|fallback_path): "(src/ebooks/[^"]+)"', text)
         self.assertEqual(len(paths), 7)
         self.assertEqual(len(set(paths)), 7)

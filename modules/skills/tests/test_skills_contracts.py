@@ -9,8 +9,8 @@ from contract_support import declaration, contains, ordered
 
 class ContractTest(unittest.TestCase):
     def test_discovery_and_evaluation_do_not_activate(self):
-        for name, file in [("skills_discovery", "skills/discovery.zoat"),
-                           ("skills_evaluation", "skills/evaluation.zoat")]:
+        for name, file in [("skills_discovery", "skills/discovery/discovery.zoat"),
+                           ("skills_evaluation", "skills/evaluation/evaluation.zoat")]:
             with self.subTest(name=name):
                 body = declaration(self, file, "workflow", name)
                 contains(self, body, "prohibit :implicit_activation")

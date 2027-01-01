@@ -1,58 +1,59 @@
 # Entries with definition: resolve the named declaration in that repository-relative file.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
 # Reusable RAG profiles. Host access and source bindings are supplied separately.
 catalog :zoat_rags do
   rag :html_collection,
-    definition: "modules/zoat/rag_profiles.zoat"
+    definition: "modules/zoat/resources/rag_profiles.zoat"
 
   rag :document_collection,
-    definition: "modules/zoat/rag_profiles.zoat"
+    definition: "modules/zoat/resources/rag_profiles.zoat"
 
   rag :technical_documentation,
-    definition: "modules/zoat/rag_profiles.zoat"
+    definition: "modules/zoat/resources/rag_profiles.zoat"
 
   rag :calibre_library,
-    definition: "modules/ebooks/calibre.zoat"
+    definition: "modules/ebooks/calibre/calibre.zoat"
   rag :calibre,
-    definition: "modules/ebooks/calibre.zoat"
+    definition: "modules/ebooks/calibre/calibre.zoat"
 
   rag :krishnamurti,
-    definition: "modules/philosophy/krishnamurti.zoat"
+    definition: "modules/philosophy/krishnamurti/krishnamurti.zoat"
 
   rag :blog_history,
-    definition: "modules/blogs/enogrob.zoat"
+    definition: "modules/blogs/enogrob/enogrob.zoat"
 
   rag :zoat_knowledge,
-    definition: "modules/zoat/core_iop.zoat"
+    definition: "modules/zoat/core_iop/core_iop.zoat"
 
   rag :ruby_dsl_reference,
-    definition: "modules/zoat/core_iop.zoat"
+    definition: "modules/zoat/core_iop/core_iop.zoat"
 
   rag :gutenberg,
-    definition: "modules/ebooks/local_library.zoat"
+    definition: "modules/ebooks/local_library/local_library.zoat"
 
   rag :philosophy_knowledge,
-    definition: "modules/philosophy/stanford_encyclopedia.zoat"
+    definition: "modules/philosophy/stanford_encyclopedia/stanford_encyclopedia.zoat"
 
   rag :book_discovery,
-    definition: "modules/ebooks/local_library.zoat"
+    definition: "modules/ebooks/local_library/local_library.zoat"
 
   rag :research_papers,
-    definition: "modules/research/papers.zoat"
+    definition: "modules/research/papers/papers.zoat"
 
   rag :reference_metadata,
-    definition: "modules/research/papers.zoat"
+    definition: "modules/research/papers/papers.zoat"
 
   rag :krishnamurti_public,
-    definition: "modules/philosophy/krishnamurti.zoat"
+    definition: "modules/philosophy/krishnamurti/krishnamurti.zoat"
 
   rag :youtube_videos,
-    definition: "modules/videos/youtube.zoat"
+    definition: "modules/videos/youtube/youtube.zoat"
 
   rag :youtube_transcripts,
-    definition: "modules/videos/youtube.zoat"
+    definition: "modules/videos/youtube/youtube.zoat"
 
   rag :ebooks_library,
-    definition: "modules/ebooks/local_library.zoat"
+    definition: "modules/ebooks/local_library/local_library.zoat"
 
 end
   

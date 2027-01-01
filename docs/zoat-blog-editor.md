@@ -1,5 +1,7 @@
 # ZOAT Blog Editor
 
+Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
 The [blog-source](https://github.com/enogrob/blog-source) repository contains Roberto Nogueira's Jekyll posts. This experimental workflow uses the published writing to inform editorial decisions and the ZOAT visual skills to prepare posts.
 
 ## Roles and sources
@@ -24,7 +26,7 @@ For ZOAT topics, consult `:zoat_knowledge` and the project documentation as need
 
 ## Workflow catalog
 
-The [workflow catalog](../catalogs/workflows.zoat) indexes `:blog_post_creation` in the [blog module](../modules/blogs/enogrob.zoat). It coordinates the `:blog_editorial` group, `:blog_history` RAG and visual skills through discovery, planning, drafting, visuals, review and publication. The host supplies actual execution. Pause for author decisions and obtain approval before publishing.
+The [workflow catalog](../catalogs/workflows.zoat) indexes `:blog_post_creation` in the [blog module](../modules/blogs/enogrob/enogrob.zoat). It coordinates the `:blog_editorial` group, `:blog_history` RAG and visual skills through discovery, planning, drafting, visuals, review and publication. The host supplies actual execution. Pause for author decisions and obtain approval before publishing.
 
 ```ruby
 intention "Create a post about ZOAT and AI agents"

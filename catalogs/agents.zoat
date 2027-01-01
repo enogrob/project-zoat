@@ -7,57 +7,57 @@
 
 catalog :zoat_agents do
   agent :researcher,
-    definition: "modules/research/agents.zoat"
+    definition: "modules/research/agents/agents.zoat"
 
   agent :reader,
-    definition: "modules/research/agents.zoat"
+    definition: "modules/research/agents/agents.zoat"
 
   agent :documentation_guide,
-    definition: "modules/zoat/agents.zoat"
+    definition: "modules/zoat/resources/agents.zoat"
 
   agent :paper_analyst,
-    definition: "modules/research/agents.zoat"
+    definition: "modules/research/agents/agents.zoat"
 
   agent :specification_reviewer,
-    definition: "modules/zoat/agents.zoat"
+    definition: "modules/zoat/resources/agents.zoat"
 
   agent :skill_reviewer,
-    definition: "modules/skills/evaluation.zoat"
+    definition: "modules/skills/evaluation/evaluation.zoat"
 
   agent :tool_evaluator,
-    definition: "modules/skills/evaluation.zoat"
+    definition: "modules/skills/evaluation/evaluation.zoat"
 
   agent :agent_reviewer,
-    definition: "modules/skills/evaluation.zoat"
+    definition: "modules/skills/evaluation/evaluation.zoat"
 
   agent :analyst,
-    definition: "modules/research/agents.zoat"
+    definition: "modules/research/agents/agents.zoat"
 
   agent :source_reviewer,
-    definition: "modules/research/agents.zoat"
+    definition: "modules/research/agents/agents.zoat"
 
   agent :transcript_researcher,
-    definition: "modules/videos/youtube.zoat"
+    definition: "modules/videos/youtube/youtube.zoat"
 
   agent :visualizer,
-    definition: "modules/zoat/agents.zoat"
+    definition: "modules/zoat/resources/agents.zoat"
 
   agent :zoat_reviewer,
-    definition: "modules/zoat/core_iop.zoat"
+    definition: "modules/zoat/core_iop/core_iop.zoat"
 
   agent :blog_researcher,
-    definition: "modules/blogs/enogrob.zoat"
+    definition: "modules/blogs/enogrob/enogrob.zoat"
 
   agent :blog_editor,
-    definition: "modules/blogs/enogrob.zoat"
+    definition: "modules/blogs/enogrob/enogrob.zoat"
 
   agent :blog_reviewer,
-    definition: "modules/blogs/enogrob.zoat"
+    definition: "modules/blogs/enogrob/enogrob.zoat"
 
   agent :discovery_researcher,
-    definition: "modules/catalogs/discovery.zoat"
+    definition: "modules/catalogs/workflows/discovery.zoat"
 
   agent :zoat_documentation_maintainer,
-    definition: "modules/zoat/core_iop.zoat"
+    definition: "modules/zoat/core_iop/core_iop.zoat"
 
 end

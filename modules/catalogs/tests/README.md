@@ -1,5 +1,7 @@
 # Regression checks
 
+Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
 From the repository root run
 
 ```sh
@@ -38,7 +40,7 @@ contradictions FAIL, and verified expectations PASS.
 | Skills | Ask for discovery and evaluation only | Report candidates and dependencies without activating them |
 | Videos | Provide a video without accessible captions | Report missing transcript, do not invent timestamps |
 | ZOAT | Decline an evolving-loop proposal | Stop before writing or publishing and report the decision |
-| Games | Use the independent scenarios in [Mega-Sena tests](../../games/mega_sena_test.md) | Check observed evidence, confirmation gates and ticket constraints |
+| Games | Use the independent scenarios in [Mega-Sena tests](../../games/mega_sena/mega_sena_test.md) | Check observed evidence, confirmation gates and ticket constraints |
 
 ## Ebook rights review
 

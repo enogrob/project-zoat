@@ -7,26 +7,26 @@
 
 agent_groups :zoat_agents do
   agent_group :source_research,
-    definition: "modules/research/agents.zoat"
+    definition: "modules/research/agents/agents.zoat"
 
   agent_group :technical_learning,
-    definition: "modules/zoat/agents.zoat"
+    definition: "modules/zoat/resources/agents.zoat"
 
   agent_group :research_review,
-    definition: "modules/research/agents.zoat"
+    definition: "modules/research/agents/agents.zoat"
 
   agent_group :video_research,
-    definition: "modules/videos/youtube.zoat"
+    definition: "modules/videos/youtube/youtube.zoat"
 
   agent_group :visual_learning,
-    definition: "modules/zoat/agents.zoat"
+    definition: "modules/zoat/resources/agents.zoat"
 
   agent_group :zoat_review,
-    definition: "modules/zoat/agents.zoat"
+    definition: "modules/zoat/resources/agents.zoat"
 
   agent_group :capability_review,
-    definition: "modules/skills/evaluation.zoat"
+    definition: "modules/skills/evaluation/evaluation.zoat"
 
   agent_group :blog_editorial,
-    definition: "modules/blogs/enogrob.zoat"
+    definition: "modules/blogs/enogrob/enogrob.zoat"
 end

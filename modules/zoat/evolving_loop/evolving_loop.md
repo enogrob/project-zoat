@@ -1,5 +1,7 @@
 # ZOAT Evolving Loop
 
+Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
 The Evolving Loop is an experimental workflow for proposing, reviewing and validating changes to ZOAT. Its declaration is interpreted in context by a host. It does not install an executor, grant permissions or establish that a workflow has run.
 
 ## Contents

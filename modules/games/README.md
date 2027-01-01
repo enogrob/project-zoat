@@ -2,18 +2,14 @@
 
 Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
 
-This domain contains game-specific ZOAT definitions.
+Game-specific ZOAT definitions and their local sources live in domain folders.
 
 ## Mega-Sena
 
-- [Module](mega_sena.zoat)
-- [Module notes and test instructions](mega_sena.md)
-- [Semantic tests](mega_sena_test.md)
-- [Structural tests](mega_sena_test.rb)
-- [Local source files](sources/)
+[Open the Mega-Sena module](mega_sena/README.md) for its workflow, source workbook and tests.
 
-The [module catalog](../../catalogs/modules.zoat) registers the Mega-Sena entry under the games domain. Workflows remain experimental and depend on host capabilities.
+The [module catalog](../../catalogs/modules.zoat) registers Mega-Sena under the games domain. Workflows are experimental and depend on host capabilities.
 
-## Specialized agents
+## Related examples
 
-- [Browser game collaboration](examples/specialized-agents/specialized-agents.md) describes role selection, handoffs and validation. External skills, execution and publication require host support and authorization.
+[Specialized agents](../openai/examples/specialized-agents/specialized-agents.md) describes browser game collaboration using external role profiles and OpenAI plugin guidance.

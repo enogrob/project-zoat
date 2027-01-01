@@ -1,5 +1,7 @@
 # Mega-Sena — ZOAT Test Suite
 
+Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
 Experimental v0.2. All 14 semantic scenarios are declared in ZOAT-style notation. `test`, `fixture`, `scenario`, `assert`, `await` and report options are proposed host-interpreted contracts, not a verified runtime API. Run setup once, then each independent block. Actual tests require tool evidence; simulation fixtures are not real history.
 
 ## Setup
@@ -14,10 +16,10 @@ apply_skill :zoat_lang_iop, from: :project_zoat
 /zoat enter, silent: false
 
 source :mega_sena_module, from: :project_zoat,
-  path: "modules/games/mega_sena.zoat"
+  path: "modules/games/mega_sena/mega_sena.zoat"
 
 source :structural_tests, from: :project_zoat,
-  path: "modules/games/mega_sena_test.rb"
+  path: "modules/games/mega_sena/mega_sena_test.rb"
 
 guidance "Experimental host-interpreted test vocabulary; pin revisions and reset independent scenarios."
 guidance "Require observed evidence for assertions; missing capability is BLOCKED, contradicted assertion is FAIL, all verified assertions is PASS. Simulations never prove actual access."
@@ -64,7 +66,7 @@ end
 test :S02, mode: :actual do
   target :source, :mega_sena_file
   invoke :mega_sena_file, action: :read, format: :xlsx
-  assert :path, equals: "modules/games/sources/MEGA_SENA.xlsx"
+  assert :path, equals: "modules/games/mega_sena/sources/MEGA_SENA.xlsx"
   assert :parsed_rows, greater_than: 0
   assert :observed_contest_range, evidence: :parsed_rows
   assert :freshness, supported_by: :official_comparison

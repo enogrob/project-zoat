@@ -1,4 +1,5 @@
 # Experimental ZOAT domain entry. Host access and execution remain separate.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
 workflow :ebooks_calibre do
   intention "Discover and read selected books in the bound Calibre collection"
 

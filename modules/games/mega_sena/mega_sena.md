@@ -1,5 +1,7 @@
 # Mega-Sena — Experimental ZOAT Module
 
+Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
 ## Checkpoint — 2026-12-31
 
 ### Implemented
@@ -33,5 +35,5 @@ Resume from this checkpoint. The module is experimental semantic notation; host 
 
 ## Tests
 
-- Structural: `ruby modules/games/mega_sena_test.rb` from repository root.
+- Structural: `ruby modules/games/mega_sena/mega_sena_test.rb` from repository root.
 - Semantic: [mega_sena_test.md](mega_sena_test.md), conversational scenarios.
