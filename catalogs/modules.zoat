@@ -106,4 +106,16 @@ catalog :zoat_modules do
     domain: :catalogs,
     path: "modules/catalogs/validation.zoat",
     description: "Validate catalog paths and references"
+
+  entry :zoat_rag_profiles,
+    kind: :module,
+    domain: :zoat,
+    path: "modules/zoat/rag_profiles.zoat",
+    description: "Reusable HTML, document and technical documentation RAG profiles"
+
+  entry :research_papers,
+    kind: :module,
+    domain: :research,
+    path: "modules/research/papers.zoat",
+    description: "Research paper discovery and bibliographic metadata"
 end

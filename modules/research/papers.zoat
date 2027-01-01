@@ -1,0 +1,21 @@
+# Experimental ZOAT definitions. Host access remains separate.
+
+rag :research_papers do
+  kind :collection
+  profile :document_collection
+  source :arxiv
+  include :papers, :abstracts
+  preserve :source_uri, :arxiv_id, :version, :authors, :section
+  require :authorized_access
+  guidance "Read accessible papers selectively. Record the version and license; distinguish preprints from peer-reviewed publications. Follow API access guidance."
+end
+
+rag :reference_metadata do
+  kind :collection
+  source :crossref
+  include :works, :doi_records
+  capability :search, :retrieve_metadata
+  preserve :doi, :source_uri, :title, :authors, :publication_date
+  require :authorized_access
+  guidance "Verify bibliographic metadata with DOI records. Crossref is not a full-text library. Check abstract rights and resolve publisher access separately."
+end

@@ -7,11 +7,14 @@ Core IOP and HOLOFLUX guidance remains authoritative in the existing skill and s
 - [core_iop.zoat](core_iop.zoat)
 - [holoflux.zoat](holoflux.zoat)
 - [evolving_loop.zoat](evolving_loop.zoat)
+- [Reusable RAG profiles](rag_profiles.zoat)
 
 Paths are registered in [the module catalog](../../catalogs/modules.zoat). These experimental declarations require a host to resolve sources and interpret workflows.
 
-Domain-specific sources, RAG profiles, agents and workflows are declared in the linked files where applicable. Catalog entries with a `definition:` path point to the authoritative declaration. Shared profiles and skill files remain in their existing locations.
+Domain-specific sources, RAG profiles, agents and workflows are declared in the linked files where applicable. Catalog entries with a `definition:` path point to the authoritative declaration. Shared RAG profiles are maintained in this folder. Skill files remain in their existing locations.
 
 ## Examples
 
 - [Language evolution proposal template](examples/proposal-template.md)
+
+The profiles support multiple domains and are resolved through the RAG catalog.

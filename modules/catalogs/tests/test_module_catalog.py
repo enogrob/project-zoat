@@ -40,6 +40,16 @@ class ModuleCatalogTest(unittest.TestCase):
                 seen[key] = file
         self.assertTrue(seen)
 
+    def test_rag_catalog_is_an_index(self):
+        text = (ROOT / "catalogs/rags.zoat").read_text()
+        entries = re.findall(r'^  rag :(\w+)', text, re.M)
+        references = re.findall(
+            r'^  rag :(\w+),\s*definition: "([^"]+)"', text, re.M
+        )
+        self.assertTrue(entries)
+        self.assertEqual(len(entries), len(set(entries)))
+        self.assertEqual(set(entries), {name for name, _ in references})
+
     def test_definition_references(self):
         count = 0
         for catalog in ("sources", "rags", "agents", "workflows", "agent_groups", "sessions"):

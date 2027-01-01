@@ -1,43 +1,17 @@
 # Entries with definition: resolve the named declaration in that repository-relative file.
 # Reusable RAG profiles. Host access and source bindings are supplied separately.
 catalog :zoat_rags do
-  rag :html_collection do
-    kind :profile
-    format :html
-    include :talks, :ebooks
-    index :title, :date, :chapter, :heading, :passage
-    capability :list, :search, :retrieve
-    preserve :source_uri, :section, :content_hash
-    require :source_binding, :authorized_access
-  end
+  rag :html_collection,
+    definition: "modules/zoat/rag_profiles.zoat"
 
-  rag :document_collection do
-    kind :profile
-    format :pdf, :epub, :text
-    index :title, :edition, :chapter, :passage
-    capability :list, :search, :retrieve
-    preserve :source_identity, :page_reference
-    require :source_binding, :authorized_access
-  end
+  rag :document_collection,
+    definition: "modules/zoat/rag_profiles.zoat"
 
-  rag :technical_documentation do
-    kind :profile
-    format :html, :markdown
-    index :version, :heading, :passage
-    capability :list, :search, :retrieve
-    preserve :source_uri, :version, :section
-    require :source_binding, :authorized_access
-  end
-  rag :calibre_library do
-    kind :profile
-    format :pdf, :epub, :mobi, :azw3, :html
-    include :ebooks
-    index :title, :authors, :tags, :series, :identifiers, :passage
-    capability :list, :search, :retrieve
-    preserve :source_uri, :edition, :chapter, :page_reference
-    require :source_binding, :authorized_access
-    guidance "Use available Calibre metadata or observed file metadata. Parse supported formats and report unavailable text."
-  end
+  rag :technical_documentation,
+    definition: "modules/zoat/rag_profiles.zoat"
+
+  rag :calibre_library,
+    definition: "modules/ebooks/calibre.zoat"
   rag :calibre,
     definition: "modules/ebooks/calibre.zoat"
 
@@ -62,25 +36,11 @@ catalog :zoat_rags do
   rag :book_discovery,
     definition: "modules/ebooks/local_library.zoat"
 
-  rag :research_papers do
-    kind :collection
-    profile :document_collection
-    source :arxiv
-    include :papers, :abstracts
-    preserve :source_uri, :arxiv_id, :version, :authors, :section
-    require :authorized_access
-    guidance "Read accessible papers selectively. Record the version and license; distinguish preprints from peer-reviewed publications. Follow API access guidance."
-  end
+  rag :research_papers,
+    definition: "modules/research/papers.zoat"
 
-  rag :reference_metadata do
-    kind :collection
-    source :crossref
-    include :works, :doi_records
-    capability :search, :retrieve_metadata
-    preserve :doi, :source_uri, :title, :authors, :publication_date
-    require :authorized_access
-    guidance "Verify bibliographic metadata with DOI records. Crossref is not a full-text library. Check abstract rights and resolve publisher access separately."
-  end
+  rag :reference_metadata,
+    definition: "modules/research/papers.zoat"
 
   rag :krishnamurti_public,
     definition: "modules/philosophy/krishnamurti.zoat"

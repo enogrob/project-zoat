@@ -11,6 +11,7 @@ Domain folders contain one or more experimental `.zoat` files. A file can declar
 | [Skills](skills/README.md) | Discovery, evaluation |
 | [Videos](videos/README.md) | YouTube |
 | [Catalogs](catalogs/README.md) | Discovery, resolution, validation |
+| [Research](research/README.md) | Research papers and bibliographic metadata |
 | [Games](games/README.md) | Mega-Sena analysis and guided ticket generation |
 
 ## Discovery and references

@@ -16,11 +16,11 @@ rags scope: :private
 rags :html_collection
 ```
 
-The [built-in catalog](../catalogs/rags.zoat) contains reusable profiles. Private bindings can be provided in `src/rags.zoat`, which is ignored by Git. Listing a profile does not create an index or establish access.
+The [built-in catalog](../catalogs/rags.zoat) indexes RAG definitions. Follow each `definition:` path from the repository root to read the named declaration. Shared profiles live in [ZOAT RAG profiles](../modules/zoat/rag_profiles.zoat), while domain collections live in their respective modules. Private bindings can be provided in `src/rags.zoat`, which is ignored by Git. Listing a profile does not create an index or establish access.
 
 ## Krishnamurti collection
 
-The [built-in catalog](../catalogs/rags.zoat) defines `:krishnamurti` using the `:html_collection` profile and the source identifier `:krishnamurti_collection`.
+The [RAG catalog](../catalogs/rags.zoat) points to [the Krishnamurti definition](../modules/philosophy/krishnamurti.zoat), which defines `:krishnamurti` using the `:html_collection` profile and the source identifier `:krishnamurti_collection`.
 
 ```ruby
 rags :krishnamurti
