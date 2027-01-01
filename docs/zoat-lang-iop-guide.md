@@ -171,6 +171,19 @@ flowchart TD
 
 This architecture view follows the project README. The [source ontology](zoat-source-ontology.md) describes source kinds, roles and provenance. The agent-skill catalog is one collection of sources. Core IOP and the AI domain can request host capabilities. Interactive help and optional review explain or inspect the representation. The AI domain includes Sources, Skills, Agents and RAG. Agents may consult sources, use skill guidance and select RAG profiles. RAG profiles reference logical sources. The host resolves private locations and checks connector permissions. Dotted request edges do not establish execution. Language Evolution feedback identifies potential gaps and proposes reviewed changes; it never grants host capabilities. Expand the diagrams below for layer detail.
 
+### Architectural intentions
+
+ZOAT Lang IOP explores how AI assets can be described, designed and tested through programming-like notation within an LLM conversation. Existing assets can be converted into ZOAT descriptions to make their intentions, components, relationships and constraints easier to inspect. Preserve references to the original assets and identify any meaning that the description cannot capture.
+
+| Architectural responsibility | Intention |
+| --- | --- |
+| Core IOP | Guide intention, inquiry, understanding, assessment and explanation. |
+| AI domain | Describe existing skills, agents, sources, RAG profiles and workflows; support collaborative design and scenario-based experiments. |
+| Host realization | Provide authorized tools and execution capabilities when available, and distinguish simulated results from verified actions. |
+| Language Evolution | Propose and review extensions when existing notation is insufficient, with validation and explicit approval before incorporation. |
+
+An LLM can help explore a proposed asset and simulate scenarios. Actual execution and verification depend on host capabilities and observed evidence. These intentions describe the existing architecture and introduce no additional runtime layers.
+
 ### Layer 1 — Core IOP
 
 The [Core IOP ontology](zoat-core-iop-ontology.md) makes the concepts and relationships in this layer explicit. For ordinary use, multiple `understand` expressions contribute to one evolving understanding scoped to the active intention. The ontology also describes evidence, sufficiency and host boundaries.
