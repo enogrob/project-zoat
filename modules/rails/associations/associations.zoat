@@ -3,8 +3,15 @@
 
 workflow :rails_associations do
   intention "Understand Rails association resolution"
-  inquire :association_name, :class_name, :foreign_key
+
+  inquire :association_name, :association_type,
+    :class_name, :foreign_key
+
+  understand :association_resolution
+
   assess :understanding, for: :sufficiency
-  renew :inquiry, when: :insufficient
+
+  inquire :missing_details, when: :insufficient
+
   explain :understanding, as: :checkpoint
 end
