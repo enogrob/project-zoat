@@ -24,6 +24,13 @@ source :aristotle_metaphysics,
   format: :html,
   uri: "https://classics.mit.edu/Aristotle/metaphysics.html"
 
+# Experimental source option. Resolve the collection through the host.
+source :sophies_world,
+  title: "O Mundo de Sofia",
+  author: "Jostein Gaarder",
+  rag: :calibre,
+  language: :pt_BR
+
 workflow :philosophy_inquiry do
   intention "Explore a philosophical question through source-grounded perspectives"
 
@@ -39,22 +46,12 @@ workflow :philosophy_inquiry do
   prohibit :invented_quotations, :historical_impersonation
 end
 
-# The workflow declares a session-scoped Calibre binding for :sophies_world.
-# The shared ebook catalog remains available for other bindings.
-
 # Experimental discovery of source-grounded perspectives for this session.
 # Invocation is requested separately by the user.
 workflow :sophies_world_philosophers do
   intention "Make philosophers from Sophie's World available for later invocation"
 
   require :source_binding, :authorized_access
-  # Experimental source option. Resolve the collection through the host.
-  source :sophies_world,
-    title: "O Mundo de Sofia",
-    author: "Jostein Gaarder",
-    rag: :calibre,
-    language: :pt_BR
-
   understand :sophies_world
   inquire :philosophers
   explain :understanding, as: :agents_philosophers
