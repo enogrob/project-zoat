@@ -374,6 +374,12 @@ end
 
 # Presentation of complete generated ZOAT examples.
 zoat_example_formatting do
+  code_fence_language do
+    default :zoat, for: :zoat_examples
+    use :ruby, when: :explicit_ruby_request
+    preserve :ruby_compatible_syntax
+    validate :ruby_syntax, when: :required
+  end
   group :intention, :inquire
   isolate :understand, with: :single_blank_line_before_and_after
   group :assess, :explain
@@ -472,7 +478,7 @@ end
 
 
 content :zoat_lang_iop,
-  version: "0.1.77"
+  version: "0.1.78"
 
 versioning do
   on :skill_or_companion_content_change do
