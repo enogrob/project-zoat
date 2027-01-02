@@ -1,6 +1,6 @@
 # ZOAT Language Specification
 
-Version 0.1.3 · Experimental specification
+Version 0.1.4 · Experimental specification
 
 This document records the current project-zoat interpretation of ZOAT across Core IOP, the AI domain and host realization. ZOAT uses Ruby-shaped notation for intent-oriented conversations with LLMs. This specification describes meaning and expectations. It does not define a Ruby runtime or guarantee host execution.
 
@@ -23,6 +23,7 @@ This is the project-level specification and change index. The linked ontology an
 | AI domain | [Source ontology](zoat-source-ontology.md), [catalog guide](zoat-catalogs.md), domain contracts | `modules/<domain>/`, `catalogs/`, matching `docs/` guides |
 | Host realization | Capability and evidence boundaries in this document and [session guide](zoat-sessions.md) | Host integration implementation and its documentation, when one exists |
 | Language Evolution | [Evolution contract](../.skills/zoat-lang-iop/language-evolution.zoat) | Contract, [learning guide](zoat-lang-iop-guide.md#language-evolution-module), affected layer definitions |
+| Shared construct contracts | [Construct reference](../modules/zoat/language/constructs.zoat) | `modules/zoat/language/` for cross-layer contracts |
 | Interaction guidance | [Lang IOP skill](../.skills/zoat-lang-iop/SKILL.md) and [companion](../.skills/zoat-lang-iop/iop-language-assistance.zoat) | `.skills/zoat-lang-iop/` for interpretation and presentation rules |
 
 The three layers describe responsibilities. Language Evolution applies across them. No fixed execution pipeline or mandatory runtime follows from these relationships.
@@ -133,7 +134,7 @@ Whenever a construct changes, update its owning specification and definition in 
 
 ## Structured construct reference
 
-The [construct contracts](../modules/zoat/core_iop/constructs.zoat) describe selected Core IOP, AI domain and cross-cutting expressions. Each record gives a representative example, purpose, scope, ambiguity behavior and host boundary. Examples are illustrative and do not define exhaustive signatures. The `construct` records are project documentation metadata and introduce no executable or canonical core keyword. Each record is experimental as a structured contract; consult the linked owning definitions for the maturity of individual expressions.
+The [construct contracts](../modules/zoat/language/constructs.zoat) describe selected Core IOP, AI domain and cross-cutting expressions. Each record gives a representative example, purpose, scope, ambiguity behavior and host boundary. Examples are illustrative and do not define exhaustive signatures. The `construct` records are project documentation metadata and introduce no executable or canonical core keyword. Each record is experimental as a structured contract; consult the linked owning definitions for the maturity of individual expressions.
 
 Update the record alongside its owning definition and this specification when semantics change. Add a positive and a negative review case for material changes. Record missing coverage explicitly.
 
