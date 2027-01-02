@@ -60,4 +60,13 @@ catalog :zoat_agents do
   agent :zoat_documentation_maintainer,
     definition: "modules/zoat/core_iop/core_iop.zoat"
 
+  agent :socrates,
+    definition: "modules/philosophy/philosophy.zoat"
+
+  agent :plato,
+    definition: "modules/philosophy/philosophy.zoat"
+
+  agent :aristotle,
+    definition: "modules/philosophy/philosophy.zoat"
+
 end
