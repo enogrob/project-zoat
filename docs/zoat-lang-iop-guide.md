@@ -13,6 +13,7 @@ Learn ZOAT one conversation at a time, from your first intention to source-groun
 - [Start here](#start-here)
 - [Learning map](#learning-map)
 - [Architecture and learning path](#architecture-and-learning-path)
+  - [Construct contracts](#construct-contracts)
   - [Language Evolution Module](#language-evolution-module)
 - [Core IOP ontology](zoat-core-iop-ontology.md)
 - [Agent Skills source catalog](zoat-source-catalog.md)
@@ -1170,6 +1171,14 @@ The example is a candidate conversational representation. No repository review o
 
 The [architecture study guide](https://github.com/ezoatworks/zoat/blob/main/docs/zoat-architecture-study-guide.md) describes semantic and epistemic perspectives. The semantic view asks what expressions and relationships mean. The epistemic view asks what supports a claim, what remains unknown and whether the understanding is sufficient. Both apply across the three layers.
 
+### Construct contracts
+
+The [shared construct reference](../modules/zoat/language/constructs.zoat) describes the purpose, inputs, scope, constraints and host boundaries of selected expressions. Core IOP, AI domain and Language Evolution contracts share this location. See the [Language Specification](zoat-language-specification.md) for ownership and maintenance rules.
+
+Prefer explicit semantic constructs wherever possible. Keep free-text `guidance` when existing constructs cannot clearly preserve the intended meaning. Markdown remains available for explanations and examples.
+
+To review a supplied expression, ask `:zoat_reviewer` to compare it with the relevant contracts. The LLM can review meaning in the conversation. Ruby syntax checks are optional and require an available parser.
+
 ### Language Evolution Module
 
 ![ZOAT architecture showing the three layers and the Language Evolution Module loop](../images/zoat-architecture.webp)
@@ -1275,7 +1284,7 @@ A proposal must define what each stage receives, returns and preserves, whether 
 <details>
 <summary>Validate Ruby-shaped syntax inside ChatGPT</summary>
 
-When an authorized terminal or code-execution tool is available in the active ChatGPT conversation, ask ZOAT Reviewer or the Language Evolution Module to validate the exact fragment. First verify that Ruby is actually installed.
+For semantic review, the LLM can compare the fragment with the construct contracts in the conversation. For a Ruby syntax check, use an authorized terminal or code-execution tool when available. First verify that Ruby is actually installed.
 
 ```bash
 ruby --version
@@ -2682,6 +2691,8 @@ A review can be interpreted in the current conversation. Independent agent execu
 - [Interactive mode](../.skills/zoat-lang-iop/iop-language-assistance.zoat) — see `interactive_entry` and `help_isolation`.
 - [ZOAT reviewer guidance](../.skills/zoat-lang-iop/iop-language-assistance.zoat) — see `reviewer` for scope and checks.
 - [Core IOP ontology](zoat-core-iop-ontology.md) — conceptual meanings and interpretation constraints.
+- [Shared construct contracts](../modules/zoat/language/constructs.zoat) — structured reference across layers.
+- [Language Specification](zoat-language-specification.md) — design principles and update rules.
 
 ## Continuous case study — Projects and tasks
 
