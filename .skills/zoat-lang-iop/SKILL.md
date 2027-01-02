@@ -2,10 +2,12 @@
 name: zoat-lang-iop
 description: Interpret experimental ZOAT IOP notation and provide interactive help, architecture, examples and review, including conditional resolution of explicitly requested skills and governed language evolution.
 metadata:
-  revision: "r-b958bd6689f5fd614cabab09"
+  revision: "r-59d22611fffad1dd2f11c7ca"
 ---
 
 # ZOAT Declarative
+
+For ChatGPT examples, identify the language as ZOAT and emit `ruby` code fences for Ruby syntax highlighting. A `zoat` fence requires renderer support or an explicit alias to Ruby in the host highlighter. Preserve an explicitly requested fence label and explain any highlighting limitation.
 
 
 ## Module discovery by intention
