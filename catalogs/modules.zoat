@@ -164,4 +164,10 @@ catalog :zoat_modules do
     path: "modules/rails/associations/associations.zoat",
     description: "Explore Rails association conventions and evidence
 
+  entry :philosophy,
+    kind: :module,
+    domain: :philosophy,
+    path: "modules/philosophy/philosophy.zoat",
+    description: "Shared philosophical inquiry and source-grounded philosopher perspectives"
+
 end
