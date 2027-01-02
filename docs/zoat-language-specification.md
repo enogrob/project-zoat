@@ -1,6 +1,6 @@
 # ZOAT Language Specification
 
-Version 0.1.1 · Experimental specification
+Version 0.1.2 · Experimental specification
 
 This document records the current project-zoat interpretation of ZOAT across Core IOP, the AI domain and host realization. ZOAT uses Ruby-shaped notation for intent-oriented conversations with LLMs. This specification describes meaning and expectations. It does not define a Ruby runtime or guarantee host execution.
 
@@ -107,6 +107,14 @@ A conversational agent perspective does not establish an independent agent proce
 Use the [evolution contract](../.skills/zoat-lang-iop/language-evolution.zoat) for demonstrated language gaps. Consult existing vocabulary first, record the concrete use case, propose the smallest change and compare it with the baseline. Validate syntax, semantics, compatibility and host boundaries with positive and negative examples. Record unresolved checks.
 
 Keep proposals, trials, approval and incorporation distinct. Approval must refer to the exact proposal revision. Incorporation requires authorized edits and verification. Preserve prior behavior or document migration and rollback. Routine access failures do not establish a language gap.
+
+## Language design principles
+
+**Prefer explicit semantic constructs wherever possible.** Use existing constructs when they express the intended meaning clearly and preserve its constraints. Reserve free-text `guidance` for context or constraints that existing constructs cannot clearly express. Avoid adding vocabulary solely to eliminate prose. When a meaningful gap remains, follow Language Evolution.
+
+Keep Markdown available for explanations, rationale and examples. Synchronize examples with the owning `.zoat` definition when behavior changes.
+
+The ZOAT reviewer checks whether a clearer existing construct can replace free-text guidance without losing meaning. It should identify the candidate and any information that would be lost, and retain guidance when replacement would reduce clarity or precision.
 
 ## Specification maintenance rule
 
