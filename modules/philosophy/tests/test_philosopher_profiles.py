@@ -21,6 +21,19 @@ class PhilosophyProfilesTest(unittest.TestCase):
                 self.assertIn(f'source :{source},\n    definition: "{MODULE}"', sources)
                 self.assertIn(f"source :{source},", text)
 
+    def test_sophies_world_workflow(self):
+        text = (ROOT / MODULE).read_text()
+        workflow = text.split("workflow :sophies_world_philosophers do", 1)[1].split("\nend", 1)[0]
+        for term in ("resolve :calibre_library, from: :calibre",
+                     "inquire :sophies_world, rag: :calibre",
+                     "scope: :complete_book", "scope: :accessible_passages",
+                     "invoke :philosophers", ":unverified_completeness"):
+            self.assertIn(term, workflow)
+        definition = text[text.index("workflow :sophies_world_philosophers do"):].strip()
+        self.assertIn(definition, (ROOT / "modules/philosophy/philosophy.md").read_text())
+        catalog = (ROOT / "catalogs/workflows.zoat").read_text()
+        self.assertIn(f'workflow :sophies_world_philosophers,\n    definition: "{MODULE}"', catalog)
+
 
 if __name__ == "__main__":
     unittest.main()
