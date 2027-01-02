@@ -1,6 +1,6 @@
 # ZOAT Language Specification
 
-Version 0.1.4 · Experimental specification
+Version 0.1.5 · Experimental specification
 
 This document records the current project-zoat interpretation of ZOAT across Core IOP, the AI domain and host realization. ZOAT uses Ruby-shaped notation for intent-oriented conversations with LLMs. This specification describes meaning and expectations. It does not define a Ruby runtime or guarantee host execution.
 
@@ -135,6 +135,8 @@ Whenever a construct changes, update its owning specification and definition in 
 ## Structured construct reference
 
 The [construct contracts](../modules/zoat/language/constructs.zoat) describe selected Core IOP, AI domain and cross-cutting expressions. Each record gives a representative example, purpose, scope, ambiguity behavior and host boundary. Examples are illustrative and do not define exhaustive signatures. The `construct` records are project documentation metadata and introduce no executable or canonical core keyword. Each record is experimental as a structured contract; consult the linked owning definitions for the maturity of individual expressions.
+
+The reference also records shared constraints, workflow coordination and host requests. `cross_cutting` identifies contracts used across layers and introduces no additional architecture layer. Contract examples and options remain descriptive and may vary by context.
 
 Update the record alongside its owning definition and this specification when semantics change. Add a positive and a negative review case for material changes. Record missing coverage explicitly.
 
