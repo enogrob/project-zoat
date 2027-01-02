@@ -94,7 +94,7 @@ Counts and definitions below are generated from the current catalog indexes.
 | [rags](../catalogs/rags.zoat) | 18 |
 | [skills](../catalogs/skills.zoat) | 13 |
 | [sessions](../catalogs/sessions.zoat) | 5 |
-| [workflows](../catalogs/workflows.zoat) | 6 |
+| [workflows](../catalogs/workflows.zoat) | 7 |
 | [modules](../catalogs/modules.zoat) | 27 |
 
 ## Sources
@@ -251,6 +251,7 @@ Counts and definitions below are generated from the current catalog indexes.
 | `:catalog_discovery` | `:workflow` | [File](../modules/catalogs/workflows/discovery.zoat) | Discover catalog entries relevant to a user intention |
 | `:catalog_resolution` | `:workflow` | [File](../modules/catalogs/workflows/resolution.zoat) | Resolve a catalog identifier or alias to its definition |
 | `:catalog_validation` | `:workflow` | [File](../modules/catalogs/workflows/validation.zoat) | Check catalog paths and definition references for consistency |
+| `:sophies_world_philosophers` | `:workflow` | [File](../modules/philosophy/philosophy.zoat) | Discover and explore the philosophers in Sophie's World |
 
 ## Modules
 
