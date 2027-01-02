@@ -1,6 +1,6 @@
 # ZOAT Language Specification
 
-Version 0.1.0 · Experimental specification
+Version 0.1.1 · Experimental specification
 
 This document records the current project-zoat interpretation of ZOAT across Core IOP, the AI domain and host realization. ZOAT uses Ruby-shaped notation for intent-oriented conversations with LLMs. This specification describes meaning and expectations. It does not define a Ruby runtime or guarantee host execution.
 
@@ -118,6 +118,31 @@ Whenever a construct changes, update its owning specification and definition in 
 4. Update the Lang IOP skill and companion only when interpretation or interaction guidance changes. Follow their version and revision rules. Update the learning guide and relevant examples after semantics change.
 5. Add or revise positive, negative and regression cases in the owning module's tests. Distinguish structural checks from semantic evaluation and observed host execution.
 6. Run `python3 modules/catalogs/tests/run_all.py`. Run the inventory updater and its `--check` when applicable. Report skipped or failing checks. Review links and record approval for incorporated language changes.
+
+## Structured construct reference
+
+The [construct contracts](../modules/zoat/core_iop/constructs.zoat) describe selected Core IOP, AI domain and cross-cutting expressions. Each record gives a representative example, purpose, scope, ambiguity behavior and host boundary. Examples are illustrative and do not define exhaustive signatures. The `construct` records are project documentation metadata and introduce no executable or canonical core keyword. Each record is experimental as a structured contract; consult the linked owning definitions for the maturity of individual expressions.
+
+Update the record alongside its owning definition and this specification when semantics change. Add a positive and a negative review case for material changes. Record missing coverage explicitly.
+
+### Interactive management
+
+In ZOAT Interactive, ask to list or inspect the contracts, review an expression against them, or draft a proposed revision. The LLM can interpret available contracts and explain findings in the conversation. A request such as `help :constructs` is a suggested shorthand; no registered command or automatic catalog lookup is established here. Use plain language if the host does not recognize it.
+
+For changes, identify the owning layer and revision, prepare positive and negative examples, and follow Language Evolution for new semantics. Saving requires an authorized write and read-back verification. A conversational proposal does not modify the repository.
+
+### Semantic review
+
+The [ZOAT reviewer](../modules/zoat/core_iop/core_iop.zoat) reads the target and relevant contracts, identifies the active intention and compares each expression with its purpose, scope, selectors, evidence requirements and host boundary. Consult the owning domain definition for details beyond the record. If a contract is absent, ambiguous or conflicting, report that limitation and give a provisional finding where possible.
+
+The LLM can perform this review conversationally using available text. Ruby and Tree-sitter checks are optional, separate checks requiring available parsers. Record their actual results or mark them unverified. Semantic consistency does not establish parser acceptance, execution or correctness of external claims.
+
+| Example | Expected semantic finding |
+| --- | --- |
+| `assess :understanding, for: :sufficiency` after an identifiable intention | Assess against that intention and state evidence gaps |
+| `inquire :topic, rag: :missing_collection` with no binding | Report the unresolved collection; do not invent retrieval |
+| `invoke :zoat_reviewer` without a discernible target | Request the target if context cannot resolve it |
+| A clear expression with Ruby unavailable | Review meaning and mark parser validation unverified |
 
 ## Construct review checklist
 
