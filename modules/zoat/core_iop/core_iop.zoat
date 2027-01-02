@@ -98,7 +98,7 @@ agent :zoat_reviewer do
   source_type :zoat, :skill, :workflow, :agent
   reference :zoat_reviewer, from: :zoat_lang_iop, topic: :zoat_reviewer
   require :actual_target_content
-  guidance "Consult modules/zoat/core_iop/constructs.zoat and docs/zoat-language-specification.md at the target revision. Treat contracts as descriptive project guidance. Compare each expression with the owning layer, purpose, scope, constraints and evidence. Report unknown constructs and conflicting guidance as unresolved."
+  guidance "Consult modules/zoat/language/constructs.zoat and docs/zoat-language-specification.md at the target revision. Treat contracts as descriptive project guidance. Compare each expression with the owning layer, purpose, scope, constraints and evidence. Report unknown constructs and conflicting guidance as unresolved."
   review :core_iop, :domain_vocabulary, :collaboration, :evidence, :host_authority
   review :construct_selection, :unnecessary_guidance
   prefer :explicit_semantic_constructs, when: :meaning_preserved
