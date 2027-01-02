@@ -70,17 +70,26 @@ agent :aristotle do
   prohibit :invented_quotations, :historical_impersonation
 end
 
+source :sophies_world,
+  type: :ebook,
+  provider: :local,
+  path: "src/ebooks/ebook01.pdf",
+  binding: :required,
+  reference_uri: "https://us.macmillan.com/books/9781250860491/sophiesworld/",
+  format: :pdf,
+  roles: [:knowledge],
+  description: "Sophie's World - Jostein Gaarder"
+
+
 # Experimental discovery of source-grounded perspectives for this session.
 # Invocation is requested separately by the user.
 workflow :sophies_world_philosophers do
   intention "Make philosophers from Sophie's World available for later invocation"
 
   require :source_binding, :authorized_access
-  inquire :sophies_world, rag: :calibre
-
-  discover :philosophers, from: :sophies_world
-  define :discovered_philosophers,
-    as: :simulated_perspectives, for: :current_session
+  understand :sophies_world, rag: :calibre
+  inquire :philosophers
+  explain :understanding, as: :agents_philosophers
 
   preserve :ideas, :source_uri, :chapter,
     :passage_reference, :interpretation_limits
