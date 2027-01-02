@@ -24,4 +24,6 @@ catalog :zoat_workflows do
 
   workflow :catalog_validation,
     definition: "modules/catalogs/workflows/validation.zoat"
+  workflow :sophies_world_philosophers,
+    definition: "modules/philosophy/philosophy.zoat"
 end
