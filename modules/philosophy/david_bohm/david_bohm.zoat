@@ -3,13 +3,20 @@
 
 # Experimental ZOAT domain entry. Host access and execution remain separate.
 workflow :philosophy_david_bohm do
-  intention "Explore David Bohm using sources supplied by the user"
+  intention "Explore David Bohm's ideas"
 
-  inquire :user_topic
-  request :authorized_bohm_sources, from: :user, on: :sources_unavailable
+  request :authorized_bohm_sources,
+    from: :user, on: :sources_unavailable
+
   require :authorized_bohm_sources
-  preserve :source_uri, :title, :page_reference, :section
-  understand :ideas
+
+  inquire :relevant_passages, from: :authorized_bohm_sources
+
+  understand :ideas, :relationships
+
   assess :understanding, for: :sufficiency
   explain :understanding
+
+  preserve :source_uri, :title, :page_reference, :section
+  report :interpretations, :uncertainty
 end
