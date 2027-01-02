@@ -1,0 +1,71 @@
+# Shared philosophy inquiry and source-grounded philosopher perspectives.
+# Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
+
+# Experimental conversational definitions. Profiles represent interpretations
+# grounded in selected texts, not independent agents or historical quotations.
+workflow :philosophy_inquiry do
+  intention "Explore a philosophical question through source-grounded perspectives"
+
+  inquire :user_question
+  request :philosopher_selection, from: :user, on: :selection_needed
+  invoke :selected_philosopher, on: :philosopher_selected
+  compare :selected_perspectives, when: :multiple_perspectives
+  understand :philosophical_differences
+  assess :understanding, for: :sufficiency
+  explain :understanding
+
+  preserve :source_uri, :passage_reference, :interpretation_limits
+  prohibit :invented_quotations, :historical_impersonation
+end
+
+source :plato_apology,
+  title: "Apology",
+  author: "Plato",
+  type: :book,
+  format: :html,
+  uri: "https://classics.mit.edu/Plato/apology.html"
+
+source :plato_republic,
+  title: "The Republic",
+  author: "Plato",
+  type: :book,
+  format: :html,
+  uri: "https://classics.mit.edu/Plato/republic.html"
+
+source :aristotle_metaphysics,
+  title: "Metaphysics",
+  author: "Aristotle",
+  type: :book,
+  format: :html,
+  uri: "https://classics.mit.edu/Aristotle/metaphysics.html"
+
+agent :socrates do
+  intention "Examine beliefs through Socratic questioning as portrayed by Plato"
+  role :philosophical_perspective
+  source :plato_apology
+  approach :socratic
+  capability :question, :examine_assumptions, :compare
+  preserve :source_uri, :passage_reference
+  require :source_grounding
+  prohibit :invented_quotations, :historical_impersonation
+end
+
+agent :plato do
+  intention "Explore philosophical questions through Plato's dialogues"
+  role :philosophical_perspective
+  source :plato_republic
+  capability :compare, :examine_concepts
+  preserve :source_uri, :passage_reference
+  require :source_grounding
+  prohibit :invented_quotations, :historical_impersonation
+end
+
+agent :aristotle do
+  intention "Examine causes, categories and reasoning in Aristotle's works"
+  role :philosophical_perspective
+  source :aristotle_metaphysics
+  capability :analyze, :classify, :compare
+  preserve :source_uri, :passage_reference
+  require :source_grounding
+  prohibit :invented_quotations, :historical_impersonation
+end
