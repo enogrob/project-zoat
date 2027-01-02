@@ -1,6 +1,6 @@
 # ZOAT Language Specification
 
-Version 0.1.2 · Experimental specification
+Version 0.1.3 · Experimental specification
 
 This document records the current project-zoat interpretation of ZOAT across Core IOP, the AI domain and host realization. ZOAT uses Ruby-shaped notation for intent-oriented conversations with LLMs. This specification describes meaning and expectations. It does not define a Ruby runtime or guarantee host execution.
 
@@ -115,6 +115,10 @@ Keep proposals, trials, approval and incorporation distinct. Approval must refer
 Keep Markdown available for explanations, rationale and examples. Synchronize examples with the owning `.zoat` definition when behavior changes.
 
 The ZOAT reviewer checks whether a clearer existing construct can replace free-text guidance without losing meaning. It should identify the candidate and any information that would be lost, and retain guidance when replacement would reduce clarity or precision.
+
+## Refinement records
+
+See the [module refinement review](zoat-module-refinement-review.md) for reviewed modules, decisions and validation scope.
 
 ## Specification maintenance rule
 
