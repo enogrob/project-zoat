@@ -225,3 +225,267 @@ construct :evolve do
   on_ambiguity "Keep proposals separate from incorporated vocabulary."
   host_boundary "Repository changes require explicit approval and authorized writes."
 end
+
+# Additional shared and domain constructs observed in project workflows.
+# Layer identifies the primary responsibility. Cross-cutting records apply across layers
+# and do not introduce a fourth execution layer. Options are illustrative.
+
+construct :require do
+  layer :cross_cutting
+  status :experimental
+  example "require :source_binding, :authorized_access"
+  inputs "prerequisite identifiers"
+  options "on: condition, before: action"
+  constraint "State prerequisites and report missing ones. A declaration does not grant permission."
+  purpose "Prerequisites for an interpretation or action."
+  scope "Interpret within the active intention and enclosing declaration."
+  on_ambiguity "Report unresolved inputs or unsupported semantics."
+  host_boundary "Interpretation can occur in conversation. Verify external actions with authorized host evidence."
+end
+
+construct :prohibit do
+  layer :cross_cutting
+  status :experimental
+  example "prohibit :implicit_activation"
+  inputs "restricted actions or outcomes"
+  options "no standard options established"
+  constraint "Preserve the restriction within its scope. Actual enforcement depends on the host."
+  purpose "Restrictions on a described activity."
+  scope "Interpret within the active intention and enclosing declaration."
+  on_ambiguity "Report unresolved inputs or unsupported semantics."
+  host_boundary "Interpretation can occur in conversation. Verify external actions with authorized host evidence."
+end
+
+construct :preserve do
+  layer :cross_cutting
+  status :experimental
+  example "preserve :source_uri, :page_reference"
+  inputs "fields or information to retain"
+  options "multiple identifiers"
+  constraint "Retain relevant provenance and uncertainty through the requested transformation."
+  purpose "Information or boundaries to retain."
+  scope "Interpret within the active intention and enclosing declaration."
+  on_ambiguity "Report unresolved inputs or unsupported semantics."
+  host_boundary "Interpretation can occur in conversation. Verify external actions with authorized host evidence."
+end
+
+construct :report do
+  layer :cross_cutting
+  status :experimental
+  example "report :findings, :limitations"
+  inputs "findings or limitations"
+  options "on: condition"
+  constraint "Distinguish observed findings from unverified claims."
+  purpose "Communicate results or gaps."
+  scope "Interpret within the active intention and enclosing declaration."
+  on_ambiguity "Report unresolved inputs or unsupported semantics."
+  host_boundary "Interpretation can occur in conversation. Verify external actions with authorized host evidence."
+end
+
+construct :validate do
+  layer :cross_cutting
+  status :experimental
+  example "validate :references, :compatibility"
+  inputs "candidate or criteria"
+  options "when: availability"
+  constraint "State criteria and report actual results. Distinguish semantic review from parser or execution checks."
+  purpose "Check a candidate against criteria."
+  scope "Interpret within the active intention and enclosing declaration."
+  on_ambiguity "Report unresolved inputs or unsupported semantics."
+  host_boundary "Interpretation can occur in conversation. Verify external actions with authorized host evidence."
+end
+
+construct :handoff do
+  layer :ai_domain
+  status :experimental
+  example "handoff :validated_draws, :provenance, to: :requesting_workflow"
+  inputs "outputs and recipient"
+  options "to: recipient"
+  constraint "Identify the material and recipient. A declaration does not prove delivery."
+  purpose "Describe transfer of outputs to a recipient."
+  scope "Interpret within the active intention and enclosing declaration."
+  on_ambiguity "Report unresolved inputs or unsupported semantics."
+  host_boundary "Interpretation can occur in conversation. Verify external actions with authorized host evidence."
+end
+
+construct :request do
+  layer :cross_cutting
+  status :experimental
+  example "request :book_selection, from: :user"
+  inputs "needed input"
+  options "from: recipient, on: condition"
+  constraint "Wait for a response when the input is required. Do not infer approval."
+  purpose "Ask for missing input or authorization."
+  scope "Interpret within the active intention and enclosing declaration."
+  on_ambiguity "Report unresolved inputs or unsupported semantics."
+  host_boundary "Interpretation can occur in conversation. Verify external actions with authorized host evidence."
+end
+
+construct :select do
+  layer :ai_domain
+  status :experimental
+  example "select :workflow, by: :intention, fallback: :fallback"
+  inputs "candidate kind and selection criteria"
+  options "by: criterion, fallback: alternative"
+  constraint "Report ambiguity or missing candidates. Preserve the intention when selecting."
+  purpose "Choose a relevant candidate using criteria."
+  scope "Interpret within the active intention and enclosing declaration."
+  on_ambiguity "Report unresolved inputs or unsupported semantics."
+  host_boundary "Interpretation can occur in conversation. Verify external actions with authorized host evidence."
+end
+
+construct :retrieve do
+  layer :ai_domain
+  status :experimental
+  example "retrieve :historical_draws, from: :mega_sena_history"
+  inputs "requested material and source"
+  options "from: source, on: condition"
+  constraint "Resolve authorized access and preserve provenance. Report failed retrieval."
+  purpose "Request material from a source or collection."
+  scope "Interpret within the active intention and enclosing declaration."
+  on_ambiguity "Report unresolved inputs or unsupported semantics."
+  host_boundary "Interpretation can occur in conversation. Verify external actions with authorized host evidence."
+end
+
+construct :resolve do
+  layer :ai_domain
+  status :experimental
+  example "resolve :catalog_path, :definition_path, relative_to: :repository_root"
+  inputs "identifiers or paths"
+  options "from: source, relative_to: base"
+  constraint "Report missing or ambiguous matches without inventing bindings."
+  purpose "Identify a reference or binding."
+  scope "Interpret within the active intention and enclosing declaration."
+  on_ambiguity "Report unresolved inputs or unsupported semantics."
+  host_boundary "Interpretation can occur in conversation. Verify external actions with authorized host evidence."
+end
+
+construct :strategy do
+  layer :ai_domain
+  status :experimental
+  example "strategy :evidence_approach do\n  assess :understanding, for: :sufficiency\nend"
+  inputs "strategy identifier and block"
+  options "block with intention and approach"
+  constraint "Keep selection criteria and constraints explicit. A strategy does not guarantee results."
+  purpose "Describe a named approach to a task."
+  scope "Interpret within the active intention and enclosing declaration."
+  on_ambiguity "Report unresolved inputs or unsupported semantics."
+  host_boundary "Interpretation can occur in conversation. Verify external actions with authorized host evidence."
+end
+
+construct :phase do
+  layer :ai_domain
+  status :experimental
+  example "phase :review do\n  check :references\nend"
+  inputs "phase identifier and block"
+  options "block of phase responsibilities"
+  constraint "Preserve dependencies and approval boundaries. The block does not establish execution."
+  purpose "Describe a part of a workflow."
+  scope "Interpret within the active intention and enclosing declaration."
+  on_ambiguity "Report unresolved inputs or unsupported semantics."
+  host_boundary "Interpretation can occur in conversation. Verify external actions with authorized host evidence."
+end
+
+construct :use_skill do
+  layer :ai_domain
+  status :experimental
+  example "use_skill :zoat_holoflux, catalog: \"catalogs/skills.zoat\""
+  inputs "skill identifier"
+  options "catalog: path, when: condition"
+  constraint "Resolve and read required guidance before applying it. Selection alone does not activate a runtime."
+  purpose "Select skill guidance for a workflow."
+  scope "Interpret within the active intention and enclosing declaration."
+  on_ambiguity "Report unresolved inputs or unsupported semantics."
+  host_boundary "Interpretation can occur in conversation. Verify external actions with authorized host evidence."
+end
+
+construct :deep_understand do
+  layer :ai_domain
+  status :experimental
+  example "deep_understand :user_topic"
+  inputs "subject"
+  options "path: selection where supported"
+  constraint "Resolve HOLOFLUX guidance and preserve evidence and sufficiency. Report missing dependencies."
+  purpose "Request HOLOFLUX inquiry for a subject."
+  scope "Interpret within the active intention and enclosing declaration."
+  on_ambiguity "Report unresolved inputs or unsupported semantics."
+  host_boundary "Interpretation can occur in conversation. Verify external actions with authorized host evidence."
+end
+
+construct :walk do
+  layer :ai_domain
+  status :experimental
+  example "walk :holoflux, through: :user_topic, path: :complete, mode: :interactive"
+  inputs "path family and subject"
+  options "through:, path:, mode:, approach:"
+  constraint "Experimental conversational trial. Interactive mode waits for user responses; report unsupported options."
+  purpose "Describe a bounded HOLOFLUX traversal."
+  scope "Interpret within the active intention and enclosing declaration."
+  on_ambiguity "Report unresolved inputs or unsupported semantics."
+  host_boundary "Interpretation can occur in conversation. Verify external actions with authorized host evidence."
+end
+
+construct :review do
+  layer :cross_cutting
+  status :experimental
+  example "review :claims, :references, :voice"
+  inputs "target aspects"
+  options "criteria depend on the domain"
+  constraint "Identify the target, findings and limitations. Review does not authorize modification."
+  purpose "Inspect an artifact against criteria."
+  scope "Interpret within the active intention and enclosing declaration."
+  on_ambiguity "Report unresolved inputs or unsupported semantics."
+  host_boundary "Interpretation can occur in conversation. Verify external actions with authorized host evidence."
+end
+
+construct :evaluate do
+  layer :cross_cutting
+  status :experimental
+  example "evaluate :strategies, using: :evidence_approach"
+  inputs "claims or candidates"
+  options "using: approach"
+  constraint "Preserve criteria and evidence; report uncertainty and avoid unsupported conclusions."
+  purpose "Assess candidates or claims against criteria."
+  scope "Interpret within the active intention and enclosing declaration."
+  on_ambiguity "Report unresolved inputs or unsupported semantics."
+  host_boundary "Interpretation can occur in conversation. Verify external actions with authorized host evidence."
+end
+
+construct :execute do
+  layer :host_realization
+  status :experimental
+  example "execute :selected_workflow, using: :selected_strategy"
+  inputs "selected action"
+  options "using: selected approach"
+  constraint "Check actual host capabilities and authorization before actions. Report observed results separately."
+  purpose "Request realization of selected work."
+  scope "Interpret within the active intention and enclosing declaration."
+  on_ambiguity "Report unresolved inputs or unsupported semantics."
+  host_boundary "Interpretation can occur in conversation. Verify external actions with authorized host evidence."
+end
+
+construct :wait do
+  layer :ai_domain
+  status :experimental
+  example "wait :user_confirmation"
+  inputs "required response"
+  options "input reference"
+  constraint "Continue only after the required response is observed; report missing confirmation."
+  purpose "Pause a conversational workflow for input."
+  scope "Interpret within the active intention and enclosing declaration."
+  on_ambiguity "Report unresolved inputs or unsupported semantics."
+  host_boundary "Interpretation can occur in conversation. Verify external actions with authorized host evidence."
+end
+
+construct :generate do
+  layer :ai_domain
+  status :experimental
+  example "generate :distinct_tickets, using: :selected_strategy"
+  inputs "requested output"
+  options "using: approach"
+  constraint "Respect the requested constraints and validate results. External actions require separate authorization."
+  purpose "Request production of a described output."
+  scope "Interpret within the active intention and enclosing declaration."
+  on_ambiguity "Report unresolved inputs or unsupported semantics."
+  host_boundary "Interpretation can occur in conversation. Verify external actions with authorized host evidence."
+end
