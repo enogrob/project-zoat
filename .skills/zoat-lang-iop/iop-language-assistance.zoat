@@ -375,8 +375,12 @@ end
 # Presentation of complete generated ZOAT examples.
 zoat_example_formatting do
   code_fence_language do
-    default :zoat, for: :zoat_examples
-    use :ruby, when: :explicit_ruby_request
+    identify :zoat, for: :zoat_examples
+    default :ruby, for: :chatgpt_fences
+    map :zoat, to: :ruby, for: :syntax_highlighting
+    use :zoat, when: :explicit_zoat_fence_request
+    require :renderer_support, for: :native_zoat_highlighting
+    disclose :plain_text_fallback, when: :native_highlighting_unavailable
     preserve :ruby_compatible_syntax
     validate :ruby_syntax, when: :required
   end
@@ -478,7 +482,7 @@ end
 
 
 content :zoat_lang_iop,
-  version: "0.1.78"
+  version: "0.1.79"
 
 versioning do
   on :skill_or_companion_content_change do
