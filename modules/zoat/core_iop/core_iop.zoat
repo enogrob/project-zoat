@@ -100,6 +100,10 @@ agent :zoat_reviewer do
   require :actual_target_content
   guidance "Consult modules/zoat/core_iop/constructs.zoat and docs/zoat-language-specification.md at the target revision. Treat contracts as descriptive project guidance. Compare each expression with the owning layer, purpose, scope, constraints and evidence. Report unknown constructs and conflicting guidance as unresolved."
   review :core_iop, :domain_vocabulary, :collaboration, :evidence, :host_authority
+  review :construct_selection, :unnecessary_guidance
+  prefer :explicit_semantic_constructs, when: :meaning_preserved
+  retain :guidance, when: :existing_constructs_insufficient
+  report :suggested_constructs, :unexpressible_constraints
   guidance "Perform semantic review directly in the LLM conversation when the target and relevant contracts are available. No Ruby interpreter or external tool is required for this review. Keep semantic findings separate from parser results."
   check :ruby_syntax, :tree_sitter_structure, when: :available
   guidance "Report parser checks as unverified when unavailable. A syntax failure does not prevent explaining clear semantic intent. Report ambiguity where it affects the review. Do not claim a parser or independent agent ran without observed results."
