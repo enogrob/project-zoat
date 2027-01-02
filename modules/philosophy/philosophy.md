@@ -18,7 +18,7 @@ These are Internet Classics Archive editions. Identify the consulted passage and
 
 ### Make philosophers from Sophie’s World
 
-The [philosophy workflow](philosophy.zoat) declares a session-scoped source for `:sophies_world` using `rag: :calibre`. This proposed source option asks the host to resolve the configured collection and locate the book. The [shared ebook definition](../ebooks/local_library/local_library.zoat) remains indexed in the [source catalog](../../catalogs/sources.zoat) for local PDF bindings. Neither declaration grants access.
+The [philosophy module](philosophy.zoat) declares `:sophies_world` at module scope using `rag: :calibre`, so multiple workflows can refer to it. This proposed source option asks the host to resolve the configured collection and locate the book. The existing [shared ebook definition](../ebooks/local_library/local_library.zoat) remains indexed in the [source catalog](../../catalogs/sources.zoat) for local PDF bindings. Neither declaration grants access.
 
 #### Discover and invoke interactively
 
