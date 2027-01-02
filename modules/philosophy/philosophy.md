@@ -35,25 +35,36 @@ explain :understanding
 
 Compare the available evidence and preserve differences. Generated dialogue is an interpretation. Do not attribute invented quotations to a philosopher. Source declarations do not establish access.
 
-## Discover philosophers in Sophie’s World
+## Make philosophers from Sophie’s World available
 
-The experimental `:sophies_world_philosophers` workflow resolves the `:calibre_library` profile through the `:calibre` collection and its authorized source binding. It identifies the book, then discovers philosophers in the available text. Select an edition if the match is ambiguous.
+The experimental `:sophies_world_philosophers` workflow resolves `:calibre_library` through the `:calibre` collection and its authorized binding. It discovers philosophers and makes source-grounded perspectives available for later requests in the current conversation. It does not invoke them automatically.
 
 ```ruby
-intention "Explore all philosophers in Sophie's World"
+intention "Make philosophers from Sophie's World available"
 
 follow :sophies_world_philosophers, catalog: "catalogs/workflows.zoat"
 ```
 
-The workflow uses complete-book discovery when the entire text is accessible. With partial access it reports coverage and limits discovery to available passages. Collective invocation is experimental conversational notation. Each perspective must distinguish the book's portrayal from any additional interpretation and preserve chapter references. No independent agent execution or full-text access is implied.
+Check the reported edition, coverage and passage references. With partial access, only perspectives supported by accessible passages are available. Missing chapters or unresolved sources remain visible. Session perspectives do not become permanent catalog entries.
 
-### Test the expanded workflow
+### Invoke a discovered perspective later
 
-Paste the following into ZOAT Interactive with access to the bound Calibre collection. It describes the same workflow as the definition.
+After discovery, request a philosopher by name when needed. This is experimental conversational notation.
+
+```ruby
+invoke :socrates, from: :sophies_world,
+  ask: "What is your understanding of reality?"
+```
+
+Use a name actually reported by discovery. Distinguish the book's portrayal from other interpretations, and preserve chapter references.
+
+### Test the discovery workflow
+
+Paste the definition below into ZOAT Interactive with access to the bound Calibre collection. Request the workflow above to begin discovery. The expected result is a list of available perspectives and coverage, with no philosopher invoked yet.
 
 ```ruby
 workflow :sophies_world_philosophers do
-  intention "Discover and explore the philosophers in Sophie's World"
+  intention "Make philosophers from Sophie's World available for later invocation"
 
   require :source_binding, :authorized_access
   resolve :calibre_library, from: :calibre
@@ -66,19 +77,19 @@ workflow :sophies_world_philosophers do
   discover :philosophers, from: :sophies_world,
     scope: :accessible_passages, when: :partial_text_available
 
-  invoke :philosophers, from: :sophies_world,
-    ask: "What is your understanding of reality?",
+  define :discovered_philosophers,
+    as: :simulated_perspectives, for: :current_session,
     when: :philosophers_discovered
 
-  compare :philosophical_perspectives, when: :multiple_perspectives
-  understand :reality, when: :philosophers_discovered
-  assess :understanding, for: :sufficiency, when: :philosophers_discovered
-  explain :understanding, when: :philosophers_discovered
+  retain :discovered_philosophers, for: :later_dialogue,
+    when: :philosophers_discovered
 
   preserve :source_uri, :edition, :chapter, :passage_reference
-  report :coverage, :unavailable_chapters, :unresolved_perspectives
-  prohibit :invented_quotations, :unsupported_attribution, :unverified_completeness
+  report :available_philosophers, :coverage, :unavailable_chapters,
+    :unresolved_perspectives
+  prohibit :automatic_invocation, :invented_quotations,
+    :unsupported_attribution, :unverified_completeness
 end
 ```
 
-Check the reported edition, chapter coverage and passage references. If access is partial, the result should identify missing coverage and avoid claiming every philosopher was found. If the book cannot be identified or accessed, report the limitation and request the needed selection or binding.
+The host must provide authorized access to the ebook. Retention is limited to accessible conversation context unless a separate authorized persistence mechanism is available.
