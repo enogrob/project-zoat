@@ -88,14 +88,14 @@ Counts and definitions below are generated from the current catalog indexes.
 
 | Catalog | Entries |
 | --- | ---: |
-| [sources](../catalogs/sources.zoat) | 46 |
-| [agents](../catalogs/agents.zoat) | 18 |
+| [sources](../catalogs/sources.zoat) | 49 |
+| [agents](../catalogs/agents.zoat) | 21 |
 | [agent_groups](../catalogs/agent_groups.zoat) | 8 |
 | [rags](../catalogs/rags.zoat) | 18 |
 | [skills](../catalogs/skills.zoat) | 13 |
 | [sessions](../catalogs/sessions.zoat) | 5 |
 | [workflows](../catalogs/workflows.zoat) | 6 |
-| [modules](../catalogs/modules.zoat) | 26 |
+| [modules](../catalogs/modules.zoat) | 27 |
 
 ## Sources
 
@@ -114,6 +114,9 @@ Counts and definitions below are generated from the current catalog indexes.
 | `:github_copilot` | `:source` | [File](../modules/skills/discovery/discovery.zoat) | `:skill_repository` |
 | `:trail_of_bits` | `:source` | [File](../modules/skills/discovery/discovery.zoat) | `:plugin_repository` |
 | `:agency_agents` | `:source` | [File](../modules/skills/discovery/discovery.zoat) | `:agent_repository` |
+| `:plato_apology` | `:source` | [File](../modules/philosophy/philosophy.zoat) | `:book` |
+| `:plato_republic` | `:source` | [File](../modules/philosophy/philosophy.zoat) | `:book` |
+| `:aristotle_metaphysics` | `:source` | [File](../modules/philosophy/philosophy.zoat) | `:book` |
 | `:rails_guides` | `:source` | [File](../modules/zoat/resources/technical_sources.zoat) | `:documentation` |
 | `:ruby_documentation` | `:source` | [File](../modules/zoat/resources/technical_sources.zoat) | `:documentation` |
 | `:project_gutenberg` | `:source` | [File](../modules/ebooks/local_library/local_library.zoat) | `:book_catalog` |
@@ -170,6 +173,9 @@ Counts and definitions below are generated from the current catalog indexes.
 | `:blog_reviewer` | `:agent` | [File](../modules/blogs/enogrob/enogrob.zoat) | `:editorial_review` |
 | `:discovery_researcher` | `:agent` | [File](../modules/catalogs/workflows/discovery.zoat) | `:discovery` |
 | `:zoat_documentation_maintainer` | `:agent` | [File](../modules/zoat/core_iop/core_iop.zoat) | `:documentation_maintenance` |
+| `:socrates` | `:agent` | [File](../modules/philosophy/philosophy.zoat) | `:philosophical_perspective` |
+| `:plato` | `:agent` | [File](../modules/philosophy/philosophy.zoat) | `:philosophical_perspective` |
+| `:aristotle` | `:agent` | [File](../modules/philosophy/philosophy.zoat) | `:philosophical_perspective` |
 
 ## Agent Groups
 
@@ -276,5 +282,6 @@ Counts and definitions below are generated from the current catalog indexes.
 | `:skills_registry` | `:module` | [File](../modules/skills/registry/registry.zoat) | `:skills` |
 | `:holoflux_traversal` | `:module` | [File](../modules/holoflux/traversal/traversal.zoat) | `:holoflux` |
 | `:rails_associations` | `:module` | [File](../modules/rails/associations/associations.zoat) | `:rails` |
+| `:philosophy` | `:module` | [File](../modules/philosophy/philosophy.zoat) | `:philosophy` |
 
 <!-- end catalog inventory -->
