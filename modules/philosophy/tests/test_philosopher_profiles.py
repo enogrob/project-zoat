@@ -27,8 +27,10 @@ class PhilosophyProfilesTest(unittest.TestCase):
         for term in ("resolve :calibre_library, from: :calibre",
                      "inquire :sophies_world, rag: :calibre",
                      "scope: :complete_book", "scope: :accessible_passages",
-                     "invoke :philosophers", ":unverified_completeness"):
+                     "define :discovered_philosophers", "retain :discovered_philosophers",
+                     ":automatic_invocation", ":unverified_completeness"):
             self.assertIn(term, workflow)
+        self.assertNotRegex(workflow, r"(?m)^\s*invoke\s")
         definition = text[text.index("workflow :sophies_world_philosophers do"):].strip()
         self.assertIn(definition, (ROOT / "modules/philosophy/philosophy.md").read_text())
         catalog = (ROOT / "catalogs/workflows.zoat").read_text()
