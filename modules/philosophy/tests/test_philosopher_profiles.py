@@ -24,11 +24,9 @@ class PhilosophyProfilesTest(unittest.TestCase):
     def test_sophies_world_workflow(self):
         text = (ROOT / MODULE).read_text()
         workflow = text.split("workflow :sophies_world_philosophers do", 1)[1].split("\nend", 1)[0]
-        for term in ("resolve :calibre_library, from: :calibre",
-                     "inquire :sophies_world, rag: :calibre",
-                     "scope: :complete_book", "scope: :accessible_passages",
-                     "define :discovered_philosophers", "retain :discovered_philosophers",
-                     ":automatic_invocation", ":unverified_completeness"):
+        for term in ("rag: :calibre", "discover :philosophers",
+                     "define :discovered_philosophers", "for: :current_session",
+                     ":passage_reference", ":coverage"):
             self.assertIn(term, workflow)
         self.assertNotRegex(workflow, r"(?m)^\s*invoke\s")
         definition = text[text.index("workflow :sophies_world_philosophers do"):].strip()
