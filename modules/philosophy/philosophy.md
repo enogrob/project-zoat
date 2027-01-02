@@ -37,11 +37,17 @@ Compare the available evidence and preserve differences. Generated dialogue is a
 
 ## Make philosophers from Sophie’s World
 
-The [source catalog](../../catalogs/sources.zoat) resolves `:sophies_world` to the [local ebook definition](../ebooks/local_library/local_library.zoat). The [philosophy module](philosophy.zoat) uses that source for discovery. Its local PDF requires an authorized binding. For the Calibre route, resolve the `:calibre` collection using the host's configured access. The publisher link identifies the book and does not provide the full text.
+The [philosophy workflow](philosophy.zoat) declares a session-scoped source for `:sophies_world` using `rag: :calibre`. This proposed source option asks the host to resolve the configured collection and locate the book. The [shared ebook definition](../ebooks/local_library/local_library.zoat) remains indexed in the [source catalog](../../catalogs/sources.zoat) for local PDF bindings. Neither declaration grants access.
 
 ## Discover and invoke interactively
 
 ```ruby
+source :sophies_world,
+  title: "O Mundo de Sofia",
+  author: "Jostein Gaarder",
+  rag: :calibre,
+  language: :pt_BR
+
 understand :sophies_world
 
 inquire :philosophers
@@ -49,7 +55,7 @@ inquire :philosophers
 explain :understanding, as: :agents_philosophers
 ```
 
-The proposed `explain` collection binding names the source-grounded perspectives for the current conversation. Preserve the ideas, source URI, chapter, passage reference and interpretation limits for each perspective. Report incomplete coverage. The binding is experimental and depends on the host's interpretation.
+The `source` option `rag:` is experimental. The host must support collection resolution and confirm access to the selected book. If resolution fails, request an authorized binding. The proposed `explain` collection binding names the source-grounded perspectives for the current conversation. Preserve the ideas, source URI, chapter, passage reference and interpretation limits for each perspective. Report incomplete coverage. The binding is experimental and depends on the host's interpretation.
 
 ```ruby
 invoke :agents_philosophers, ask: "What is reality?"
