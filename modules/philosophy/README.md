@@ -4,6 +4,8 @@ Crafted (c) 2027 by Zoatworks - Turning Complexity into Understanding
 
 Krishnamurti uses the existing private and public RAG profiles. David Bohm requires a user-supplied authorized source; no collection is registered for him yet.
 
+[Shared philosophy inquiry](philosophy.md) and [definitions](philosophy.zoat) provide source-grounded philosopher perspectives.
+
 ## Definitions
 
 - [krishnamurti.zoat](krishnamurti/README.md)
