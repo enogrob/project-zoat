@@ -8,7 +8,11 @@ workflow :blogs_zoatworks do
   request :zoatworks_blog_source, from: :user, on: :source_unavailable
   require :zoatworks_blog_source
   use_skill :zoat_blog_editor, catalog: "catalogs/skills.zoat"
+  inquire :editorial_context, from: :zoatworks_blog_source
+  understand :editorial_intention
   draft :markdown
   review :claims, :references, :voice
+  assess :draft, for: :publication_readiness
+  report :findings, :unresolved_claims
   require :author_approval, :host_authorization, before: :publish
 end
