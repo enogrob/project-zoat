@@ -3,8 +3,9 @@
 workflow :philosophy_krishnamurti do
   intention "Study Krishnamurti using accessible source passages"
 
-  inquire :user_topic, rag: :krishnamurti
+  inquire :user_topic, rag: :krishnamurti, when: :private_access_authorized
   inquire :user_topic, rag: :krishnamurti_public, when: :public_sources_requested
+  report :unavailable_sources, :unavailable_full_text
   preserve :source_uri, :title, :page_reference, :section
   understand :teachings
   assess :understanding, for: :sufficiency
@@ -39,7 +40,7 @@ rag :krishnamurti do
   include :talks, :ebooks
   preserve :title, :date, :chapter, :source_uri
   require :source_binding, :authorized_access
-  guidance "Resolve the logical source in catalogs/sources.zoat, then its host or private binding. Keep the Drive location private."
+  prohibit :private_source_disclosure
 end
 
 # Definition moved from catalogs/rags.zoat
@@ -51,5 +52,6 @@ rag :krishnamurti_public do
   capability :search, :retrieve
   preserve :source_uri, :title, :author, :date, :page_reference, :section
   require :authorized_access
-  guidance "Search official Foundation pages and read accessible selected material. Check rights and cite the original page or document. Keep the private krishnamurti collection separate. Report unavailable full text."
+  preserve :original_page, :rights_status
+  report :unavailable_full_text
 end
