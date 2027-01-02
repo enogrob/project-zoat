@@ -34,6 +34,15 @@ class ConstructReferenceTest(unittest.TestCase):
         self.assertIn("check :ruby_syntax, :tree_sitter_structure, when: :available", body)
         self.assertIn("unverified", body)
 
+    def test_reviewer_applies_language_design_principle(self):
+        text = REVIEWER.read_text()
+        match = re.search(r"^agent :zoat_reviewer do\n(.*?)^end$", text, re.M | re.S)
+        self.assertIsNotNone(match)
+        body = match.group(1)
+        self.assertIn("prefer :explicit_semantic_constructs, when: :meaning_preserved", body)
+        self.assertIn("retain :guidance, when: :existing_constructs_insufficient", body)
+        self.assertIn("Prefer explicit semantic constructs wherever possible", SPEC.read_text())
+
     def test_spec_links_reference(self):
         self.assertIn("../modules/zoat/core_iop/constructs.zoat", SPEC.read_text())
 
