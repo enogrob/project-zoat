@@ -47,6 +47,15 @@ catalog :agent_skill_sources do
   source :agency_agents,
     definition: "modules/skills/discovery/discovery.zoat"
 
+  source :plato_apology,
+    definition: "modules/philosophy/philosophy.zoat"
+
+  source :plato_republic,
+    definition: "modules/philosophy/philosophy.zoat"
+
+  source :aristotle_metaphysics,
+    definition: "modules/philosophy/philosophy.zoat"
+
 end
 
 # Broader reference discovery. Roles and ZOAT elements are contextual suggestions.
