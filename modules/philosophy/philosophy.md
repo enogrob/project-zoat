@@ -37,59 +37,39 @@ Compare the available evidence and preserve differences. Generated dialogue is a
 
 ## Make philosophers from Sophie’s World available
 
-The experimental `:sophies_world_philosophers` workflow resolves `:calibre_library` through the `:calibre` collection and its authorized binding. It discovers philosophers and makes source-grounded perspectives available for later requests in the current conversation. It does not invoke them automatically.
+The workflow uses the `:calibre_library` profile through the `:calibre` collection. It discovers philosophers in the accessible book and retains source-grounded perspectives for the current conversation. It leaves invocation to a later request.
 
 ```ruby
-intention "Make philosophers from Sophie's World available"
-
 follow :sophies_world_philosophers, catalog: "catalogs/workflows.zoat"
 ```
 
-Check the reported edition, coverage and passage references. With partial access, only perspectives supported by accessible passages are available. Missing chapters or unresolved sources remain visible. Session perspectives do not become permanent catalog entries.
+The result should list available philosophers, their chapter and passage references, and coverage limitations. If the book is inaccessible or ambiguous, request the missing binding or selection. Session perspectives are experimental and do not become permanent catalog entries.
 
-### Invoke a discovered perspective later
+### Invoke later
 
-After discovery, request a philosopher by name when needed. This is experimental conversational notation.
+After discovery, use a name from the reported list.
 
 ```ruby
 invoke :socrates, from: :sophies_world,
   ask: "What is your understanding of reality?"
 ```
 
-Use a name actually reported by discovery. Distinguish the book's portrayal from other interpretations, and preserve chapter references.
-
-### Test the discovery workflow
-
-Paste the definition below into ZOAT Interactive with access to the bound Calibre collection. Request the workflow above to begin discovery. The expected result is a list of available perspectives and coverage, with no philosopher invoked yet.
+### Test the definition
 
 ```ruby
 workflow :sophies_world_philosophers do
   intention "Make philosophers from Sophie's World available for later invocation"
 
   require :source_binding, :authorized_access
-  resolve :calibre_library, from: :calibre
   inquire :sophies_world, rag: :calibre
-  request :book_selection, from: :user, on: :ambiguous_match
-  inquire :full_text, from: :sophies_world, when: :book_identified
 
-  discover :philosophers, from: :sophies_world,
-    scope: :complete_book, when: :complete_text_available
-  discover :philosophers, from: :sophies_world,
-    scope: :accessible_passages, when: :partial_text_available
-
+  discover :philosophers, from: :sophies_world
   define :discovered_philosophers,
-    as: :simulated_perspectives, for: :current_session,
-    when: :philosophers_discovered
+    as: :simulated_perspectives, for: :current_session
 
-  retain :discovered_philosophers, for: :later_dialogue,
-    when: :philosophers_discovered
+  preserve :ideas, :source_uri, :chapter,
+    :passage_reference, :interpretation_limits
 
-  preserve :source_uri, :edition, :chapter, :passage_reference
-  report :available_philosophers, :coverage, :unavailable_chapters,
-    :unresolved_perspectives
-  prohibit :automatic_invocation, :invented_quotations,
-    :unsupported_attribution, :unverified_completeness
+  report :available_philosophers, :coverage, :unavailable_chapters
 end
 ```
-
-The host must provide authorized access to the ebook. Retention is limited to accessible conversation context unless a separate authorized persistence mechanism is available.
