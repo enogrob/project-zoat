@@ -4,6 +4,10 @@ Write documentation in English and follow the [documentation instructions](AGENT
 when editing. The visual guidance uses the canonical skill identifiers
 `:zoat_visual_mermaid`, `:zoat_visual_text` and `:zoat_visual_rich`.
 
+## Language specification
+
+Use the [ZOAT Language Specification](zoat-language-specification.md) to locate the owning definitions and maintenance rules for Core IOP, the AI domain and host realization. Update it when layer responsibilities or construct contracts change.
+
 ## Visual conventions
 
 Use Mermaid for relationships and processes. The default request is
