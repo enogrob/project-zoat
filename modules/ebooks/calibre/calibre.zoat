@@ -3,10 +3,15 @@
 workflow :ebooks_calibre do
   intention "Discover and read selected books in the bound Calibre collection"
 
-  inquire :books, rag: :calibre
   require :source_binding, :authorized_access
-  preserve :source_uri, :edition, :chapter, :page_reference
+  inquire :books, rag: :calibre
   report :available_books, :unavailable_text
+  request :book_selection, from: :user, on: :selection_needed
+  inquire :selected_passages, rag: :calibre, when: :book_selected
+  understand :selected_content, when: :book_selected
+  assess :understanding, for: :sufficiency, when: :book_selected
+  explain :understanding, when: :book_selected
+  preserve :source_uri, :edition, :chapter, :page_reference
 end
 
 # Definition moved from catalogs/sources.zoat
@@ -23,7 +28,7 @@ rag :calibre do
   source :calibre_drive
   include :ebooks
   require :source_binding, :authorized_access
-  guidance "Resolve the logical source in catalogs/sources.zoat, then its host or private binding."
+  prohibit :private_source_disclosure
 end
 
 rag :calibre_library do
@@ -34,5 +39,6 @@ rag :calibre_library do
   capability :list, :search, :retrieve
   preserve :source_uri, :edition, :chapter, :page_reference
   require :source_binding, :authorized_access
-  guidance "Use available Calibre metadata or observed file metadata. Parse supported formats and report unavailable text."
+  preserve :observed_metadata
+  report :unsupported_formats, :unavailable_text
 end
