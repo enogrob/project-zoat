@@ -35,41 +35,38 @@ explain :understanding
 
 Compare the available evidence and preserve differences. Generated dialogue is an interpretation. Do not attribute invented quotations to a philosopher. Source declarations do not establish access.
 
-## Make philosophers from Sophie’s World available
+## Make philosophers from Sophie’s World
 
-The workflow uses the `:calibre_library` profile through the `:calibre` collection. It discovers philosophers in the accessible book and retains source-grounded perspectives for the current conversation. It leaves invocation to a later request.
+The [source catalog](../../catalogs/sources.zoat) resolves `:sophies_world` to the [local ebook definition](../ebooks/local_library/local_library.zoat). The [philosophy module](philosophy.zoat) uses that source for discovery. Its local PDF requires an authorized binding. For the Calibre route, resolve the `:calibre` collection using the host's configured access. The publisher link identifies the book and does not provide the full text.
 
-```ruby
-follow :sophies_world_philosophers, catalog: "catalogs/workflows.zoat"
-```
-
-The result should list available philosophers, their chapter and passage references, and coverage limitations. If the book is inaccessible or ambiguous, request the missing binding or selection. Session perspectives are experimental and do not become permanent catalog entries.
-
-### Invoke later
-
-After discovery, use a name from the reported list.
+## Discover and invoke interactively
 
 ```ruby
-invoke :socrates, from: :sophies_world,
-  ask: "What is your understanding of reality?"
+understand :sophies_world
+
+inquire :philosophers
+
+explain :understanding, as: :agents_philosophers
 ```
 
-### Test the definition
+The proposed `explain` collection binding names the source-grounded perspectives for the current conversation. Preserve the ideas, source URI, chapter, passage reference and interpretation limits for each perspective. Report incomplete coverage. The binding is experimental and depends on the host's interpretation.
 
 ```ruby
-workflow :sophies_world_philosophers do
-  intention "Make philosophers from Sophie's World available for later invocation"
-
-  require :source_binding, :authorized_access
-  inquire :sophies_world, rag: :calibre
-
-  discover :philosophers, from: :sophies_world
-  define :discovered_philosophers,
-    as: :simulated_perspectives, for: :current_session
-
-  preserve :ideas, :source_uri, :chapter,
-    :passage_reference, :interpretation_limits
-
-  report :available_philosophers, :coverage, :unavailable_chapters
-end
+invoke :agents_philosophers, ask: "What is reality?"
 ```
+
+Invoke only when requested. Label responses as interpretations and avoid invented quotations. A conversational collection does not launch independent agents or guarantee persistence across chats.
+
+## Reusable workflow
+
+```ruby
+run :sophies_world_philosophers
+```
+
+The workflow requests the same discovery using `:calibre`. If the source cannot be read or identified unambiguously, request an authorized binding. Report available perspectives and coverage before invocation.
+
+```ruby
+agents
+```
+
+This lists the current conversation's available perspectives when the host supports the collection binding. The reusable definition is indexed in the [workflow catalog](../../catalogs/workflows.zoat). The earlier `follow` spelling may be used by hosts that support it.
