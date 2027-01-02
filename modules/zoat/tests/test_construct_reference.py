@@ -17,6 +17,10 @@ class ConstructReferenceTest(unittest.TestCase):
         self.assertEqual(len(names), len(set(names)))
         self.assertTrue({"intention", "inquire", "understand", "assess", "explain",
                          "source", "invoke", "apply_skill", "rag", "evolve"} <= set(names))
+        self.assertTrue({"require", "prohibit", "preserve", "report", "validate", "handoff",
+                         "request", "select", "retrieve", "resolve", "strategy", "phase",
+                         "use_skill", "deep_understand", "walk", "review", "evaluate",
+                         "execute", "wait", "generate"} <= set(names))
         for name, body in records:
             for field in ("layer", "status", "example", "purpose", "scope",
                           "inputs", "options", "constraint", "on_ambiguity", "host_boundary"):
