@@ -4,7 +4,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[3]
-CONTRACTS = ROOT / "modules/zoat/core_iop/constructs.zoat"
+CONTRACTS = ROOT / "modules/zoat/language/constructs.zoat"
 REVIEWER = ROOT / "modules/zoat/core_iop/core_iop.zoat"
 SPEC = ROOT / "docs/zoat-language-specification.md"
 
@@ -28,7 +28,7 @@ class ConstructReferenceTest(unittest.TestCase):
         match = re.search(r"^agent :zoat_reviewer do\n(.*?)^end$", text, re.M | re.S)
         self.assertIsNotNone(match)
         body = match.group(1)
-        self.assertIn("modules/zoat/core_iop/constructs.zoat", body)
+        self.assertIn("modules/zoat/language/constructs.zoat", body)
         self.assertIn("docs/zoat-language-specification.md", body)
         self.assertIn("No Ruby interpreter or external tool is required", body)
         self.assertIn("check :ruby_syntax, :tree_sitter_structure, when: :available", body)
@@ -44,7 +44,7 @@ class ConstructReferenceTest(unittest.TestCase):
         self.assertIn("Prefer explicit semantic constructs wherever possible", SPEC.read_text())
 
     def test_spec_links_reference(self):
-        self.assertIn("../modules/zoat/core_iop/constructs.zoat", SPEC.read_text())
+        self.assertIn("../modules/zoat/language/constructs.zoat", SPEC.read_text())
 
 
 if __name__ == "__main__":
