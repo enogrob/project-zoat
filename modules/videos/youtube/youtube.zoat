@@ -6,10 +6,13 @@ workflow :videos_youtube do
   intention "Discover videos and analyze accessible transcripts"
 
   inquire :videos, rag: :youtube_videos
-  inquire :transcripts, rag: :youtube_transcripts, when: :authorized_access
   invite :transcript_researcher, catalog: "catalogs/agents.zoat"
-  preserve :video_id, :source_uri, :language, :timestamp
-  report :findings, :unavailable_captions
+  inquire :transcripts, rag: :youtube_transcripts, when: :authorized_access
+  understand :video_metadata
+  understand :transcript_findings, when: :authorized_access
+  assess :understanding, for: :sufficiency
+  preserve :video_id, :source_uri, :language, :timestamp, :caption_type
+  report :findings, :unavailable_captions, :retrieval_limitations
 end
 
 # Definition moved from catalogs/sources.zoat
@@ -44,7 +47,9 @@ rag :youtube_transcripts do
   include :available_captions, :authorized_transcripts
   preserve :source_uri, :video_id, :channel, :language, :timestamp, :caption_type
   require :authorized_access
-  guidance "Retrieve only accessible authorized transcripts. Identify automatic captions and missing segments when known. Cite video timestamps. Transcript text does not establish visual content."
+  require :timestamp_citations, when: :available
+  report :automatic_captions, :missing_segments, when: :known
+  prohibit :unsupported_visual_claims
 end
 
 # Definition moved from catalogs/agents.zoat
@@ -58,7 +63,7 @@ agent :transcript_researcher do
   report :availability, :completeness, :retrieval_limitations
   require :authorized_host_access, :observed_tool_result
   prohibit :invented_transcripts, :unsupported_attribution
-  guidance "Use an authorized transcript capability when exposed. Report missing captions or access. Request authorization before paid calls."
+  require :author_approval, for: :paid_calls
 end
 
 # From catalogs/agent_groups.zoat
